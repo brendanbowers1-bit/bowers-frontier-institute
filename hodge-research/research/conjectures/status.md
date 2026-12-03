@@ -29,6 +29,18 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 599
+
+At the good prime \(17\) the characteristic polynomial of Frobenius on \(H^2\)
+is uniquely determined. The rank-10 trivial lattice contributes nine
+eigenvalues \(+17\) and one eigenvalue \(-17\). The degree-12 quotient is
+\((T-17)^4\) times an irreducible degree-8 factor with no root \(17\zeta\).
+Exactly 14 roots are \(17\) times a root of unity, so this reduction also has
+geometric Picard number 14. The interval over \(\mathbb C\) remains
+\(10\) through \(14\). Two even counts recorded in iteration 596 were 24 too
+large; the corrected values are what this polynomial uses. Details are in
+`research/audits/iteration_599.md`.
+
 ## Computed in iteration 598
 
 At the good prime \(11\) the characteristic polynomial of Frobenius on \(H^2\)
@@ -40,8 +52,8 @@ geometric Picard number of this reduction is 14. The interval over
 ## Open, in the order that blocks further claims
 
 1. Decide which integer from 10 through 14 is the geometric Picard number of
-   \(S_3\) over \(\mathbb C\). The reductions at 7 and at 11 both have Picard
-   number 14, so neither one lowers the upper bound.
+   \(S_3\) over \(\mathbb C\). The reductions at 7, 11, and 17 all have Picard
+   number 14, so none of them lowers the upper bound.
 2. Determine the minimal polynomial of the correspondence on the full
    transcendental lattice and check the Rosati adjoint.
 3. Only after those two, compare the resulting Hodge classes with any
