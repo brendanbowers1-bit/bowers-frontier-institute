@@ -1,6 +1,6 @@
-# Checkpoint 598
+# Checkpoint 599
 
-Date: 24 November 2026 (America/Denver).
+Date: 3 December 2026 (America/Denver).
 
 ## Proved, and still in force from iteration 595
 
@@ -11,26 +11,29 @@ Date: 24 November 2026 (America/Denver).
   not proved.
 - Theorem C. The flop graph is not a Čech transition isomorphism.
 
-## Corrected computation
+## Frobenius at the good prime 17
 
-The resolved count of \(S_3\) over \(\mathbb F_{7^4}\) is \(5796113\), not the
-\(5796137\) recorded in checkpoint 596. The other counts through \(k=7\) stand.
-The quotient by the rank-10 trivial lattice has characteristic polynomial
+The resolved counts of \(S_3\) over \(\mathbb F_{17^k}\) for \(k=1,\ldots,6\) are
 \[
-(T^2+49)^2(T^8-154T^6+10633T^4-369754T^2+5764801).
+454,\ 86584,\ 24211270,\ 6976621080,\ 2016012436614,\ 582622674825784.
 \]
-An independent count over \(\mathbb F_{7^8}\) matches this polynomial. Exactly
-14 of the 22 Frobenius eigenvalues are \(7\) times a root of unity, so the
-geometric Picard number of the reduction at \(p=7\) is 14.
+Audit 596 recorded the \(k=2\) and \(k=4\) values as \(86608\) and
+\(6976621104\). Each of those is 24 too large.
 
-At the good prime \(11\), the quotient by the same rank-10 lattice has
-characteristic polynomial
+The quotient of \(H^2\) by the rank-10 trivial lattice has characteristic
+polynomial \((T-17)^4 C(T)\), where
 \[
-(T^4+11^4)(T^8+3993T^4+11^8).
+C(T)=\mathrm{Norm}_{E/\mathbb Q}(T^2-\alpha T+17^2)
 \]
-Exactly 14 eigenvalues are \(11\) times a root of unity, so the reduction at
-\(11\) also has geometric Picard number 14. Over \(\mathbb C\) the geometric
-Picard number of \(S_3\) is between 10 and 14.
+and \(\alpha=-6\mu^3+4\mu^2+10\mu-18\) in
+\(E=\mathbb Q(\mu)\), \(\mu=\zeta_{16}+\zeta_{16}^{-1}\). The count over
+\(\mathbb F_{17^6}\) was not used to choose the middle coefficient, and it
+matches this polynomial. Exactly 14 of the 22 Frobenius eigenvalues are \(17\)
+times a root of unity, so the reduction at \(17\) has geometric Picard number
+14. Over \(\mathbb C\) the geometric Picard number of \(S_3\) remains an
+integer between 10 and 14.
+
+The same upper bound was already obtained at the good primes \(7\) and \(11\).
 
 ## Verifiers
 
@@ -39,6 +42,7 @@ python3 research/scripts/verify_595.py
 python3 research/scripts/verify_596_pointcount.py
 python3 research/scripts/verify_597_weil.py
 python3 research/scripts/verify_598_weil.py
+python3 research/scripts/verify_599_weil.py
 ```
 
 ## Conjecture
