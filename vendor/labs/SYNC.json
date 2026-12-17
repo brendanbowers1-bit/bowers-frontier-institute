@@ -8,7 +8,7 @@
   "noExchangeApiKeys": true,
   "noTradingSignals": true,
   "githubApi": "https://api.github.com",
-  "note": "Read-only GitHub Contents fetches of vendored registry/hypotheses files. Never calls exchange APIs, never places orders, never uses API keys.",
+  "note": "Read-only GitHub Contents fetches. Public labs use the unauthenticated API (no token). Private labs need REGISTRY_GITHUB_TOKEN with contents:read. Never calls exchange APIs, never places orders, never uses exchange API keys. See docs/REGISTRY_GITHUB_TOKEN.md.",
   "targets": [
     {
       "lab": "bfi-arbitrage",

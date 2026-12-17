@@ -8,25 +8,32 @@ const syncPath = join(root, "vendor/labs/SYNC.json");
 const pinPath = join(root, "vendor/labs/PIN.json");
 const checkOnly = process.argv.includes("--check");
 const apply = process.argv.includes("--apply");
+const planOnly = process.argv.includes("--plan");
 const allowedHosts = new Set(["api.github.com"]);
+const env = process.env;
 
 const sync = JSON.parse(await readFile(syncPath, "utf8"));
 assertContract(sync);
 
 if (checkOnly) {
   console.log(
-    `Registry sync contract ok (${sync.targets.length} labs; GitHub Contents API only; no exchange APIs).`,
+    `Registry sync contract ok (${sync.targets.length} labs; GitHub Contents API only; public labs unauthenticated; no exchange APIs).`,
   );
   process.exit(0);
 }
 
-const token = process.env.REGISTRY_GITHUB_TOKEN || process.env.GITHUB_TOKEN || "";
+if (planOnly) {
+  const plan = sync.targets.map((target) => describeAuth(target, env));
+  console.log(JSON.stringify({ paperResearchOnly: true, noExchangeApiKeys: true, plan }, null, 2));
+  process.exit(0);
+}
+
 const stale = [];
 const skipped = [];
 const updated = [];
 
 for (const target of sync.targets) {
-  const result = await inspectTarget(target, token);
+  const result = await inspectTarget(target, env);
   if (result.status === "skip") {
     skipped.push(result);
     continue;
@@ -91,25 +98,65 @@ function assertContract(doc) {
   }
 }
 
-async function inspectTarget(target, authToken) {
-  const localText = await readFile(join(root, target.localPath), "utf8").catch(() => null);
-  const url = contentsUrl(target);
-  assertGithubUrl(url);
-  const response = await fetch(url, {
-    headers: githubHeaders(authToken),
-  });
-  if (response.status === 404 || response.status === 401 || response.status === 403) {
-    if (target.private && !authToken) {
+function describeAuth(target, processEnv) {
+  const registryToken = processEnv.REGISTRY_GITHUB_TOKEN || "";
+  const githubToken = processEnv.GITHUB_TOKEN || "";
+  if (target.private) {
+    if (registryToken) {
       return {
-        status: "skip",
         lab: target.lab,
-        reason: "private repo needs REGISTRY_GITHUB_TOKEN",
+        repo: target.repo,
+        private: true,
+        mode: "registry-token",
+        token: "REGISTRY_GITHUB_TOKEN",
+        note: "contents:read on this private lab. GITHUB_TOKEN is never sent.",
       };
     }
     return {
+      lab: target.lab,
+      repo: target.repo,
+      private: true,
+      mode: "skip",
+      token: null,
+      note: "private repo skipped until REGISTRY_GITHUB_TOKEN is set (contents:read). GITHUB_TOKEN cannot read other private repos.",
+    };
+  }
+  return {
+    lab: target.lab,
+    repo: target.repo,
+    private: false,
+    mode: "public-unauthenticated",
+    token: null,
+    fallback: githubToken ? "GITHUB_TOKEN" : null,
+    note: "Public GitHub Contents API with no Authorization. GITHUB_TOKEN is a rate-limit fallback only.",
+  };
+}
+
+async function inspectTarget(target, processEnv) {
+  const auth = describeAuth(target, processEnv);
+  if (auth.mode === "skip") {
+    return { status: "skip", lab: target.lab, reason: auth.note };
+  }
+  const localText = await readFile(join(root, target.localPath), "utf8").catch(() => null);
+  const url = contentsUrl(target);
+  assertGithubUrl(url);
+
+  const primaryToken = auth.mode === "registry-token" ? processEnv.REGISTRY_GITHUB_TOKEN : "";
+  let response = await fetch(url, { headers: githubHeaders(primaryToken) });
+
+  if (
+    auth.mode === "public-unauthenticated" &&
+    (response.status === 403 || response.status === 429) &&
+    processEnv.GITHUB_TOKEN
+  ) {
+    response = await fetch(url, { headers: githubHeaders(processEnv.GITHUB_TOKEN) });
+  }
+
+  if (response.status === 404 || response.status === 401 || response.status === 403) {
+    return {
       status: "skip",
       lab: target.lab,
-      reason: `GitHub ${response.status} for ${target.remotePath}`,
+      reason: `GitHub ${response.status} for ${target.remotePath} (${auth.mode})`,
     };
   }
   if (!response.ok) {

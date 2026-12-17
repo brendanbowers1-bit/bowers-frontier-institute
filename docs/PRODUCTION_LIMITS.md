@@ -38,6 +38,12 @@ system.
 ## Security and configuration
 
 - Runtime secrets must live in host environment variables, never in git.
+- Nightly registry sync uses the **unauthenticated** GitHub Contents API for
+  public labs (Hodge in this repo). Private labs need repo secret
+  `REGISTRY_GITHUB_TOKEN`: a fine-grained PAT with **Contents: Read-only** on
+  `bfi-arbitrage`, `bfi-finance-lab`, and `bfi-kalshi-mm` only. Exact setup:
+  `docs/REGISTRY_GITHUB_TOKEN.md`. `GITHUB_TOKEN` is never sent to those
+  private repos. Not an exchange key.
 - Tracked env files are placeholders only (`.env.example` and
   `currency-hedge-llm/.env.example`).
 - Production npm audit (`npm audit --omit=dev`) is the runtime bar.
