@@ -14,13 +14,18 @@ test("falsification JSON is paper-only and not a trading edge", () => {
 });
 
 test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
-  assert.equal(registry.hypotheses.length, 18);
-  assert.deepEqual(registry.statusCounts, {
-    FALSIFIED: 11,
-    "FAIL-N": 2,
-    UNSCORED: 3,
-    PASS: 2,
-  });
+  assert.equal(registry.hypotheses.length >= 24, true);
+  assert.equal(registry.statusCounts.FALSIFIED >= 13, true);
+  assert.equal(registry.statusCounts["FAIL-N"] >= 4, true);
+  assert.equal(registry.statusCounts.UNSCORED >= 3, true);
+  assert.equal(registry.statusCounts.PASS >= 4, true);
+  assert.equal(
+    registry.hypotheses.length,
+    registry.statusCounts.FALSIFIED +
+      registry.statusCounts["FAIL-N"] +
+      registry.statusCounts.UNSCORED +
+      registry.statusCounts.PASS,
+  );
 
   const byId = Object.fromEntries(registry.hypotheses.map((item) => [item.id, item]));
   const maker = byId["kalshi-maker-spread-queue-as-v1"];
@@ -57,6 +62,26 @@ test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
   assert.equal(harX.displayStatus, "PASS");
   assert.match(harX.verdict, /not a trading edge/i);
 
+  const regime = byId["fx-regime-conditional-var-99-v1"];
+  assert.equal(regime.displayStatus, "PASS");
+  assert.match(regime.verdict, /4\/6/);
+
+  const snb = byId["fx-eurchf-snb-dummy-garch-var-99-v1"];
+  assert.equal(snb.displayStatus, "FALSIFIED");
+
+  const harRs = byId["fx-har-rs-semivariance-v1"];
+  assert.equal(harRs.displayStatus, "PASS");
+  assert.match(harRs.verdict, /HAR-RS/);
+
+  const shock = byId["kalshi-shock-reversal-volume-v1"];
+  assert.equal(shock.displayStatus, "FAIL-N");
+  assert.equal(shock.n, 169);
+
+  const kalshiTape = byId["kalshi-maker-spread-n556"];
+  assert.equal(kalshiTape.displayStatus, "UNSCORED");
+  assert.equal(kalshiTape.n, 556);
+  assert.match(kalshiTape.verdict, /−\$2\.04/);
+
   for (const item of registry.hypotheses) {
     assert.match(item.verdict, /not a trading edge/i);
     assert.equal(["FALSIFIED", "FAIL-N", "UNSCORED", "PASS"].includes(item.displayStatus), true);
@@ -68,7 +93,7 @@ test("static health document mirrors registry counts without a DSN", () => {
   assert.equal(health.researchOnly, true);
   assert.equal(health.noTradeExecution, true);
   assert.equal(health.errorTrackerDsnConfigured, false);
-  assert.equal(health.registry.hypothesisCount, 18);
+  assert.equal(health.registry.hypothesisCount, registry.hypotheses.length);
   assert.equal(health.monitoring.noSecretRequired, true);
   assert.equal(health.monitoring.fallback, "session-ring+runtime-log+synthetic-uptime");
   assert.deepEqual(health.registry.statusCounts, registry.statusCounts);

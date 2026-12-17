@@ -39,9 +39,13 @@ export function FalsificationRegistry() {
         </p>
 
         <ul className="research-status-counts" aria-label={t("falsification.counts", "Registry status counts")}>
+          <li>
+            <strong data-testid="falsification-count-total">{hypotheses.length}</strong>
+            <span>{t("research.countTotal", "Pinned rows")}</span>
+          </li>
           {["FALSIFIED", "FAIL-N", "UNSCORED", "PASS"].map((status) => (
             <li key={status}>
-              <strong>{counts[status] ?? 0}</strong>
+              <strong data-testid={`falsification-count-${status}`}>{counts[status] ?? 0}</strong>
               <span>{t(STATUS_KEYS[status], STATUS_FALLBACKS[status])}</span>
             </li>
           ))}

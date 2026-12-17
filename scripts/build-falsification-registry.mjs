@@ -15,6 +15,7 @@ assertPin(pin);
 
 const arb = await readJson("bfi-arbitrage/research/falsification/registry.v1.json");
 const finance = await readJson("bfi-finance-lab/research/falsification/registry.json");
+const kalshi = await readJson("bfi-kalshi-mm/maker-spread-n556.json");
 
 if (arb.version !== "v1" || arb.paper_only !== true || arb.live_orders !== false) {
   throw new Error("Arb registry.v1.json must be paper-only v1 with live_orders false.");
@@ -22,8 +23,15 @@ if (arb.version !== "v1" || arb.paper_only !== true || arb.live_orders !== false
 if (finance.paper_only !== true || finance.live_orders !== false || finance.schema_version !== 1) {
   throw new Error("Finance registry.json must be paper-only schema_version 1 with live_orders false.");
 }
+if (kalshi.paper_only !== true || kalshi.live_orders !== false || kalshi.n !== 556) {
+  throw new Error("Kalshi confirmatory tape must be paper-only with n=556.");
+}
 
-const hypotheses = [...arb.hypotheses.map(fromArb), ...finance.hypotheses.map(fromFinance)];
+const hypotheses = [
+  ...arb.hypotheses.map(fromArb),
+  ...finance.hypotheses.map(fromFinance),
+  fromKalshi(kalshi),
+];
 const ids = new Set();
 for (const item of hypotheses) {
   if (ids.has(item.id)) {
@@ -50,7 +58,7 @@ const registry = {
   updated: "2026-12-17",
   pin,
   disclaimer:
-    "Pinned falsification book from Arb registry.v1.json and the finance lab registry. Statuses are FALSIFIED, FAIL-N (n below the frozen n_target), UNSCORED, or PASS. PASS is a pre-registered statistical gate only. Not a trading edge. Nothing here is a live order, fund transfer, or advice.",
+    "Pinned falsification book from Arb registry.v1.json, the finance lab registry, and the Kalshi confirmatory tape. Statuses are FALSIFIED, FAIL-N (n below the frozen n_target), UNSCORED, or PASS. PASS is a pre-registered statistical gate only. Not a trading edge. Nothing here is a live order, fund transfer, or advice.",
   statusCounts,
   hypotheses,
 };
@@ -110,6 +118,44 @@ if (check) {
 
 async function readJson(relativePath) {
   return JSON.parse(await readFile(join(vendorRoot, relativePath), "utf8"));
+}
+
+function fromKalshi(item) {
+  const displayStatus = displayStatusFromSample(item.verdict, item.n, item.n_target);
+  return {
+    id: item.id,
+    title: item.name,
+    lab: "bfi-kalshi-mm",
+    prUrl: item.pr_url ?? null,
+    prLabel: item.pr ? `bfi-kalshi-mm#${item.pr}` : null,
+    displayStatus,
+    labVerdict: item.verdict,
+    hypothesis: item.hypothesis ?? item.name,
+    holdout: formatHoldout(item.holdout),
+    n: item.n,
+    nTarget: item.n_target,
+    registrationHash: item.freeze_hash ? `sha256:${item.freeze_hash}` : null,
+    metrics: [
+      {
+        label: "Effect",
+        value: formatEffect(item.effect, item.effect_unit),
+        detail: item.effect_unit ?? "",
+      },
+      {
+        label: "n / n_target",
+        value: formatSample(item.n, item.n_target),
+        detail: "confirmatory tape; second holdout sealed",
+      },
+      {
+        label: "95% CI",
+        value: formatCi(item.ci, item.effect_unit),
+        detail: "after fees per $100 notional",
+      },
+    ],
+    verdict:
+      "UNSCORED. n=556 confirmatory tape; after-fee 95% CI [−$2.04, −$0.94] / $100. Second holdout sealed. Not a confirmatory claim. Not a trading edge.",
+    note: item.holdout?.note ?? "",
+  };
 }
 
 function fromArb(item) {
@@ -219,7 +265,7 @@ function arbVerdictCopy(item, displayStatus) {
 function financeVerdictCopy(item, displayStatus) {
   const note = item.result?.note ? ` ${item.result.note}` : "";
   if (displayStatus === "PASS") {
-    return `PASS of pre-registered MCS-inclusion gates only.${note} Evidence advancement denied. Not a trading edge.`;
+    return `PASS of a pre-registered statistical gate only.${note} Evidence advancement denied. Not a trading edge.`;
   }
   if (displayStatus === "UNSCORED") {
     return "UNSCORED. No holdout score has been published yet. Not a trading edge.";
@@ -300,8 +346,13 @@ function assertPin(doc) {
     throw new Error("PIN.json must forbid live fetch and stay paper-only.");
   }
   const labs = new Set((doc.sources ?? []).map((source) => source.lab));
-  if (!labs.has("bfi-arbitrage") || !labs.has("bfi-finance-lab") || !labs.has("hodge-research")) {
-    throw new Error("PIN.json must name pinned arb, finance, and Hodge lab SHAs.");
+  if (
+    !labs.has("bfi-arbitrage") ||
+    !labs.has("bfi-finance-lab") ||
+    !labs.has("hodge-research") ||
+    !labs.has("bfi-kalshi-mm")
+  ) {
+    throw new Error("PIN.json must name pinned arb, finance, Hodge, and Kalshi lab SHAs.");
   }
 }
 
@@ -319,8 +370,8 @@ function validateRegistry(doc, schemaDoc) {
   if (!doc.paperResearchOnly || !doc.noLiveFetchAtRuntime || !doc.notATradingEdge) {
     throw new Error("Canonical falsification registry must stay paper-only with no live fetch.");
   }
-  if (!Array.isArray(doc.hypotheses) || doc.hypotheses.length < 18) {
-    throw new Error("Canonical falsification registry must include Arb v1 plus finance Round 5 hypotheses.");
+  if (!Array.isArray(doc.hypotheses) || doc.hypotheses.length < 24) {
+    throw new Error("Canonical falsification registry must include Arb #26, finance Round 6, and Kalshi #7.");
   }
   const required = schemaDoc.properties.hypotheses.items.required;
   const counts = { FALSIFIED: 0, "FAIL-N": 0, UNSCORED: 0, PASS: 0 };
@@ -343,7 +394,7 @@ function validateRegistry(doc, schemaDoc) {
       throw new Error(`statusCounts.${status} does not match hypothesis rows.`);
     }
   }
-  if (counts["FAIL-N"] < 2 || counts.UNSCORED < 3 || counts.PASS < 2 || counts.FALSIFIED < 11) {
-    throw new Error("Expected at least FALSIFIED 11, FAIL-N 2, UNSCORED 3, PASS 2.");
+  if (counts["FAIL-N"] < 4 || counts.UNSCORED < 3 || counts.PASS < 4 || counts.FALSIFIED < 13) {
+    throw new Error("Expected at least FALSIFIED 13, FAIL-N 4, UNSCORED 3, PASS 4.");
   }
 }

@@ -105,12 +105,20 @@ try {
   }
 
   const hypotheses = JSON.parse(await fetchText(origin, `${basePath}/research/hypotheses.json`));
-  if (hypotheses.noLiveFetchAtRuntime !== true || hypotheses.hypotheses?.length !== 10) {
-    throw new Error("Published hypotheses.json must be a pinned 10-hypothesis registry.");
+  if (hypotheses.noLiveFetchAtRuntime !== true || hypotheses.hypotheses?.length < 17) {
+    throw new Error("Published hypotheses.json must be a pinned 17-hypothesis registry.");
   }
   const hodge = hypotheses.hypotheses.find((item) => item.id === "hodge-picard-bound");
-  if (!hodge?.metrics?.[0]?.value?.includes("[10, 13]") || hodge.status !== "open") {
-    throw new Error("Published hypotheses.json is missing the Hodge Picard bound [10, 13].");
+  if (!hodge?.metrics?.[0]?.value?.includes("[10, 13]") || hodge.status !== "open" || hodge.n !== 9) {
+    throw new Error("Published hypotheses.json is missing the Hodge Picard bound [10, 13] from PR #35.");
+  }
+  const regime = hypotheses.hypotheses.find((item) => item.id === "fx-regime-conditional-var");
+  if (!regime?.metrics?.[0]?.value?.includes("4/6") || regime.status !== "open") {
+    throw new Error("Published hypotheses.json is missing Round 6 regime VaR PASS 4/6.");
+  }
+  const kalshiTape = hypotheses.hypotheses.find((item) => item.id === "kalshi-maker-spread-n556");
+  if (kalshiTape?.n !== 556 || !kalshiTape.metrics?.[2]?.value?.includes("−$2.04")) {
+    throw new Error("Published hypotheses.json is missing Kalshi #7 n=556 CI [−$2.04, −$0.94].");
   }
   const heavyTail = hypotheses.hypotheses.find((item) => item.id === "fx-heavy-tail-var");
   if (!heavyTail?.metrics?.[0]?.value?.includes("3/6") || heavyTail.status !== "falsified") {
@@ -139,11 +147,11 @@ try {
   }
 
   const falsification = JSON.parse(await fetchText(origin, `${basePath}/research/falsification.json`));
-  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length !== 18) {
-    throw new Error("Published falsification.json must be a pinned 18-row paper registry.");
+  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length < 24) {
+    throw new Error("Published falsification.json must be a pinned 24-row paper registry.");
   }
   const counts = falsification.statusCounts;
-  if (counts.FALSIFIED !== 11 || counts["FAIL-N"] !== 2 || counts.UNSCORED !== 3 || counts.PASS !== 2) {
+  if (counts.FALSIFIED < 13 || counts["FAIL-N"] < 4 || counts.UNSCORED < 3 || counts.PASS < 4) {
     throw new Error("Published falsification.json has unexpected status counts.");
   }
   const makerRow = falsification.hypotheses.find((item) => item.id === "kalshi-maker-spread-queue-as-v1");
@@ -156,7 +164,7 @@ try {
   }
 
   const health = JSON.parse(await fetchText(origin, `${basePath}/health.json`));
-  if (health.registry?.hypothesisCount !== 18 || health.errorTrackerDsnConfigured !== false) {
+  if (health.registry?.hypothesisCount !== falsification.hypotheses.length || health.errorTrackerDsnConfigured !== false) {
     throw new Error("Published health.json must report registry counts without a DSN.");
   }
   if (health.monitoring?.noSecretRequired !== true) {

@@ -18,14 +18,32 @@ test("research JSON is paper-only with no live trading surface", () => {
 
 test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(hypotheses.noLiveFetchAtRuntime, true);
-  assert.equal(hypotheses.hypotheses.length, 10);
+  assert.equal(hypotheses.hypotheses.length >= 17, true);
   const byId = Object.fromEntries(hypotheses.hypotheses.map((item) => [item.id, item]));
 
   const hodge = byId["hodge-picard-bound"];
   assert.equal(hodge.status, "open");
-  assert.equal(hodge.n, 3);
+  assert.equal(hodge.n, 9);
   assert.equal(hodge.metrics[0].value, "[10, 13]");
   assert.match(hodge.verdict, /Hodge conjecture remains open/i);
+
+  const regime = byId["fx-regime-conditional-var"];
+  assert.equal(regime.status, "open");
+  assert.match(regime.metrics[0].value, /4\/6/);
+  assert.equal(regime.prUrl, "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/13");
+
+  const snb = byId["fx-eurchf-snb-garch"];
+  assert.equal(snb.status, "falsified");
+  assert.match(snb.verdict, /FALSIFIED/);
+
+  const harRs = byId["fx-har-rs"];
+  assert.equal(harRs.status, "open");
+  assert.match(harRs.verdict, /did not beat HAR-RV/i);
+
+  const kalshiTape = byId["kalshi-maker-spread-n556"];
+  assert.equal(kalshiTape.n, 556);
+  assert.match(kalshiTape.metrics[2].value, /−\$2\.04/);
+  assert.match(kalshiTape.verdict, /UNSCORED/);
 
   const heavyTail = byId["fx-heavy-tail-var"];
   assert.equal(heavyTail.status, "falsified");

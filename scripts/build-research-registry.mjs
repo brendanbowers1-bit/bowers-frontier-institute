@@ -23,20 +23,48 @@ const ecb = await readJson("bowers-frontier-institute/ecb_usd_major_walk_forward
 const financeRegistry = await readJson("bfi-finance-lab/research/falsification/registry.json");
 const arbRegistry = await readJson("bfi-arbitrage/research/falsification/registry.v1.json");
 const hodge = await readJson("hodge-research/picard-bound.json");
+const kalshiN556 = await readJson("bfi-kalshi-mm/maker-spread-n556.json");
 const heavyTail = financeRegistry.hypotheses.find((item) => item.id === "fx-heavy-tail-var-99-v1");
 const harX = financeRegistry.hypotheses.find((item) => item.id === "fx-har-x-usd-spillover-v1");
+const regimeVar = financeRegistry.hypotheses.find((item) => item.id === "fx-regime-conditional-var-99-v1");
+const snbGarch = financeRegistry.hypotheses.find((item) => item.id === "fx-eurchf-snb-dummy-garch-var-99-v1");
+const harRs = financeRegistry.hypotheses.find((item) => item.id === "fx-har-rs-semivariance-v1");
 const fundingCarry = arbRegistry.hypotheses.find((item) => item.id === "hl-funding-carry-after-fee-v1");
+const shockReversal = arbRegistry.hypotheses.find((item) => item.id === "kalshi-shock-reversal-volume-v1");
+const momentumCategory = arbRegistry.hypotheses.find((item) => item.id === "kalshi-momentum-category-v1");
+const overreaction = arbRegistry.hypotheses.find((item) => item.id === "pm-btc15m-overreaction-volregime-v1");
 if (!heavyTail || heavyTail.result?.verdict !== "FALSIFIED") {
   throw new Error("Finance Round 5 heavy-tail VaR must be pinned as FALSIFIED.");
 }
 if (!harX || harX.result?.verdict !== "PASS") {
   throw new Error("Finance Round 5 HAR-X must be pinned as a statistical PASS.");
 }
+if (!regimeVar || regimeVar.result?.verdict !== "PASS" || regimeVar.result.student_t_ewma_99_high_vol_adequate_pairs !== 4) {
+  throw new Error("Finance Round 6 regime VaR must be pinned PASS on 4/6 pairs.");
+}
+if (!snbGarch || snbGarch.result?.verdict !== "FALSIFIED") {
+  throw new Error("Finance Round 6 EURCHF SNB GARCH must be pinned FALSIFIED.");
+}
+if (!harRs || harRs.result?.verdict !== "PASS" || harRs.result.har_rs_qlike <= harRs.result.har_rv_qlike) {
+  throw new Error("Finance Round 6 HAR-RS must PASS MCS-inclusion without beating HAR-RV QLIKE.");
+}
 if (!fundingCarry || fundingCarry.n !== 16 || fundingCarry.n_target !== 200) {
   throw new Error("Crypto-lab funding-carry must be pinned FAIL-N at n=16 / n_target=200.");
 }
-if (!Array.isArray(hodge.bound) || hodge.bound[0] !== 10 || hodge.bound[1] !== 13) {
-  throw new Error("Hodge Picard bound must be pinned as [10, 13].");
+if (!shockReversal || shockReversal.n !== 169 || shockReversal.verdict !== "FAIL-N") {
+  throw new Error("Arb #26 shock-reversal must be pinned FAIL-N at n=169.");
+}
+if (!momentumCategory || momentumCategory.n !== 6 || momentumCategory.verdict !== "FAIL-N") {
+  throw new Error("Arb #26 momentum-category must be pinned FAIL-N at n=6.");
+}
+if (!overreaction || overreaction.n !== 473 || overreaction.verdict !== "FALSIFIED") {
+  throw new Error("Arb #26 BTC 15m overreaction must be pinned FALSIFIED at n=473.");
+}
+if (!Array.isArray(hodge.bound) || hodge.bound[0] !== 10 || hodge.bound[1] !== 13 || hodge.pr !== 35) {
+  throw new Error("Hodge Picard bound must be pinned as [10, 13] from PR #35.");
+}
+if (kalshiN556.n !== 556 || kalshiN556.verdict !== "UNSCORED") {
+  throw new Error("Kalshi #7 confirmatory tape must be pinned UNSCORED at n=556.");
 }
 
 for (const doc of [makerSpec, makerSnap, calibSpec, calibSnap, leadSpec, leadSnap]) {
@@ -84,10 +112,155 @@ const registry = {
       registrationHash: `sha256:${hodge.sha}`,
       metrics: [
         { label: "Picard bound", value: "[10, 13]", detail: hodge.statement },
-        { label: "Good primes", value: "7, 11, 17", detail: "geometric Picard number 14 at each reduction" },
+        {
+          label: "Good primes",
+          value: hodge.primes.join(", "),
+          detail: "geometric Picard number 14 at 7, 11, 17; extra traces 19–41",
+        },
         { label: "Integer", value: "unidentified", detail: "Van Luijk excludes 14" },
       ],
       verdict: hodge.verdict,
+    }),
+    hypothesis({
+      id: "fx-regime-conditional-var",
+      title: regimeVar.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/13",
+      prLabel: "bfi-finance-lab#13",
+      status: "open",
+      hypothesis: regimeVar.hypothesis,
+      holdout: "High-vol days on origins 1–108; origin 109 frozen. Source: ECB statistics.",
+      n: regimeVar.result.n,
+      registrationHash: `sha256:${regimeVar.spec_hash}`,
+      metrics: [
+        {
+          label: "Student-t EWMA 99% high-vol",
+          value: `${regimeVar.result.student_t_ewma_99_high_vol_adequate_pairs}/6 pairs`,
+          detail: "pre-registered ≥4/6 gate",
+        },
+        { label: "Pooled n", value: "5,953", detail: "EURGBP and EURAUD fail Kupiec" },
+        { label: "Origin 109", value: "untouched", detail: "not a trading edge" },
+      ],
+      verdict:
+        "OPEN as a statistical PASS of regime VaR on 4/6 pairs. EURGBP and EURAUD fail. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-eurchf-snb-garch",
+      title: snbGarch.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/13",
+      prLabel: "bfi-finance-lab#13",
+      status: "falsified",
+      hypothesis: snbGarch.hypothesis,
+      holdout: "EURCHF origins 1–108; origin 109 frozen. Source: ECB statistics.",
+      n: snbGarch.result.n,
+      registrationHash: `sha256:${snbGarch.spec_hash}`,
+      metrics: [
+        { label: "Exceptions", value: String(snbGarch.result.exceptions), detail: "68 expected at 99%" },
+        { label: "Kupiec / CC", value: "p=0 / p=0", detail: "Z2 p=0.000918" },
+        { label: "Dummy scale", value: "δ=0", detail: "collapsed to plain GARCH Student-t" },
+      ],
+      verdict:
+        "FALSIFIED. EURCHF SNB-dummy GARCH over-rejects (122 exceptions). Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-har-rs",
+      title: harRs.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/13",
+      prLabel: "bfi-finance-lab#13",
+      status: "open",
+      hypothesis: harRs.hypothesis,
+      holdout: "Six ECB euro pairs, pooled n=40,824; origin 109 frozen. Source: ECB statistics.",
+      n: harRs.result.n,
+      registrationHash: `sha256:${harRs.spec_hash}`,
+      metrics: [
+        { label: "HAR-RS MCS inclusion", value: "4/6 pairs", detail: "pre-registered MCS-inclusion gate" },
+        { label: "HAR-RS QLIKE", value: String(harRs.result.har_rs_qlike), detail: "worse than HAR-RV" },
+        { label: "HAR-RV QLIKE", value: String(harRs.result.har_rv_qlike), detail: "not a trading edge" },
+      ],
+      verdict:
+        "OPEN as a statistical PASS of MCS-inclusion only. HAR-RS did not beat HAR-RV (QLIKE 71.26 vs −9.51). Evidence advancement denied. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "kalshi-maker-spread-n556",
+      title: kalshiN556.title,
+      lab: "bfi-kalshi-mm",
+      prUrl: kalshiN556.pr_url,
+      prLabel: "bfi-kalshi-mm#7",
+      status: "open",
+      hypothesis: kalshiN556.hypothesis,
+      holdout: "Primary n_holdout=328 plus next-open 228; second holdout Nov 10–24 UTC sealed",
+      n: kalshiN556.n,
+      registrationHash: `sha256:${kalshiN556.freeze_hash}`,
+      metrics: [
+        { label: "Mean after-fee EV", value: "−$1.44 / $100", detail: "confirmatory tape" },
+        { label: "n / n_target", value: "556 / 400", detail: "n_holdout 328; next-open 228" },
+        { label: "95% CI after fees", value: "[−$2.04, −$0.94]", detail: "per $100 notional" },
+      ],
+      verdict:
+        "UNSCORED. n=556 confirmatory tape. After-fee 95% CI [−$2.04, −$0.94] per $100. Second holdout sealed. Not a confirmatory claim. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "kalshi-shock-reversal",
+      title: shockReversal.name,
+      lab: "bfi-arbitrage",
+      prUrl: shockReversal.pr_url,
+      prLabel: "bfi-arbitrage#26",
+      status: "falsified",
+      hypothesis: shockReversal.name,
+      holdout: "2026-11-24 → 2026-12-10 UTC; second holdout sealed",
+      n: shockReversal.n,
+      registrationHash: `sha256:${shockReversal.freeze_hash}`,
+      metrics: [
+        { label: "Mean after-fee EV", value: signedUsd(shockReversal.effect), detail: "per 100 contracts" },
+        { label: "n / n_target", value: "169 / 200", detail: "FAIL-N; below frozen n_target" },
+        { label: "95% CI", value: formatUsdCi(shockReversal.ci), detail: "crosses zero" },
+      ],
+      verdict:
+        "FAIL-N. n=169 missed the frozen n_target=200. Mean +$3.06 / 100. CI [−$3.28, +$10.29]. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "kalshi-momentum-category",
+      title: momentumCategory.name,
+      lab: "bfi-arbitrage",
+      prUrl: momentumCategory.pr_url,
+      prLabel: "bfi-arbitrage#26",
+      status: "falsified",
+      hypothesis: momentumCategory.name,
+      holdout: "2026-11-24 → 2026-12-10 UTC; second holdout sealed",
+      n: momentumCategory.n,
+      registrationHash: `sha256:${momentumCategory.freeze_hash}`,
+      metrics: [
+        { label: "Mean after-fee EV", value: signedUsd(momentumCategory.effect), detail: "per 100 contracts" },
+        { label: "n / n_target", value: "6 / 200", detail: "FAIL-N; below frozen n_target" },
+        { label: "95% CI", value: formatUsdCi(momentumCategory.ci), detail: "n too small to score" },
+      ],
+      verdict:
+        "FAIL-N. n=6 missed the frozen n_target=200. Mean +$14.68 / 100. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "pm-btc15m-overreaction",
+      title: overreaction.name,
+      lab: "bfi-arbitrage",
+      prUrl: overreaction.pr_url,
+      prLabel: "bfi-arbitrage#26",
+      status: "falsified",
+      hypothesis: overreaction.name,
+      holdout: "Primary 2026-11-24 → 2026-12-10 UTC; second holdout unsealed",
+      n: overreaction.n,
+      registrationHash: `sha256:${overreaction.freeze_hash}`,
+      metrics: [
+        { label: "Primary after-fee EV", value: signedUsd(overreaction.effect), detail: `n=${overreaction.n}` },
+        { label: "Primary 95% CI", value: formatUsdCi(overreaction.ci), detail: "entirely positive" },
+        {
+          label: "Second holdout",
+          value: signedUsd(overreaction.effect_second),
+          detail: `n=${overreaction.n_second}; CI ${formatUsdCi(overreaction.ci_second)}`,
+        },
+      ],
+      verdict:
+        "FALSIFIED. Primary CI was entirely positive; second holdout mean −$5.87 / 100, CI [−$11.55, −$0.16]. Not a trading edge.",
     }),
     hypothesis({
       id: "fx-heavy-tail-var",
@@ -327,8 +500,14 @@ function assertPin(doc) {
   if (!doc.noLiveFetchAtRuntime || !doc.paperResearchOnly) {
     throw new Error("PIN.json must forbid live fetch and stay paper-only.");
   }
-  if (!Array.isArray(doc.sources) || doc.sources.length < 2) {
-    throw new Error("PIN.json must name pinned arb and finance lab SHAs.");
+  const labs = new Set((doc.sources ?? []).map((source) => source.lab));
+  if (
+    !labs.has("bfi-arbitrage") ||
+    !labs.has("bfi-finance-lab") ||
+    !labs.has("hodge-research") ||
+    !labs.has("bfi-kalshi-mm")
+  ) {
+    throw new Error("PIN.json must name pinned arb, finance, Hodge, and Kalshi lab SHAs.");
   }
 }
 
@@ -341,6 +520,13 @@ function assertPaper(doc) {
 function signedUsd(n) {
   const sign = n < 0 ? "−" : "";
   return `${sign}$${Math.abs(n).toFixed(2)}`;
+}
+
+function formatUsdCi(ci) {
+  if (!Array.isArray(ci) || ci.length !== 2 || ci[0] == null || ci[1] == null) {
+    return "—";
+  }
+  return `[${signedUsd(ci[0])}, ${signedUsd(ci[1])}]`;
 }
 
 function signedBps(n) {
@@ -368,8 +554,8 @@ function validateRegistry(doc, schemaDoc) {
   if (!doc.paperResearchOnly || !doc.noLiveFetchAtRuntime) {
     throw new Error("Canonical registry must be paper-only with no live fetch.");
   }
-  if (!Array.isArray(doc.hypotheses) || doc.hypotheses.length < 10) {
-    throw new Error("Canonical registry must include the published holdouts plus Hodge, Round 5, and funding-carry.");
+  if (!Array.isArray(doc.hypotheses) || doc.hypotheses.length < 17) {
+    throw new Error("Canonical registry must include Hodge #35, finance Round 6, Arb #26, and Kalshi #7.");
   }
   const ids = new Set();
   for (const item of doc.hypotheses) {
@@ -397,5 +583,13 @@ function validateRegistry(doc, schemaDoc) {
   }
   if (!ids.has("hodge-picard-bound") || !ids.has("fx-heavy-tail-var") || !ids.has("hl-funding-carry")) {
     throw new Error("Canonical registry is missing Hodge Picard, Round 5 heavy-tail, or funding-carry.");
+  }
+  if (
+    !ids.has("fx-regime-conditional-var") ||
+    !ids.has("fx-eurchf-snb-garch") ||
+    !ids.has("fx-har-rs") ||
+    !ids.has("kalshi-maker-spread-n556")
+  ) {
+    throw new Error("Canonical registry is missing Round 6 regime VaR, SNB GARCH, HAR-RS, or Kalshi n=556.");
   }
 }

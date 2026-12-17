@@ -1,0 +1,29 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "id": "kalshi-maker-spread-n556",
+  "name": "Kalshi maker-spread confirmatory tape (n=556)",
+  "title": "Kalshi maker-spread confirmatory tape",
+  "freeze_hash": "e0dac7785aa23f01cf504d3ad4be98e5bd439da03748f52b7b29404c7b14109b",
+  "n": 556,
+  "n_target": 400,
+  "n_holdout": 328,
+  "n_next_open": 228,
+  "effect": -1.44,
+  "ci": [
+    -2.04,
+    -0.94
+  ],
+  "mde": null,
+  "verdict": "UNSCORED",
+  "effect_unit": "usd_per_100_contracts",
+  "holdout": {
+    "start": "2026-10-01T00:00:00Z",
+    "end": "2027-03-01T00:00:00Z",
+    "timezone": "UTC",
+    "note": "Primary n_holdout=328 plus next-open 228. Second holdout Nov 10–24 UTC sealed. After-fee CI entirely below zero."
+  },
+  "pr": 7,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/7",
+  "hypothesis": "A confirmatory paper sample of the frozen Kalshi maker-spread queue-as-v1 spec reaches n≥400 with a strictly positive after-fee mean EV."
+}
