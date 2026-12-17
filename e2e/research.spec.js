@@ -5,10 +5,16 @@ test("research page counts match pinned hypotheses.json", async ({ page, request
   expect(json.ok()).toBeTruthy();
   const payload = await json.json();
   expect(payload.noLiveFetchAtRuntime).toBe(true);
-  expect(payload.hypotheses.length).toBeGreaterThanOrEqual(10);
+  expect(payload.hypotheses.length).toBeGreaterThanOrEqual(17);
 
   const byId = Object.fromEntries(payload.hypotheses.map((item) => [item.id, item]));
   expect(byId["hodge-picard-bound"].metrics[0].value).toContain("[10, 13]");
+  expect(byId["hodge-picard-bound"].n).toBe(9);
+  expect(byId["fx-regime-conditional-var"].metrics[0].value).toContain("4/6");
+  expect(byId["fx-eurchf-snb-garch"].status).toBe("falsified");
+  expect(byId["fx-har-rs"].verdict).toMatch(/did not beat HAR-RV/i);
+  expect(byId["kalshi-maker-spread-n556"].n).toBe(556);
+  expect(byId["kalshi-maker-spread-n556"].metrics[2].value).toContain("−$2.04");
   expect(byId["fx-heavy-tail-var"].metrics[0].value).toContain("3/6");
   expect(byId["hl-funding-carry"].verdict).toContain("FAIL-N");
   expect(byId["hl-funding-carry"].n).toBe(16);
@@ -26,8 +32,18 @@ test("research page counts match pinned hypotheses.json", async ({ page, request
   await expect(page.getByTestId("research-count-fail-n")).toHaveText(String(expectedFailN));
   await expect(page.getByText("[10, 13]", { exact: true })).toBeVisible();
   await expect(page.getByText("FAIL-N").first()).toBeVisible();
+  await expect(page.getByText("4/6 pairs").first()).toBeVisible();
   await expect(page.getByText("3/6 pairs").first()).toBeVisible();
+  await expect(page.getByText("[−$2.04, −$0.94]", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Hyperliquid funding-carry/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#13" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/13",
+  );
+  await expect(page.getByRole("link", { name: "bfi-kalshi-mm#7" })).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/7",
+  );
 });
 
 test("research results page publishes falsified holdouts with source PRs", async ({ page }) => {
@@ -100,24 +116,48 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   expect(json.ok()).toBeTruthy();
   const payload = await json.json();
   expect(payload.notATradingEdge).toBe(true);
-  expect(payload.statusCounts.FALSIFIED).toBe(11);
-  expect(payload.statusCounts["FAIL-N"]).toBe(2);
-  expect(payload.statusCounts.UNSCORED).toBe(3);
-  expect(payload.statusCounts.PASS).toBe(2);
-  expect(payload.hypotheses).toHaveLength(
+  const expectedTotal =
     payload.statusCounts.FALSIFIED +
-      payload.statusCounts["FAIL-N"] +
-      payload.statusCounts.UNSCORED +
-      payload.statusCounts.PASS,
-  );
+    payload.statusCounts["FAIL-N"] +
+    payload.statusCounts.UNSCORED +
+    payload.statusCounts.PASS;
+  expect(payload.hypotheses).toHaveLength(expectedTotal);
+  expect(payload.hypotheses.length).toBeGreaterThanOrEqual(24);
+  expect(payload.statusCounts.FALSIFIED).toBeGreaterThanOrEqual(13);
+  expect(payload.statusCounts["FAIL-N"]).toBeGreaterThanOrEqual(4);
+  expect(payload.statusCounts.UNSCORED).toBeGreaterThanOrEqual(3);
+  expect(payload.statusCounts.PASS).toBeGreaterThanOrEqual(4);
+
+  const byId = Object.fromEntries(payload.hypotheses.map((item) => [item.id, item]));
+  expect(byId["fx-regime-conditional-var-99-v1"].displayStatus).toBe("PASS");
+  expect(byId["fx-eurchf-snb-dummy-garch-var-99-v1"].displayStatus).toBe("FALSIFIED");
+  expect(byId["fx-har-rs-semivariance-v1"].displayStatus).toBe("PASS");
+  expect(byId["kalshi-shock-reversal-volume-v1"].displayStatus).toBe("FAIL-N");
+  expect(byId["kalshi-momentum-category-v1"].displayStatus).toBe("FAIL-N");
+  expect(byId["pm-btc15m-overreaction-volregime-v1"].displayStatus).toBe("FALSIFIED");
+  expect(byId["kalshi-maker-spread-n556"].displayStatus).toBe("UNSCORED");
+  expect(byId["kalshi-maker-spread-n556"].n).toBe(556);
 
   await page.goto("/falsification.html?lang=en", { waitUntil: "domcontentloaded" });
   await expect(page).toHaveTitle(/Falsification registry/i);
   await expect(page.getByRole("heading", { name: /Falsification registry/i })).toBeVisible();
+  await expect(page.getByTestId("falsification-count-total")).toHaveText(String(expectedTotal));
+  await expect(page.getByTestId("falsification-count-FALSIFIED")).toHaveText(
+    String(payload.statusCounts.FALSIFIED),
+  );
+  await expect(page.getByTestId("falsification-count-FAIL-N")).toHaveText(
+    String(payload.statusCounts["FAIL-N"]),
+  );
+  await expect(page.getByTestId("falsification-count-UNSCORED")).toHaveText(
+    String(payload.statusCounts.UNSCORED),
+  );
+  await expect(page.getByTestId("falsification-count-PASS")).toHaveText(String(payload.statusCounts.PASS));
+  await expect(page.locator(".research-card")).toHaveCount(expectedTotal);
   await expect(page.getByText("FAIL-N", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("UNSCORED", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("PASS", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("No trading edge is claimed")).toBeVisible();
+  await expect(page.getByText("−$2.04").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "bfi-arbitrage#16" })).toHaveAttribute(
     "href",
     "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/16",

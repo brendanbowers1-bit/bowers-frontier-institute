@@ -7,7 +7,7 @@
   "noRealFunds": true,
   "noExchangeApiKeys": true,
   "noTradingSignals": true,
-  "pinnedAt": "2026-12-17T14:13:22Z",
+  "pinnedAt": "2026-12-17T16:00:00Z",
   "sources": [
     {
       "lab": "bfi-arbitrage",
@@ -24,8 +24,8 @@
         "research/falsification/registry.v1.json",
         "research/falsification/registry.v1.schema.json"
       ],
-      "registrySha": "c379aa4",
-      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/24"
+      "registrySha": "6a81f94b5e2bf2fc7993657f050dbf5c3f640085",
+      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/26"
     },
     {
       "lab": "bfi-finance-lab",
@@ -38,8 +38,8 @@
         "research/falsification/registry.json",
         "research/falsification/schema.json"
       ],
-      "registrySha": "16a9a0d",
-      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/12"
+      "registrySha": "9584bf1e57135cc888e16f1c4f2caa61656b4a79",
+      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/13"
     },
     {
       "lab": "bowers-frontier-institute",
@@ -53,11 +53,22 @@
     {
       "lab": "hodge-research",
       "repo": "brendanbowers1-bit/bowers-frontier-institute",
-      "sha": "ea07ec83c1ffc7ce566d4edbff372d6e073dbf10",
-      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/33",
+      "sha": "ca34dc5046b11aa965c11bdeae98ca5a88cd7436",
+      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/35",
       "files": [
         "picard-bound.json"
       ]
+    },
+    {
+      "lab": "bfi-kalshi-mm",
+      "repo": "brendanbowers1-bit/bfi-kalshi-mm",
+      "sha": "11e4ded6cc4c0b80da46c9a608e54de668823935",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/7",
+      "files": [
+        "maker-spread-n556.json"
+      ],
+      "registrySha": "11e4ded6cc4c0b80da46c9a608e54de668823935",
+      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/7"
     }
   ]
 }

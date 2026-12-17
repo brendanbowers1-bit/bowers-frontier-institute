@@ -69,7 +69,7 @@
         "mde": { "type": ["number", "null"] },
         "verdict": {
           "type": "string",
-          "enum": ["FALSIFIED", "PASS", "UNSCORED"]
+          "enum": ["FALSIFIED", "FAIL-N", "PASS", "UNSCORED"]
         },
         "holdout": {
           "type": "object",

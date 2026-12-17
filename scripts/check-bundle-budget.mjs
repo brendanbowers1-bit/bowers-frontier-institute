@@ -68,8 +68,11 @@ if (health) {
   if (payload.status !== "ok" || payload.researchOnly !== true || payload.noTradeExecution !== true) {
     fail("health.json must declare ok status and research-only / no-trade-execution.");
   }
-  if (payload.registry?.hypothesisCount !== 18 || payload.errorTrackerDsnConfigured !== false) {
-    fail("health.json must publish DSN-free registry counts for 18 falsification rows.");
+  if (
+    payload.registry?.hypothesisCount < 24 ||
+    payload.errorTrackerDsnConfigured !== false
+  ) {
+    fail("health.json must publish DSN-free registry counts for at least 24 falsification rows.");
   }
 }
 

@@ -13,6 +13,13 @@
       "n": 34020,
       "note": "Five non-USD ECB euro pairs, origins 1-108, origin 109 frozen. EURUSD is the spillover leg. Source: ECB statistics.",
       "unit": "outer_walk_forward_days_pooled"
+    },
+    {
+      "hypothesis_id": "fx-eurchf-snb-dummy-garch-var-99-v1",
+      "id": "ecb-eurchf-dev-origins-1-108",
+      "n": 6804,
+      "note": "EURCHF only, origins 1-108, origin 109 frozen. Source: ECB statistics.",
+      "unit": "outer_walk_forward_days"
     }
   ],
   "hypotheses": [
@@ -579,18 +586,162 @@
       },
       "registration": "pre_registered",
       "result": {
-        "effect": null,
-        "n": null,
-        "note": "Sealed before scoring. Origin 109 and EURUSD origin 9 stay frozen. Not a trading signal.",
-        "verdict": "UNSCORED"
+        "effect": true,
+        "effect_unit": "student_t_ewma_99_high_vol_adequate_on_threshold",
+        "holdout_touched": false,
+        "n": 5953,
+        "note": "Student-t EWMA 99% VaR/ES on high-vol days is adequate on 4/6 pairs (EURUSD, EURJPY, EURCHF, EURCAD). EURGBP and EURAUD fail Kupiec (too few exceptions). Actual n per pair is 595-1857, not the MDE sketch of 1361, because origin-local p80 of training EWMA is not a 20% test-day slice. Exception band 8-21 holds only for EURCHF (21). Origin 109 untouched.",
+        "student_t_ewma_99_high_vol_adequate_pairs": 4,
+        "verdict": "PASS"
       },
-      "scored_at": null,
+      "result_binding": {
+        "effect_field": "summary.student_t_ewma_99_high_vol_adequate_on_threshold",
+        "effect_unit": "student_t_ewma_99_high_vol_adequate_on_threshold",
+        "extra_fields": {
+          "holdout_touched": "summary.holdout_touched",
+          "student_t_ewma_99_high_vol_adequate_pairs": "summary.student_t_ewma_99_high_vol_adequate_pairs"
+        },
+        "n_field": "summary.pooled_n_obs",
+        "snapshot_path": "reports/modeling/phase141_fx_regime_conditional_var.json"
+      },
+      "scored_at": "2026-12-17T15:30:00Z",
       "sealed_at": "2026-12-17T14:00:00Z",
+      "snapshot_path": "reports/modeling/phase141_fx_regime_conditional_var.json",
       "spec_hash": "069afe2d53774236ac6c6950f0f3d04a4508a201eb984f2597f3681124623eaf",
       "spec_path": "research/falsification/hypotheses/fx-regime-conditional-var-99-v1.json",
-      "status": "pre_registered_unscored",
+      "status": "pass",
       "title": "Regime-conditional Student-t 99% VaR on high-vol days",
-      "pr": 12
+      "pr": 13
+    },
+    {
+      "dataset_id": "ecb-eurchf-dev-origins-1-108",
+      "frozen_criteria": [
+        {
+          "id": "eurchf_adequate",
+          "metric": "snb_dummy_garch_student_t_99_adequate",
+          "op": "==",
+          "threshold": true
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
+      ],
+      "hypothesis": "GARCH(1,1) variance scaled by pre-registered SNB-event calendar dummies, with Student-t innovations, is statistically adequate 1-day 99% VaR/ES on EURCHF under Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 at 5%. Dummy windows are public SNB calendar dates only: floor introduction 2011-09-06 ±2 ECB business days and floor abandonment 2015-01-15 ±5 ECB business days. Dummy scales are chosen on each origin's training window from a frozen grid {0,1,2,4,8,16}. Origins 1-108 only; origin 109 stays frozen.",
+      "id": "fx-eurchf-snb-dummy-garch-var-99-v1",
+      "live_orders": false,
+      "paper_only": true,
+      "power": {
+        "alpha": 0.01,
+        "kupiec_5pct_exception_band": [
+          53,
+          84
+        ],
+        "kupiec_5pct_hit_rate_band": [
+          0.0077895356,
+          0.012345679
+        ],
+        "n_per_pair": 6804,
+        "pair_id": "EURCHF"
+      },
+      "registration": "pre_registered",
+      "result": {
+        "christoffersen_cc_p_value": 0.0,
+        "effect": false,
+        "effect_unit": "snb_dummy_garch_student_t_99_adequate",
+        "exceptions": 122,
+        "holdout_touched": false,
+        "kupiec_p_value": 0.0,
+        "n": 6804,
+        "note": "Window-local NLL chose delta=0 on both dummies (mean δ=0). The calendar overlay therefore collapsed to plain GARCH Student-t and still over-rejects: 122 exceptions vs 68 expected, Kupiec p=0, CC p=0, Z2 p=0.000918. Falsified. Origin 109 untouched.",
+        "snb_dummy_garch_student_t_99_adequate": false,
+        "verdict": "FALSIFIED",
+        "z2_p_value": 0.000918
+      },
+      "result_binding": {
+        "effect_field": "summary.snb_dummy_garch_student_t_99_adequate",
+        "effect_unit": "snb_dummy_garch_student_t_99_adequate",
+        "extra_fields": {
+          "exceptions": "summary.exceptions",
+          "holdout_touched": "summary.holdout_touched",
+          "kupiec_p_value": "summary.kupiec_p_value",
+          "snb_dummy_garch_student_t_99_adequate": "summary.snb_dummy_garch_student_t_99_adequate"
+        },
+        "n_field": "summary.pooled_n_obs",
+        "snapshot_path": "reports/modeling/phase141_fx_eurchf_snb_dummy_garch.json"
+      },
+      "scored_at": "2026-12-17T15:30:00Z",
+      "sealed_at": "2026-12-17T15:00:00Z",
+      "snapshot_path": "reports/modeling/phase141_fx_eurchf_snb_dummy_garch.json",
+      "spec_hash": "dafa05d356de7fb683fab34e96ed64b5f5cc6043e770e0d95e56bf261843920f",
+      "spec_path": "research/falsification/hypotheses/fx-eurchf-snb-dummy-garch-var-99-v1.json",
+      "status": "falsified",
+      "title": "EURCHF SNB-dummy GARCH Student-t 99% VaR",
+      "pr": 13
+    },
+    {
+      "dataset_id": "ecb-major-pairs-dev-origins-1-108",
+      "frozen_criteria": [
+        {
+          "id": "har_rs_in_mcs",
+          "metric": "har_rs_in_mcs",
+          "op": "==",
+          "threshold": true
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
+      ],
+      "hypothesis": "Patton-Sheppard HAR-RS (daily/weekly/monthly realized semivariance of positive and negative close-to-close returns) is in the pair-count QLIKE MCS on at least 4 of 6 ECB euro pairs versus naive last RV, EWMA, GARCH(1,1), and HAR-RV. Origins 1-108 only; origin 109 stays frozen. No free daily FX implied-vol series is in the public-source contract, so IV-HAR is not tested.",
+      "id": "fx-har-rs-semivariance-v1",
+      "live_orders": false,
+      "paper_only": true,
+      "power": {
+        "dm_reported_vs": "har_rv",
+        "inclusion_threshold": 4,
+        "mcs_alpha": 0.1,
+        "primary_metric": "qlike",
+        "scored_pairs": 6
+      },
+      "registration": "pre_registered",
+      "result": {
+        "effect": true,
+        "effect_unit": "har_rs_in_pair_count_qlike_mcs",
+        "ewma_qlike": -8.5487378809,
+        "har_rs_in_mcs": true,
+        "har_rs_qlike": 71.2620398429,
+        "har_rv_qlike": -9.5139086404,
+        "holdout_touched": false,
+        "n": 40824,
+        "note": "Pre-registered MCS-inclusion gate passes (HAR-RS in 4/6 pair MCS sets). HAR-RS pooled QLIKE is far worse than own HAR (71.2620398429 vs -9.5139086404), driven by an EURCHF blow-up (QLIKE 470). DM vs HAR-RV is insignificant on every pair (p≈0.26-0.32). IV-HAR not tested. Evidence advancement denied.",
+        "verdict": "PASS"
+      },
+      "result_binding": {
+        "effect_field": "summary.har_rs_in_mcs",
+        "effect_unit": "har_rs_in_pair_count_qlike_mcs",
+        "extra_fields": {
+          "ewma_qlike": "summary.ewma_qlike",
+          "har_rs_in_mcs": "summary.har_rs_in_mcs",
+          "har_rs_qlike": "summary.har_rs_qlike",
+          "har_rv_qlike": "summary.har_rv_qlike",
+          "holdout_touched": "summary.holdout_touched"
+        },
+        "n_field": "summary.pooled_n_obs",
+        "snapshot_path": "reports/modeling/phase141_fx_har_rs_semivariance.json"
+      },
+      "scored_at": "2026-12-17T15:30:00Z",
+      "sealed_at": "2026-12-17T15:00:00Z",
+      "snapshot_path": "reports/modeling/phase141_fx_har_rs_semivariance.json",
+      "spec_hash": "c8ba65f0327dee4b9e2a04b1a60c9d6764b4df4cead3cd1e47533c3664910768",
+      "spec_path": "research/falsification/hypotheses/fx-har-rs-semivariance-v1.json",
+      "status": "pass",
+      "title": "HAR-RS realized semivariance vs own HAR",
+      "pr": 13
     }
   ],
   "lab": "bfi-finance-lab",
@@ -598,6 +749,6 @@
   "paper_only": true,
   "schema_version": 1,
   "source_registry": "research_portfolio/program_registry.yaml",
-  "updated_at": "2026-12-17T14:00:00Z",
+  "updated_at": "2026-12-17T15:30:00Z",
   "verdict_rule": "ALL frozen holdout gates must pass. Discovery cannot rescue a holdout fail. Thresholds cannot move after sealing. Insufficient n is a fail. No live orders, trading signals, or evidence advancement."
 }

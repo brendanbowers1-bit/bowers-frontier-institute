@@ -8,18 +8,25 @@
     10,
     13
   ],
-  "n": 3,
+  "n": 9,
   "primes": [
     7,
     11,
-    17
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41
   ],
   "statement": "10 ≤ ρ(S_3/ℂ) ≤ 13",
   "hypothesis": "The geometric Picard number of the Weierstrass K3 S_3 over ℂ is a single integer. Van Luijk comparison of the reductions at the good primes 7, 11, and 17 identifies that integer.",
-  "holdout": "Good primes 7, 11, and 17; Artin–Tate discriminant square-class comparison. Iteration 600.",
-  "verdict": "OPEN. Van Luijk yields 10 ≤ ρ(S_3/ℂ) ≤ 13. The integer is not identified. The Hodge conjecture remains open. Paper only; not a proof.",
-  "pr": 33,
-  "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/33",
-  "prLabel": "bowers-frontier-institute#33",
-  "sha": "ea07ec83c1ffc7ce566d4edbff372d6e073dbf10"
+  "holdout": "Good primes 7, 11, 17 plus extra traces at 19, 23, 29, 31, 37, 41. Iteration 601. Trivial lattice rank 10, disc −64.",
+  "verdict": "OPEN. Van Luijk still yields 10 ≤ ρ(S_3/ℂ) ≤ 13. Extra Frobenius traces at 19–41 do not exclude 13 or 12. The integer is not identified. The Hodge conjecture remains open. Paper only; not a proof.",
+  "pr": 35,
+  "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/35",
+  "prLabel": "bowers-frontier-institute#35",
+  "sha": "ca34dc5046b11aa965c11bdeae98ca5a88cd7436",
+  "iteration": 601
 }
