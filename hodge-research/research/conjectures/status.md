@@ -29,6 +29,17 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 601
+
+The van Luijk interval \(10\le\rho(S_3/\mathbb C)\le 13\) is re-verified from
+scratch. Point counts at the good primes \(19,23,29,31,37,41\) are recorded.
+Weil candidates at \(19,23,29\) are compatible with geometric Picard number 14
+at those reductions, but the middle coefficient is not unique from the traces
+in hand, so 13 and 12 are not excluded. The trivial lattice has discriminant
+\(-64\). There is no polynomial Mordell–Weil section of degree \(\le 3\) and no
+monic degree-4 section. Details are in `research/audits/iteration_601.md` and
+`research/notes/iteration_601_picard_of_S3.md`.
+
 ## Computed in iteration 600
 
 The reductions at \(7\), \(11\), and \(17\) all have geometric Picard number 14.
@@ -62,9 +73,11 @@ geometric Picard number of this reduction is 14. The interval over
 ## Open, in the order that blocks further claims
 
 1. Decide which integer from 10 through 13 is the geometric Picard number of
-   \(S_3\) over \(\mathbb C\). Van Luijk excludes 14. A good prime of geometric
-   Picard number 10 would force equality. A prime of geometric Picard number 12
-   would cut the remaining interval.
+   \(S_3\) over \(\mathbb C\). Van Luijk excludes 14. Excluding 13 requires a
+   good prime of geometric Picard number at most 12, or extra curves over
+   \(\mathbb C\). Excluding 12 requires a prime of Picard number 10 or a
+   discriminant comparison at rank 12. Counts at \(19,23,29\) do not unique a
+   reduction of Picard number other than 14.
 2. Determine the minimal polynomial of the correspondence on the full
    transcendental lattice and check the Rosati adjoint.
 3. Only after those two, compare the resulting Hodge classes with any

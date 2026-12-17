@@ -28,6 +28,7 @@ python3 research/scripts/verify_595.py
 python3 tests/test_iteration_595.py
 python3 research/scripts/verify_599_weil.py
 python3 research/scripts/verify_600_vanluijk.py
+python3 research/scripts/verify_601.py
 ```
 
 `verify_595_stdlib.py` uses only the Python standard library.
