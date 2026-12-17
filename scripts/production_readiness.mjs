@@ -350,9 +350,13 @@ function scoreA11yPerf() {
     earnedPoints += 2;
     notes.push("Expanded-state controls and reduced-motion fallback exist.");
   }
-  if (indexHtml.includes("display=swap") && (indexCss.includes(":focus-visible") || dashboard.includes("focus-visible"))) {
+  if (
+    indexCss.includes("font-display: swap") &&
+    !indexHtml.includes("fonts.googleapis.com") &&
+    (indexCss.includes(":focus-visible") || dashboard.includes("focus-visible"))
+  ) {
     earnedPoints += 2;
-    notes.push("Font-display swap and visible focus styles exist.");
+    notes.push("Self-hosted fonts with font-display swap and visible focus styles exist.");
   }
   if (packageJson.scripts?.["check:a11y"] && packageJson.scripts?.["check:budget"]) {
     earnedPoints += 3;

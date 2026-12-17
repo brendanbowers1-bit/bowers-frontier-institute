@@ -65,6 +65,9 @@ const a11yMin = lighthouse.ci?.assert?.assertions?.["categories:accessibility"]?
 if (perfMin == null || a11yMin == null) {
   throw new Error("lighthouserc.json must keep performance and accessibility budget assertions.");
 }
+if (perfMin < 0.95 || a11yMin < 1) {
+  throw new Error("Lighthouse budgets must be accessibility 100 and performance ≥95.");
+}
 
 const port = await listen();
 const origin = `http://127.0.0.1:${port}`;
