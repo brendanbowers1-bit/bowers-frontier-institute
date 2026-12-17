@@ -1,0 +1,179 @@
+{
+  "claim_type": "maker_spread_capture_queue_adverse_selection",
+  "experiment_id": "kalshi-maker-spread-queue-as-v1",
+  "hypothesis": "Resting as a Kalshi maker on the recorded public tape, joining the reconstructed last-trade touch on both sides (YES bid = last taker-sell YES price; NO bid = 1 minus last taker-buy YES price), size 100, behind a queue of 100 contracts, filling only at or through those quotes, marking one-sided leftovers at the last print in the same 15-minute window, and paying published Kalshi maker fees, has strictly positive mean after-fee expected value on the frozen primary holdout. A second later holdout stays untouched unless the primary after-fee 95% CI lower bound is strictly positive.",
+  "live_orders": false,
+  "metrics": {
+    "bootstrap_iterations": 2000,
+    "bootstrap_seed": 7,
+    "walk_forward": "split_holdout_at_median_window_end"
+  },
+  "not_tested": [
+    "cross_venue_arb",
+    "crypto_cex_dex_arb",
+    "kalshi_fade_the_favorite",
+    "live_orders",
+    "pm_spot_lead_lag",
+    "taker_taker_lock"
+  ],
+  "paper_only": true,
+  "price_rule": {
+    "fill_no_bid": "taker_side_yes_and_yes_price_gte_one_minus_no_bid",
+    "fill_yes_bid": "taker_side_no_and_yes_price_lte_yes_bid",
+    "forbid_historical_book_snapshot": true,
+    "mark_one_sided": "last_print_in_window_strictly_before_window_end",
+    "partial_fill_counts": false,
+    "queue_must_clear_before_fill": true,
+    "source": "public_kalshi_trades_reconstructed_touch",
+    "tick_dollars": 0.01,
+    "touch_lookback": "trades_in_[window_start_minus_lookback_s, window_start)",
+    "touch_no_bid": "1 - last_taker_side_yes_yes_price_in_lookback",
+    "touch_yes_bid": "last_taker_side_no_yes_price_in_lookback"
+  },
+  "sampling": {
+    "max_markets_per_split": 80,
+    "max_pages_per_split": 20,
+    "max_trade_pages_per_market": 15,
+    "order": "events_newest_first_then_time_filter",
+    "pagination_limit": 200,
+    "sleep_s": 0.05,
+    "trade_limit": 100
+  },
+  "second_holdout_gates_apply_only_if": "holdout_mean_net_usd_ci_low > 0",
+  "strategy": {
+    "fee_model": "kalshi_maker_quadratic_or_zero",
+    "fee_multiplier_source": "series_or_market_else_1.0",
+    "lookback_seconds": 300,
+    "max_spread": 0.1,
+    "min_trades_in_window": 3,
+    "name": "join_reconstructed_touch_maker",
+    "queue_ahead_contracts": 100.0,
+    "rule": "each non-overlapping 15-minute window is an independent paper GTC: join reconstructed touch, back of queue_ahead=100, size 100; two-sided full fills lock the spread after maker fees; one-sided full fill is marked at the last in-window print; idle is 0; partial fills do not count",
+    "size_contracts": 100.0,
+    "through_cents": 0,
+    "window_seconds": 900,
+    "yes_ask_exclusive_high": 0.95,
+    "yes_bid_exclusive_low": 0.05
+  },
+  "success_criteria": [
+    {
+      "id": "n_holdout",
+      "metric": "n_holdout",
+      "op": ">=",
+      "threshold": 400
+    },
+    {
+      "id": "mean_ev",
+      "metric": "holdout_mean_net_usd",
+      "op": ">",
+      "threshold": 0.0
+    },
+    {
+      "id": "ci_lo",
+      "metric": "holdout_mean_net_usd_ci_low",
+      "op": ">",
+      "threshold": 0.0
+    },
+    {
+      "id": "wf_early",
+      "metric": "holdout_early_mean_net_usd",
+      "op": ">",
+      "threshold": 0.0
+    },
+    {
+      "id": "wf_late",
+      "metric": "holdout_late_mean_net_usd",
+      "op": ">",
+      "threshold": 0.0
+    },
+    {
+      "id": "lookahead",
+      "metric": "lookahead_violations",
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "live_orders",
+      "metric": "live_orders",
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "second_untouched",
+      "metric": "second_holdout_scored_without_primary_ci",
+      "op": "==",
+      "threshold": 0
+    }
+  ],
+  "success_criteria_second_holdout": [
+    {
+      "id": "n_second",
+      "metric": "n_second",
+      "op": ">=",
+      "threshold": 200
+    },
+    {
+      "id": "second_mean_ev",
+      "metric": "second_mean_net_usd",
+      "op": ">",
+      "threshold": 0.0
+    },
+    {
+      "id": "second_ci_lo",
+      "metric": "second_mean_net_usd_ci_low",
+      "op": ">",
+      "threshold": 0.0
+    },
+    {
+      "id": "second_wf_early",
+      "metric": "second_early_mean_net_usd",
+      "op": ">",
+      "threshold": 0.0
+    },
+    {
+      "id": "second_wf_late",
+      "metric": "second_late_mean_net_usd",
+      "op": ">",
+      "threshold": 0.0
+    },
+    {
+      "id": "second_lookahead",
+      "metric": "second_lookahead_violations",
+      "op": "==",
+      "threshold": 0
+    }
+  ],
+  "universe": {
+    "endpoint_base": "https://external-api.kalshi.com/trade-api/v2",
+    "min_volume": 1000.0,
+    "skip_series_prefixes": [
+      "KXMVE"
+    ],
+    "statuses": [
+      "open",
+      "closed",
+      "settled"
+    ],
+    "venue": "kalshi"
+  },
+  "verdict_rule": "ALL primary holdout criteria must pass. Discovery numbers are reported and cannot change thresholds. Insufficient n is a fail, not a reason to relax gates. Fade-the-favorite and PM-to-spot lead/lag were already falsified and are not retested. If the primary after-fee 95% CI lower bound is not strictly positive, the second holdout must remain untouched (n=0) and the experiment FAILS. If that CI lower bound is strictly positive, the second holdout is then scored against success_criteria_second_holdout and ALL of those gates must pass before any claim. A passing discovery or a peeked second holdout cannot rescue a primary fail.",
+  "windows": {
+    "discovery": {
+      "role": "exploratory_only_never_for_verdict",
+      "window_end_gte": "2026-08-01T00:00:00Z",
+      "window_end_lt": "2026-10-01T00:00:00Z"
+    },
+    "frozen_at": "2026-11-24T20:55:31Z",
+    "holdout": {
+      "role": "sole_pass_fail_sample_unless_ci_lo_positive",
+      "window_end_gte": "2026-10-01T00:00:00Z",
+      "window_end_lt": "2026-11-10T00:00:00Z"
+    },
+    "second_holdout": {
+      "role": "untouched_unless_primary_ci_lo_positive",
+      "window_end_gte": "2026-11-10T00:00:00Z",
+      "window_end_lt": "2026-11-24T00:00:00Z"
+    },
+    "timezone": "UTC"
+  }
+}

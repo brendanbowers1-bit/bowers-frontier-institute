@@ -1,0 +1,64 @@
+name: Registry sync
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    name: Pull lab registries (read-only)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check sync contract
+        run: node scripts/sync-lab-registries.mjs --check
+
+      - name: Fetch remote registries from GitHub only
+        env:
+          REGISTRY_GITHUB_TOKEN: ${{ secrets.REGISTRY_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-lab-registries.mjs --apply
+        continue-on-error: false
+
+      - name: Rebuild pinned site JSON
+        run: |
+          node scripts/build-research-registry.mjs
+          node scripts/build-falsification-registry.mjs
+
+      - name: Open PR when vendor data is stale
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- data/research vendor/labs public/health.json; then
+            echo "Pinned registries already match GitHub."
+            exit 0
+          fi
+          branch="cursor/registry-stale-$(date -u +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data/research vendor/labs public/health.json
+          git commit -m "Sync pinned lab registries from GitHub (paper/research only)"
+          git push -u origin "$branch"
+          gh pr create \
+            --title "Sync pinned lab registries (stale vendor data)" \
+            --body "$(cat <<'EOF'
+          Automated, read-only pull of each lab's registry or hypotheses file from GitHub.
+
+          Paper/research only. No live orders, real funds, or exchange API keys.
+          Private labs need the `REGISTRY_GITHUB_TOKEN` secret with `contents:read`.
+          EOF
+          )"

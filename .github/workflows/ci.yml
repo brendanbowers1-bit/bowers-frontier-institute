@@ -34,6 +34,7 @@ jobs:
       - run: npm run check:research-registry
       - run: npm run check:falsification-registry
       - run: npm run check:health
+      - run: npm run check:registry-sync
       - run: npm run quality:dashboard
       - run: npm run build
       - run: npm run build:pages
