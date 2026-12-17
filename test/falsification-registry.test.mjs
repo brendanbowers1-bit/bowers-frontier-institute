@@ -136,6 +136,27 @@ test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
   }
 });
 
+test("multiple-testing panel reports tests, PASS count, and expected false positives at alpha 0.05", () => {
+  const panel = registry.multipleTesting;
+  assert.equal(panel.alpha, 0.05);
+  assert.match(panel.note, /not a trading edge/i);
+  const byLab = Object.fromEntries(panel.labs.map((lab) => [lab.lab, lab]));
+  const finance = byLab["bfi-finance-lab"];
+  assert.equal(finance.testsRun, 19);
+  assert.equal(finance.passCount, 7);
+  assert.equal(finance.expectedFalsePositives, 0.95);
+  const arb = byLab["bfi-arbitrage"];
+  assert.equal(arb.testsRun, 16);
+  assert.equal(arb.passCount, 0);
+  assert.equal(arb.expectedFalsePositives, 0.8);
+  const kalshi = byLab["bfi-kalshi-mm"];
+  assert.equal(kalshi.testsRun, 4);
+  assert.equal(kalshi.passCount, 0);
+  assert.equal(kalshi.expectedFalsePositives, 0.2);
+  const passSum = panel.labs.reduce((sum, lab) => sum + lab.passCount, 0);
+  assert.equal(passSum, registry.statusCounts.PASS);
+});
+
 test("static health document mirrors registry counts without a DSN", () => {
   assert.equal(health.status, "ok");
   assert.equal(health.researchOnly, true);

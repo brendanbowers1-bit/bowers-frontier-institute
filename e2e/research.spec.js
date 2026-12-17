@@ -142,6 +142,7 @@ test("Portuguese locale translates dashboard and research chrome", async ({ page
 
   await page.goto("/falsification.html?lang=pt-PT", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: /Registo de falsificação/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Testes múltiplos, por laboratório/i })).toBeVisible();
   await expect(page.getByText("Não se reivindica vantagem de negociação")).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-PT");
 
@@ -210,6 +211,11 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
     String(payload.statusCounts.UNSCORED),
   );
   await expect(page.getByTestId("falsification-count-PASS")).toHaveText(String(payload.statusCounts.PASS));
+  await expect(page.getByRole("heading", { name: /Multiple testing, per lab/i })).toBeVisible();
+  await expect(page.getByTestId("multiple-testing-tests-bfi-finance-lab")).toHaveText("19");
+  await expect(page.getByTestId("multiple-testing-pass-bfi-finance-lab")).toHaveText("7");
+  await expect(page.getByTestId("multiple-testing-fp-bfi-finance-lab")).toHaveText("0.95");
+  await expect(page.getByText(/not a trading edge/i).first()).toBeVisible();
   await expect(page.locator(".research-card")).toHaveCount(expectedTotal);
   await expect(page.getByText("FAIL-N", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("UNSCORED", { exact: true }).first()).toBeVisible();

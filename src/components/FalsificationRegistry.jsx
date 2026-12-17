@@ -53,6 +53,41 @@ export function FalsificationRegistry() {
           ))}
         </ul>
 
+        <section className="multiple-testing" aria-labelledby="multiple-testing-heading">
+          <h2 id="multiple-testing-heading">
+            {t("falsification.multipleTestingTitle", "Multiple testing, per lab")}
+          </h2>
+          <p className="multiple-testing-lede">
+            {t(
+              "falsification.multipleTestingLede",
+              "Expected false positives = tests run × α under a naive independent-tests model. A PASS is still a pre-registered statistical gate, not a trading edge.",
+            )}
+          </p>
+          <table className="multiple-testing-table">
+            <caption>{t("falsification.multipleTestingTitle", "Multiple testing, per lab")}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{t("research.lab", "Lab")}</th>
+                <th scope="col">{t("falsification.multipleTestingTests", "Tests run")}</th>
+                <th scope="col">{t("falsification.multipleTestingPass", "PASS count")}</th>
+                <th scope="col">{t("falsification.multipleTestingExpected", "Expected false positives")}</th>
+                <th scope="col">{t("falsification.multipleTestingAlpha", "α")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(registry.multipleTesting?.labs ?? []).map((lab) => (
+                <tr key={lab.lab} data-testid={`multiple-testing-${lab.lab}`}>
+                  <th scope="row">{lab.lab}</th>
+                  <td data-testid={`multiple-testing-tests-${lab.lab}`}>{lab.testsRun}</td>
+                  <td data-testid={`multiple-testing-pass-${lab.lab}`}>{lab.passCount}</td>
+                  <td data-testid={`multiple-testing-fp-${lab.lab}`}>{lab.expectedFalsePositives.toFixed(2)}</td>
+                  <td>{lab.alpha}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
         {hypotheses.length === 0 ? (
           <p>{t("falsification.empty", "No falsification rows published.")}</p>
         ) : (
