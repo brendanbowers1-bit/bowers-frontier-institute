@@ -61,6 +61,11 @@ export function isFalsificationPath(pathname = "") {
   return /(?:^|\/)falsification(?:\.html)?$/i.test(cleaned);
 }
 
+export function isMethodsPath(pathname = "") {
+  const cleaned = pathname.replace(/\/+$/, "") || "/";
+  return /(?:^|\/)methods(?:\.html)?$/i.test(cleaned);
+}
+
 export function researchHref(baseUrl = "/") {
   const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
   return `${base}research.html`;
@@ -73,6 +78,11 @@ export function falsificationHref(baseUrl = "/") {
 
 export function dashboardHref(baseUrl = "/") {
   return baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+}
+
+export function methodsHref(baseUrl = "/") {
+  const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+  return `${base}methods.html`;
 }
 
 export function withLocale(href, locale) {

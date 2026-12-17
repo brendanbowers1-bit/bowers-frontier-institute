@@ -1,5 +1,6 @@
 import registry from "../../data/research/falsification.json";
 import { useLocale } from "../i18n/LocaleContext.jsx";
+import { methodsHref } from "../i18n/messages.js";
 import { FalsificationStructuredData } from "./FalsificationStructuredData.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
 import "./ResearchResults.css";
@@ -23,7 +24,8 @@ function statusClass(status) {
 }
 
 export function FalsificationRegistry() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const methodsScoringHref = `${methodsHref(import.meta.env.BASE_URL)}?lang=${encodeURIComponent(locale)}#scoring`;
   const hypotheses = registry.hypotheses ?? [];
   const counts = registry.statusCounts ?? {};
 
@@ -101,6 +103,9 @@ export function FalsificationRegistry() {
                 </ul>
                 <h3>{t("research.verdict", "Verdict")}</h3>
                 <p className="research-verdict">{item.verdict}</p>
+                <p className="research-methods-link">
+                  <a href={methodsScoringHref}>{t("research.methodsLink", "How this was scored")}</a>
+                </p>
                 {item.registrationHash ? (
                   <p className="research-hash">
                     {t("research.hash", "Registration hash")}: {item.registrationHash}

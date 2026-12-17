@@ -162,6 +162,15 @@ try {
     throw new Error("Falsification HTML is missing the dedicated entry.");
   }
 
+  const methodsPage = await fetchText(origin, `${basePath}/methods.html`);
+  if (
+    !methodsPage.includes('id="root"') ||
+    !/assets\/methods-[^"]+\.js/.test(methodsPage) ||
+    !methodsPage.includes('href="#methods-article"')
+  ) {
+    throw new Error("Methods HTML is missing the dedicated entry and skip landmark.");
+  }
+
   const falsification = JSON.parse(await fetchText(origin, `${basePath}/research/falsification.json`));
   if (falsification.notATradingEdge !== true || falsification.hypotheses?.length < 32) {
     throw new Error("Published falsification.json must be a pinned 32-row paper registry.");

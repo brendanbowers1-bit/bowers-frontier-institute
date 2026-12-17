@@ -4,6 +4,7 @@ import {
   catalogs,
   DEFAULT_LOCALE,
   isFalsificationPath,
+  isMethodsPath,
   isResearchPath,
   isSupportedLocale,
   STORAGE_KEY,
@@ -56,16 +57,21 @@ export function LocaleProvider({ children }) {
 
     const research = isResearchPath(window.location.pathname);
     const falsification = isFalsificationPath(window.location.pathname);
-    const titleKey = falsification
-      ? "meta.falsificationTitle"
-      : research
-        ? "meta.researchTitle"
-        : "meta.dashboardTitle";
-    const skipKey = falsification
-      ? "skip.falsification"
-      : research
-        ? "skip.research"
-        : "skip.dashboard";
+    const methods = isMethodsPath(window.location.pathname);
+    const titleKey = methods
+      ? "meta.methodsTitle"
+      : falsification
+        ? "meta.falsificationTitle"
+        : research
+          ? "meta.researchTitle"
+          : "meta.dashboardTitle";
+    const skipKey = methods
+      ? "skip.methods"
+      : falsification
+        ? "skip.falsification"
+        : research
+          ? "skip.research"
+          : "skip.dashboard";
     document.title = translate(messages, titleKey);
     const skip = document.querySelector(".skip-link");
     if (skip) {

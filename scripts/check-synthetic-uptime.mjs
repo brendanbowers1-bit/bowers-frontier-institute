@@ -73,7 +73,7 @@ const port = await listen();
 const origin = `http://127.0.0.1:${port}`;
 
 try {
-  for (const path of ["/", "/health.json", "/research.html", "/falsification.html", "/research/hypotheses.json", "/research/falsification.json"]) {
+  for (const path of ["/", "/health.json", "/research.html", "/falsification.html", "/methods.html", "/research/hypotheses.json", "/research/falsification.json"]) {
     await assertOk(origin, path);
   }
 

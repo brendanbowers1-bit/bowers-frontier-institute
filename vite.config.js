@@ -43,6 +43,7 @@ export default defineConfig({
         main: path.resolve(__dirname, "index.html"),
         research: path.resolve(__dirname, "research.html"),
         falsification: path.resolve(__dirname, "falsification.html"),
+        methods: path.resolve(__dirname, "methods.html"),
       },
       output: {
         manualChunks(id) {
