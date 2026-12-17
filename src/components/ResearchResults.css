@@ -101,6 +101,8 @@
   background: #141416;
   border: 1px solid #3a3a3f;
   border-radius: 1rem;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 22rem;
 }
 
 .research-card-head {
