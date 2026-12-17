@@ -36,8 +36,8 @@ if (!researchHtml.includes("skip-link") || !researchHtml.includes('href="#resear
   fail("research.html must include a skip link to research results.");
 }
 
-if (!researchHtml.includes("display=swap")) {
-  fail("Research page web fonts must request font-display swap.");
+if (researchHtml.includes("fonts.googleapis.com")) {
+  fail("Research page must self-host fonts instead of Google Fonts.");
 }
 
 if (!falsificationHtml.includes('lang="en"')) {
@@ -52,8 +52,8 @@ if (!falsificationHtml.includes("skip-link") || !falsificationHtml.includes('hre
   fail("falsification.html must include a skip link to the registry.");
 }
 
-if (!falsificationHtml.includes("display=swap")) {
-  fail("Falsification page web fonts must request font-display swap.");
+if (falsificationHtml.includes("fonts.googleapis.com")) {
+  fail("Falsification page must self-host fonts instead of Google Fonts.");
 }
 
 if (!falsificationHtml.includes('property="og:image"') || !falsificationHtml.includes("og:image:alt")) {
@@ -64,8 +64,23 @@ if (!falsificationHtml.includes('rel="canonical"')) {
   fail("falsification.html must include a canonical URL.");
 }
 
-if (!indexHtml.includes("display=swap")) {
-  fail("Web fonts must request font-display swap.");
+if (indexHtml.includes("fonts.googleapis.com")) {
+  fail("Dashboard must self-host fonts instead of Google Fonts.");
+}
+
+if (!indexCss.includes("font-display: swap")) {
+  fail("Self-hosted web fonts must request font-display swap.");
+}
+
+const tradesHtml = await readFile("public/trades.html", "utf8");
+if (tradesHtml.includes("fonts.googleapis.com")) {
+  fail("Trades page must self-host fonts instead of Google Fonts.");
+}
+if (!tradesHtml.includes("skip-link") || !tradesHtml.includes('href="#trades-board"')) {
+  fail("Trades page must include a skip link to the trade board.");
+}
+if (!tradesHtml.includes("font-display: swap")) {
+  fail("Trades page web fonts must request font-display swap.");
 }
 
 if (

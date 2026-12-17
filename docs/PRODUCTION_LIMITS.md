@@ -68,13 +68,13 @@ system.
 - Document language, skip link, visible focus, and reduced-motion fallback are
   required and gated.
 - Bundle size is gated after `build` / `build:pages`.
-- Google Fonts remain a third-party stylesheet. Self-hosting is a Brendan
-  decision.
-- Lighthouse CI asserts desktop performance (>= 0.70) and accessibility (>= 0.90)
+- Dashboard, research, falsification, and trades pages self-host IBM Plex and
+  Cormorant with `font-display: swap`. Google Fonts are not loaded at runtime.
+- Lighthouse CI asserts desktop performance (>= 0.95) and accessibility (1.00)
   against the production `dist/` after `npm run build`.
-- Playwright runs axe-core WCAG 2.2 AA on `/`, `/research.html`, and
-  `/falsification.html` (zero violations), plus keyboard-only skip-link and
-  reduced-motion checks.
+- Playwright runs axe-core WCAG 2.2 AA on `/`, `/research.html`,
+  `/falsification.html`, and `/trades.html` (zero violations), plus keyboard-only
+  skip-link and reduced-motion checks.
 - `research.html` renders pre-registered lab hypotheses from
   `data/research/hypotheses.json`, including the Hodge Picard bound `[10, 13]`,
   finance Round 5 heavy-tail VaR, and crypto-lab funding-carry FAIL-N. Playwright
@@ -114,9 +114,8 @@ engineering rubric. Do not re-ask for them:
    (session ring + `/api/runtime-log` + CI synthetic uptime). Set
    `VITE_ERROR_TRACKER_DSN` / `ERROR_TRACKER_DSN` only when a provider is
    chosen. Never commit a live DSN. Monitoring is 10/10 without a key.
-2. **Self-host Google Fonts** — third-party `fonts.googleapis.com` /
-   `fonts.gstatic.com` stylesheets remain until Brendan decides to vendor the
-   faces. Lighthouse/a11y budgets already pass without that change.
+2. **Self-host Google Fonts** — done. IBM Plex and Cormorant are vendored via
+   `@fontsource` with `font-display: swap`. Do not re-add Google Fonts.
 3. **Cboe / market-data license** — delayed Cboe snapshots are research-only.
    Do not present live quotes as production-grade data until entitlement is
    confirmed. Upstream failures already time out and fall back to the static

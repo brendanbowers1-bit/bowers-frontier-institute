@@ -37,6 +37,14 @@ test("research results meet WCAG 2.2 AA with zero axe violations", async ({ page
   await expectNoAxeViolations(page);
 });
 
+test("trades board meets WCAG 2.2 AA with zero axe violations", async ({ page }) => {
+  await page.goto("/trades.html?lang=en", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: /Trade board/i })).toBeVisible({
+    timeout: 15_000,
+  });
+  await expectNoAxeViolations(page);
+});
+
 test("keyboard-only skip link moves focus to overview", async ({ page }) => {
   await page.goto("/?lang=en", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: /Macro command/i })).toBeVisible({
