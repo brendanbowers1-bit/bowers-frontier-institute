@@ -1,0 +1,20 @@
+{
+  "title": "Falsification registry",
+  "entries": [
+    {
+      "id": "fivefold-126",
+      "source": "iteration 595 unresolved note; archives 526-594 absent",
+      "claimed": 126,
+      "quantity": "dim of rational Hodge classes of type (2,2) in H^4 of a synthetic fivefold",
+      "reconstructed_as": "S_3 x S_3 x P^1",
+      "assumed": "End_Hdg(T)=Q(mu) of degree 4",
+      "formula_under_assumption": "2 + 10^2 + 4 + 2*10 = 126",
+      "cause": "false_degree_4_RM",
+      "corrected": 123,
+      "formula_corrected": "2 + 10^2 + 1 + 2*10 = 123",
+      "error": 3,
+      "error_meaning": "the three non-identity embeddings of Q(mu) do not give Q-Hodge classes",
+      "unrestricted_HC": "open"
+    }
+  ]
+}
