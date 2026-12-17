@@ -1,0 +1,55 @@
+{
+  "comment": "Unique geometric Picard numbers of good reductions of S_3, with Artin–Tate discriminant square classes where computed. Extra Frob-module dimensions are the possible dimensions of Q[Frob]-submodules of NS_p / triv. Classical van Luijk uses only the rank-14 rows at 7 and 17.",
+  "unique_reductions": {
+    "7": {
+      "rho_p": 14,
+      "upper_bound_on_rho_C": 14,
+      "Disc_square_class": -1,
+      "extra_charpoly": "(T^2 + 49)^2",
+      "extra_Frob_submodule_dimensions": [0, 2, 4],
+      "possible_rho_C_from_this_prime": [10, 12, 14]
+    },
+    "11": {
+      "rho_p": 14,
+      "upper_bound_on_rho_C": 14,
+      "Disc_square_class": "not used in van Luijk",
+      "extra_charpoly": "T^4 + 11^4",
+      "extra_irreducible_over_Q": true,
+      "extra_Frob_submodule_dimensions": [0, 4],
+      "possible_rho_C_from_this_prime": [10, 14]
+    },
+    "17": {
+      "rho_p": 14,
+      "upper_bound_on_rho_C": 14,
+      "Disc_square_class": -17,
+      "extra_charpoly": "(T - 17)^4",
+      "extra_Frob_submodule_dimensions": [0, 1, 2, 3, 4],
+      "possible_rho_C_from_this_prime": [10, 11, 12, 13, 14]
+    }
+  },
+  "van_luijk_interval_after_7_and_17": [10, 13],
+  "galois_intersection": [10],
+  "nonunique_traces": {
+    "19": {"k": [1, 2, 3, 4, 5], "sigma": [0, 0, 0, 466412, 0], "candidate_extra": "T^4 + 19^4", "unique": false},
+    "23": {"k": [1, 2, 3, 4, 5], "sigma": [0, 368, 0, 1138408, 0], "candidate_extra": "(T^2 + 23^2)^2", "unique": false},
+    "29": {
+      "k": [1, 2, 3, 4, 5],
+      "N_k5": 420707294833649,
+      "sigma": [0, 0, 0, -5072912, 0],
+      "newton_a": [0, 0, 0, 1268228, 0],
+      "candidate_extra": "T^4 + 29^4",
+      "unique": false
+    }
+  },
+  "NS_C": {
+    "rank": 10,
+    "disc": -64,
+    "signature": [1, 9],
+    "identification": "the trivial lattice U ⊕ D4(-1) ⊕ A1(-1)^4"
+  },
+  "transcendental_C": {
+    "rank": 12,
+    "signature": [2, 10],
+    "abs_disc": 64
+  }
+}
