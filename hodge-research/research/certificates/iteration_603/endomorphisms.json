@@ -1,0 +1,27 @@
+{
+  "iteration": 603,
+  "Picard": 10,
+  "NS": "U + D4(-1) + A1(-1)^4",
+  "T_rank": 12,
+  "T_signature": [2, 10],
+  "correspondence": {
+    "defined_over": "Q(mu)",
+    "Rosati": "Z equals Z transpose",
+    "H20_eigenvalue": "mu = zeta_16 + zeta_16^{-1}",
+    "action_on_U": "2 Id",
+    "action_on_I2_extra": {
+      "matrix": [[1, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 1]],
+      "charpoly": "T(T-2)(T^2-2)"
+    }
+  },
+  "End_Hdg_T": "Q",
+  "RM_by_Q_mu": false,
+  "Hodge_classes_SxS": {
+    "point_classes": 2,
+    "NS_box_NS": 100,
+    "End_Hdg_T": 1,
+    "dimension": 103,
+    "unaccounted": 0
+  },
+  "unrestricted_rational_Hodge": "open"
+}
