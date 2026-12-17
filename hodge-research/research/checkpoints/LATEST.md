@@ -1,6 +1,6 @@
-# Checkpoint 599
+# Checkpoint 600
 
-Date: 3 December 2026 (America/Denver).
+Date: 17 December 2026 (America/Denver).
 
 ## Proved, and still in force from iteration 595
 
@@ -11,29 +11,21 @@ Date: 3 December 2026 (America/Denver).
   not proved.
 - Theorem C. The flop graph is not a Čech transition isomorphism.
 
-## Frobenius at the good prime 17
+## Van Luijk bound
 
-The resolved counts of \(S_3\) over \(\mathbb F_{17^k}\) for \(k=1,\ldots,6\) are
+The reductions of \(S_3\) at \(7\), \(11\), and \(17\) have geometric Picard
+number 14. Artin–Tate gives
 \[
-454,\ 86584,\ 24211270,\ 6976621080,\ 2016012436614,\ 582622674825784.
+\mathrm{Disc}\,\mathrm{NS}_{\overline{\mathbb F}_7}\equiv -1,\qquad
+\mathrm{Disc}\,\mathrm{NS}_{\overline{\mathbb F}_{17}}\equiv -17
 \]
-Audit 596 recorded the \(k=2\) and \(k=4\) values as \(86608\) and
-\(6976621104\). Each of those is 24 too large.
-
-The quotient of \(H^2\) by the rank-10 trivial lattice has characteristic
-polynomial \((T-17)^4 C(T)\), where
+in \(\mathbb Q^\times/(\mathbb Q^\times)^2\). Van Luijk's comparison therefore
+yields
 \[
-C(T)=\mathrm{Norm}_{E/\mathbb Q}(T^2-\alpha T+17^2)
+10\le\rho(S_3/\mathbb C)\le 13.
 \]
-and \(\alpha=-6\mu^3+4\mu^2+10\mu-18\) in
-\(E=\mathbb Q(\mu)\), \(\mu=\zeta_{16}+\zeta_{16}^{-1}\). The count over
-\(\mathbb F_{17^6}\) was not used to choose the middle coefficient, and it
-matches this polynomial. Exactly 14 of the 22 Frobenius eigenvalues are \(17\)
-times a root of unity, so the reduction at \(17\) has geometric Picard number
-14. Over \(\mathbb C\) the geometric Picard number of \(S_3\) remains an
-integer between 10 and 14.
-
-The same upper bound was already obtained at the good primes \(7\) and \(11\).
+The integer is not identified. The unrestricted rational Hodge conjecture
+remains open.
 
 ## Verifiers
 
@@ -43,6 +35,7 @@ python3 research/scripts/verify_596_pointcount.py
 python3 research/scripts/verify_597_weil.py
 python3 research/scripts/verify_598_weil.py
 python3 research/scripts/verify_599_weil.py
+python3 research/scripts/verify_600_vanluijk.py
 ```
 
 ## Conjecture
