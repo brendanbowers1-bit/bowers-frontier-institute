@@ -29,6 +29,10 @@ These labs are **private**. Unauthenticated Contents calls 404. Default `GITHUB_
 
 Without the secret, those three targets **skip** (`private repo skipped until REGISTRY_GITHUB_TOKEN is set`). Hodge still syncs. The workflow stays green; vendor JSON for private labs is just not refreshed.
 
+## Freshness vs newest green lab PR
+
+`scripts/check-registry-freshness.mjs` (CI job **Frontend lint and build**) compares each pin to the newest **green** pull request in that lab repo. Hodge is filtered to `cursor/hodge-*` so site-stack PRs in this repo are not treated as new Hodge results. Private labs skip with a warning until `REGISTRY_GITHUB_TOKEN` is set; they **fail CI** when the token is present and a newer green lab PR exists. Public Hodge **fails CI** when a newer green Hodge PR exists. Paper/research only. No exchange APIs.
+
 ## Exact permission
 
 Store as repo secret `REGISTRY_GITHUB_TOKEN` on `brendanbowers1-bit/bowers-frontier-institute`.

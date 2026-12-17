@@ -83,7 +83,10 @@
         "fivefold-123.json",
         "fermat-404.json",
         "hc-604-weil.json"
-      ]
+      ],
+      "freshness": {
+        "headBranchPrefix": "cursor/hodge-"
+      }
     },
     {
       "lab": "bfi-kalshi-mm",
