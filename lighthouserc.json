@@ -3,6 +3,13 @@
     "collect": {
       "staticDistDir": "./dist",
       "numberOfRuns": 3,
+      "url": [
+        "/",
+        "/research.html",
+        "/falsification.html",
+        "/methods.html",
+        "/trades.html"
+      ],
       "settings": {
         "preset": "desktop",
         "onlyCategories": ["performance", "accessibility"],
@@ -12,6 +19,7 @@
       }
     },
     "assert": {
+      "aggregationMethod": "median",
       "assertions": {
         "categories:performance": ["error", { "minScore": 0.95 }],
         "categories:accessibility": ["error", { "minScore": 1 }]
