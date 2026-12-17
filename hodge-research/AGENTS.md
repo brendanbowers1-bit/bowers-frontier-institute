@@ -18,9 +18,9 @@ a published theorem.
 
 - The reductions of \(S_3\) at \(p=7\), \(11\), and \(17\) each have geometric
   Picard number 14. Van Luijk comparison of Artin–Tate discriminants at 7 and
-  17 puts the geometric Picard number over \(\mathbb C\) between 10 and 13.
-  Counts at \(19,23,29,31,37,41\) are recorded; the corresponding degree-12
-  Weil polynomials are not unique from those traces.
+  17 excludes 14. Elsenhans–Jahnel Galois modules at \(p=11\) then give
+  \(\rho(S_3/\mathbb C)=10\). The correspondence is still known on
+  \(H^{2,0}\) only.
 - The correspondence is known on \(H^{2,0}\) only.
 - No synthetic fivefold class count has been recomputed in this checkout.
 - The unrestricted rational Hodge conjecture is open. Do not announce a proof

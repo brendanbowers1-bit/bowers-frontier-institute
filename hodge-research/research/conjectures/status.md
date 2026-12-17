@@ -29,6 +29,20 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 602
+
+Classical van Luijk cannot exclude 13: every unique reduction has even
+geometric Picard number 14. Elsenhans–Jahnel Galois modules at \(p=11\) give
+extra Frob-rank \(0\) or \(4\). Combined with van Luijk,
+\[
+\rho(S_3/\mathbb C)=10.
+\]
+Néron–Severi is the trivial lattice, discriminant \(-64\). The dihedral
+correspondence is still known only on \(H^{2,0}\). The unrestricted rational
+Hodge conjecture remains open. Details are in
+`research/audits/iteration_602.md` and
+`research/notes/iteration_602_van_luijk_stall.md`.
+
 ## Computed in iteration 601
 
 The van Luijk interval \(10\le\rho(S_3/\mathbb C)\le 13\) is re-verified from
@@ -72,13 +86,9 @@ geometric Picard number of this reduction is 14. The interval over
 
 ## Open, in the order that blocks further claims
 
-1. Decide which integer from 10 through 13 is the geometric Picard number of
-   \(S_3\) over \(\mathbb C\). Van Luijk excludes 14. Excluding 13 requires a
-   good prime of geometric Picard number at most 12, or extra curves over
-   \(\mathbb C\). Excluding 12 requires a prime of Picard number 10 or a
-   discriminant comparison at rank 12. Counts at \(19,23,29\) do not unique a
-   reduction of Picard number other than 14.
-2. Determine the minimal polynomial of the correspondence on the full
-   transcendental lattice and check the Rosati adjoint.
-3. Only after those two, compare the resulting Hodge classes with any
-   synthetic fivefold whose class count is independently recomputed.
+1. Determine the isometry of the rank-12 transcendental lattice induced, or
+   not induced, by the dihedral correspondence, and test the Rosati identity
+   on that lattice.
+2. Only after that, compare Hodge classes in \(T\boxtimes T\) on
+   \(S_3\times S_3\) with the correspondence, and only then any synthetic
+   fivefold whose class count is independently recomputed.
