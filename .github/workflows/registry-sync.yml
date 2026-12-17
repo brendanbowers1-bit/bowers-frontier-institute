@@ -26,6 +26,12 @@ jobs:
       - name: Check sync contract
         run: node scripts/sync-lab-registries.mjs --check
 
+      - name: Print auth plan (public = no token)
+        env:
+          REGISTRY_GITHUB_TOKEN: ${{ secrets.REGISTRY_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-lab-registries.mjs --plan
+
       - name: Fetch remote registries from GitHub only
         env:
           REGISTRY_GITHUB_TOKEN: ${{ secrets.REGISTRY_GITHUB_TOKEN }}
@@ -59,6 +65,11 @@ jobs:
           Automated, read-only pull of each lab's registry or hypotheses file from GitHub.
 
           Paper/research only. No live orders, real funds, or exchange API keys.
-          Private labs need the `REGISTRY_GITHUB_TOKEN` secret with `contents:read`.
+
+          Public labs (Hodge in this repo) sync with the unauthenticated GitHub
+          Contents API — no token. Private labs still need `REGISTRY_GITHUB_TOKEN`:
+          a fine-grained PAT with **Contents: Read-only** on `bfi-arbitrage`,
+          `bfi-finance-lab`, and `bfi-kalshi-mm` only. See `docs/REGISTRY_GITHUB_TOKEN.md`.
+          `GITHUB_TOKEN` is never sent to those private repos.
           EOF
           )"
