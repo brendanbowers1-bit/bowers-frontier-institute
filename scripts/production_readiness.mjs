@@ -139,11 +139,16 @@ function scoreCi() {
   } else {
     notes.push("CI is missing tests, accessibility, or production audit.");
   }
-  if (ciYml.includes("test:e2e") && ciYml.includes("check:lighthouse")) {
+  if (
+    ciYml.includes("test:e2e") &&
+    ciYml.includes("test:a11y") &&
+    ciYml.includes("test:visual") &&
+    ciYml.includes("check:lighthouse")
+  ) {
     earnedPoints += 1;
-    notes.push("CI also runs Playwright e2e and Lighthouse budgets.");
+    notes.push("CI also runs Playwright e2e, axe, visual snapshots, and Lighthouse budgets.");
   } else {
-    notes.push("CI is missing Playwright e2e or Lighthouse.");
+    notes.push("CI is missing Playwright e2e, axe, visual snapshots, or Lighthouse.");
   }
   notes.push("Merging the stacked PRs is what turns main green; the workflow itself is complete.");
   return category("ci", "CI green on main and PRs", 15, earnedPoints, notes);
@@ -253,11 +258,17 @@ function scoreTests() {
     earnedPoints += 1;
     notes.push("Python package tests remain in CI.");
   }
-  if (exists("playwright.config.js") && exists("e2e") && ciYml.includes("test:e2e")) {
+  if (
+    exists("playwright.config.js") &&
+    exists("e2e") &&
+    ciYml.includes("test:e2e") &&
+    ciYml.includes("test:a11y") &&
+    ciYml.includes("test:visual")
+  ) {
     earnedPoints += 1;
-    notes.push("Playwright e2e covers dashboard sections and static pages in CI.");
+    notes.push("Playwright e2e, axe WCAG 2.2 AA, and visual snapshots run in CI.");
   } else {
-    notes.push("No browser e2e suite in CI.");
+    notes.push("No browser e2e, axe, or visual suite in CI.");
   }
   return category("tests", "Tests on core paths", 10, earnedPoints, notes);
 }
