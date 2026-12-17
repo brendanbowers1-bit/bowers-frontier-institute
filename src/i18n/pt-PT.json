@@ -97,7 +97,13 @@
     "statusUnscored": "UNSCORED",
     "statusPass": "PASS",
     "noPr": "Sem PR de origem",
-    "empty": "Não há linhas de falsificação publicadas."
+    "empty": "Não há linhas de falsificação publicadas.",
+    "multipleTestingTitle": "Testes múltiplos, por laboratório",
+    "multipleTestingLede": "Falsos positivos esperados = testes corridos × α sob um modelo ingénuo de testes independentes. Um PASS continua a ser só um portão estatístico pré-registado, não uma vantagem de negociação.",
+    "multipleTestingAlpha": "α",
+    "multipleTestingTests": "Testes corridos",
+    "multipleTestingPass": "Contagem PASS",
+    "multipleTestingExpected": "Falsos positivos esperados"
   },
   "error": {
     "title": "Painel indisponível. Atualize para tentar de novo.",

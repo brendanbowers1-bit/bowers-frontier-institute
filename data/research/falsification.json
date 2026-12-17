@@ -128,6 +128,33 @@
     "UNSCORED": 3,
     "PASS": 7
   },
+  "multipleTesting": {
+    "alpha": 0.05,
+    "note": "Expected false positives = tests_run × α under a naive independent-tests model. PASS remains a pre-registered statistical gate only, not a trading edge.",
+    "labs": [
+      {
+        "lab": "bfi-arbitrage",
+        "testsRun": 16,
+        "passCount": 0,
+        "alpha": 0.05,
+        "expectedFalsePositives": 0.8
+      },
+      {
+        "lab": "bfi-finance-lab",
+        "testsRun": 19,
+        "passCount": 7,
+        "alpha": 0.05,
+        "expectedFalsePositives": 0.95
+      },
+      {
+        "lab": "bfi-kalshi-mm",
+        "testsRun": 4,
+        "passCount": 0,
+        "alpha": 0.05,
+        "expectedFalsePositives": 0.2
+      }
+    ]
+  },
   "hypotheses": [
     {
       "id": "kalshi-fade-favorite-calibration-v1",

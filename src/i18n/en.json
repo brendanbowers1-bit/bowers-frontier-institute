@@ -97,7 +97,13 @@
     "statusUnscored": "UNSCORED",
     "statusPass": "PASS",
     "noPr": "No source PR",
-    "empty": "No falsification rows published."
+    "empty": "No falsification rows published.",
+    "multipleTestingTitle": "Multiple testing, per lab",
+    "multipleTestingLede": "Expected false positives = tests run × α under a naive independent-tests model. A PASS is still a pre-registered statistical gate, not a trading edge.",
+    "multipleTestingAlpha": "α",
+    "multipleTestingTests": "Tests run",
+    "multipleTestingPass": "PASS count",
+    "multipleTestingExpected": "Expected false positives"
   },
   "error": {
     "title": "Dashboard unavailable. Refresh to retry.",
