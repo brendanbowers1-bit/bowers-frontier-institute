@@ -29,6 +29,15 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 605
+
+The product formula
+\(\dim H^{2,2}(S\times S')=2+\rho\rho'+\operatorname{rank Hom}_{\mathrm{Hdg}}(T,T')\)
+is a tested library covering \(\mathrm{End}=\mathbb Q\), real multiplication,
+and CM. Regression tests lock 103, 123, the falsified 126, 404, and the
+error-3 identity. Details are in
+`research/proofs/iteration_605_product_formula.md`.
+
 ## Computed in iteration 604
 
 Self-contained account of \(\rho(S_3)=10\), \(\mathrm{End}_{\mathrm{Hdg}}(T)=\mathbb Q\),

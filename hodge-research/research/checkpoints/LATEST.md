@@ -1,3 +1,34 @@
+# Checkpoint 605
+
+Date: 17 December 2026 (America/Denver).
+
+## Product formula
+
+\[
+\dim H^{2,2}(S\times S')=2+\rho\rho'+\operatorname{rank Hom}_{\mathrm{Hdg}}(T,T').
+\]
+
+Library: `src/hodge_lab/product_formula.py`. Regression: 103, 123, 126
+(falsified), 404, error 3. Covers RM and CM by the degree of End.
+
+## Still settled from 604
+
+- \(\rho(S_3)=10\), \(\mathrm{End}_{\mathrm{Hdg}}(T)=\mathbb Q\), 103 classes
+  on \(S_3\times S_3\), all algebraic.
+- Fivefold \(S_3\times S_3\times\mathbb P^1\): 123.
+- Fermat \(\times\) Fermat: 404.
+
+## Open
+
+- Weil class on a general abelian fourfold of Weil type (pre-registered).
+- The unrestricted rational Hodge conjecture.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_605.py
+```
+
 # Checkpoint 604
 
 Date: 17 December 2026 (America/Denver).

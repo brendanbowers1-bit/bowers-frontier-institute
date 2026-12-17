@@ -18,6 +18,10 @@ a published theorem.
   no real multiplication by \(\mathbb Q(\mu)\) on \(T_{\mathbb Q}\).
 - The archived fivefold count 126 is \(S_3\times S_3\times\mathbb P^1\) under
   false degree-4 RM, corrected to 123.
+- Hodge classes on a product of K3 surfaces obey
+  \(\dim H^{2,2}(S\times S')=2+\rho\rho'+\operatorname{rank Hom}_{\mathrm{Hdg}}(T,T')\).
+  The library is `src/hodge_lab/product_formula.py`. It must keep 103, 123,
+  126 (falsified), 404, and the error-3 identity.
 
 ## Not settled
 
@@ -32,6 +36,7 @@ From `hodge-research/`,
 
 ```bash
 python3 research/scripts/verify_595.py
+python3 research/scripts/verify_605.py
 ```
 
 must exit 0. New claims need a new verifier that fails on a false assertion.
