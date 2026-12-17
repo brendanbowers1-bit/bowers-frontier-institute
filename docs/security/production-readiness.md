@@ -12,8 +12,11 @@ Date: 2026-11-24
   **96/100**.
 - After Cboe timeout/fallback tests, CI/build rubric completion, and blocker
   docs: **99/100**.
-- Hard ceiling pending Brendan: monitoring stays 9/10 until an error-tracker
-  DSN is set. See `docs/PRODUCTION_LIMITS.md`.
+- After 2026-12-17 CI repair (stale `hypotheses.json` pin + critical `vite` /
+  `cross-spawn` patches): engineering **98/100**. Audit is 9/10 because
+  `@lhci/cli@0.16.1` still pulls moderate `glob@7` via `rimraf`; do not
+  `--force` to `@lhci/cli@0.17.0` in this stack. Monitoring stays 9/10 until
+  Brendan sets an error-tracker DSN. See `docs/PRODUCTION_LIMITS.md`.
 
 ## Current deployment status
 
@@ -85,17 +88,20 @@ npm audit --audit-level=high
 # 0 high/critical
 
 npm audit
-# 0 after a safe `minimatch` 11.0.9 override; do not force-downgrade shadcn
+# 4 moderate, all @lhci/cli -> chrome-launcher -> rimraf -> glob@7
+# Do not npm audit fix --force (would install @lhci/cli@0.17.0)
 ```
 
-Production (`--omit=dev`) remains the runtime bar for GitHub Pages. The
-`minimatch` override remediates the remaining shadcn CLI glob advisory without
-`npm audit fix --force`.
+Production (`--omit=dev`) remains the runtime bar for GitHub Pages. Overrides
+pin `minimatch@11.0.13` and `cross-spawn@7.1.2`. Vite is on `~8.3.8` for
+GHSA-p4f5-76q4-ffq7 without taking Vite 8.4.
 
 ## Vulnerabilities remaining
 
-None in the current `npm audit` tree after the minimatch override. Direct
-packages may still have newer non-security releases.
+Four moderate findings in the Lighthouse CI tooling chain only
+(`@lhci/cli@0.16.1` → `chrome-launcher@0.13.4` → `rimraf@3` → `glob@7`,
+GHSA-c6wh-w8c3-cv3g). Not bundled into the Pages runtime. Direct packages may
+still have newer non-security releases.
 
 Some direct dependencies still have newer non-security releases available. They
 are intentionally unresolved in this pass because they are not required for the
@@ -160,7 +166,8 @@ before parsing.
 ## Manual checks still requiring Brendan
 
 Canonical list: `docs/PRODUCTION_LIMITS.md` (error tracker DSN, self-host fonts,
-Cboe license, brand files). Do not re-ask for a DSN; rubric stays 99/100.
+Cboe license, brand files). Do not re-ask for a DSN; current rubric is 98/100
+(monitoring 9/10, Lighthouse-tooling audit 9/10).
 Merging #6 → #25 → #28 → #29 → #30 → this follow-up is what turns `main` CI
 green. Do not merge without Brendan's yes. Do not merge #11 / #16 / #19 first.
 

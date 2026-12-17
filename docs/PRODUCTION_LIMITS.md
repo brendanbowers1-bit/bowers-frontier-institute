@@ -41,9 +41,12 @@ system.
 - Tracked env files are placeholders only (`.env.example` and
   `currency-hedge-llm/.env.example`).
 - Production npm audit (`npm audit --omit=dev`) is the runtime bar.
-- `minimatch` is overridden to `11.0.9` so the shadcn CLI tree does not keep the
-  glob DoS advisory. Do not `npm audit fix --force`; that would downgrade
-  `shadcn` to 1.0.0.
+- `minimatch` is overridden to `11.0.13` and `cross-spawn` to `7.1.2`. Vite is
+  pinned to the `8.3.8` security patch (GHSA-p4f5-76q4-ffq7). Do not
+  `npm audit fix --force`; that would upgrade `@lhci/cli` to 0.17 (breaking) or
+  historically downgrade `shadcn`. The remaining moderate advisory is
+  `@lhci/cli` → `chrome-launcher` → `rimraf` → `glob@7` (CI tooling, not Pages
+  runtime).
 
 ## Observability
 
@@ -59,7 +62,9 @@ system.
   With no `VITE_ERROR_TRACKER_DSN` / `ERROR_TRACKER_DSN`, the hook is a no-op.
   Set those to an HTTPS ingest URL when Brendan picks a provider. Never commit a
   live DSN. GitHub Pages still has no server process to scrape. Do not re-ask
-  for a DSN; engineering readiness stays 99/100 until one is supplied.
+  for a DSN. Monitoring stays 9/10 until one is supplied. The December 2026
+  engineering score is 98/100 because Lighthouse CI still has a moderate glob
+  advisory; do not re-ask for a DSN.
 
 ## Accessibility and performance
 
@@ -108,8 +113,9 @@ engineering rubric. Do not re-ask for them:
 
 1. **Error tracker DSN** — set `VITE_ERROR_TRACKER_DSN` (client) and
    `ERROR_TRACKER_DSN` (server) to an HTTPS ingest URL when a provider is
-   chosen. Empty = no-op. Never commit a live DSN. This is the only remaining
-   production-readiness point (monitoring 9/10; site rubric capped at 99/100).
+   chosen. Empty = no-op. Never commit a live DSN. Monitoring stays 9/10.
+   Engineering score is 98/100 until either a DSN is set or `@lhci/cli` is
+   upgraded off glob@7 without `--force`.
 2. **Self-host Google Fonts** — third-party `fonts.googleapis.com` /
    `fonts.gstatic.com` stylesheets remain until Brendan decides to vendor the
    faces. Lighthouse/a11y budgets already pass without that change.

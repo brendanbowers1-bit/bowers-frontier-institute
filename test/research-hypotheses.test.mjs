@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import hypotheses from "../data/research/hypotheses.json" with { type: "json" };
+import pin from "../vendor/labs/PIN.json" with { type: "json" };
+
+test("canonical hypotheses pin matches vendor PIN.json", () => {
+  assert.deepEqual(hypotheses.pin, pin);
+});
 
 test("research JSON is paper-only with no live trading surface", () => {
   assert.equal(hypotheses.paperResearchOnly, true);
