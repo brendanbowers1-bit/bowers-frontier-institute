@@ -1,4 +1,4 @@
-# Checkpoint 600
+# Checkpoint 601
 
 Date: 17 December 2026 (America/Denver).
 
@@ -11,21 +11,16 @@ Date: 17 December 2026 (America/Denver).
   not proved.
 - Theorem C. The flop graph is not a Čech transition isomorphism.
 
-## Van Luijk bound
+## Van Luijk bound, re-verified
 
-The reductions of \(S_3\) at \(7\), \(11\), and \(17\) have geometric Picard
-number 14. Artin–Tate gives
-\[
-\mathrm{Disc}\,\mathrm{NS}_{\overline{\mathbb F}_7}\equiv -1,\qquad
-\mathrm{Disc}\,\mathrm{NS}_{\overline{\mathbb F}_{17}}\equiv -17
-\]
-in \(\mathbb Q^\times/(\mathbb Q^\times)^2\). Van Luijk's comparison therefore
-yields
+The reductions of \(S_3\) at \(7\) and \(17\) have geometric Picard number 14
+and Néron–Severi discriminants in the square classes of \(-1\) and \(-17\).
 \[
 10\le\rho(S_3/\mathbb C)\le 13.
 \]
-The integer is not identified. The unrestricted rational Hodge conjecture
-remains open.
+The integer is not identified. Counts at \(19,23,29,31,37,41\) are recorded.
+The displayed Weil candidates at \(19,23,29\) are not unique. No extra complex
+curve was found. The unrestricted rational Hodge conjecture remains open.
 
 ## Verifiers
 
@@ -36,6 +31,7 @@ python3 research/scripts/verify_597_weil.py
 python3 research/scripts/verify_598_weil.py
 python3 research/scripts/verify_599_weil.py
 python3 research/scripts/verify_600_vanluijk.py
+python3 research/scripts/verify_601.py
 ```
 
 ## Conjecture
