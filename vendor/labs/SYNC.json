@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "paperResearchOnly": true,
+  "noLiveFetchAtRuntime": true,
+  "noTradeExecution": true,
+  "noLiveOrders": true,
+  "noRealFunds": true,
+  "noExchangeApiKeys": true,
+  "noTradingSignals": true,
+  "githubApi": "https://api.github.com",
+  "note": "Read-only GitHub Contents fetches of vendored registry/hypotheses files. Never calls exchange APIs, never places orders, never uses API keys.",
+  "targets": [
+    {
+      "lab": "bfi-arbitrage",
+      "repo": "brendanbowers1-bit/bfi-arbitrage",
+      "private": true,
+      "remotePath": "research/falsification/registry.v1.json",
+      "localPath": "vendor/labs/bfi-arbitrage/research/falsification/registry.v1.json",
+      "mergeById": true,
+      "pinnedSha": "6a81f94b5e2bf2fc7993657f050dbf5c3f640085"
+    },
+    {
+      "lab": "bfi-finance-lab",
+      "repo": "brendanbowers1-bit/bfi-finance-lab",
+      "private": true,
+      "remotePath": "research/falsification/registry.json",
+      "localPath": "vendor/labs/bfi-finance-lab/research/falsification/registry.json",
+      "mergeById": false,
+      "pinnedSha": "9584bf1e57135cc888e16f1c4f2caa61656b4a79"
+    },
+    {
+      "lab": "bfi-kalshi-mm",
+      "repo": "brendanbowers1-bit/bfi-kalshi-mm",
+      "private": true,
+      "remotePath": "research/maker_spread/frozen_spec.json",
+      "localPath": "vendor/labs/bfi-kalshi-mm/frozen_spec.json",
+      "mergeById": false,
+      "pinnedSha": "11e4ded6cc4c0b80da46c9a608e54de668823935"
+    },
+    {
+      "lab": "hodge-research",
+      "repo": "brendanbowers1-bit/bowers-frontier-institute",
+      "private": false,
+      "remotePath": "vendor/labs/hodge-research/picard-bound.json",
+      "localPath": "vendor/labs/hodge-research/picard-bound.json",
+      "mergeById": false,
+      "pinnedSha": "ca34dc5046b11aa965c11bdeae98ca5a88cd7436"
+    }
+  ]
+}
