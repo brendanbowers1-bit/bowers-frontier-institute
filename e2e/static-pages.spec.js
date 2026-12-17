@@ -8,8 +8,10 @@ test("static health document is research-only", async ({ request }) => {
   expect(payload.researchOnly).toBe(true);
   expect(payload.noTradeExecution).toBe(true);
   expect(payload.errorTrackerDsnConfigured).toBe(false);
-  expect(payload.registry.hypothesisCount).toBe(14);
-  expect(payload.registry.statusCounts.FALSIFIED).toBe(10);
+  expect(payload.registry.hypothesisCount).toBe(18);
+  expect(payload.registry.statusCounts.FALSIFIED).toBe(11);
+  expect(payload.registry.statusCounts["FAIL-N"]).toBe(2);
+  expect(payload.monitoring.noSecretRequired).toBe(true);
   expect(payload.registry.route).toBe("/research/falsification.json");
 });
 

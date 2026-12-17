@@ -18,8 +18,26 @@ test("research JSON is paper-only with no live trading surface", () => {
 
 test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(hypotheses.noLiveFetchAtRuntime, true);
-  assert.equal(hypotheses.hypotheses.length, 6);
+  assert.equal(hypotheses.hypotheses.length, 10);
   const byId = Object.fromEntries(hypotheses.hypotheses.map((item) => [item.id, item]));
+
+  const hodge = byId["hodge-picard-bound"];
+  assert.equal(hodge.status, "open");
+  assert.equal(hodge.n, 3);
+  assert.equal(hodge.metrics[0].value, "[10, 13]");
+  assert.match(hodge.verdict, /Hodge conjecture remains open/i);
+
+  const heavyTail = byId["fx-heavy-tail-var"];
+  assert.equal(heavyTail.status, "falsified");
+  assert.equal(heavyTail.n, 40824);
+  assert.match(heavyTail.metrics[0].value, /3\/6/);
+  assert.match(heavyTail.verdict, /Not a trading edge/);
+
+  const funding = byId["hl-funding-carry"];
+  assert.equal(funding.status, "falsified");
+  assert.equal(funding.n, 16);
+  assert.match(funding.verdict, /FAIL-N/);
+  assert.match(funding.metrics[1].value, /16 \/ 200/);
 
   const maker = byId["kalshi-maker-spread"];
   assert.equal(maker.status, "falsified");

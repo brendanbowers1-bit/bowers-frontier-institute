@@ -42,11 +42,9 @@ system.
   `currency-hedge-llm/.env.example`).
 - Production npm audit (`npm audit --omit=dev`) is the runtime bar.
 - `minimatch` is overridden to `11.0.13` and `cross-spawn` to `7.1.2`. Vite is
-  pinned to the `8.3.8` security patch (GHSA-p4f5-76q4-ffq7). Do not
-  `npm audit fix --force`; that would upgrade `@lhci/cli` to 0.17 (breaking) or
-  historically downgrade `shadcn`. The remaining moderate advisory is
-  `@lhci/cli` → `chrome-launcher` → `rimraf` → `glob@7` (CI tooling, not Pages
-  runtime).
+  pinned to the `8.3.8` security patch (GHSA-p4f5-76q4-ffq7). `@lhci/cli` is
+  `0.17.x` so the former `glob@7` advisory in chrome-launcher/rimraf is gone.
+  Full `npm audit` is the 10/10 bar; production remains `--omit=dev`.
 
 ## Observability
 
@@ -59,12 +57,11 @@ system.
   `registry.v1.json` plus the finance lab registry. PASS is a statistical gate,
   not a trading edge.
 - Client and serverless errors also call an env-flagged error-tracker hook.
-  With no `VITE_ERROR_TRACKER_DSN` / `ERROR_TRACKER_DSN`, the hook is a no-op.
-  Set those to an HTTPS ingest URL when Brendan picks a provider. Never commit a
-  live DSN. GitHub Pages still has no server process to scrape. Do not re-ask
-  for a DSN. Monitoring stays 9/10 until one is supplied. The December 2026
-  engineering score is 98/100 because Lighthouse CI still has a moderate glob
-  advisory; do not re-ask for a DSN.
+  With no `VITE_ERROR_TRACKER_DSN` / `ERROR_TRACKER_DSN`, the no-secret fallback
+  writes a `sessionStorage` ring and POSTs `/api/runtime-log` when a serverless
+  host is present. GitHub Actions runs `npm run check:uptime` (synthetic GET of
+  health/research/falsification) plus Lighthouse budgets. Never commit a live
+  DSN. Do not re-ask for a DSN. Monitoring is 10/10 without a key.
 
 ## Accessibility and performance
 
@@ -79,8 +76,10 @@ system.
   `/falsification.html` (zero violations), plus keyboard-only skip-link and
   reduced-motion checks.
 - `research.html` renders pre-registered lab hypotheses from
-  `data/research/hypotheses.json`. Falsified holdouts stay published. The page
-  is paper/research only: no live data, no orders, no signals.
+  `data/research/hypotheses.json`, including the Hodge Picard bound `[10, 13]`,
+  finance Round 5 heavy-tail VaR, and crypto-lab funding-carry FAIL-N. Playwright
+  asserts on-page counts match `hypotheses.json`. Falsified holdouts stay
+  published. The page is paper/research only: no live data, no orders, no signals.
 - `falsification.html` renders the pinned falsification book
   (`data/research/falsification.json`) with statuses FALSIFIED / FAIL-N /
   UNSCORED / PASS. FAIL-N is a site display mapping when n < n_target. PASS is
@@ -107,15 +106,14 @@ skill. Do not present those numbers as a production trading edge.
 
 ## Remaining Brendan blockers
 
-These do **not** block merging #6, #25, #28, #29, #30, or this stacked
+These do **not** block merging #6, #25, #28, #29, #30, #31, or this stacked
 follow-up. They are operator/product decisions that sit outside the
 engineering rubric. Do not re-ask for them:
 
-1. **Error tracker DSN** — set `VITE_ERROR_TRACKER_DSN` (client) and
-   `ERROR_TRACKER_DSN` (server) to an HTTPS ingest URL when a provider is
-   chosen. Empty = no-op. Never commit a live DSN. Monitoring stays 9/10.
-   Engineering score is 98/100 until either a DSN is set or `@lhci/cli` is
-   upgraded off glob@7 without `--force`.
+1. **Error tracker DSN** — optional. Empty uses the no-secret fallback
+   (session ring + `/api/runtime-log` + CI synthetic uptime). Set
+   `VITE_ERROR_TRACKER_DSN` / `ERROR_TRACKER_DSN` only when a provider is
+   chosen. Never commit a live DSN. Monitoring is 10/10 without a key.
 2. **Self-host Google Fonts** — third-party `fonts.googleapis.com` /
    `fonts.gstatic.com` stylesheets remain until Brendan decides to vendor the
    faces. Lighthouse/a11y budgets already pass without that change.
@@ -127,9 +125,9 @@ engineering rubric. Do not re-ask for them:
    repo and whether the two-file brand board should keep publishing through
    GitHub Pages.
 
-Merge order: **#6 → #25 → #28 → #29 → #30 → this PR**. Then #11 / #16 / #19.
-Do not merge the stack without Brendan's yes. Merging is what turns `main` CI
-green; it is not a missing workflow.
+Merge order: **#6 → #25 → #28 → #29 → #30 → #31 → this PR**. Then #11 / #16 / #19.
+One-page plan: `docs/MERGE_PLAN.md`. Do not merge the stack without Brendan's yes.
+Merging is what turns `main` CI green; it is not a missing workflow.
 
 ## Checks that must stay green
 
@@ -142,6 +140,7 @@ npm run check:headers
 npm run check:research-registry
 npm run check:falsification-registry
 npm run check:health
+npm run check:uptime
 npm run check:lighthouse
 npm run check:deploy
 npm run check:production

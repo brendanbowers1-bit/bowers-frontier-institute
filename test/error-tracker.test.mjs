@@ -9,17 +9,40 @@ import {
 import { reportServerError } from "../server/errorTracker.mjs";
 import { createRuntimeLog } from "../src/lib/runtimeLog.js";
 
-test("error tracker is a no-op without an HTTPS DSN", async () => {
+test("error tracker falls back without an HTTPS DSN", async () => {
   assert.equal(readErrorTrackerDsn({}), "");
   assert.equal(isErrorTrackerEnabled(""), false);
   assert.equal(isErrorTrackerEnabled("not-a-url"), false);
   const result = await reportError("dashboard_render", new Error("boom"), {
     env: { VITE_ERROR_TRACKER_DSN: "" },
     fetchImpl: async () => {
-      throw new Error("fetch should not run");
+      throw new Error("Pages has no runtime-log endpoint");
     },
   });
-  assert.deepEqual(result, { sent: false, reason: "no_dsn" });
+  assert.equal(result.reason, "no_dsn_fallback");
+  assert.equal(result.sent, false);
+  assert.equal(result.stored, false);
+});
+
+test("error tracker stores a no-DSN session ring without a secret", async () => {
+  const store = new Map();
+  const storage = {
+    getItem: (key) => store.get(key) ?? null,
+    setItem: (key, value) => {
+      store.set(key, value);
+    },
+  };
+  const result = await reportError("dashboard_render", new Error("boom"), {
+    env: { VITE_ERROR_TRACKER_DSN: "" },
+    storage,
+    fetchImpl: async () => ({ ok: false, status: 404 }),
+  });
+  assert.equal(result.reason, "no_dsn_fallback");
+  assert.equal(result.stored, true);
+  const ring = JSON.parse(store.get("bfi-runtime-errors"));
+  assert.equal(ring[0].event, "dashboard_render");
+  assert.equal(ring[0].message, "boom");
+  assert.equal(ring[0].stack, undefined);
 });
 
 test("error tracker posts JSON when a DSN is set", async () => {

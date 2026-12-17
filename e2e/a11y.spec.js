@@ -53,7 +53,7 @@ test("keyboard-only research page can reach a source PR", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Pre-registered hypotheses/i })).toBeVisible();
 
   let found = false;
-  for (let i = 0; i < 24; i += 1) {
+  for (let i = 0; i < 80; i += 1) {
     await page.keyboard.press("Tab");
     const href = await page.evaluate(() => document.activeElement?.getAttribute?.("href") ?? "");
     if (href.includes("github.com/brendanbowers1-bit/bfi-arbitrage/pull/10")) {

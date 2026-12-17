@@ -1,0 +1,105 @@
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { extname, normalize } from "node:path";
+
+const distDir = new URL("../dist/", import.meta.url);
+const lighthousePath = new URL("../lighthouserc.json", import.meta.url);
+const healthSource = new URL("../public/health.json", import.meta.url);
+const hypothesesSource = new URL("../data/research/hypotheses.json", import.meta.url);
+
+if (!existsSync(new URL("./index.html", distDir))) {
+  console.error("Synthetic uptime requires dist/. Run npm run build first.");
+  process.exit(1);
+}
+
+const contentTypes = new Map([
+  [".html", "text/html; charset=utf-8"],
+  [".js", "text/javascript; charset=utf-8"],
+  [".css", "text/css; charset=utf-8"],
+  [".svg", "image/svg+xml"],
+  [".json", "application/json; charset=utf-8"],
+]);
+
+const toDistPath = (urlPath) => {
+  let path = urlPath === "/" ? "/index.html" : urlPath;
+  const normalized = normalize(path).replace(/^(\.\.(\/|\\|$))+/, "");
+  return new URL(`.${normalized}`, distDir);
+};
+
+const server = createServer(async (request, response) => {
+  try {
+    const url = new URL(request.url, "http://127.0.0.1");
+    const body = await readFile(toDistPath(url.pathname));
+    response.writeHead(200, {
+      "content-type": contentTypes.get(extname(toDistPath(url.pathname).pathname)) ?? "application/octet-stream",
+    });
+    response.end(body);
+  } catch {
+    response.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+    response.end("Not found");
+  }
+});
+
+const listen = () =>
+  new Promise((resolve) => {
+    server.listen(0, "127.0.0.1", () => resolve(server.address().port));
+  });
+
+const close = () =>
+  new Promise((resolve, reject) => {
+    server.close((error) => (error ? reject(error) : resolve()));
+  });
+
+const assertOk = async (origin, path) => {
+  const response = await fetch(`${origin}${path}`);
+  if (!response.ok) {
+    throw new Error(`Synthetic uptime ${path} returned ${response.status}`);
+  }
+  return response;
+};
+
+const lighthouse = JSON.parse(await readFile(lighthousePath, "utf8"));
+const perfMin = lighthouse.ci?.assert?.assertions?.["categories:performance"]?.[1]?.minScore;
+const a11yMin = lighthouse.ci?.assert?.assertions?.["categories:accessibility"]?.[1]?.minScore;
+if (perfMin == null || a11yMin == null) {
+  throw new Error("lighthouserc.json must keep performance and accessibility budget assertions.");
+}
+
+const port = await listen();
+const origin = `http://127.0.0.1:${port}`;
+
+try {
+  for (const path of ["/", "/health.json", "/research.html", "/falsification.html", "/research/hypotheses.json", "/research/falsification.json"]) {
+    await assertOk(origin, path);
+  }
+
+  const health = await (await fetch(`${origin}/health.json`)).json();
+  if (health.status !== "ok" || health.errorTrackerDsnConfigured !== false) {
+    throw new Error("health.json must stay DSN-free with status ok.");
+  }
+  if (health.monitoring?.noSecretRequired !== true || health.monitoring?.fallback !== "session-ring+runtime-log+synthetic-uptime") {
+    throw new Error("health.json must advertise the no-secret monitoring fallback.");
+  }
+
+  const hypotheses = await (await fetch(`${origin}/research/hypotheses.json`)).json();
+  const expected = JSON.parse(await readFile(hypothesesSource, "utf8"));
+  if (hypotheses.hypotheses?.length !== expected.hypotheses.length) {
+    throw new Error("Published hypotheses.json count must match the pinned registry.");
+  }
+  const hodge = hypotheses.hypotheses.find((item) => item.id === "hodge-picard-bound");
+  if (!hodge?.metrics?.[0]?.value?.includes("[10, 13]")) {
+    throw new Error("Published hypotheses.json must surface the Hodge Picard bound [10, 13].");
+  }
+
+  const sourceHealth = JSON.parse(await readFile(healthSource, "utf8"));
+  if (sourceHealth.monitoring?.fallback !== health.monitoring.fallback) {
+    throw new Error("dist/health.json monitoring fallback must match public/health.json.");
+  }
+
+  console.log(
+    `Synthetic uptime passed (DSN-free; ${hypotheses.hypotheses.length} research rows; Lighthouse budgets perf>=${perfMin} a11y>=${a11yMin}).`,
+  );
+} finally {
+  await close();
+}

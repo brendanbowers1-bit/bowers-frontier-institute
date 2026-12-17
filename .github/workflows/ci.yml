@@ -38,6 +38,7 @@ jobs:
       - run: npm run build
       - run: npm run build:pages
       - run: node scripts/smoke-pages-build.mjs
+      - run: npm run check:uptime
       - run: npm run check:links
       - run: npm run check:budget
       - run: npm run check:production
@@ -55,6 +56,7 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+      - run: npm run check:uptime
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - run: npm run check:lighthouse

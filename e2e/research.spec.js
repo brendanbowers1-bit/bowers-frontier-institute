@@ -1,5 +1,35 @@
 import { expect, test } from "@playwright/test";
 
+test("research page counts match pinned hypotheses.json", async ({ page, request }) => {
+  const json = await request.get("/research/hypotheses.json");
+  expect(json.ok()).toBeTruthy();
+  const payload = await json.json();
+  expect(payload.noLiveFetchAtRuntime).toBe(true);
+  expect(payload.hypotheses.length).toBeGreaterThanOrEqual(10);
+
+  const byId = Object.fromEntries(payload.hypotheses.map((item) => [item.id, item]));
+  expect(byId["hodge-picard-bound"].metrics[0].value).toContain("[10, 13]");
+  expect(byId["fx-heavy-tail-var"].metrics[0].value).toContain("3/6");
+  expect(byId["hl-funding-carry"].verdict).toContain("FAIL-N");
+  expect(byId["hl-funding-carry"].n).toBe(16);
+
+  const expectedFalsified = payload.hypotheses.filter((item) => item.status === "falsified").length;
+  const expectedOpen = payload.hypotheses.filter((item) => item.status === "open").length;
+  const expectedFailN = payload.hypotheses.filter((item) => /FAIL-N/.test(item.verdict)).length;
+
+  await page.goto("/research.html?lang=en", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: /Pre-registered hypotheses/i })).toBeVisible();
+  await expect(page.locator(".research-card")).toHaveCount(payload.hypotheses.length);
+  await expect(page.getByTestId("research-count-total")).toHaveText(String(payload.hypotheses.length));
+  await expect(page.getByTestId("research-count-falsified")).toHaveText(String(expectedFalsified));
+  await expect(page.getByTestId("research-count-open")).toHaveText(String(expectedOpen));
+  await expect(page.getByTestId("research-count-fail-n")).toHaveText(String(expectedFailN));
+  await expect(page.getByText("[10, 13]", { exact: true })).toBeVisible();
+  await expect(page.getByText("FAIL-N").first()).toBeVisible();
+  await expect(page.getByText("3/6 pairs").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Hyperliquid funding-carry/i })).toBeVisible();
+});
+
 test("research results page publishes falsified holdouts with source PRs", async ({ page }) => {
   await page.goto("/research.html?lang=en", { waitUntil: "domcontentloaded" });
   await expect(page).toHaveTitle(/Research results/i);
@@ -70,10 +100,16 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   expect(json.ok()).toBeTruthy();
   const payload = await json.json();
   expect(payload.notATradingEdge).toBe(true);
-  expect(payload.statusCounts.FALSIFIED).toBe(10);
-  expect(payload.statusCounts["FAIL-N"]).toBe(1);
-  expect(payload.statusCounts.UNSCORED).toBe(2);
-  expect(payload.statusCounts.PASS).toBe(1);
+  expect(payload.statusCounts.FALSIFIED).toBe(11);
+  expect(payload.statusCounts["FAIL-N"]).toBe(2);
+  expect(payload.statusCounts.UNSCORED).toBe(3);
+  expect(payload.statusCounts.PASS).toBe(2);
+  expect(payload.hypotheses).toHaveLength(
+    payload.statusCounts.FALSIFIED +
+      payload.statusCounts["FAIL-N"] +
+      payload.statusCounts.UNSCORED +
+      payload.statusCounts.PASS,
+  );
 
   await page.goto("/falsification.html?lang=en", { waitUntil: "domcontentloaded" });
   await expect(page).toHaveTitle(/Falsification registry/i);

@@ -7,7 +7,7 @@
   "noRealFunds": true,
   "noExchangeApiKeys": true,
   "noTradingSignals": true,
-  "pinnedAt": "2026-11-24T21:13:43Z",
+  "pinnedAt": "2026-12-17T14:13:22Z",
   "sources": [
     {
       "lab": "bfi-arbitrage",
@@ -24,8 +24,8 @@
         "research/falsification/registry.v1.json",
         "research/falsification/registry.v1.schema.json"
       ],
-      "registrySha": "bcd83e80075d9dca750637d5c508123dbad82215",
-      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/20"
+      "registrySha": "c379aa4",
+      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/24"
     },
     {
       "lab": "bfi-finance-lab",
@@ -38,8 +38,8 @@
         "research/falsification/registry.json",
         "research/falsification/schema.json"
       ],
-      "registrySha": "81877a4de36d4d207efd467a5800f7c2abbf5b96",
-      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/11"
+      "registrySha": "16a9a0d",
+      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/12"
     },
     {
       "lab": "bowers-frontier-institute",
@@ -48,6 +48,15 @@
       "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/6",
       "files": [
         "ecb_usd_major_walk_forward.json"
+      ]
+    },
+    {
+      "lab": "hodge-research",
+      "repo": "brendanbowers1-bit/bowers-frontier-institute",
+      "sha": "ea07ec83c1ffc7ce566d4edbff372d6e073dbf10",
+      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/33",
+      "files": [
+        "picard-bound.json"
       ]
     }
   ]

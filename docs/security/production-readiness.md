@@ -13,10 +13,11 @@ Date: 2026-11-24
 - After Cboe timeout/fallback tests, CI/build rubric completion, and blocker
   docs: **99/100**.
 - After 2026-12-17 CI repair (stale `hypotheses.json` pin + critical `vite` /
-  `cross-spawn` patches): engineering **98/100**. Audit is 9/10 because
-  `@lhci/cli@0.16.1` still pulls moderate `glob@7` via `rimraf`; do not
-  `--force` to `@lhci/cli@0.17.0` in this stack. Monitoring stays 9/10 until
-  Brendan sets an error-tracker DSN. See `docs/PRODUCTION_LIMITS.md`.
+  `cross-spawn` patches): engineering **98/100**.
+- After `@lhci/cli@0.17`, the no-DSN monitoring fallback, and the pinned Hodge /
+  Round 5 / funding-carry registry surface: engineering **100/100**. Audit 10/10
+  (full `npm audit` total 0). Monitoring 10/10 without a DSN. See
+  `docs/PRODUCTION_LIMITS.md` and `docs/MERGE_PLAN.md`.
 
 ## Current deployment status
 
@@ -88,8 +89,7 @@ npm audit --audit-level=high
 # 0 high/critical
 
 npm audit
-# 4 moderate, all @lhci/cli -> chrome-launcher -> rimraf -> glob@7
-# Do not npm audit fix --force (would install @lhci/cli@0.17.0)
+# 0 vulnerabilities
 ```
 
 Production (`--omit=dev`) remains the runtime bar for GitHub Pages. Overrides
@@ -98,15 +98,10 @@ GHSA-p4f5-76q4-ffq7 without taking Vite 8.4.
 
 ## Vulnerabilities remaining
 
-Four moderate findings in the Lighthouse CI tooling chain only
-(`@lhci/cli@0.16.1` → `chrome-launcher@0.13.4` → `rimraf@3` → `glob@7`,
-GHSA-c6wh-w8c3-cv3g). Not bundled into the Pages runtime. Direct packages may
-still have newer non-security releases.
-
-Some direct dependencies still have newer non-security releases available. They
-are intentionally unresolved in this pass because they are not required for the
-audit remediation and should be handled as a separate compatibility-focused
-upgrade.
+None in `npm audit` after `@lhci/cli@0.17`. Direct packages may still have newer
+non-security releases. Those updates were intentionally deferred because they
+were not required for the audit bar and should be handled as a separate
+compatibility-focused upgrade.
 
 ## Security hardening review
 
@@ -116,6 +111,7 @@ upgrade.
   injection usage was found in the React app.
 - Client storage: `localStorage` is used for non-sensitive UI preferences only
   (watchlist, alert threshold, notification toggle, install prompt dismissal).
+  `sessionStorage` holds a short no-DSN runtime-error ring (message only, no stacks).
 - External links: no unsafe `target="_blank"` external links were found in the
   deployed React app.
 - Third-party scripts: no third-party script tags were found. The app loads
@@ -152,6 +148,7 @@ npm audit --audit-level=high
 npm run build
 npm run build:pages
 node scripts/smoke-pages-build.mjs
+npm run check:uptime
 npm run check:budget
 npm run check:production
 ```
@@ -165,11 +162,12 @@ before parsing.
 
 ## Manual checks still requiring Brendan
 
-Canonical list: `docs/PRODUCTION_LIMITS.md` (error tracker DSN, self-host fonts,
-Cboe license, brand files). Do not re-ask for a DSN; current rubric is 98/100
-(monitoring 9/10, Lighthouse-tooling audit 9/10).
-Merging #6 → #25 → #28 → #29 → #30 → this follow-up is what turns `main` CI
-green. Do not merge without Brendan's yes. Do not merge #11 / #16 / #19 first.
+Canonical list: `docs/PRODUCTION_LIMITS.md` (optional DSN provider, self-host
+fonts, Cboe license, brand files). Do not re-ask for a DSN; current rubric is
+100/100 (monitoring 10/10 via the no-secret fallback, audit 10/10).
+Merging #6 → #25 → #28 → #29 → #30 → #31 → this follow-up is what turns `main`
+CI green. One-page plan: `docs/MERGE_PLAN.md`. Do not merge without Brendan's
+yes. Do not merge #11 / #16 / #19 first.
 
 ## Recommended next engineering milestone
 

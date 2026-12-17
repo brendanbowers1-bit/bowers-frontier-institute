@@ -4,9 +4,42 @@ import { ResearchChrome } from "./ResearchChrome.jsx";
 import { ResearchStructuredData } from "./ResearchStructuredData.jsx";
 import "./ResearchResults.css";
 
+const LATEST_IDS = new Set([
+  "hodge-picard-bound",
+  "fx-heavy-tail-var",
+  "fx-har-x-usd-spillover",
+  "hl-funding-carry",
+]);
+
+function statusLabel(item, t) {
+  if (/FAIL-N/.test(item.verdict ?? "")) {
+    return t("research.statusFailN", "FAIL-N");
+  }
+  return item.status === "falsified"
+    ? t("research.statusFalsified", "Falsified")
+    : t("research.statusOpen", "Open");
+}
+
+function statusClass(item) {
+  if (/FAIL-N/.test(item.verdict ?? "")) {
+    return "is-fail-n";
+  }
+  return `is-${item.status}`;
+}
+
 export function ResearchResults() {
   const { t } = useLocale();
   const hypotheses = hypothesesDoc.hypotheses ?? [];
+  const counts = hypotheses.reduce(
+    (acc, item) => {
+      acc[item.status] += 1;
+      if (/FAIL-N/.test(item.verdict ?? "")) {
+        acc.failN += 1;
+      }
+      return acc;
+    },
+    { falsified: 0, open: 0, failN: 0 },
+  );
 
   return (
     <ResearchChrome current="research" structuredData={<ResearchStructuredData />}>
@@ -19,19 +52,36 @@ export function ResearchResults() {
           {t("disclosure.mockData", "Mock data · no live feeds")}
         </p>
 
+        <ul className="research-status-counts" aria-label={t("research.counts", "Pinned registry counts")}>
+          <li>
+            <strong data-testid="research-count-total">{hypotheses.length}</strong>
+            <span>{t("research.countTotal", "Pinned rows")}</span>
+          </li>
+          <li>
+            <strong data-testid="research-count-falsified">{counts.falsified}</strong>
+            <span>{t("research.statusFalsified", "Falsified")}</span>
+          </li>
+          <li>
+            <strong data-testid="research-count-open">{counts.open}</strong>
+            <span>{t("research.statusOpen", "Open")}</span>
+          </li>
+          <li>
+            <strong data-testid="research-count-fail-n">{counts.failN}</strong>
+            <span>{t("research.statusFailN", "FAIL-N")}</span>
+          </li>
+        </ul>
+
+        <h2 className="research-latest">{t("research.latest", "Latest from the pinned registry")}</h2>
+
         {hypotheses.length === 0 ? (
           <p>{t("research.empty", "No hypotheses published.")}</p>
         ) : (
           <ol className="research-list">
             {hypotheses.map((item) => (
-              <li className="research-card" key={item.id}>
+              <li className="research-card" data-latest={LATEST_IDS.has(item.id) ? "true" : "false"} key={item.id}>
                 <div className="research-card-head">
                   <h2>{item.title}</h2>
-                  <span className={`research-status is-${item.status}`}>
-                    {item.status === "falsified"
-                      ? t("research.statusFalsified", "Falsified")
-                      : t("research.statusOpen", "Open")}
-                  </span>
+                  <span className={`research-status ${statusClass(item)}`}>{statusLabel(item, t)}</span>
                 </div>
                 <dl className="research-meta">
                   <div>
