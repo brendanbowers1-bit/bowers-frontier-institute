@@ -7,7 +7,7 @@
   "noExchangeApiKeys": true,
   "noTradingSignals": true,
   "noLiveFetchAtRuntime": true,
-  "updated": "2026-11-24",
+  "updated": "2026-12-17",
   "pin": {
     "schemaVersion": "1.0.0",
     "paperResearchOnly": true,
@@ -17,7 +17,7 @@
     "noRealFunds": true,
     "noExchangeApiKeys": true,
     "noTradingSignals": true,
-    "pinnedAt": "2026-11-24T21:13:43Z",
+    "pinnedAt": "2026-12-17T14:13:22Z",
     "sources": [
       {
         "lab": "bfi-arbitrage",
@@ -34,8 +34,8 @@
           "research/falsification/registry.v1.json",
           "research/falsification/registry.v1.schema.json"
         ],
-        "registrySha": "bcd83e80075d9dca750637d5c508123dbad82215",
-        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/20"
+        "registrySha": "c379aa4",
+        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/24"
       },
       {
         "lab": "bfi-finance-lab",
@@ -48,8 +48,8 @@
           "research/falsification/registry.json",
           "research/falsification/schema.json"
         ],
-        "registrySha": "81877a4de36d4d207efd467a5800f7c2abbf5b96",
-        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/11"
+        "registrySha": "16a9a0d",
+        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/12"
       },
       {
         "lab": "bowers-frontier-institute",
@@ -59,11 +59,140 @@
         "files": [
           "ecb_usd_major_walk_forward.json"
         ]
+      },
+      {
+        "lab": "hodge-research",
+        "repo": "brendanbowers1-bit/bowers-frontier-institute",
+        "sha": "ea07ec83c1ffc7ce566d4edbff372d6e073dbf10",
+        "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/33",
+        "files": [
+          "picard-bound.json"
+        ]
       }
     ]
   },
   "disclaimer": "Pre-registered lab hypotheses and holdout verdicts from pinned vendored registry files. Falsified results stay published. Nothing here is a live order, a trading signal, or advice.",
   "hypotheses": [
+    {
+      "id": "hodge-picard-bound",
+      "title": "Hodge Picard bound for S_3",
+      "lab": "hodge-research",
+      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/33",
+      "prLabel": "bowers-frontier-institute#33",
+      "status": "open",
+      "hypothesis": "The geometric Picard number of the Weierstrass K3 S_3 over ℂ is a single integer. Van Luijk comparison of the reductions at the good primes 7, 11, and 17 identifies that integer.",
+      "holdout": "Good primes 7, 11, and 17; Artin–Tate discriminant square-class comparison. Iteration 600.",
+      "n": 3,
+      "registrationHash": "sha256:ea07ec83c1ffc7ce566d4edbff372d6e073dbf10",
+      "metrics": [
+        {
+          "label": "Picard bound",
+          "value": "[10, 13]",
+          "detail": "10 ≤ ρ(S_3/ℂ) ≤ 13"
+        },
+        {
+          "label": "Good primes",
+          "value": "7, 11, 17",
+          "detail": "geometric Picard number 14 at each reduction"
+        },
+        {
+          "label": "Integer",
+          "value": "unidentified",
+          "detail": "Van Luijk excludes 14"
+        }
+      ],
+      "verdict": "OPEN. Van Luijk yields 10 ≤ ρ(S_3/ℂ) ≤ 13. The integer is not identified. The Hodge conjecture remains open. Paper only; not a proof."
+    },
+    {
+      "id": "fx-heavy-tail-var",
+      "title": "Student-t / FHS 99% VaR vs Gaussian EWMA",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/12",
+      "prLabel": "bfi-finance-lab#12",
+      "status": "falsified",
+      "hypothesis": "At least one of filtered historical simulation or Student-t 1-day 99% VaR/ES on EWMA variance is statistically adequate on ≥4 of 6 ECB euro pairs under Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 (5%). Origins 1-108 only; origin 109 stays frozen.",
+      "holdout": "Pooled outer-fold n=40,824; origin 109 of each pair remained closed. Source: ECB statistics.",
+      "n": 40824,
+      "registrationHash": "sha256:518fb424c038dced2f54c6d3f7b07d772477b719124acfdc2b90ed58a9ce973c",
+      "metrics": [
+        {
+          "label": "Student-t EWMA 99%",
+          "value": "3/6 pairs",
+          "detail": "adequate pairs; gate was ≥4/6"
+        },
+        {
+          "label": "FHS EWMA 99%",
+          "value": "1/6 pairs",
+          "detail": "filtered historical simulation"
+        },
+        {
+          "label": "Gaussian EWMA 99%",
+          "value": "0/6 pairs",
+          "detail": "Round 5 falsification"
+        }
+      ],
+      "verdict": "FALSIFIED. Student-t 3/6, FHS 1/6, Gaussian 0/6. Neither candidate reaches ≥4/6. Not a trading edge."
+    },
+    {
+      "id": "fx-har-x-usd-spillover",
+      "title": "HAR-X USD-leg spillover vs own HAR",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/12",
+      "prLabel": "bfi-finance-lab#12",
+      "status": "open",
+      "hypothesis": "HAR-X (own HAR plus same-decision-date EURUSD RV) is in the pair-count QLIKE MCS on at least 4 of 5 non-USD ECB euro pairs versus naive last RV, EWMA, GARCH(1,1), and own HAR. Origins 1-108 only; origin 109 stays frozen. EURUSD is the spillover leg, not a scored target.",
+      "holdout": "Five non-USD ECB euro pairs, pooled n=34,020; origin 109 frozen. EURUSD is the spillover leg. Source: ECB statistics.",
+      "n": 34020,
+      "registrationHash": "sha256:9b16c2e9376a2a27bd382255155ebb4dd362473e029a5860bf390d18f20a9829",
+      "metrics": [
+        {
+          "label": "HAR-X MCS inclusion",
+          "value": "4/5 pairs",
+          "detail": "pre-registered MCS-inclusion gate"
+        },
+        {
+          "label": "HAR-X QLIKE",
+          "value": "-9.4309766616",
+          "detail": "worse than own HAR"
+        },
+        {
+          "label": "Own HAR QLIKE",
+          "value": "-9.5358602245",
+          "detail": "not a trading edge"
+        }
+      ],
+      "verdict": "OPEN as a statistical PASS of MCS-inclusion only. HAR-X pooled QLIKE is worse than own HAR. Evidence advancement denied. Not a trading edge."
+    },
+    {
+      "id": "hl-funding-carry",
+      "title": "Hyperliquid funding-carry after published fees",
+      "lab": "bfi-arbitrage",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/24",
+      "prLabel": "bfi-arbitrage#24",
+      "status": "falsified",
+      "hypothesis": "A paper delta-neutral Hyperliquid funding-carry that pays published taker+taker plus Binance.US spot-hedge fees has strictly positive mean after-fee EV in bps of notional on the frozen primary holdout.",
+      "holdout": "2026-09-01 → 2026-11-10 UTC; paper-only public fundingHistory; second holdout sealed",
+      "n": 16,
+      "registrationHash": "sha256:55032ec2d304d457be99432ae0af7281cda0a52a7ccb120fafb0c6e427d7f319",
+      "metrics": [
+        {
+          "label": "Mean after-fee EV",
+          "value": "−12.50 bps",
+          "detail": "bps of notional"
+        },
+        {
+          "label": "n / n_target",
+          "value": "16 / 200",
+          "detail": "FAIL-N; below frozen n_target"
+        },
+        {
+          "label": "95% CI",
+          "value": "[−12.76, −12.09] bps",
+          "detail": "0/16 episodes positive"
+        }
+      ],
+      "verdict": "FAIL-N. n=16 missed the frozen n_target=200. Mean −12.50 bps. Not a rerun of AVAX/LINK. Not a trading edge."
+    },
     {
       "id": "kalshi-maker-spread",
       "title": "Kalshi maker spread capture",

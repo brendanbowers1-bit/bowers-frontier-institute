@@ -19,6 +19,9 @@ if (health.noLiveFetchAtRuntime !== true) {
 if (health.errorTrackerDsnConfigured !== false) {
   fail("health.json must not claim a DSN is configured.");
 }
+if (health.monitoring?.noSecretRequired !== true || health.monitoring?.fallback !== "session-ring+runtime-log+synthetic-uptime") {
+  fail("health.json must advertise the no-secret monitoring fallback.");
+}
 if (health.checks?.staticArtifact !== true || health.checks?.falsificationRegistry !== true) {
   fail("health.json must report static artifact and falsification-registry checks.");
 }

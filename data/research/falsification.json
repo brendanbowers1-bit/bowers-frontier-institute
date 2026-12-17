@@ -8,7 +8,7 @@
   "noTradingSignals": true,
   "noLiveFetchAtRuntime": true,
   "notATradingEdge": true,
-  "updated": "2026-11-24",
+  "updated": "2026-12-17",
   "pin": {
     "schemaVersion": "1.0.0",
     "paperResearchOnly": true,
@@ -18,7 +18,7 @@
     "noRealFunds": true,
     "noExchangeApiKeys": true,
     "noTradingSignals": true,
-    "pinnedAt": "2026-11-24T21:13:43Z",
+    "pinnedAt": "2026-12-17T14:13:22Z",
     "sources": [
       {
         "lab": "bfi-arbitrage",
@@ -35,8 +35,8 @@
           "research/falsification/registry.v1.json",
           "research/falsification/registry.v1.schema.json"
         ],
-        "registrySha": "bcd83e80075d9dca750637d5c508123dbad82215",
-        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/20"
+        "registrySha": "c379aa4",
+        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/24"
       },
       {
         "lab": "bfi-finance-lab",
@@ -49,8 +49,8 @@
           "research/falsification/registry.json",
           "research/falsification/schema.json"
         ],
-        "registrySha": "81877a4de36d4d207efd467a5800f7c2abbf5b96",
-        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/11"
+        "registrySha": "16a9a0d",
+        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/12"
       },
       {
         "lab": "bowers-frontier-institute",
@@ -60,15 +60,24 @@
         "files": [
           "ecb_usd_major_walk_forward.json"
         ]
+      },
+      {
+        "lab": "hodge-research",
+        "repo": "brendanbowers1-bit/bowers-frontier-institute",
+        "sha": "ea07ec83c1ffc7ce566d4edbff372d6e073dbf10",
+        "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/33",
+        "files": [
+          "picard-bound.json"
+        ]
       }
     ]
   },
   "disclaimer": "Pinned falsification book from Arb registry.v1.json and the finance lab registry. Statuses are FALSIFIED, FAIL-N (n below the frozen n_target), UNSCORED, or PASS. PASS is a pre-registered statistical gate only. Not a trading edge. Nothing here is a live order, fund transfer, or advice.",
   "statusCounts": {
-    "FALSIFIED": 10,
-    "FAIL-N": 1,
-    "UNSCORED": 2,
-    "PASS": 1
+    "FALSIFIED": 11,
+    "FAIL-N": 2,
+    "UNSCORED": 3,
+    "PASS": 2
   },
   "hypotheses": [
     {
@@ -268,6 +277,39 @@
       ],
       "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect −164.03 bps. Not a trading edge.",
       "note": "retrospective two-snapshot public-book lock scored 2026-11-05; not a pre-registered window"
+    },
+    {
+      "id": "hl-funding-carry-after-fee-v1",
+      "title": "Hyperliquid funding-carry after published fees",
+      "lab": "bfi-arbitrage",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/24",
+      "prLabel": "bfi-arbitrage#24",
+      "displayStatus": "FAIL-N",
+      "labVerdict": "FALSIFIED",
+      "hypothesis": "Hyperliquid funding-carry after published fees",
+      "holdout": "2026-09-01T00:00:00Z → 2026-11-10T00:00:00Z (UTC); Primary n=16 missed frozen n_target=200. Paper-only public fundingHistory. Second holdout stayed sealed. Not a rerun of AVAX/LINK.",
+      "n": 16,
+      "nTarget": 200,
+      "registrationHash": "sha256:55032ec2d304d457be99432ae0af7281cda0a52a7ccb120fafb0c6e427d7f319",
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "−12.50 bps",
+          "detail": "bps_of_notional"
+        },
+        {
+          "label": "n / n_target",
+          "value": "16 / 200",
+          "detail": "below frozen n_target"
+        },
+        {
+          "label": "95% CI",
+          "value": "[−12.76 bps, −12.09 bps]",
+          "detail": "MDE 3.9600"
+        }
+      ],
+      "verdict": "FAIL-N. n=16 missed the frozen n_target=200. Lab verdict FALSIFIED is not promoted. Not a trading edge.",
+      "note": "Primary n=16 missed frozen n_target=200. Paper-only public fundingHistory. Second holdout stayed sealed. Not a rerun of AVAX/LINK."
     },
     {
       "id": "major-pair-nested-logistic-v1",
@@ -532,6 +574,105 @@
       ],
       "verdict": "PASS of pre-registered MCS-inclusion gates only. Pre-registered MCS-inclusion gates pass. Exclusive 1-day MCS (EWMA only) does not hold at 22 days because HAR joins. Pooled QLIKE remains a EURCHF composition effect. Evidence advancement denied. Evidence advancement denied. Not a trading edge.",
       "note": "Pre-registered MCS-inclusion gates pass. Exclusive 1-day MCS (EWMA only) does not hold at 22 days because HAR joins. Pooled QLIKE remains a EURCHF composition effect. Evidence advancement denied."
+    },
+    {
+      "id": "fx-heavy-tail-var-99-v1",
+      "title": "Student-t / FHS 99% VaR vs Gaussian EWMA",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/12",
+      "prLabel": "bfi-finance-lab#12",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "FALSIFIED",
+      "hypothesis": "At least one of filtered historical simulation or Student-t 1-day 99% VaR/ES on EWMA variance is statistically adequate on ≥4 of 6 ECB euro pairs under Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 (5%). Origins 1-108 only; origin 109 stays frozen.",
+      "holdout": "Development origins 1–108; origin 109 frozen. Source: ECB statistics.",
+      "n": 40824,
+      "nTarget": null,
+      "registrationHash": "sha256:518fb424c038dced2f54c6d3f7b07d772477b719124acfdc2b90ed58a9ce973c",
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "false",
+          "detail": "any_candidate_statistically_adequate"
+        },
+        {
+          "label": "n",
+          "value": "40,824",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:518fb424c038…"
+        }
+      ],
+      "verdict": "FALSIFIED. Student-t EWMA is adequate on 3/6 pairs; FHS on 1/6; Gaussian on 0/6. Neither candidate reaches ≥4/6. Not a trading edge.",
+      "note": "Student-t EWMA is adequate on 3/6 pairs; FHS on 1/6; Gaussian on 0/6. Neither candidate reaches ≥4/6."
+    },
+    {
+      "id": "fx-har-x-usd-spillover-v1",
+      "title": "HAR-X USD-leg spillover vs own HAR",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/12",
+      "prLabel": "bfi-finance-lab#12",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "HAR-X (own HAR plus same-decision-date EURUSD RV) is in the pair-count QLIKE MCS on at least 4 of 5 non-USD ECB euro pairs versus naive last RV, EWMA, GARCH(1,1), and own HAR. Origins 1-108 only; origin 109 stays frozen. EURUSD is the spillover leg, not a scored target.",
+      "holdout": "Development origins 1–108; origin 109 frozen. Source: ECB statistics.",
+      "n": 34020,
+      "nTarget": null,
+      "registrationHash": "sha256:9b16c2e9376a2a27bd382255155ebb4dd362473e029a5860bf390d18f20a9829",
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "har_x_in_pair_count_qlike_mcs"
+        },
+        {
+          "label": "n",
+          "value": "34,020",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:9b16c2e9376a…"
+        }
+      ],
+      "verdict": "PASS of pre-registered MCS-inclusion gates only. Pre-registered MCS-inclusion gate passes (HAR-X in 4/5 pair MCS sets). HAR-X pooled QLIKE is worse than own HAR (-9.4309766616 vs -9.5358602245). MCS is wide (EWMA, GARCH, HAR, HAR-X). Evidence advancement denied. Evidence advancement denied. Not a trading edge.",
+      "note": "Pre-registered MCS-inclusion gate passes (HAR-X in 4/5 pair MCS sets). HAR-X pooled QLIKE is worse than own HAR (-9.4309766616 vs -9.5358602245). MCS is wide (EWMA, GARCH, HAR, HAR-X). Evidence advancement denied."
+    },
+    {
+      "id": "fx-regime-conditional-var-99-v1",
+      "title": "Regime-conditional Student-t 99% VaR on high-vol days",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/12",
+      "prLabel": "bfi-finance-lab#12",
+      "displayStatus": "UNSCORED",
+      "labVerdict": "UNSCORED",
+      "hypothesis": "Student-t EWMA 1-day 99% VaR/ES is statistically adequate on at least 4 of 6 ECB euro pairs when evaluation is restricted to high-vol regime days. A high-vol day is one whose lagged EWMA variance is at or above the expanding-window 80th percentile of that origin's training EWMA variance. Tests: Kupiec UC, Christoffersen CC, Acerbi-Szekely Z2 at 5%. Origins 1-108 only; origin 109 stays frozen.",
+      "holdout": "Development origins 1–108; origin 109 frozen. Source: ECB statistics.",
+      "n": null,
+      "nTarget": null,
+      "registrationHash": "sha256:069afe2d53774236ac6c6950f0f3d04a4508a201eb984f2597f3681124623eaf",
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "—",
+          "detail": ""
+        },
+        {
+          "label": "n",
+          "value": "—",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:069afe2d5377…"
+        }
+      ],
+      "verdict": "UNSCORED. No holdout score has been published yet. Not a trading edge.",
+      "note": "Sealed before scoring. Origin 109 and EURUSD origin 9 stay frozen. Not a trading signal."
     }
   ]
 }

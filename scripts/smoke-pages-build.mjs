@@ -105,8 +105,20 @@ try {
   }
 
   const hypotheses = JSON.parse(await fetchText(origin, `${basePath}/research/hypotheses.json`));
-  if (hypotheses.noLiveFetchAtRuntime !== true || hypotheses.hypotheses?.length !== 6) {
-    throw new Error("Published hypotheses.json must be a pinned 6-hypothesis registry.");
+  if (hypotheses.noLiveFetchAtRuntime !== true || hypotheses.hypotheses?.length !== 10) {
+    throw new Error("Published hypotheses.json must be a pinned 10-hypothesis registry.");
+  }
+  const hodge = hypotheses.hypotheses.find((item) => item.id === "hodge-picard-bound");
+  if (!hodge?.metrics?.[0]?.value?.includes("[10, 13]") || hodge.status !== "open") {
+    throw new Error("Published hypotheses.json is missing the Hodge Picard bound [10, 13].");
+  }
+  const heavyTail = hypotheses.hypotheses.find((item) => item.id === "fx-heavy-tail-var");
+  if (!heavyTail?.metrics?.[0]?.value?.includes("3/6") || heavyTail.status !== "falsified") {
+    throw new Error("Published hypotheses.json is missing the Round 5 heavy-tail 3/6 falsification.");
+  }
+  const funding = hypotheses.hypotheses.find((item) => item.id === "hl-funding-carry");
+  if (!funding?.verdict?.includes("FAIL-N") || funding.n !== 16) {
+    throw new Error("Published hypotheses.json is missing the crypto-lab FAIL-N n=16 row.");
   }
   const maker = hypotheses.hypotheses.find((item) => item.id === "kalshi-maker-spread");
   if (!maker?.metrics?.[0]?.value?.includes("−111") || maker.n !== 327) {
@@ -127,11 +139,11 @@ try {
   }
 
   const falsification = JSON.parse(await fetchText(origin, `${basePath}/research/falsification.json`));
-  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length !== 14) {
-    throw new Error("Published falsification.json must be a pinned 14-row paper registry.");
+  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length !== 18) {
+    throw new Error("Published falsification.json must be a pinned 18-row paper registry.");
   }
   const counts = falsification.statusCounts;
-  if (counts.FALSIFIED !== 10 || counts["FAIL-N"] !== 1 || counts.UNSCORED !== 2 || counts.PASS !== 1) {
+  if (counts.FALSIFIED !== 11 || counts["FAIL-N"] !== 2 || counts.UNSCORED !== 3 || counts.PASS !== 2) {
     throw new Error("Published falsification.json has unexpected status counts.");
   }
   const makerRow = falsification.hypotheses.find((item) => item.id === "kalshi-maker-spread-queue-as-v1");
@@ -144,8 +156,11 @@ try {
   }
 
   const health = JSON.parse(await fetchText(origin, `${basePath}/health.json`));
-  if (health.registry?.hypothesisCount !== 14 || health.errorTrackerDsnConfigured !== false) {
+  if (health.registry?.hypothesisCount !== 18 || health.errorTrackerDsnConfigured !== false) {
     throw new Error("Published health.json must report registry counts without a DSN.");
+  }
+  if (health.monitoring?.noSecretRequired !== true) {
+    throw new Error("Published health.json must advertise the no-secret monitoring fallback.");
   }
 
   console.log("GitHub Pages smoke test passed.");

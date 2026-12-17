@@ -1,0 +1,25 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "id": "hodge-picard-bound",
+  "title": "Hodge Picard bound for S_3",
+  "status": "open",
+  "bound": [
+    10,
+    13
+  ],
+  "n": 3,
+  "primes": [
+    7,
+    11,
+    17
+  ],
+  "statement": "10 ≤ ρ(S_3/ℂ) ≤ 13",
+  "hypothesis": "The geometric Picard number of the Weierstrass K3 S_3 over ℂ is a single integer. Van Luijk comparison of the reductions at the good primes 7, 11, and 17 identifies that integer.",
+  "holdout": "Good primes 7, 11, and 17; Artin–Tate discriminant square-class comparison. Iteration 600.",
+  "verdict": "OPEN. Van Luijk yields 10 ≤ ρ(S_3/ℂ) ≤ 13. The integer is not identified. The Hodge conjecture remains open. Paper only; not a proof.",
+  "pr": 33,
+  "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/33",
+  "prLabel": "bowers-frontier-institute#33",
+  "sha": "ea07ec83c1ffc7ce566d4edbff372d6e073dbf10"
+}

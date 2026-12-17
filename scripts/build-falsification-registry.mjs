@@ -47,7 +47,7 @@ const registry = {
   noTradingSignals: true,
   noLiveFetchAtRuntime: true,
   notATradingEdge: true,
-  updated: "2026-11-24",
+  updated: "2026-12-17",
   pin,
   disclaimer:
     "Pinned falsification book from Arb registry.v1.json and the finance lab registry. Statuses are FALSIFIED, FAIL-N (n below the frozen n_target), UNSCORED, or PASS. PASS is a pre-registered statistical gate only. Not a trading edge. Nothing here is a live order, fund transfer, or advice.",
@@ -71,6 +71,12 @@ const health = {
     staticArtifact: true,
     falsificationRegistry: true,
     paperOnly: true,
+    syntheticUptime: true,
+  },
+  monitoring: {
+    errorTrackerDsnConfigured: false,
+    noSecretRequired: true,
+    fallback: "session-ring+runtime-log+synthetic-uptime",
   },
   registry: {
     route: "/research/falsification.json",
@@ -294,8 +300,8 @@ function assertPin(doc) {
     throw new Error("PIN.json must forbid live fetch and stay paper-only.");
   }
   const labs = new Set((doc.sources ?? []).map((source) => source.lab));
-  if (!labs.has("bfi-arbitrage") || !labs.has("bfi-finance-lab")) {
-    throw new Error("PIN.json must name pinned arb and finance lab SHAs.");
+  if (!labs.has("bfi-arbitrage") || !labs.has("bfi-finance-lab") || !labs.has("hodge-research")) {
+    throw new Error("PIN.json must name pinned arb, finance, and Hodge lab SHAs.");
   }
 }
 
@@ -313,8 +319,8 @@ function validateRegistry(doc, schemaDoc) {
   if (!doc.paperResearchOnly || !doc.noLiveFetchAtRuntime || !doc.notATradingEdge) {
     throw new Error("Canonical falsification registry must stay paper-only with no live fetch.");
   }
-  if (!Array.isArray(doc.hypotheses) || doc.hypotheses.length < 14) {
-    throw new Error("Canonical falsification registry must include Arb v1 plus finance hypotheses.");
+  if (!Array.isArray(doc.hypotheses) || doc.hypotheses.length < 18) {
+    throw new Error("Canonical falsification registry must include Arb v1 plus finance Round 5 hypotheses.");
   }
   const required = schemaDoc.properties.hypotheses.items.required;
   const counts = { FALSIFIED: 0, "FAIL-N": 0, UNSCORED: 0, PASS: 0 };
@@ -337,7 +343,7 @@ function validateRegistry(doc, schemaDoc) {
       throw new Error(`statusCounts.${status} does not match hypothesis rows.`);
     }
   }
-  if (counts["FAIL-N"] < 1 || counts.UNSCORED < 2 || counts.PASS < 1 || counts.FALSIFIED < 10) {
-    throw new Error("Expected at least FALSIFIED 10, FAIL-N 1, UNSCORED 2, PASS 1.");
+  if (counts["FAIL-N"] < 2 || counts.UNSCORED < 3 || counts.PASS < 2 || counts.FALSIFIED < 11) {
+    throw new Error("Expected at least FALSIFIED 11, FAIL-N 2, UNSCORED 3, PASS 2.");
   }
 }

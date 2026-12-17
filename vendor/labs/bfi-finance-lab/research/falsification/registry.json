@@ -6,15 +6,37 @@
       "n": 40824,
       "note": "Six ECB euro pairs, origins 1-108, origin 109 frozen. Source: ECB statistics.",
       "unit": "outer_walk_forward_days_pooled"
+    },
+    {
+      "hypothesis_id": "fx-har-x-usd-spillover-v1",
+      "id": "ecb-five-non-usd-pairs-dev-origins-1-108",
+      "n": 34020,
+      "note": "Five non-USD ECB euro pairs, origins 1-108, origin 109 frozen. EURUSD is the spillover leg. Source: ECB statistics.",
+      "unit": "outer_walk_forward_days_pooled"
     }
   ],
   "hypotheses": [
     {
       "dataset_id": "ecb-major-pairs-dev-origins-1-108",
       "frozen_criteria": [
-        { "id": "n_outer", "metric": "pooled_n_obs", "op": ">=", "threshold": 30000 },
-        { "id": "mae_vs_rw", "metric": "pooled_candidate_cost_adjusted_mae_minus_rw", "op": "<", "threshold": 0.0 },
-        { "id": "holdout", "metric": "holdout_touched", "op": "==", "threshold": false }
+        {
+          "id": "n_outer",
+          "metric": "pooled_n_obs",
+          "op": ">=",
+          "threshold": 30000
+        },
+        {
+          "id": "mae_vs_rw",
+          "metric": "pooled_candidate_cost_adjusted_mae_minus_rw",
+          "op": "<",
+          "threshold": 0.0
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
       ],
       "hypothesis": "A locked lagged-return logistic selected on development origins 1-108 of six ECB euro pairs has strictly lower cost-adjusted MAE than a random-walk forecast on the same expanding walk-forward outer folds. Origin 109 stays frozen.",
       "id": "major-pair-nested-logistic-v1",
@@ -55,8 +77,18 @@
     {
       "dataset_id": "ecb-major-pairs-dev-origins-1-108",
       "frozen_criteria": [
-        { "id": "mae_vs_rw", "metric": "pooled_candidate_cost_adjusted_mae_minus_rw", "op": "<", "threshold": 0.0 },
-        { "id": "holdout", "metric": "holdout_touched", "op": "==", "threshold": false }
+        {
+          "id": "mae_vs_rw",
+          "metric": "pooled_candidate_cost_adjusted_mae_minus_rw",
+          "op": "<",
+          "threshold": 0.0
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
       ],
       "hypothesis": "Leakage-safe nested ridge or multi-feature logistic on six ECB euro pairs has strictly lower cost-adjusted MAE than a random-walk forecast on development origins 1-108. Origin 109 stays frozen.",
       "id": "leakage-safe-ml-screen-v1",
@@ -91,8 +123,18 @@
     {
       "dataset_id": "ecb-major-pairs-dev-origins-1-108",
       "frozen_criteria": [
-        { "id": "mae_vs_rw", "metric": "pooled_candidate_cost_adjusted_mae_minus_rw", "op": "<", "threshold": 0.0 },
-        { "id": "holdout", "metric": "holdout_touched", "op": "==", "threshold": false }
+        {
+          "id": "mae_vs_rw",
+          "metric": "pooled_candidate_cost_adjusted_mae_minus_rw",
+          "op": "<",
+          "threshold": 0.0
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
       ],
       "hypothesis": "Pre-registered carry, 21-day momentum, or a vol-regime filter of those signals has strictly lower cost-adjusted MAE than a random-walk forecast on six ECB euro pairs, development origins 1-108, using BIS policy-rate carry. Origin 109 stays frozen.",
       "id": "carry-momentum-regime-v1",
@@ -127,8 +169,18 @@
     {
       "dataset_id": "ecb-major-pairs-dev-origins-1-108",
       "frozen_criteria": [
-        { "id": "mae_vs_rw", "metric": "pooled_candidate_cost_adjusted_mae_minus_rw", "op": "<", "threshold": 0.0 },
-        { "id": "holdout", "metric": "holdout_touched", "op": "==", "threshold": false }
+        {
+          "id": "mae_vs_rw",
+          "metric": "pooled_candidate_cost_adjusted_mae_minus_rw",
+          "op": "<",
+          "threshold": 0.0
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
       ],
       "hypothesis": "A 5-day reversal, turn-of-month overlay, or reversal that skips turn-of-month has strictly lower cost-adjusted MAE than a random-walk forecast on six ECB euro pairs, development origins 1-108. Origin 109 stays frozen.",
       "id": "fx-reversal-calendar-v1",
@@ -163,9 +215,24 @@
     {
       "dataset_id": "ecb-major-pairs-dev-origins-1-108",
       "frozen_criteria": [
-        { "id": "qlike_vs_naive", "metric": "pooled_har_rv_qlike_minus_naive", "op": "<", "threshold": 0.0 },
-        { "id": "mcs", "metric": "har_rv_in_pair_count_mcs", "op": "==", "threshold": true },
-        { "id": "holdout", "metric": "holdout_touched", "op": "==", "threshold": false }
+        {
+          "id": "qlike_vs_naive",
+          "metric": "pooled_har_rv_qlike_minus_naive",
+          "op": "<",
+          "threshold": 0.0
+        },
+        {
+          "id": "mcs",
+          "metric": "har_rv_in_pair_count_mcs",
+          "op": "==",
+          "threshold": true
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
       ],
       "hypothesis": "HAR-RV has strictly lower QLIKE than naive last RV and is included in the pair-count QLIKE model-confidence set (at least 4 of 6 ECB euro pairs) for 1-day close-to-close realized variance on development origins 1-108. Origin 109 stays frozen.",
       "id": "fx-realized-vol-1d-v1",
@@ -177,7 +244,9 @@
         "effect": -9.5139086404,
         "effect_unit": "qlike",
         "ewma_qlike": -8.5487378809,
-        "mcs_included_models": ["ewma"],
+        "mcs_included_models": [
+          "ewma"
+        ],
         "n": 40824,
         "naive_qlike": 95.386936657,
         "note": "HAR-RV has the best pooled QLIKE but is not in the pair-count MCS (2/6). EWMA alone is in the MCS. EURCHF is a composition effect. Robust finding unsupported.",
@@ -203,8 +272,18 @@
     {
       "dataset_id": "ecb-major-pairs-dev-origins-1-108",
       "frozen_criteria": [
-        { "id": "crps_vs_rw", "metric": "pooled_candidate_crps_minus_rw", "op": "<", "threshold": 0.0 },
-        { "id": "holdout", "metric": "holdout_touched", "op": "==", "threshold": false }
+        {
+          "id": "crps_vs_rw",
+          "metric": "pooled_candidate_crps_minus_rw",
+          "op": "<",
+          "threshold": 0.0
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
       ],
       "hypothesis": "A Gaussian density around a carry, momentum, regime, reversal, or turn-of-month point forecast has strictly lower mean CRPS than a random-walk density on six ECB euro pairs, development origins 1-108. Origin 109 stays frozen.",
       "id": "direction-density-crps-v1",
@@ -239,8 +318,18 @@
     {
       "dataset_id": "ecb-major-pairs-dev-origins-1-108",
       "frozen_criteria": [
-        { "id": "any_model", "metric": "any_model_statistically_adequate", "op": "==", "threshold": true },
-        { "id": "holdout", "metric": "holdout_touched", "op": "==", "threshold": false }
+        {
+          "id": "any_model",
+          "metric": "any_model_statistically_adequate",
+          "op": "==",
+          "threshold": true
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
       ],
       "hypothesis": "At least one of EWMA, HAR-RV, or GARCH(1,1) 1-day Gaussian VaR/ES is statistically adequate at both 99% and 97.5% on all six ECB euro pairs under Kupiec unconditional coverage, Christoffersen conditional coverage, and Acerbi-Szekely Z2 (5%). Origin 109 stays frozen.",
       "id": "fx-var-es-1d-v1",
@@ -258,7 +347,9 @@
       "result_binding": {
         "effect_field": "summary.any_model_statistically_adequate",
         "effect_unit": "any_model_statistically_adequate",
-        "extra_fields": { "holdout_touched": "summary.holdout_touched" },
+        "extra_fields": {
+          "holdout_touched": "summary.holdout_touched"
+        },
         "n_field": "summary.pooled_n_obs",
         "snapshot_path": "reports/modeling/phase139_fx_var_es_backtest.json"
       },
@@ -271,9 +362,24 @@
     {
       "dataset_id": "ecb-major-pairs-dev-origins-1-108",
       "frozen_criteria": [
-        { "id": "ewma_in_mcs_h5", "metric": "ewma_in_mcs_h5", "op": "==", "threshold": true },
-        { "id": "ewma_in_mcs_h22", "metric": "ewma_in_mcs_h22", "op": "==", "threshold": true },
-        { "id": "holdout", "metric": "holdout_touched", "op": "==", "threshold": false }
+        {
+          "id": "ewma_in_mcs_h5",
+          "metric": "ewma_in_mcs_h5",
+          "op": "==",
+          "threshold": true
+        },
+        {
+          "id": "ewma_in_mcs_h22",
+          "metric": "ewma_in_mcs_h22",
+          "op": "==",
+          "threshold": true
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
       ],
       "hypothesis": "The 1-day pair-count QLIKE MCS inclusion of EWMA holds at weekly (5-day) and monthly (22-day) average realized-variance horizons on six ECB euro pairs, development origins 1-108. HAR is refit on the h-day target. GARCH uses iterated h-step mean variance. Origin 109 stays frozen.",
       "id": "fx-rv-horizon-5-22-v1",
@@ -308,6 +414,183 @@
       "spec_path": "research/falsification/hypotheses/fx-rv-horizon-5-22-v1.json",
       "status": "pass",
       "title": "Weekly and monthly RV: does EWMA MCS inclusion hold?"
+    },
+    {
+      "dataset_id": "ecb-major-pairs-dev-origins-1-108",
+      "frozen_criteria": [
+        {
+          "id": "any_candidate",
+          "metric": "any_candidate_statistically_adequate",
+          "op": "==",
+          "threshold": true
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
+      ],
+      "hypothesis": "At least one of filtered historical simulation or Student-t 1-day 99% VaR/ES on EWMA variance is statistically adequate on ≥4 of 6 ECB euro pairs under Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 (5%). Origins 1-108 only; origin 109 stays frozen.",
+      "id": "fx-heavy-tail-var-99-v1",
+      "live_orders": false,
+      "paper_only": true,
+      "power": {
+        "adequate_pair_threshold": 4,
+        "alpha": 0.01,
+        "kupiec_5pct_hit_rate_band": [
+          0.0077895356,
+          0.012345679
+        ],
+        "n_per_pair": 6804
+      },
+      "registration": "pre_registered",
+      "result": {
+        "effect": false,
+        "effect_unit": "any_candidate_statistically_adequate",
+        "fhs_ewma_99_adequate_pairs": 1,
+        "gaussian_ewma_99_adequate_pairs": 0,
+        "holdout_touched": false,
+        "n": 40824,
+        "note": "Student-t EWMA is adequate on 3/6 pairs; FHS on 1/6; Gaussian on 0/6. Neither candidate reaches ≥4/6.",
+        "student_t_ewma_99_adequate_pairs": 3,
+        "verdict": "FALSIFIED"
+      },
+      "result_binding": {
+        "effect_field": "summary.any_candidate_statistically_adequate",
+        "effect_unit": "any_candidate_statistically_adequate",
+        "extra_fields": {
+          "fhs_ewma_99_adequate_pairs": "summary.fhs_ewma_99_adequate_pairs",
+          "gaussian_ewma_99_adequate_pairs": "summary.gaussian_ewma_99_adequate_pairs",
+          "holdout_touched": "summary.holdout_touched",
+          "student_t_ewma_99_adequate_pairs": "summary.student_t_ewma_99_adequate_pairs"
+        },
+        "n_field": "summary.pooled_n_obs",
+        "snapshot_path": "reports/modeling/phase140_fx_heavy_tail_var.json"
+      },
+      "scored_at": "2026-12-17T14:00:00Z",
+      "sealed_at": "2026-11-24T23:40:00Z",
+      "snapshot_path": "reports/modeling/phase140_fx_heavy_tail_var.json",
+      "spec_hash": "518fb424c038dced2f54c6d3f7b07d772477b719124acfdc2b90ed58a9ce973c",
+      "spec_path": "research/falsification/hypotheses/fx-heavy-tail-var-99-v1.json",
+      "status": "falsified",
+      "title": "Student-t / FHS 99% VaR vs Gaussian EWMA",
+      "pr": 12
+    },
+    {
+      "dataset_id": "ecb-five-non-usd-pairs-dev-origins-1-108",
+      "frozen_criteria": [
+        {
+          "id": "har_x_in_mcs",
+          "metric": "har_x_in_mcs",
+          "op": "==",
+          "threshold": true
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
+      ],
+      "hypothesis": "HAR-X (own HAR plus same-decision-date EURUSD RV) is in the pair-count QLIKE MCS on at least 4 of 5 non-USD ECB euro pairs versus naive last RV, EWMA, GARCH(1,1), and own HAR. Origins 1-108 only; origin 109 stays frozen. EURUSD is the spillover leg, not a scored target.",
+      "id": "fx-har-x-usd-spillover-v1",
+      "live_orders": false,
+      "paper_only": true,
+      "power": {
+        "inclusion_threshold": 4,
+        "mcs_alpha": 0.1,
+        "scored_pairs": 5
+      },
+      "registration": "pre_registered",
+      "result": {
+        "effect": true,
+        "effect_unit": "har_x_in_pair_count_qlike_mcs",
+        "ewma_qlike": -8.3729614963,
+        "har_rv_qlike": -9.5358602245,
+        "har_x_in_mcs": true,
+        "har_x_qlike": -9.4309766616,
+        "holdout_touched": false,
+        "n": 34020,
+        "note": "Pre-registered MCS-inclusion gate passes (HAR-X in 4/5 pair MCS sets). HAR-X pooled QLIKE is worse than own HAR (-9.4309766616 vs -9.5358602245). MCS is wide (EWMA, GARCH, HAR, HAR-X). Evidence advancement denied.",
+        "verdict": "PASS"
+      },
+      "result_binding": {
+        "effect_field": "summary.har_x_in_mcs",
+        "effect_unit": "har_x_in_pair_count_qlike_mcs",
+        "extra_fields": {
+          "ewma_qlike": "summary.ewma_qlike",
+          "har_rv_qlike": "summary.har_rv_qlike",
+          "har_x_in_mcs": "summary.har_x_in_mcs",
+          "har_x_qlike": "summary.har_x_qlike",
+          "holdout_touched": "summary.holdout_touched"
+        },
+        "n_field": "summary.pooled_n_obs",
+        "snapshot_path": "reports/modeling/phase140_fx_har_x_spillover.json"
+      },
+      "scored_at": "2026-12-17T14:00:00Z",
+      "sealed_at": "2026-11-24T23:40:00Z",
+      "snapshot_path": "reports/modeling/phase140_fx_har_x_spillover.json",
+      "spec_hash": "9b16c2e9376a2a27bd382255155ebb4dd362473e029a5860bf390d18f20a9829",
+      "spec_path": "research/falsification/hypotheses/fx-har-x-usd-spillover-v1.json",
+      "status": "pass",
+      "title": "HAR-X USD-leg spillover vs own HAR",
+      "pr": 12
+    },
+    {
+      "dataset_id": "ecb-major-pairs-dev-origins-1-108",
+      "frozen_criteria": [
+        {
+          "id": "student_t_high_vol",
+          "metric": "student_t_ewma_99_high_vol_adequate_pairs",
+          "op": ">=",
+          "threshold": 4
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
+      ],
+      "hypothesis": "Student-t EWMA 1-day 99% VaR/ES is statistically adequate on at least 4 of 6 ECB euro pairs when evaluation is restricted to high-vol regime days. A high-vol day is one whose lagged EWMA variance is at or above the expanding-window 80th percentile of that origin's training EWMA variance. Tests: Kupiec UC, Christoffersen CC, Acerbi-Szekely Z2 at 5%. Origins 1-108 only; origin 109 stays frozen.",
+      "id": "fx-regime-conditional-var-99-v1",
+      "live_orders": false,
+      "paper_only": true,
+      "power": {
+        "adequate_pair_threshold": 4,
+        "alpha": 0.01,
+        "kupiec_5pct_exception_band": [
+          8,
+          21
+        ],
+        "kupiec_5pct_hit_rate_band": [
+          0.0058780309,
+          0.015429831
+        ],
+        "mde_hit_rate_from_nominal": [
+          0.0041219691,
+          0.005429831
+        ],
+        "n_per_pair_expected": 1361,
+        "n_per_pair_unconditional": 6804,
+        "percentile": 80,
+        "regime": "high_vol_ewma_p80"
+      },
+      "registration": "pre_registered",
+      "result": {
+        "effect": null,
+        "n": null,
+        "note": "Sealed before scoring. Origin 109 and EURUSD origin 9 stay frozen. Not a trading signal.",
+        "verdict": "UNSCORED"
+      },
+      "scored_at": null,
+      "sealed_at": "2026-12-17T14:00:00Z",
+      "spec_hash": "069afe2d53774236ac6c6950f0f3d04a4508a201eb984f2597f3681124623eaf",
+      "spec_path": "research/falsification/hypotheses/fx-regime-conditional-var-99-v1.json",
+      "status": "pre_registered_unscored",
+      "title": "Regime-conditional Student-t 99% VaR on high-vol days",
+      "pr": 12
     }
   ],
   "lab": "bfi-finance-lab",
@@ -315,6 +598,6 @@
   "paper_only": true,
   "schema_version": 1,
   "source_registry": "research_portfolio/program_registry.yaml",
-  "updated_at": "2026-11-24T23:30:00Z",
+  "updated_at": "2026-12-17T14:00:00Z",
   "verdict_rule": "ALL frozen holdout gates must pass. Discovery cannot rescue a holdout fail. Thresholds cannot move after sealing. Insufficient n is a fail. No live orders, trading signals, or evidence advancement."
 }

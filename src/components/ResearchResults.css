@@ -163,6 +163,18 @@
   background: #cfcab8;
 }
 
+.research-status.is-open {
+  background: #d7d3c8;
+}
+
+.research-latest {
+  margin: 1.75rem 0 0.85rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #c9c4b8;
+}
+
 .research-meta {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));

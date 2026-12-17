@@ -20,6 +20,24 @@ const leadSnap = await readJson("bfi-arbitrage/pm_leadlag/snapshot.summary.json"
 const fxRv = await readJson("bfi-finance-lab/fx_realized_vol_wf.json");
 const fxRev = await readJson("bfi-finance-lab/fx_reversal_calendar_wf.json");
 const ecb = await readJson("bowers-frontier-institute/ecb_usd_major_walk_forward.json");
+const financeRegistry = await readJson("bfi-finance-lab/research/falsification/registry.json");
+const arbRegistry = await readJson("bfi-arbitrage/research/falsification/registry.v1.json");
+const hodge = await readJson("hodge-research/picard-bound.json");
+const heavyTail = financeRegistry.hypotheses.find((item) => item.id === "fx-heavy-tail-var-99-v1");
+const harX = financeRegistry.hypotheses.find((item) => item.id === "fx-har-x-usd-spillover-v1");
+const fundingCarry = arbRegistry.hypotheses.find((item) => item.id === "hl-funding-carry-after-fee-v1");
+if (!heavyTail || heavyTail.result?.verdict !== "FALSIFIED") {
+  throw new Error("Finance Round 5 heavy-tail VaR must be pinned as FALSIFIED.");
+}
+if (!harX || harX.result?.verdict !== "PASS") {
+  throw new Error("Finance Round 5 HAR-X must be pinned as a statistical PASS.");
+}
+if (!fundingCarry || fundingCarry.n !== 16 || fundingCarry.n_target !== 200) {
+  throw new Error("Crypto-lab funding-carry must be pinned FAIL-N at n=16 / n_target=200.");
+}
+if (!Array.isArray(hodge.bound) || hodge.bound[0] !== 10 || hodge.bound[1] !== 13) {
+  throw new Error("Hodge Picard bound must be pinned as [10, 13].");
+}
 
 for (const doc of [makerSpec, makerSnap, calibSpec, calibSnap, leadSpec, leadSnap]) {
   assertPaper(doc);
@@ -48,11 +66,99 @@ const registry = {
   noExchangeApiKeys: true,
   noTradingSignals: true,
   noLiveFetchAtRuntime: true,
-  updated: "2026-11-24",
+  updated: "2026-12-17",
   pin,
   disclaimer:
     "Pre-registered lab hypotheses and holdout verdicts from pinned vendored registry files. Falsified results stay published. Nothing here is a live order, a trading signal, or advice.",
   hypotheses: [
+    hypothesis({
+      id: "hodge-picard-bound",
+      title: hodge.title,
+      lab: "hodge-research",
+      prUrl: hodge.prUrl,
+      prLabel: hodge.prLabel,
+      status: "open",
+      hypothesis: hodge.hypothesis,
+      holdout: hodge.holdout,
+      n: hodge.n,
+      registrationHash: `sha256:${hodge.sha}`,
+      metrics: [
+        { label: "Picard bound", value: "[10, 13]", detail: hodge.statement },
+        { label: "Good primes", value: "7, 11, 17", detail: "geometric Picard number 14 at each reduction" },
+        { label: "Integer", value: "unidentified", detail: "Van Luijk excludes 14" },
+      ],
+      verdict: hodge.verdict,
+    }),
+    hypothesis({
+      id: "fx-heavy-tail-var",
+      title: heavyTail.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/12",
+      prLabel: "bfi-finance-lab#12",
+      status: "falsified",
+      hypothesis: heavyTail.hypothesis,
+      holdout: "Pooled outer-fold n=40,824; origin 109 of each pair remained closed. Source: ECB statistics.",
+      n: heavyTail.result.n,
+      registrationHash: `sha256:${heavyTail.spec_hash}`,
+      metrics: [
+        {
+          label: "Student-t EWMA 99%",
+          value: `${heavyTail.result.student_t_ewma_99_adequate_pairs}/6 pairs`,
+          detail: "adequate pairs; gate was ≥4/6",
+        },
+        {
+          label: "FHS EWMA 99%",
+          value: `${heavyTail.result.fhs_ewma_99_adequate_pairs}/6 pairs`,
+          detail: "filtered historical simulation",
+        },
+        {
+          label: "Gaussian EWMA 99%",
+          value: `${heavyTail.result.gaussian_ewma_99_adequate_pairs}/6 pairs`,
+          detail: "Round 5 falsification",
+        },
+      ],
+      verdict:
+        "FALSIFIED. Student-t 3/6, FHS 1/6, Gaussian 0/6. Neither candidate reaches ≥4/6. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-har-x-usd-spillover",
+      title: harX.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/12",
+      prLabel: "bfi-finance-lab#12",
+      status: "open",
+      hypothesis: harX.hypothesis,
+      holdout: "Five non-USD ECB euro pairs, pooled n=34,020; origin 109 frozen. EURUSD is the spillover leg. Source: ECB statistics.",
+      n: harX.result.n,
+      registrationHash: `sha256:${harX.spec_hash}`,
+      metrics: [
+        { label: "HAR-X MCS inclusion", value: "4/5 pairs", detail: "pre-registered MCS-inclusion gate" },
+        { label: "HAR-X QLIKE", value: String(harX.result.har_x_qlike), detail: "worse than own HAR" },
+        { label: "Own HAR QLIKE", value: String(harX.result.har_rv_qlike), detail: "not a trading edge" },
+      ],
+      verdict:
+        "OPEN as a statistical PASS of MCS-inclusion only. HAR-X pooled QLIKE is worse than own HAR. Evidence advancement denied. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "hl-funding-carry",
+      title: fundingCarry.name,
+      lab: "bfi-arbitrage",
+      prUrl: fundingCarry.pr_url,
+      prLabel: "bfi-arbitrage#24",
+      status: "falsified",
+      hypothesis:
+        "A paper delta-neutral Hyperliquid funding-carry that pays published taker+taker plus Binance.US spot-hedge fees has strictly positive mean after-fee EV in bps of notional on the frozen primary holdout.",
+      holdout: "2026-09-01 → 2026-11-10 UTC; paper-only public fundingHistory; second holdout sealed",
+      n: fundingCarry.n,
+      registrationHash: `sha256:${fundingCarry.freeze_hash}`,
+      metrics: [
+        { label: "Mean after-fee EV", value: "−12.50 bps", detail: "bps of notional" },
+        { label: "n / n_target", value: "16 / 200", detail: "FAIL-N; below frozen n_target" },
+        { label: "95% CI", value: "[−12.76, −12.09] bps", detail: "0/16 episodes positive" },
+      ],
+      verdict:
+        "FAIL-N. n=16 missed the frozen n_target=200. Mean −12.50 bps. Not a rerun of AVAX/LINK. Not a trading edge.",
+    }),
     hypothesis({
       id: "kalshi-maker-spread",
       title: "Kalshi maker spread capture",
@@ -262,8 +368,8 @@ function validateRegistry(doc, schemaDoc) {
   if (!doc.paperResearchOnly || !doc.noLiveFetchAtRuntime) {
     throw new Error("Canonical registry must be paper-only with no live fetch.");
   }
-  if (!Array.isArray(doc.hypotheses) || doc.hypotheses.length < 6) {
-    throw new Error("Canonical registry must include the six published holdouts.");
+  if (!Array.isArray(doc.hypotheses) || doc.hypotheses.length < 10) {
+    throw new Error("Canonical registry must include the published holdouts plus Hodge, Round 5, and funding-carry.");
   }
   const ids = new Set();
   for (const item of doc.hypotheses) {
@@ -288,5 +394,8 @@ function validateRegistry(doc, schemaDoc) {
   }
   if (!ids.has("kalshi-maker-spread") || !ids.has("fx-realized-vol")) {
     throw new Error("Canonical registry is missing the latest maker-spread or FX RV holdout.");
+  }
+  if (!ids.has("hodge-picard-bound") || !ids.has("fx-heavy-tail-var") || !ids.has("hl-funding-carry")) {
+    throw new Error("Canonical registry is missing Hodge Picard, Round 5 heavy-tail, or funding-carry.");
   }
 }

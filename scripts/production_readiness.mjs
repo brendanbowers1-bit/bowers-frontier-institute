@@ -323,7 +323,19 @@ function scoreMonitoring() {
     earnedPoints += 3;
     notes.push("Error-tracker hook is env-flagged and no-ops without a DSN.");
   }
-  notes.push("No provider selected yet; Brendan must set the DSN to enable ingest.");
+  const tracker = exists("src/lib/errorTracker.js") ? text("src/lib/errorTracker.js") : "";
+  if (
+    tracker.includes("no_dsn_fallback") &&
+    tracker.includes("sessionStorage") &&
+    packageJson.scripts?.["check:uptime"] &&
+    ciYml.includes("check:uptime") &&
+    ciYml.includes("check:lighthouse")
+  ) {
+    earnedPoints += 1;
+    notes.push("No-DSN fallback: session error ring plus CI synthetic uptime and Lighthouse budgets.");
+  } else {
+    notes.push("No-DSN monitoring fallback is missing.");
+  }
   return category("monitoring", "Monitoring and logging", 10, earnedPoints, notes);
 }
 

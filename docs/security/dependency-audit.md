@@ -72,8 +72,8 @@ npm audit --audit-level=high
 The remaining shadcn → ts-morph → minimatch glob advisory is remediated with an
 npm `overrides` pin of `minimatch@11.0.13`. `cross-spawn` is overridden to
 `7.1.2` so `@react-three/drei` → `cross-env` is not left on the Windows command
-injection range. Vite is pinned to `~8.3.8` (GHSA-p4f5-76q4-ffq7). `npm audit
-fix --force` is not used because it would install breaking `@lhci/cli@0.17.0`.
+injection range. Vite is pinned to `~8.3.8` (GHSA-p4f5-76q4-ffq7). `@lhci/cli`
+is upgraded to `0.17.x` so chrome-launcher no longer pulls moderate `glob@7`.
 
 ```bash
 npm audit --omit=dev
@@ -83,7 +83,7 @@ npm audit --audit-level=high
 # 0 high/critical remaining
 
 npm audit
-# 4 moderate: @lhci/cli -> chrome-launcher -> rimraf -> glob@7
+# 0 vulnerabilities
 ```
 
 ## Deferred dependency updates

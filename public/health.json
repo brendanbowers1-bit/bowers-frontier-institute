@@ -7,21 +7,27 @@
   "noLiveOrders": true,
   "noLiveFetchAtRuntime": true,
   "errorTrackerDsnConfigured": false,
-  "updated": "2026-11-24",
+  "updated": "2026-12-17",
   "checks": {
     "staticArtifact": true,
     "falsificationRegistry": true,
-    "paperOnly": true
+    "paperOnly": true,
+    "syntheticUptime": true
+  },
+  "monitoring": {
+    "errorTrackerDsnConfigured": false,
+    "noSecretRequired": true,
+    "fallback": "session-ring+runtime-log+synthetic-uptime"
   },
   "registry": {
     "route": "/research/falsification.json",
     "page": "/falsification.html",
-    "hypothesisCount": 14,
+    "hypothesisCount": 18,
     "statusCounts": {
-      "FALSIFIED": 10,
-      "FAIL-N": 1,
-      "UNSCORED": 2,
-      "PASS": 1
+      "FALSIFIED": 11,
+      "FAIL-N": 2,
+      "UNSCORED": 3,
+      "PASS": 2
     }
   }
 }

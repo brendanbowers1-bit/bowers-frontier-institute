@@ -14,12 +14,12 @@ test("falsification JSON is paper-only and not a trading edge", () => {
 });
 
 test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
-  assert.equal(registry.hypotheses.length, 14);
+  assert.equal(registry.hypotheses.length, 18);
   assert.deepEqual(registry.statusCounts, {
-    FALSIFIED: 10,
-    "FAIL-N": 1,
-    UNSCORED: 2,
-    PASS: 1,
+    FALSIFIED: 11,
+    "FAIL-N": 2,
+    UNSCORED: 3,
+    PASS: 2,
   });
 
   const byId = Object.fromEntries(registry.hypotheses.map((item) => [item.id, item]));
@@ -43,6 +43,20 @@ test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
   assert.match(pass.verdict, /not a trading edge/i);
   assert.match(pass.verdict, /Evidence advancement denied/i);
 
+  const funding = byId["hl-funding-carry-after-fee-v1"];
+  assert.equal(funding.displayStatus, "FAIL-N");
+  assert.equal(funding.n, 16);
+  assert.equal(funding.nTarget, 200);
+  assert.match(funding.verdict, /FAIL-N/);
+
+  const heavyTail = byId["fx-heavy-tail-var-99-v1"];
+  assert.equal(heavyTail.displayStatus, "FALSIFIED");
+  assert.equal(heavyTail.n, 40824);
+
+  const harX = byId["fx-har-x-usd-spillover-v1"];
+  assert.equal(harX.displayStatus, "PASS");
+  assert.match(harX.verdict, /not a trading edge/i);
+
   for (const item of registry.hypotheses) {
     assert.match(item.verdict, /not a trading edge/i);
     assert.equal(["FALSIFIED", "FAIL-N", "UNSCORED", "PASS"].includes(item.displayStatus), true);
@@ -54,7 +68,9 @@ test("static health document mirrors registry counts without a DSN", () => {
   assert.equal(health.researchOnly, true);
   assert.equal(health.noTradeExecution, true);
   assert.equal(health.errorTrackerDsnConfigured, false);
-  assert.equal(health.registry.hypothesisCount, 14);
+  assert.equal(health.registry.hypothesisCount, 18);
+  assert.equal(health.monitoring.noSecretRequired, true);
+  assert.equal(health.monitoring.fallback, "session-ring+runtime-log+synthetic-uptime");
   assert.deepEqual(health.registry.statusCounts, registry.statusCounts);
   assert.equal(health.registry.route, "/research/falsification.json");
   assert.equal(health.registry.page, "/falsification.html");
