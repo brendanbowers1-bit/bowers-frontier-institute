@@ -2,12 +2,14 @@
   "meta": {
     "dashboardTitle": "Bowers Frontier Institute | BR3N Credit Collar Feed",
     "researchTitle": "Bowers Frontier Institute | Research results",
-    "falsificationTitle": "Bowers Frontier Institute | Falsification registry"
+    "falsificationTitle": "Bowers Frontier Institute | Falsification registry",
+    "methodsTitle": "Bowers Frontier Institute | Methods"
   },
   "skip": {
     "dashboard": "Skip to main content",
     "research": "Skip to research results",
-    "falsification": "Skip to falsification registry"
+    "falsification": "Skip to falsification registry",
+    "methods": "Skip to methods"
   },
   "locale": {
     "en": "English",
@@ -23,6 +25,7 @@
     "signals": "Signals",
     "research": "Research",
     "falsification": "Falsification",
+    "methods": "Methods",
     "dashboard": "Dashboard",
     "open": "Open dashboard navigation",
     "close": "Close dashboard navigation"
@@ -61,7 +64,27 @@
     "metrics": "Holdout metrics",
     "hash": "Registration hash",
     "back": "Back to dashboard",
-    "empty": "No hypotheses published."
+    "empty": "No hypotheses published.",
+    "methodsLink": "How this was scored"
+  },
+  "methods": {
+    "kicker": "Paper / research only",
+    "title": "How results are scored",
+    "lede": "Every published row was frozen before the holdout was opened. Thresholds cannot move after sealing. Falsified hypotheses stay on the board. This page does not place orders, hold funds, call exchange APIs, or claim a trading edge.",
+    "preTitle": "Pre-registration",
+    "preBody": "A hypothesis is written down with its dataset, sample gate (n_target), primary metric, and pass/fail tests before anyone scores the holdout. The spec hash on each result card is that frozen text. Discovery notebooks cannot rewrite the gate after the fact. If a bug is found, a new versioned id is registered (for example HAR-RS v2) instead of quietly editing v1.",
+    "holdoutTitle": "Sealed holdouts",
+    "holdoutBody": "The primary holdout window is named in the spec. A second holdout stays sealed until the primary n_target is met and the pre-registered confidence interval is entirely on the claimed side of zero. Opening the second window because the first look was disappointing is not allowed. Origin 109 on FX work and later Kalshi dates stay untouched for the same reason.",
+    "scoreTitle": "Falsification scoring",
+    "scoreIntro": "The site maps each lab verdict onto four display statuses. Insufficient n is a fail of the sample gate, not a pass with an asterisk.",
+    "scoreFalsified": "The frozen tests were scored and the claim did not hold. Typical pattern: after-fee mean EV at or below zero, a confidence interval that crosses or sits below zero, or a statistical adequacy gate that missed its pair count.",
+    "scoreFailN": "n is below the frozen n_target. The lab may have a point estimate, but the row is not promoted. Power was not met. FAIL-N is not a trading edge and not a pass.",
+    "scoreUnscored": "No holdout score has been published yet, or a confirmatory tape is explicitly marked not-a-claim. The Kalshi n=556 maker-spread tape is UNSCORED even though n exceeded 400, because it was not the pre-registered confirmatory test.",
+    "scorePass": "Every frozen holdout gate passed. PASS is a pre-registered statistical gate only — for example MCS inclusion or Kupiec/Christoffersen adequacy on a named slice. Evidence advancement is denied. PASS is not a trading edge.",
+    "notEdgeTitle": "What PASS is not",
+    "notEdgeBody": "PASS does not mean deploy, size, or trade. It does not clear costs, latency, or inventory. A later version can still be FALSIFIED (HAR-RS v1 PASS, v2 FALSIFIED). Could-clear on the shared cost model is a cost-bar check, not a pass.",
+    "paperTitle": "Paper / research only",
+    "paperBody": "Pinned JSON is vendored at build time. The browser does not fetch live lab APIs, exchange APIs, or order endpoints. Nothing here holds funds or emits a trading signal."
   },
   "falsification": {
     "kicker": "Paper / research only",

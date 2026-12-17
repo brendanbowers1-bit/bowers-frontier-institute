@@ -1,5 +1,6 @@
 import hypothesesDoc from "../../data/research/hypotheses.json";
 import { useLocale } from "../i18n/LocaleContext.jsx";
+import { methodsHref } from "../i18n/messages.js";
 import { ResearchChrome } from "./ResearchChrome.jsx";
 import { ResearchStructuredData } from "./ResearchStructuredData.jsx";
 import "./ResearchResults.css";
@@ -32,7 +33,8 @@ function statusClass(item) {
 }
 
 export function ResearchResults() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const methodsScoringHref = `${methodsHref(import.meta.env.BASE_URL)}?lang=${encodeURIComponent(locale)}#scoring`;
   const hypotheses = hypothesesDoc.hypotheses ?? [];
   const counts = hypotheses.reduce(
     (acc, item) => {
@@ -121,6 +123,9 @@ export function ResearchResults() {
                 </ul>
                 <h3>{t("research.verdict", "Verdict")}</h3>
                 <p className="research-verdict">{item.verdict}</p>
+                <p className="research-methods-link">
+                  <a href={methodsScoringHref}>{t("research.methodsLink", "How this was scored")}</a>
+                </p>
                 {item.registrationHash ? (
                   <p className="research-hash">
                     {t("research.hash", "Registration hash")}: {item.registrationHash}

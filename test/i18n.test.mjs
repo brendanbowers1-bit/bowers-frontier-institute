@@ -5,6 +5,7 @@ import {
   catalogs,
   DEFAULT_LOCALE,
   isFalsificationPath,
+  isMethodsPath,
   isResearchPath,
   missingMessageKeys,
   SUPPORTED_LOCALES,
@@ -51,4 +52,12 @@ test("falsification path detection covers Pages and preview URLs", () => {
   assert.equal(isFalsificationPath("/bowers-frontier-institute/falsification.html/"), true);
   assert.equal(isFalsificationPath("/research.html"), false);
   assert.equal(isFalsificationPath("/"), false);
+});
+
+test("methods path detection covers Pages and preview URLs", () => {
+  assert.equal(isMethodsPath("/methods.html"), true);
+  assert.equal(isMethodsPath("/bowers-frontier-institute/methods.html"), true);
+  assert.equal(isMethodsPath("/bowers-frontier-institute/methods.html/"), true);
+  assert.equal(isMethodsPath("/research.html"), false);
+  assert.equal(isMethodsPath("/"), false);
 });

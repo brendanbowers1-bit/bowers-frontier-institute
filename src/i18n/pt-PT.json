@@ -2,12 +2,14 @@
   "meta": {
     "dashboardTitle": "Bowers Frontier Institute | Feed de collars de crédito BR3N",
     "researchTitle": "Bowers Frontier Institute | Resultados de investigação",
-    "falsificationTitle": "Bowers Frontier Institute | Registo de falsificação"
+    "falsificationTitle": "Bowers Frontier Institute | Registo de falsificação",
+    "methodsTitle": "Bowers Frontier Institute | Métodos"
   },
   "skip": {
     "dashboard": "Saltar para o conteúdo principal",
     "research": "Saltar para os resultados de investigação",
-    "falsification": "Saltar para o registo de falsificação"
+    "falsification": "Saltar para o registo de falsificação",
+    "methods": "Saltar para os métodos"
   },
   "locale": {
     "en": "English",
@@ -23,6 +25,7 @@
     "signals": "Sinais",
     "research": "Investigação",
     "falsification": "Falsificação",
+    "methods": "Métodos",
     "dashboard": "Painel",
     "open": "Abrir navegação do painel",
     "close": "Fechar navegação do painel"
@@ -61,7 +64,27 @@
     "metrics": "Métricas de holdout",
     "hash": "Hash de registo",
     "back": "Voltar ao painel",
-    "empty": "Não há hipóteses publicadas."
+    "empty": "Não há hipóteses publicadas.",
+    "methodsLink": "Como isto foi pontuado"
+  },
+  "methods": {
+    "kicker": "Papel / só investigação",
+    "title": "Como os resultados são pontuados",
+    "lede": "Cada linha publicada foi congelada antes de se abrir o holdout. Os limiares não se movem depois do selo. As hipóteses falsificadas permanecem publicadas. Esta página não coloca ordens, não detém fundos, não chama APIs de bolsa nem reivindica vantagem de negociação.",
+    "preTitle": "Pré-registo",
+    "preBody": "Uma hipótese é escrita com o conjunto de dados, o portão de amostra (n_target), a métrica primária e os testes de aprovação/reprovação antes de alguém pontuar o holdout. O hash de especificação em cada cartão é esse texto congelado. Cadernos de descoberta não podem reescrever o portão depois. Se se encontrar um defeito, regista-se um novo identificador versionado (por exemplo HAR-RS v2) em vez de editar a v1 em silêncio.",
+    "holdoutTitle": "Holdouts selados",
+    "holdoutBody": "A janela primária de holdout fica nomeada na especificação. Um segundo holdout permanece selado até o n_target primário ser atingido e o intervalo de confiança pré-registado ficar inteiramente do lado reivindicado do zero. Abrir a segunda janela porque a primeira vista desapontou não é permitido. A origem 109 no trabalho de FX e as datas posteriores de Kalshi ficam intocadas pelo mesmo motivo.",
+    "scoreTitle": "Pontuação de falsificação",
+    "scoreIntro": "O sítio mapeia cada veredito de laboratório em quatro estados de apresentação. n insuficiente é uma falha do portão de amostra, não uma aprovação com asterisco.",
+    "scoreFalsified": "Os testes congelados foram pontuados e a reivindicação não se sustentou. Padrão típico: EV médio após taxas no zero ou abaixo, intervalo de confiança que atravessa ou fica abaixo de zero, ou um portão de adequação estatística que falhou a contagem de pares.",
+    "scoreFailN": "n está abaixo do n_target congelado. O laboratório pode ter uma estimativa pontual, mas a linha não é promovida. A potência não foi atingida. FAIL-N não é vantagem de negociação nem aprovação.",
+    "scoreUnscored": "Ainda não foi publicada uma pontuação de holdout, ou uma fita confirmatória está explicitamente marcada como não-reivindicação. A fita Kalshi n=556 de maker-spread é UNSCORED mesmo com n acima de 400, porque não era o teste confirmatório pré-registado.",
+    "scorePass": "Todos os portões de holdout congelados passaram. PASS é só um portão estatístico pré-registado — por exemplo inclusão MCS ou adequação Kupiec/Christoffersen numa fatia nomeada. O avanço de evidência é recusado. PASS não é vantagem de negociação.",
+    "notEdgeTitle": "O que PASS não é",
+    "notEdgeBody": "PASS não significa implementar, dimensionar ou negociar. Não limpa custos, latência nem inventário. Uma versão posterior ainda pode ser FALSIFIED (HAR-RS v1 PASS, v2 FALSIFIED). Could-clear no modelo de custos partilhado é uma verificação de barreira de custo, não uma aprovação.",
+    "paperTitle": "Papel / só investigação",
+    "paperBody": "O JSON afixado é incorporado no momento da compilação. O navegador não vai buscar APIs de laboratório em tempo real, APIs de bolsa nem pontos de ordem. Nada aqui detém fundos nem emite um sinal de negociação."
   },
   "falsification": {
     "kicker": "Papel / só investigação",

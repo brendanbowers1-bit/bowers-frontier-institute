@@ -65,6 +65,7 @@ test("research page counts match pinned hypotheses.json", async ({ page, request
     "href",
     "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/7",
   );
+  await expect(page.getByRole("link", { name: "How this was scored" })).toHaveCount(payload.hypotheses.length);
 });
 
 test("research results page publishes falsified holdouts with source PRs", async ({ page }) => {
@@ -126,6 +127,11 @@ test("Portuguese locale translates dashboard and research chrome", async ({ page
   await page.goto("/falsification.html?lang=pt-PT", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: /Registo de falsificação/i })).toBeVisible();
   await expect(page.getByText("Não se reivindica vantagem de negociação")).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-PT");
+
+  await page.goto("/methods.html?lang=pt-PT", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: /Como os resultados são pontuados/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Pré-registo/i })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-PT");
 });
 
@@ -192,6 +198,7 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
     "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/16",
   );
   await expect(page.getByText("Evidence advancement denied").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "How this was scored" })).toHaveCount(expectedTotal);
 
   const jsonLd = JSON.parse(
     await page.locator('script[type="application/ld+json"]').evaluate((el) => el.textContent),
@@ -199,4 +206,19 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   const types = (jsonLd["@graph"] ?? []).map((node) => node["@type"]);
   expect(types).toContain("ResearchProject");
   expect(types).toContain("Dataset");
+
+  await page.goto("/methods.html?lang=en", { waitUntil: "domcontentloaded" });
+  await expect(page).toHaveTitle(/Methods/i);
+  await expect(page.getByRole("heading", { name: /How results are scored/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Pre-registration/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Sealed holdouts/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Falsification scoring/i })).toBeVisible();
+  await expect(page.getByText("PASS is a pre-registered statistical gate only").first()).toBeVisible();
+  await expect(page.getByText("No trading edge is claimed")).toBeVisible();
+  const methodsLd = JSON.parse(
+    await page.locator('script[type="application/ld+json"]').evaluate((el) => el.textContent),
+  );
+  const methodsTypes = (methodsLd["@graph"] ?? []).map((node) => node["@type"]);
+  expect(methodsTypes).toContain("ScholarlyArticle");
+  expect(methodsTypes).toContain("HowTo");
 });
