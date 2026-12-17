@@ -13,15 +13,12 @@ a published theorem.
 - Do not cite a van Geemen–Schütt theorem for an \(n=16\) family unless the
   quoted statement includes that case. Abstract degree-4 real multiplication
   is in Bayer-Fluckiger–van Geemen–Schütt, arXiv:2401.04072.
+- \(\rho(S_3/\mathbb C)=10\), \(\mathrm{End}_{\mathrm{Hdg}}(T)=\mathbb Q\),
+  and every rational Hodge class on \(S_3\times S_3\) is algebraic. There is
+  no real multiplication by \(\mathbb Q(\mu)\) on \(T_{\mathbb Q}\).
 
 ## Not settled
 
-- The reductions of \(S_3\) at \(p=7\), \(11\), and \(17\) each have geometric
-  Picard number 14. Van Luijk comparison of Artin–Tate discriminants at 7 and
-  17 excludes 14. Elsenhans–Jahnel Galois modules at \(p=11\) then give
-  \(\rho(S_3/\mathbb C)=10\). The correspondence is still known on
-  \(H^{2,0}\) only.
-- The correspondence is known on \(H^{2,0}\) only.
 - No synthetic fivefold class count has been recomputed in this checkout.
 - The unrestricted rational Hodge conjecture is open. Do not announce a proof
   without a complete argument that an independent verifier can check.

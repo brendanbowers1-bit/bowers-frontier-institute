@@ -29,6 +29,19 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 603
+
+The dihedral correspondence equals its transpose, is defined over
+\(\mathbb Q(\mu)\), and preserves \(\mathrm{NS}\) and \(T\). It is Rosati
+self-adjoint. Frobenius at \(p=11\) forces
+\(\mathrm{End}_{\mathrm{Hdg}}(T)=\mathbb Q\): there is no real multiplication
+by \(\mathbb Q(\mu)\) on \(T_{\mathbb Q}\). Rational Hodge classes on
+\(S_3\times S_3\) have dimension 103 and are all algebraic (point classes,
+\(\mathrm{NS}\boxtimes\mathrm{NS}\), and the diagonal). Details are in
+`research/proofs/iteration_603_end_hdg_is_q.md` and
+`research/audits/iteration_603.md`. The unrestricted rational Hodge
+conjecture remains open.
+
 ## Computed in iteration 602
 
 Classical van Luijk cannot exclude 13: every unique reduction has even
@@ -86,9 +99,9 @@ geometric Picard number of this reduction is 14. The interval over
 
 ## Open, in the order that blocks further claims
 
-1. Determine the isometry of the rank-12 transcendental lattice induced, or
-   not induced, by the dihedral correspondence, and test the Rosati identity
-   on that lattice.
-2. Only after that, compare Hodge classes in \(T\boxtimes T\) on
-   \(S_3\times S_3\) with the correspondence, and only then any synthetic
-   fivefold whose class count is independently recomputed.
+1. Recompute, from scratch, the Hodge numbers and algebraic class count of
+   any synthetic fivefold that was counted under a degree-4 real-multiplication
+   hypothesis for \(T\). That hypothesis is false:
+   \(\mathrm{End}_{\mathrm{Hdg}}(T)=\mathbb Q\).
+2. The unrestricted rational Hodge conjecture remains open. Do not announce
+   a proof of it.
