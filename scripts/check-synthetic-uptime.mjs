@@ -68,6 +68,9 @@ if (perfMin == null || a11yMin == null) {
 if (perfMin < 0.95 || a11yMin < 1) {
   throw new Error("Lighthouse budgets must be accessibility 100 and performance ≥95.");
 }
+if (lighthouse.ci?.collect?.numberOfRuns < 3 || lighthouse.ci?.assert?.aggregationMethod !== "median") {
+  throw new Error("Lighthouse CI must use 3-run medians.");
+}
 
 const port = await listen();
 const origin = `http://127.0.0.1:${port}`;

@@ -1,0 +1,28 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+test("Lighthouse locks 3-run medians at perf ≥0.95 and a11y 1.00 on every page", async () => {
+  const config = JSON.parse(await readFile("lighthouserc.json", "utf8"));
+  assert.equal(config.ci.collect.numberOfRuns, 3);
+  assert.equal(config.ci.assert.aggregationMethod, "median");
+  assert.equal(config.ci.assert.assertions["categories:performance"][1].minScore, 0.95);
+  assert.equal(config.ci.assert.assertions["categories:accessibility"][1].minScore, 1);
+  const urls = config.ci.collect.url;
+  for (const path of ["/", "/research.html", "/falsification.html", "/methods.html", "/trades.html"]) {
+    assert.equal(urls.includes(path), true, `missing ${path}`);
+  }
+});
+
+test("Playwright CI keeps named axe and mobile visual snapshot jobs", async () => {
+  const yaml = await readFile(".github/workflows/ci.yml", "utf8");
+  assert.match(yaml, /Accessibility audit \(axe, WCAG 2.2 AA\)/);
+  assert.match(yaml, /Visual regression snapshots/);
+  const visual = await readFile("e2e/visual.spec.js", "utf8");
+  assert.match(visual, /mobile visual snapshot set/);
+  assert.match(visual, /desktop visual snapshot set/);
+  assert.match(visual, /width: 390/);
+  const a11y = await readFile("e2e/a11y.spec.js", "utf8");
+  assert.match(a11y, /expectNoAxeViolations/);
+  assert.match(a11y, /toEqual\(\[\]\)/);
+});
