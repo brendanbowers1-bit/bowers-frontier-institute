@@ -105,8 +105,8 @@ try {
   }
 
   const hypotheses = JSON.parse(await fetchText(origin, `${basePath}/research/hypotheses.json`));
-  if (hypotheses.noLiveFetchAtRuntime !== true || hypotheses.hypotheses?.length < 17) {
-    throw new Error("Published hypotheses.json must be a pinned 17-hypothesis registry.");
+  if (hypotheses.noLiveFetchAtRuntime !== true || hypotheses.hypotheses?.length < 24) {
+    throw new Error("Published hypotheses.json must be a pinned 24-hypothesis registry.");
   }
   const hodge = hypotheses.hypotheses.find((item) => item.id === "hodge-picard-bound");
   if (!hodge?.metrics?.[0]?.value?.includes("[10, 13]") || hodge.status !== "open" || hodge.n !== 9) {
@@ -115,6 +115,22 @@ try {
   const regime = hypotheses.hypotheses.find((item) => item.id === "fx-regime-conditional-var");
   if (!regime?.metrics?.[0]?.value?.includes("4/6") || regime.status !== "open") {
     throw new Error("Published hypotheses.json is missing Round 6 regime VaR PASS 4/6.");
+  }
+  const endHdg = hypotheses.hypotheses.find((item) => item.id === "hodge-end-hdg");
+  if (endHdg?.n !== 103 || endHdg.metrics?.[0]?.value !== "Q" || endHdg.status !== "open") {
+    throw new Error("Published hypotheses.json is missing Hodge #41 End_Hdg(T)=Q with 103 classes.");
+  }
+  const harRsV2 = hypotheses.hypotheses.find((item) => item.id === "fx-har-rs-v2");
+  if (harRsV2?.status !== "falsified" || !harRsV2.metrics?.[0]?.value?.includes("2/6")) {
+    throw new Error("Published hypotheses.json is missing HAR-RS v2 FALSIFIED 2/6.");
+  }
+  const nuFloor = hypotheses.hypotheses.find((item) => item.id === "fx-regime-var-nu-12");
+  if (!nuFloor?.metrics?.[0]?.value?.includes("5/6") || nuFloor.status !== "open") {
+    throw new Error("Published hypotheses.json is missing ν≥12 VaR PASS 5/6.");
+  }
+  const inventory = hypotheses.hypotheses.find((item) => item.id === "kalshi-inventory-quoting");
+  if (inventory?.n !== 556 || !inventory.metrics?.[2]?.value?.includes("−$1.39")) {
+    throw new Error("Published hypotheses.json is missing Kalshi #8 inventory FAIL CI [−$1.39, −$0.25].");
   }
   const kalshiTape = hypotheses.hypotheses.find((item) => item.id === "kalshi-maker-spread-n556");
   if (kalshiTape?.n !== 556 || !kalshiTape.metrics?.[2]?.value?.includes("−$2.04")) {
@@ -147,11 +163,11 @@ try {
   }
 
   const falsification = JSON.parse(await fetchText(origin, `${basePath}/research/falsification.json`));
-  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length < 24) {
-    throw new Error("Published falsification.json must be a pinned 24-row paper registry.");
+  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length < 32) {
+    throw new Error("Published falsification.json must be a pinned 32-row paper registry.");
   }
   const counts = falsification.statusCounts;
-  if (counts.FALSIFIED < 13 || counts["FAIL-N"] < 4 || counts.UNSCORED < 3 || counts.PASS < 4) {
+  if (counts.FALSIFIED < 18 || counts["FAIL-N"] < 6 || counts.UNSCORED < 3 || counts.PASS < 5) {
     throw new Error("Published falsification.json has unexpected status counts.");
   }
   const makerRow = falsification.hypotheses.find((item) => item.id === "kalshi-maker-spread-queue-as-v1");
