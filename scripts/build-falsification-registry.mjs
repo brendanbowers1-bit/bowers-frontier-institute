@@ -16,6 +16,7 @@ assertPin(pin);
 const arb = await readJson("bfi-arbitrage/research/falsification/registry.v1.json");
 const finance = await readJson("bfi-finance-lab/research/falsification/registry.json");
 const kalshi = await readJson("bfi-kalshi-mm/maker-spread-n556.json");
+const kalshiInventory = await readJson("bfi-kalshi-mm/inventory-quoting-n556.json");
 
 if (arb.version !== "v1" || arb.paper_only !== true || arb.live_orders !== false) {
   throw new Error("Arb registry.v1.json must be paper-only v1 with live_orders false.");
@@ -26,11 +27,15 @@ if (finance.paper_only !== true || finance.live_orders !== false || finance.sche
 if (kalshi.paper_only !== true || kalshi.live_orders !== false || kalshi.n !== 556) {
   throw new Error("Kalshi confirmatory tape must be paper-only with n=556.");
 }
+if (kalshiInventory.paper_only !== true || kalshiInventory.live_orders !== false || kalshiInventory.verdict !== "FAIL") {
+  throw new Error("Kalshi inventory quoting must be paper-only with lab verdict FAIL.");
+}
 
 const hypotheses = [
   ...arb.hypotheses.map(fromArb),
   ...finance.hypotheses.map(fromFinance),
   fromKalshi(kalshi),
+  fromKalshi(kalshiInventory),
 ];
 const ids = new Set();
 for (const item of hypotheses) {
@@ -124,7 +129,7 @@ function fromKalshi(item) {
   const displayStatus = displayStatusFromSample(item.verdict, item.n, item.n_target);
   return {
     id: item.id,
-    title: item.name,
+    title: item.title ?? item.name,
     lab: "bfi-kalshi-mm",
     prUrl: item.pr_url ?? null,
     prLabel: item.pr ? `bfi-kalshi-mm#${item.pr}` : null,
@@ -152,8 +157,7 @@ function fromKalshi(item) {
         detail: "after fees per $100 notional",
       },
     ],
-    verdict:
-      "UNSCORED. n=556 confirmatory tape; after-fee 95% CI [−$2.04, −$0.94] / $100. Second holdout sealed. Not a confirmatory claim. Not a trading edge.",
+    verdict: kalshiVerdictCopy(item, displayStatus),
     note: item.holdout?.note ?? "",
   };
 }
@@ -243,10 +247,27 @@ function displayStatusFromSample(verdict, n, nTarget) {
   if (n != null && nTarget != null && n < nTarget) {
     return "FAIL-N";
   }
+  if (verdict === "FAIL") {
+    return "FALSIFIED";
+  }
   if (DISPLAY_STATUSES.includes(verdict)) {
     return verdict;
   }
   throw new Error(`Unsupported lab verdict ${verdict}.`);
+}
+
+function kalshiVerdictCopy(item, displayStatus) {
+  const ci = formatCi(item.ci, item.effect_unit);
+  if (displayStatus === "UNSCORED") {
+    return `UNSCORED. n=${item.n} confirmatory tape; after-fee 95% CI ${ci} / $100. Second holdout sealed. Not a confirmatory claim. Not a trading edge.`;
+  }
+  if (displayStatus === "FAIL-N") {
+    return arbVerdictCopy(item, displayStatus);
+  }
+  if (displayStatus === "PASS") {
+    return arbVerdictCopy(item, displayStatus);
+  }
+  return `FALSIFIED. Lab verdict ${item.verdict}. After-fee 95% CI ${ci}. Not a trading edge.`;
 }
 
 function arbVerdictCopy(item, displayStatus) {
@@ -370,8 +391,8 @@ function validateRegistry(doc, schemaDoc) {
   if (!doc.paperResearchOnly || !doc.noLiveFetchAtRuntime || !doc.notATradingEdge) {
     throw new Error("Canonical falsification registry must stay paper-only with no live fetch.");
   }
-  if (!Array.isArray(doc.hypotheses) || doc.hypotheses.length < 24) {
-    throw new Error("Canonical falsification registry must include Arb #26, finance Round 6, and Kalshi #7.");
+  if (!Array.isArray(doc.hypotheses) || doc.hypotheses.length < 32) {
+    throw new Error("Canonical falsification registry must include Hodge #41, finance #14, Arb Round 6, and Kalshi #8.");
   }
   const required = schemaDoc.properties.hypotheses.items.required;
   const counts = { FALSIFIED: 0, "FAIL-N": 0, UNSCORED: 0, PASS: 0 };
@@ -394,7 +415,7 @@ function validateRegistry(doc, schemaDoc) {
       throw new Error(`statusCounts.${status} does not match hypothesis rows.`);
     }
   }
-  if (counts["FAIL-N"] < 4 || counts.UNSCORED < 3 || counts.PASS < 4 || counts.FALSIFIED < 13) {
-    throw new Error("Expected at least FALSIFIED 13, FAIL-N 4, UNSCORED 3, PASS 4.");
+  if (counts["FAIL-N"] < 6 || counts.UNSCORED < 3 || counts.PASS < 5 || counts.FALSIFIED < 18) {
+    throw new Error("Expected at least FALSIFIED 18, FAIL-N 6, UNSCORED 3, PASS 5.");
   }
 }

@@ -1,0 +1,28 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "id": "kalshi-inventory-as-quoting-v1",
+  "name": "Kalshi inventory-aware Avellaneda-Stoikov quoting",
+  "title": "Kalshi inventory-aware Avellaneda-Stoikov quoting",
+  "freeze_hash": "8a9f077a6df7b87a6b827c5a048aa9d1098d4962e662d035dd45754a053e903c",
+  "n": 556,
+  "n_target": 400,
+  "n_holdout": 556,
+  "effect": -0.79,
+  "ci": [
+    -1.39,
+    -0.25
+  ],
+  "mde": null,
+  "verdict": "FAIL",
+  "effect_unit": "usd_per_100_contracts",
+  "holdout": {
+    "start": "2026-10-01T00:00:00Z",
+    "end": "2027-03-01T00:00:00Z",
+    "timezone": "UTC",
+    "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Distinct from maker-spread-n556 UNSCORED. Second holdout sealed."
+  },
+  "pr": 8,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/8",
+  "hypothesis": "Inventory-aware Avellaneda-Stoikov quoting on the frozen Kalshi paper tape reaches n≥400 with a strictly positive after-fee mean EV and a 95% CI entirely above zero."
+}

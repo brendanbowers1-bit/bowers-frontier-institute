@@ -1,0 +1,19 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "id": "hodge-end-hdg",
+  "title": "End_Hdg(T)=Q and 103 algebraic classes on S₃×S₃",
+  "status": "open",
+  "endHdg": "Q",
+  "algebraicClasses": 103,
+  "n": 103,
+  "statement": "End_Hdg(T)=Q; dim of rational Hodge classes on S₃×S₃ is 2+10²+1=103, all algebraic",
+  "hypothesis": "The Hodge endomorphism algebra of the generalized Kummer fourfold T is Q, and every rational Hodge class on S₃×S₃ is algebraic.",
+  "holdout": "SageMath iteration 603; pin 74a6c416. Picard rank bound [10, 13] from PR #35 is unchanged.",
+  "verdict": "OPEN. End_Hdg(T)=Q. Rational Hodge classes on S₃×S₃ have dimension 2+10²+1=103 and are all algebraic. The unrestricted rational Hodge conjecture remains open. Paper only; not a proof.",
+  "pr": 41,
+  "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/41",
+  "prLabel": "bowers-frontier-institute#41",
+  "sha": "74a6c416949fe869a8311fd94626d76fcc043738",
+  "iteration": 603
+}

@@ -5,12 +5,14 @@ import { ResearchStructuredData } from "./ResearchStructuredData.jsx";
 import "./ResearchResults.css";
 
 const LATEST_IDS = new Set([
-  "hodge-picard-bound",
-  "fx-regime-conditional-var",
-  "fx-eurchf-snb-garch",
-  "fx-har-rs",
-  "kalshi-maker-spread-n556",
+  "hodge-end-hdg",
+  "fx-har-rs-v2",
+  "fx-regime-var-nu-12",
+  "fx-eurchf-evt-pot",
+  "kalshi-inventory-quoting",
   "kalshi-shock-reversal",
+  "kalshi-near-res-time-decay",
+  "pm-btc15m-spot-oracle-late",
 ]);
 
 function statusLabel(item, t) {

@@ -5,11 +5,23 @@ test("research page counts match pinned hypotheses.json", async ({ page, request
   expect(json.ok()).toBeTruthy();
   const payload = await json.json();
   expect(payload.noLiveFetchAtRuntime).toBe(true);
-  expect(payload.hypotheses.length).toBeGreaterThanOrEqual(17);
+  expect(payload.hypotheses.length).toBeGreaterThanOrEqual(24);
 
   const byId = Object.fromEntries(payload.hypotheses.map((item) => [item.id, item]));
   expect(byId["hodge-picard-bound"].metrics[0].value).toContain("[10, 13]");
   expect(byId["hodge-picard-bound"].n).toBe(9);
+  expect(byId["hodge-end-hdg"].metrics[0].value).toBe("Q");
+  expect(byId["hodge-end-hdg"].n).toBe(103);
+  expect(byId["fx-har-rs-v2"].status).toBe("falsified");
+  expect(byId["fx-har-rs-v2"].metrics[0].value).toContain("2/6");
+  expect(byId["fx-regime-var-nu-12"].metrics[0].value).toContain("5/6");
+  expect(byId["fx-eurchf-evt-pot"].metrics[0].value).toBe("55");
+  expect(byId["kalshi-inventory-quoting"].n).toBe(556);
+  expect(byId["kalshi-inventory-quoting"].metrics[2].value).toContain("−$1.39");
+  expect(byId["kalshi-shock-reversal"].n).toBe(200);
+  expect(byId["kalshi-shock-reversal"].verdict).toMatch(/FALSIFIED/);
+  expect(byId["kalshi-near-res-time-decay"].n).toBe(3);
+  expect(byId["pm-btc15m-spot-oracle-late"].n).toBe(11);
   expect(byId["fx-regime-conditional-var"].metrics[0].value).toContain("4/6");
   expect(byId["fx-eurchf-snb-garch"].status).toBe("falsified");
   expect(byId["fx-har-rs"].verdict).toMatch(/did not beat HAR-RV/i);
@@ -31,14 +43,23 @@ test("research page counts match pinned hypotheses.json", async ({ page, request
   await expect(page.getByTestId("research-count-open")).toHaveText(String(expectedOpen));
   await expect(page.getByTestId("research-count-fail-n")).toHaveText(String(expectedFailN));
   await expect(page.getByText("[10, 13]", { exact: true })).toBeVisible();
+  await expect(page.getByText("End_Hdg(T)", { exact: true })).toBeVisible();
+  await expect(page.getByText("103", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("FAIL-N").first()).toBeVisible();
+  await expect(page.getByText("5/6 pairs").first()).toBeVisible();
+  await expect(page.getByText("2/6 pairs").first()).toBeVisible();
   await expect(page.getByText("4/6 pairs").first()).toBeVisible();
   await expect(page.getByText("3/6 pairs").first()).toBeVisible();
   await expect(page.getByText("[−$2.04, −$0.94]", { exact: true })).toBeVisible();
+  await expect(page.getByText("[−$1.39, −$0.25]", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Hyperliquid funding-carry/i })).toBeVisible();
-  await expect(page.getByRole("link", { name: "bfi-finance-lab#13" }).first()).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#14" }).first()).toHaveAttribute(
     "href",
-    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/13",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/14",
+  );
+  await expect(page.getByRole("link", { name: "bfi-kalshi-mm#8" })).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/8",
   );
   await expect(page.getByRole("link", { name: "bfi-kalshi-mm#7" })).toHaveAttribute(
     "href",
@@ -122,17 +143,25 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
     payload.statusCounts.UNSCORED +
     payload.statusCounts.PASS;
   expect(payload.hypotheses).toHaveLength(expectedTotal);
-  expect(payload.hypotheses.length).toBeGreaterThanOrEqual(24);
-  expect(payload.statusCounts.FALSIFIED).toBeGreaterThanOrEqual(13);
-  expect(payload.statusCounts["FAIL-N"]).toBeGreaterThanOrEqual(4);
+  expect(payload.hypotheses.length).toBeGreaterThanOrEqual(32);
+  expect(payload.statusCounts.FALSIFIED).toBeGreaterThanOrEqual(18);
+  expect(payload.statusCounts["FAIL-N"]).toBeGreaterThanOrEqual(6);
   expect(payload.statusCounts.UNSCORED).toBeGreaterThanOrEqual(3);
-  expect(payload.statusCounts.PASS).toBeGreaterThanOrEqual(4);
+  expect(payload.statusCounts.PASS).toBeGreaterThanOrEqual(5);
 
   const byId = Object.fromEntries(payload.hypotheses.map((item) => [item.id, item]));
   expect(byId["fx-regime-conditional-var-99-v1"].displayStatus).toBe("PASS");
   expect(byId["fx-eurchf-snb-dummy-garch-var-99-v1"].displayStatus).toBe("FALSIFIED");
   expect(byId["fx-har-rs-semivariance-v1"].displayStatus).toBe("PASS");
-  expect(byId["kalshi-shock-reversal-volume-v1"].displayStatus).toBe("FAIL-N");
+  expect(byId["kalshi-shock-reversal-volume-v1"].displayStatus).toBe("FALSIFIED");
+  expect(byId["kalshi-shock-reversal-volume-v1"].n).toBe(200);
+  expect(byId["fx-har-rs-semivariance-v2"].displayStatus).toBe("FALSIFIED");
+  expect(byId["fx-regime-var-nu-floor-12-v1"].displayStatus).toBe("PASS");
+  expect(byId["fx-eurchf-evt-pot-var-99-v1"].displayStatus).toBe("FALSIFIED");
+  expect(byId["kalshi-inventory-as-quoting-v1"].displayStatus).toBe("FALSIFIED");
+  expect(byId["kalshi-inventory-as-quoting-v1"].labVerdict).toBe("FAIL");
+  expect(byId["kalshi-near-res-time-decay-v1"].displayStatus).toBe("FAIL-N");
+  expect(byId["pm-btc15m-spot-oracle-late-v1"].n).toBe(11);
   expect(byId["kalshi-momentum-category-v1"].displayStatus).toBe("FAIL-N");
   expect(byId["pm-btc15m-overreaction-volregime-v1"].displayStatus).toBe("FALSIFIED");
   expect(byId["kalshi-maker-spread-n556"].displayStatus).toBe("UNSCORED");

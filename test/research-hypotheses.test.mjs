@@ -18,7 +18,7 @@ test("research JSON is paper-only with no live trading surface", () => {
 
 test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(hypotheses.noLiveFetchAtRuntime, true);
-  assert.equal(hypotheses.hypotheses.length >= 17, true);
+  assert.equal(hypotheses.hypotheses.length >= 24, true);
   const byId = Object.fromEntries(hypotheses.hypotheses.map((item) => [item.id, item]));
 
   const hodge = byId["hodge-picard-bound"];
@@ -26,6 +26,32 @@ test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(hodge.n, 9);
   assert.equal(hodge.metrics[0].value, "[10, 13]");
   assert.match(hodge.verdict, /Hodge conjecture remains open/i);
+
+  const endHdg = byId["hodge-end-hdg"];
+  assert.equal(endHdg.status, "open");
+  assert.equal(endHdg.n, 103);
+  assert.equal(endHdg.metrics[0].value, "Q");
+  assert.equal(endHdg.metrics[1].value, "103");
+  assert.match(endHdg.verdict, /End_Hdg\(T\)=Q/);
+
+  const harRsV2 = byId["fx-har-rs-v2"];
+  assert.equal(harRsV2.status, "falsified");
+  assert.match(harRsV2.metrics[0].value, /2\/6/);
+  assert.match(harRsV2.verdict, /FALSIFIED/);
+
+  const nuFloor = byId["fx-regime-var-nu-12"];
+  assert.equal(nuFloor.status, "open");
+  assert.match(nuFloor.metrics[0].value, /5\/6/);
+
+  const evtPot = byId["fx-eurchf-evt-pot"];
+  assert.equal(evtPot.status, "falsified");
+  assert.equal(evtPot.metrics[0].value, "55");
+
+  const inventory = byId["kalshi-inventory-quoting"];
+  assert.equal(inventory.status, "falsified");
+  assert.equal(inventory.n, 556);
+  assert.match(inventory.metrics[2].value, /−\$1\.39/);
+  assert.equal(inventory.prUrl, "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/8");
 
   const regime = byId["fx-regime-conditional-var"];
   assert.equal(regime.status, "open");
