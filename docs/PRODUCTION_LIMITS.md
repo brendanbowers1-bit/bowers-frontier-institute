@@ -139,6 +139,8 @@ Merging is what turns `main` CI green; it is not a missing workflow.
 ```bash
 npm test
 npm run test:e2e
+npm run test:a11y
+npm run test:visual
 npm run check:a11y
 npm run check:links
 npm run check:headers

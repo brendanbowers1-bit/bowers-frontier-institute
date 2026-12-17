@@ -30,6 +30,8 @@ http://localhost:5173
 ```bash
 npm test
 npm run test:e2e
+npm run test:a11y
+npm run test:visual
 npm run lint
 npm run check:a11y
 npm run check:lighthouse
@@ -145,6 +147,8 @@ npm run check:a11y        # skip link, focus, reduced motion, no autofocus
 npm run check:health      # DSN-free health.json plus falsification registry counts
 npm run check:lighthouse  # Lighthouse CI performance and accessibility budgets
 npm run test:e2e          # Playwright against vite preview
+npm run test:a11y         # axe WCAG 2.2 AA on every page
+npm run test:visual       # visual-regression snapshots (desktop + mobile)
 npm run check:production  # honest 100-point production-readiness rubric
 npm run check:deploy      # ci + audits + tests + gates + dual builds + smoke + budget
 ```
