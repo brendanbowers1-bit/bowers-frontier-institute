@@ -124,7 +124,7 @@ engineering rubric. Do not re-ask for them:
    repo and whether the two-file brand board should keep publishing through
    GitHub Pages.
 
-Merge order: **#6 → #25 → #28 → #29 → #30 → #31 → #34 → #37 → #38 → #39 → merge-checklist PR**. Then #11 / #16 / #19.
+Merge order: **#6 → #25 → #28 → #29 → #30 → #31 → #34 → #37 → #38 → #39 → #40**. Then #11 / #16 / #19.
 One-page plan: `docs/MERGE_PLAN.md`. Do not merge the stack without Brendan's yes.
 Merging is what turns `main` CI green; it is not a missing workflow.
 

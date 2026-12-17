@@ -6,11 +6,11 @@ Approve this chain in **one step**, then merge **bottom-up, one at a time**. Do 
 
 ## Approve
 
-- [ ] Chain is still **#6 → #25 → #28 → #29 → #30 → #31 → #34 → #37 → #38 → #39 → this PR**.
+- [ ] Chain is still **#6 → #25 → #28 → #29 → #30 → #31 → #34 → #37 → #38 → #39 → #40**.
 - [ ] Each PR is green (Frontend, Playwright/Lighthouse, Currency hedge, self-improve).
 - [ ] Counts on #37+ still match the pin: research **17**, falsification **24** (FALSIFIED 13 / FAIL-N 4 / UNSCORED 3 / PASS 4). Hodge Picard still **[10, 13]**.
 - [ ] Lighthouse on #39+: a11y **1.00**, performance **≥0.95** on `/`, research, falsification, trades.
-- [ ] Ready to merge **#6 first**, wait for GitHub to restack, then the next, never this PR onto `main` while its parents are open.
+- [ ] Ready to merge **#6 first**, wait for GitHub to restack, then the next, never #40 onto `main` while its parents are open.
 
 ## Per-PR risk
 
@@ -26,7 +26,7 @@ Approve this chain in **one step**, then merge **bottom-up, one at a time**. Do 
 | **#37** | Pin Hodge #35, finance Round 6, Arb #26, Kalshi #7 | **Medium.** Counts become 17 / 24. Visuals of research update. | Vendors private lab JSON; paper only. |
 | **#38** | Nightly read-only GitHub registry sync + stale PR | **Low–medium.** Needs `REGISTRY_GITHUB_TOKEN` for private labs or those targets skip. | Workflow + `SYNC.json` only. No exchange APIs. |
 | **#39** | axe on every page; LH a11y 100 / perf ≥95; self-hosted fonts | **Medium.** Fonts and trades contrast change. Snapshots within 8%. | Depends on #38 tree; do not re-add Google Fonts. |
-| **This PR** | This checklist | **Low.** Docs only. | Last so it can name #37–#39. |
+| **#40** | This checklist | **Low.** Docs only. | Last so it can name #37–#39. |
 
 ## Do not merge in this pass
 
