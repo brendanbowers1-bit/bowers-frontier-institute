@@ -1,0 +1,89 @@
+{
+  "k3_betti": {
+    "b2": 22,
+    "h20": 1,
+    "h11": 20,
+    "h10": 0
+  },
+  "formulae": {
+    "T_rank": "22 - rho",
+    "hdg_product": "2 + rho_1 * rho_2 + dim Hom_Hdg(T1, T2)",
+    "hdg_SxS": "2 + rho^2 + dim End_Hdg(T)",
+    "hdg_SxSxP1": "hdg_SxS + 2 * rho"
+  },
+  "iterations": [
+    {
+      "n": 595,
+      "rho_low": 10,
+      "rho_high": null,
+      "T_rank": null,
+      "End_Hdg": null,
+      "notes": "trivial lattice rank 10; MW rank open"
+    },
+    {
+      "n": 597,
+      "rho_low": 10,
+      "rho_high": 14,
+      "rho_p": {"7": 14},
+      "End_Hdg": null
+    },
+    {
+      "n": 598,
+      "rho_low": 10,
+      "rho_high": 14,
+      "rho_p": {"11": 14},
+      "End_Hdg": null
+    },
+    {
+      "n": 599,
+      "rho_low": 10,
+      "rho_high": 14,
+      "rho_p": {"17": 14},
+      "End_Hdg": null
+    },
+    {
+      "n": 600,
+      "rho_low": 10,
+      "rho_high": 13,
+      "End_Hdg": null,
+      "notes": "van Luijk Disc_7 vs Disc_17"
+    },
+    {
+      "n": 601,
+      "rho_low": 10,
+      "rho_high": 13,
+      "End_Hdg": null
+    },
+    {
+      "n": 602,
+      "rho": 10,
+      "T_rank": 12,
+      "End_Hdg": null,
+      "notes": "Elsenhans-Jahnel Galois modules"
+    },
+    {
+      "n": 603,
+      "rho": 10,
+      "T_rank": 12,
+      "End_Hdg": "Q",
+      "end_degree": 1,
+      "hdg_SxS": 103,
+      "hdg_SxSxP1": 123
+    },
+    {
+      "n": 604,
+      "rho": 10,
+      "T_rank": 12,
+      "End_Hdg": "Q",
+      "end_degree": 1,
+      "hdg_SxS": 103,
+      "hdg_SxSxP1": 123,
+      "false_RM_fivefold": 126,
+      "fermat_rho": 20,
+      "fermat_T": 2,
+      "fermat_End": "Q(i)",
+      "fermat_End_degree": 2,
+      "hdg_FxF": 404
+    }
+  ]
+}

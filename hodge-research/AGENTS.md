@@ -16,10 +16,13 @@ a published theorem.
 - \(\rho(S_3/\mathbb C)=10\), \(\mathrm{End}_{\mathrm{Hdg}}(T)=\mathbb Q\),
   and every rational Hodge class on \(S_3\times S_3\) is algebraic. There is
   no real multiplication by \(\mathbb Q(\mu)\) on \(T_{\mathbb Q}\).
+- The archived fivefold count 126 is \(S_3\times S_3\times\mathbb P^1\) under
+  false degree-4 RM, corrected to 123.
 
 ## Not settled
 
-- No synthetic fivefold class count has been recomputed in this checkout.
+- The Weil class on a general abelian fourfold of Weil type is pre-registered
+  (`research/registries/preregistration_604.json`) and remains open.
 - The unrestricted rational Hodge conjecture is open. Do not announce a proof
   without a complete argument that an independent verifier can check.
 

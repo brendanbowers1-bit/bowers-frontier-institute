@@ -29,6 +29,17 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 604
+
+Self-contained account of \(\rho(S_3)=10\), \(\mathrm{End}_{\mathrm{Hdg}}(T)=\mathbb Q\),
+and \(103\) algebraic Hodge classes on \(S_3\times S_3\). The archived
+fivefold count 126 is \(S_3\times S_3\times\mathbb P^1\) under false
+degree-4 RM and corrects to 123. The Fermat quartic product \(F\times F\)
+has \(\mathrm{End}_{\mathrm{Hdg}}(T)=\mathbb Q(i)\) and 404 Hodge classes,
+all algebraic. A Weil class on a general abelian fourfold of Weil type is
+pre-registered as open. Details are in
+`research/proofs/iteration_604_s3xs3_and_fivefold.md`.
+
 ## Computed in iteration 603
 
 The dihedral correspondence equals its transpose, is defined over
@@ -99,9 +110,6 @@ geometric Picard number of this reduction is 14. The interval over
 
 ## Open, in the order that blocks further claims
 
-1. Recompute, from scratch, the Hodge numbers and algebraic class count of
-   any synthetic fivefold that was counted under a degree-4 real-multiplication
-   hypothesis for \(T\). That hypothesis is false:
-   \(\mathrm{End}_{\mathrm{Hdg}}(T)=\mathbb Q\).
-2. The unrestricted rational Hodge conjecture remains open. Do not announce
-   a proof of it.
+1. Construct a cycle for a Weil class on a special abelian fourfold of Weil
+   type, or keep `HC-604-Weil` open. Do not announce a counterexample.
+2. The unrestricted rational Hodge conjecture remains open.
