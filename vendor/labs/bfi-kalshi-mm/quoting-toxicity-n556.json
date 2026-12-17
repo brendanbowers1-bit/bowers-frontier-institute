@@ -1,0 +1,28 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "id": "kalshi-quoting-toxicity-filter-v1",
+  "name": "Kalshi toxicity-filtered join-the-touch quoting",
+  "title": "Kalshi toxicity-filtered join-the-touch quoting",
+  "freeze_hash": "192a288ad30a95205efdf610068db740f299f528fe2d515c2cfa040e867a18fd",
+  "n": 556,
+  "n_target": 400,
+  "n_holdout": 556,
+  "effect": -0.604317,
+  "ci": [
+    -0.892086,
+    -0.356115
+  ],
+  "mde": null,
+  "verdict": "FAIL",
+  "effect_unit": "usd_per_100_contracts",
+  "holdout": {
+    "start": "2026-10-01T00:00:00Z",
+    "end": "2027-03-01T00:00:00Z",
+    "timezone": "UTC",
+    "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Distinct from maker-spread-n556 UNSCORED and inventory FAIL. Second holdout sealed."
+  },
+  "pr": 9,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/9",
+  "hypothesis": "Toxicity-filtered join-the-touch quoting (idle when lagged |mark_yes − mid| ≥ 2 ticks) on the frozen Kalshi paper tape reaches n≥400 with a strictly positive after-fee mean EV and a 95% CI entirely above zero."
+}

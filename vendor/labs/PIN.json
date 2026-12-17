@@ -7,7 +7,7 @@
   "noRealFunds": true,
   "noExchangeApiKeys": true,
   "noTradingSignals": true,
-  "pinnedAt": "2026-12-17T18:00:00Z",
+  "pinnedAt": "2026-12-17T20:00:00Z",
   "sources": [
     {
       "lab": "bfi-arbitrage",
@@ -24,9 +24,19 @@
         "research/falsification/registry.v1.json",
         "research/falsification/registry.v1.schema.json"
       ],
-      "registrySha": "144469824457f486f5fb750586cea49c04550729",
-      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/31",
+      "registrySha": "7a347f4e15829fc5135f2e9a0bf7b030748bdd31",
+      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
       "overlays": [
+        {
+          "sha": "70191a444fd5b2cc2467d301fd0cbbe9e7fd5e54",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/36",
+          "ids": ["kalshi-near-res-time-decay-v1"]
+        },
+        {
+          "sha": "de72d574fd530a1862d336d69c5c0185c917d09a",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/37",
+          "ids": ["pm-btc15m-spot-oracle-late-v1"]
+        },
         {
           "sha": "ac40b343caae766441868b4573c1c839e437f4f4",
           "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/29",
@@ -35,7 +45,7 @@
         {
           "sha": "96ff1169f1b233aa1abae3e8fadf9549e583275a",
           "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/27",
-          "note": "Shared cost model; confirmed_after_fee_edge empty. Could-clear is a cost-bar check, not a pass."
+          "note": "Shared cost model; confirmed_after_fee_edge empty. Could-clear is a cost-bar check, not a pass. Arb #34 is a monitoring dashboard only."
         }
       ]
     },
@@ -50,8 +60,8 @@
         "research/falsification/registry.json",
         "research/falsification/schema.json"
       ],
-      "registrySha": "40edf8426f27986b5a2b8c332263cf2a028240e6",
-      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/14"
+      "registrySha": "c9da6c1089fca41d90a5e6142c92baa25ad4dbae",
+      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/15"
     },
     {
       "lab": "bowers-frontier-institute",
@@ -65,24 +75,29 @@
     {
       "lab": "hodge-research",
       "repo": "brendanbowers1-bit/bowers-frontier-institute",
-      "sha": "74a6c416949fe869a8311fd94626d76fcc043738",
-      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/41",
+      "sha": "cf117b0974db64148d41e4f899cbd5e0a314bafb",
+      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/42",
       "files": [
         "picard-bound.json",
-        "end-hdg.json"
+        "end-hdg.json",
+        "fivefold-123.json",
+        "fermat-404.json",
+        "hc-604-weil.json"
       ]
     },
     {
       "lab": "bfi-kalshi-mm",
       "repo": "brendanbowers1-bit/bfi-kalshi-mm",
-      "sha": "bda3a84a5f8fe2709a76eb7669a5347f849493d7",
-      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/8",
+      "sha": "492bd756b53a12bc5c4b823208afa952b6604364",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/9",
       "files": [
         "maker-spread-n556.json",
-        "inventory-quoting-n556.json"
+        "inventory-quoting-n556.json",
+        "quoting-toxicity-n556.json",
+        "quoting-lowvol-n556.json"
       ],
-      "registrySha": "bda3a84a5f8fe2709a76eb7669a5347f849493d7",
-      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/8"
+      "registrySha": "492bd756b53a12bc5c4b823208afa952b6604364",
+      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/9"
     }
   ]
 }
