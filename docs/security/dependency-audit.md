@@ -70,12 +70,20 @@ npm audit --audit-level=high
 ```
 
 The remaining shadcn → ts-morph → minimatch glob advisory is remediated with an
-npm `overrides` pin of `minimatch@11.0.9`. `npm audit fix --force` is not used
-because it would downgrade `shadcn` to 1.0.0.
+npm `overrides` pin of `minimatch@11.0.13`. `cross-spawn` is overridden to
+`7.1.2` so `@react-three/drei` → `cross-env` is not left on the Windows command
+injection range. Vite is pinned to `~8.3.8` (GHSA-p4f5-76q4-ffq7). `npm audit
+fix --force` is not used because it would install breaking `@lhci/cli@0.17.0`.
 
 ```bash
+npm audit --omit=dev
+# 0 vulnerabilities in production dependencies
+
+npm audit --audit-level=high
+# 0 high/critical remaining
+
 npm audit
-# 0 vulnerabilities
+# 4 moderate: @lhci/cli -> chrome-launcher -> rimraf -> glob@7
 ```
 
 ## Deferred dependency updates
