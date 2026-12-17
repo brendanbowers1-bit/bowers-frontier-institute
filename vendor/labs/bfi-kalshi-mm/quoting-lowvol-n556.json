@@ -1,0 +1,28 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "id": "kalshi-quoting-lowvol-regime-v1",
+  "name": "Kalshi low-vol-regime join-the-touch quoting",
+  "title": "Kalshi low-vol-regime join-the-touch quoting",
+  "freeze_hash": "6e6d007383e9eb84ebff38e59bb20af2ad07fc5d3ad9bcc542e3683349294d70",
+  "n": 556,
+  "n_target": 400,
+  "n_holdout": 556,
+  "effect": -0.92446,
+  "ci": [
+    -1.280576,
+    -0.600719
+  ],
+  "mde": null,
+  "verdict": "FAIL",
+  "effect_unit": "usd_per_100_contracts",
+  "holdout": {
+    "start": "2026-10-01T00:00:00Z",
+    "end": "2027-03-01T00:00:00Z",
+    "timezone": "UTC",
+    "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Quotes only when reconstructed book spread ≤ 2 ticks. Distinct from maker-spread-n556 UNSCORED and inventory FAIL. Second holdout sealed."
+  },
+  "pr": 9,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/9",
+  "hypothesis": "Low-vol-regime join-the-touch quoting (idle when reconstructed book spread > 2 ticks) on the frozen Kalshi paper tape reaches n≥400 with a strictly positive after-fee mean EV and a 95% CI entirely above zero."
+}

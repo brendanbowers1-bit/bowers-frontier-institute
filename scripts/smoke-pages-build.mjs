@@ -105,8 +105,8 @@ try {
   }
 
   const hypotheses = JSON.parse(await fetchText(origin, `${basePath}/research/hypotheses.json`));
-  if (hypotheses.noLiveFetchAtRuntime !== true || hypotheses.hypotheses?.length < 24) {
-    throw new Error("Published hypotheses.json must be a pinned 24-hypothesis registry.");
+  if (hypotheses.noLiveFetchAtRuntime !== true || hypotheses.hypotheses?.length < 32) {
+    throw new Error("Published hypotheses.json must be a pinned 32-hypothesis registry.");
   }
   const hodge = hypotheses.hypotheses.find((item) => item.id === "hodge-picard-bound");
   if (!hodge?.metrics?.[0]?.value?.includes("[10, 13]") || hodge.status !== "open" || hodge.n !== 9) {
@@ -131,6 +131,30 @@ try {
   const inventory = hypotheses.hypotheses.find((item) => item.id === "kalshi-inventory-quoting");
   if (inventory?.n !== 556 || !inventory.metrics?.[2]?.value?.includes("−$1.39")) {
     throw new Error("Published hypotheses.json is missing Kalshi #8 inventory FAIL CI [−$1.39, −$0.25].");
+  }
+  const fivefold = hypotheses.hypotheses.find((item) => item.id === "hodge-fivefold-123");
+  if (fivefold?.n !== 123 || !fivefold.metrics?.[1]?.value?.includes("123")) {
+    throw new Error("Published hypotheses.json is missing Hodge #42 fivefold correction 126→123.");
+  }
+  const fermat = hypotheses.hypotheses.find((item) => item.id === "hodge-fermat-404");
+  if (fermat?.n !== 404 || fermat.metrics?.[0]?.value !== "Q(i)") {
+    throw new Error("Published hypotheses.json is missing Hodge #42 Fermat×Fermat 404.");
+  }
+  const garchEvt = hypotheses.hypotheses.find((item) => item.id === "fx-eurchf-garch-evt");
+  if (garchEvt?.n !== 6804 || garchEvt.metrics?.[0]?.value !== "66") {
+    throw new Error("Published hypotheses.json is missing Finance #15 GARCH-EVT PASS 66 exceptions.");
+  }
+  const toxicity = hypotheses.hypotheses.find((item) => item.id === "kalshi-quoting-toxicity");
+  if (toxicity?.n !== 556 || !toxicity.metrics?.[2]?.value?.includes("−$0.89")) {
+    throw new Error("Published hypotheses.json is missing Kalshi #9 toxicity FAIL CI [−$0.89, −$0.36].");
+  }
+  const timeDecay = hypotheses.hypotheses.find((item) => item.id === "kalshi-near-res-time-decay");
+  if (timeDecay?.n !== 200 || !/FALSIFIED/.test(timeDecay.verdict ?? "")) {
+    throw new Error("Published hypotheses.json is missing Arb #36 time-decay FALSIFIED at n=200.");
+  }
+  const oracleLate = hypotheses.hypotheses.find((item) => item.id === "pm-btc15m-spot-oracle-late");
+  if (oracleLate?.n !== 22 || !/FAIL-N/.test(oracleLate.verdict ?? "")) {
+    throw new Error("Published hypotheses.json is missing Arb #37 late-oracle FAIL-N at n=22.");
   }
   const kalshiTape = hypotheses.hypotheses.find((item) => item.id === "kalshi-maker-spread-n556");
   if (kalshiTape?.n !== 556 || !kalshiTape.metrics?.[2]?.value?.includes("−$2.04")) {
@@ -172,11 +196,11 @@ try {
   }
 
   const falsification = JSON.parse(await fetchText(origin, `${basePath}/research/falsification.json`));
-  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length < 32) {
-    throw new Error("Published falsification.json must be a pinned 32-row paper registry.");
+  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length < 39) {
+    throw new Error("Published falsification.json must be a pinned 39-row paper registry.");
   }
   const counts = falsification.statusCounts;
-  if (counts.FALSIFIED < 18 || counts["FAIL-N"] < 6 || counts.UNSCORED < 3 || counts.PASS < 5) {
+  if (counts.FALSIFIED < 22 || counts["FAIL-N"] < 7 || counts.UNSCORED < 3 || counts.PASS < 7) {
     throw new Error("Published falsification.json has unexpected status counts.");
   }
   const makerRow = falsification.hypotheses.find((item) => item.id === "kalshi-maker-spread-queue-as-v1");

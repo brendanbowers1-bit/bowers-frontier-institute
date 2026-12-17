@@ -805,9 +805,7 @@
       "spec_hash": "7770c90ccaea69a18149fe7a72f05a4720c31cd5a0e7091cb37d3cd6663129f9",
       "spec_path": "research/falsification/hypotheses/fx-har-rs-semivariance-v2.json",
       "status": "falsified",
-      "title": "HAR-RS v2 numerical floor correction vs own HAR",
-      "pr": 14,
-      "pr_url": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/14"
+      "title": "HAR-RS v2 numerical floor correction vs own HAR"
     },
     {
       "dataset_id": "ecb-major-pairs-dev-origins-1-108",
@@ -884,9 +882,7 @@
       "spec_hash": "5eca88bd883c09edd3d88a35369771912c3de7e28aa7ac662204326c28b287f2",
       "spec_path": "research/falsification/hypotheses/fx-regime-var-nu-floor-12-v1.json",
       "status": "pass",
-      "title": "High-vol Student-t 99% VaR with \u03bd floor 12",
-      "pr": 14,
-      "pr_url": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/14"
+      "title": "High-vol Student-t 99% VaR with \u03bd floor 12"
     },
     {
       "dataset_id": "ecb-eurchf-dev-origins-1-108",
@@ -956,9 +952,208 @@
       "spec_hash": "82e0bf9b5f5fb4599771d7ff40cddacb2d4d2f5a68136be0c7143903c8777bb0",
       "spec_path": "research/falsification/hypotheses/fx-eurchf-evt-pot-var-99-v1.json",
       "status": "falsified",
-      "title": "EURCHF EVT peaks-over-threshold 99% VaR",
-      "pr": 14,
-      "pr_url": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/14"
+      "title": "EURCHF EVT peaks-over-threshold 99% VaR"
+    },
+    {
+      "dataset_id": "ecb-eurchf-dev-origins-1-108",
+      "frozen_criteria": [
+        {
+          "id": "eurchf_adequate",
+          "metric": "garch_evt_pot_99_adequate",
+          "op": "==",
+          "threshold": true
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
+      ],
+      "hypothesis": "GARCH(1,1)-filtered peaks-over-threshold GPD (train 90th percentile of -z, method-of-moments, \u03be clipped to [-0.45, 0.45]) produces statistically adequate 1-day 99% VaR/ES on EURCHF under Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 at 5%. Origins 1-108; confirmation origins 97-108; origin 109 stays frozen. Chosen after EWMA EVT-POT failed CC (p=0.009613, n11=3) and \u03bd\u226512 Student-t failed Z2 on high-vol EURCHF (p=0.037661, 26 exceptions).",
+      "id": "fx-eurchf-garch-evt-pot-var-99-v1",
+      "live_orders": false,
+      "paper_only": true,
+      "power": {
+        "alpha": 0.01,
+        "confirmation_origins": [
+          97,
+          108
+        ],
+        "kupiec_5pct_exception_band": [
+          53,
+          84
+        ],
+        "kupiec_5pct_hit_rate_band": [
+          0.0077895356,
+          0.012345679
+        ],
+        "n_per_pair": 6804,
+        "pair_id": "EURCHF",
+        "threshold_quantile": 0.9
+      },
+      "registration": "pre_registered",
+      "result": {
+        "christoffersen_cc_p_value": 0.887533,
+        "effect": true,
+        "effect_unit": "garch_evt_pot_99_adequate",
+        "exceptions": 66,
+        "garch_evt_pot_99_adequate": true,
+        "holdout_touched": false,
+        "kupiec_p_value": 0.802738,
+        "n": 6804,
+        "n11": 1.0,
+        "note": "GARCH filtering repaired EWMA EVT clustering: n11 3\u21921, CC p 0.009613\u21920.887533. 66 exceptions sit in the 53-84 Kupiec band. Confirmation origins 97-108 also pass (n=756, 9 exceptions). Origin 109 untouched.",
+        "verdict": "PASS",
+        "z2_p_value": 0.251692
+      },
+      "result_binding": {
+        "effect_field": "summary.garch_evt_pot_99_adequate",
+        "effect_unit": "garch_evt_pot_99_adequate",
+        "extra_fields": {
+          "christoffersen_cc_p_value": "summary.christoffersen_cc_p_value",
+          "exceptions": "summary.exceptions",
+          "garch_evt_pot_99_adequate": "summary.garch_evt_pot_99_adequate",
+          "holdout_touched": "summary.holdout_touched",
+          "kupiec_p_value": "summary.kupiec_p_value",
+          "n11": "summary.n11",
+          "z2_p_value": "summary.z2_p_value"
+        },
+        "n_field": "summary.pooled_n_obs",
+        "snapshot_path": "reports/modeling/phase143_fx_eurchf_garch_evt.json"
+      },
+      "scored_at": "2026-12-17T19:00:00Z",
+      "sealed_at": "2026-12-17T18:50:00Z",
+      "snapshot_path": "reports/modeling/phase143_fx_eurchf_garch_evt.json",
+      "spec_hash": "09ab6a0e1671fb527f0e173bd1f33672bc75151736c513c1d4fe7ddad2f3830f",
+      "spec_path": "research/falsification/hypotheses/fx-eurchf-garch-evt-pot-var-99-v1.json",
+      "status": "pass",
+      "title": "EURCHF GARCH-filtered EVT-POT 99% VaR",
+      "pr": 15
+    },
+    {
+      "dataset_id": "ecb-major-pairs-dev-origins-1-108",
+      "frozen_criteria": [
+        {
+          "id": "har_gap_in_mcs",
+          "metric": "har_gap_in_mcs",
+          "op": "==",
+          "threshold": true
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
+      ],
+      "hypothesis": "Weekend-gap HAR (own HAR plus Friday-decision RV, a calendar proxy for the Friday-to-Monday close-to-close gap) is in the pair-count QLIKE MCS on at least 4 of 6 ECB euro pairs versus naive last RV, EWMA, GARCH(1,1), and HAR-RV. Origins 1-108 only; origin 109 stays frozen. ECB daily reference rates have no overnight session or realized-kernel split, so this is not a realized-kernel HAR.",
+      "id": "fx-har-weekend-gap-v1",
+      "live_orders": false,
+      "paper_only": true,
+      "power": {
+        "gap_definition": "friday_decision_date_times_own_rv",
+        "inclusion_threshold": 4,
+        "mcs_alpha": 0.1,
+        "primary_metric": "qlike",
+        "scored_pairs": 6
+      },
+      "registration": "pre_registered",
+      "result": {
+        "effect": false,
+        "effect_unit": "har_gap_in_pair_count_qlike_mcs",
+        "ewma_qlike": -8.5487378809,
+        "har_gap_in_mcs": false,
+        "har_gap_qlike": -8.718799904,
+        "har_rv_qlike": -9.5139086404,
+        "holdout_touched": false,
+        "n": 40824,
+        "note": "Friday-decision RV is a calendar proxy, not a realized kernel. HAR-GAP is in 2/6 pair MCS sets (EURJPY, EURCHF). Origin 109 untouched.",
+        "verdict": "FALSIFIED"
+      },
+      "result_binding": {
+        "effect_field": "summary.har_gap_in_mcs",
+        "effect_unit": "har_gap_in_pair_count_qlike_mcs",
+        "extra_fields": {
+          "ewma_qlike": "summary.ewma_qlike",
+          "har_gap_in_mcs": "summary.har_gap_in_mcs",
+          "har_gap_qlike": "summary.har_gap_qlike",
+          "har_rv_qlike": "summary.har_rv_qlike",
+          "holdout_touched": "summary.holdout_touched"
+        },
+        "n_field": "summary.pooled_n_obs",
+        "snapshot_path": "reports/modeling/phase143_fx_har_weekend_gap.json"
+      },
+      "scored_at": "2026-12-17T19:00:00Z",
+      "sealed_at": "2026-12-17T18:50:00Z",
+      "snapshot_path": "reports/modeling/phase143_fx_har_weekend_gap.json",
+      "spec_hash": "7ec5454575b68ce39388fdd53cd516bc177da5c52ffdbc5a7963355757b7a766",
+      "spec_path": "research/falsification/hypotheses/fx-har-weekend-gap-v1.json",
+      "status": "falsified",
+      "title": "Weekend-gap HAR",
+      "pr": 15
+    },
+    {
+      "dataset_id": "ecb-major-pairs-dev-origins-1-108",
+      "frozen_criteria": [
+        {
+          "id": "har_cf_in_mcs",
+          "metric": "har_cf_in_mcs",
+          "op": "==",
+          "threshold": true
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
+      ],
+      "hypothesis": "HAR-CF (own HAR plus same-decision-date leave-one-out equal-weighted mean RV of the other five ECB euro pairs) is in the pair-count QLIKE MCS on at least 4 of 6 pairs versus naive last RV, EWMA, GARCH(1,1), and HAR-RV. Origins 1-108 only; origin 109 stays frozen. DXY/DTWEXBGS is not in the public-source contract; this common factor is the in-sample substitute. USD-leg HAR-X is a separate scored hypothesis.",
+      "id": "fx-har-common-factor-v1",
+      "live_orders": false,
+      "paper_only": true,
+      "power": {
+        "factor_definition": "leave_one_out_equal_weight_other_five_pairs_rv",
+        "inclusion_threshold": 4,
+        "mcs_alpha": 0.1,
+        "primary_metric": "qlike",
+        "scored_pairs": 6
+      },
+      "registration": "pre_registered",
+      "result": {
+        "effect": true,
+        "effect_unit": "har_cf_in_pair_count_qlike_mcs",
+        "ewma_qlike": -8.5487378809,
+        "har_cf_in_mcs": true,
+        "har_cf_qlike": -9.5188052823,
+        "har_rv_qlike": -9.5139086404,
+        "holdout_touched": false,
+        "n": 40824,
+        "note": "Leave-one-out equal-weighted RV of the other five pairs. DXY is out of the public-source contract. HAR-CF is in 4/6 pair MCS sets and has slightly lower pooled QLIKE than HAR-RV. Origin 109 untouched.",
+        "verdict": "PASS"
+      },
+      "result_binding": {
+        "effect_field": "summary.har_cf_in_mcs",
+        "effect_unit": "har_cf_in_pair_count_qlike_mcs",
+        "extra_fields": {
+          "ewma_qlike": "summary.ewma_qlike",
+          "har_cf_in_mcs": "summary.har_cf_in_mcs",
+          "har_cf_qlike": "summary.har_cf_qlike",
+          "har_rv_qlike": "summary.har_rv_qlike",
+          "holdout_touched": "summary.holdout_touched"
+        },
+        "n_field": "summary.pooled_n_obs",
+        "snapshot_path": "reports/modeling/phase143_fx_har_common_factor.json"
+      },
+      "scored_at": "2026-12-17T19:00:00Z",
+      "sealed_at": "2026-12-17T18:50:00Z",
+      "snapshot_path": "reports/modeling/phase143_fx_har_common_factor.json",
+      "spec_hash": "7a97b11e12cbe393e6bda38b3fbb451d45ce8da5360c7496cdf8696803e66841",
+      "spec_path": "research/falsification/hypotheses/fx-har-common-factor-v1.json",
+      "status": "pass",
+      "title": "Common-factor HAR",
+      "pr": 15
     }
   ],
   "lab": "bfi-finance-lab",
@@ -966,6 +1161,6 @@
   "paper_only": true,
   "schema_version": 1,
   "source_registry": "research_portfolio/program_registry.yaml",
-  "updated_at": "2026-12-17T17:00:00Z",
+  "updated_at": "2026-12-17T19:00:00Z",
   "verdict_rule": "ALL frozen holdout gates must pass. Discovery cannot rescue a holdout fail. Thresholds cannot move after sealing. Insufficient n is a fail. No live orders, trading signals, or evidence advancement."
 }

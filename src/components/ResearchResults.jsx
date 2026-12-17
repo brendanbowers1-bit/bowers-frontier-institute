@@ -6,12 +6,14 @@ import { ResearchStructuredData } from "./ResearchStructuredData.jsx";
 import "./ResearchResults.css";
 
 const LATEST_IDS = new Set([
-  "hodge-end-hdg",
-  "fx-har-rs-v2",
-  "fx-regime-var-nu-12",
-  "fx-eurchf-evt-pot",
-  "kalshi-inventory-quoting",
-  "kalshi-shock-reversal",
+  "hodge-fivefold-123",
+  "hodge-fermat-404",
+  "hodge-hc-604-weil",
+  "fx-eurchf-garch-evt",
+  "fx-har-weekend-gap",
+  "fx-har-common-factor",
+  "kalshi-quoting-toxicity",
+  "kalshi-quoting-lowvol",
   "kalshi-near-res-time-decay",
   "pm-btc15m-spot-oracle-late",
 ]);

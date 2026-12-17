@@ -12,10 +12,10 @@ test("static health document is research-only", async ({ request }) => {
   expect(payload.registry.hypothesisCount).toBe(
     counts.FALSIFIED + counts["FAIL-N"] + counts.UNSCORED + counts.PASS,
   );
-  expect(payload.registry.hypothesisCount).toBeGreaterThanOrEqual(32);
-  expect(counts.FALSIFIED).toBeGreaterThanOrEqual(18);
-  expect(counts["FAIL-N"]).toBeGreaterThanOrEqual(6);
-  expect(counts.PASS).toBeGreaterThanOrEqual(5);
+  expect(payload.registry.hypothesisCount).toBeGreaterThanOrEqual(39);
+  expect(counts.FALSIFIED).toBeGreaterThanOrEqual(22);
+  expect(counts["FAIL-N"]).toBeGreaterThanOrEqual(7);
+  expect(counts.PASS).toBeGreaterThanOrEqual(7);
   expect(payload.monitoring.noSecretRequired).toBe(true);
   expect(payload.registry.route).toBe("/research/falsification.json");
 });
