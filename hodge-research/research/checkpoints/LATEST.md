@@ -11,6 +11,13 @@ Date: 17 December 2026 (America/Denver).
 Library: `src/hodge_lab/product_formula.py`. Regression: 103, 123, 126
 (falsified), 404, error 3. Covers RM and CM by the degree of End.
 
+## Discriminant 1, split \(E^4\)
+
+The Weil plane \(W_K\) on \(A=E^4\), \(K=\mathbb Q(i)\), is the rank-\(2\)
+type-\((2,2)\) space cut out by \(\det H_\sigma\). It equals an explicit
+cup of Hom-divisors (exact vector identity, two methods). Algebraic on
+this split model. The general Weil fourfold remains open.
+
 ## Still settled from 604
 
 - \(\rho(S_3)=10\), \(\mathrm{End}_{\mathrm{Hdg}}(T)=\mathbb Q\), 103 classes

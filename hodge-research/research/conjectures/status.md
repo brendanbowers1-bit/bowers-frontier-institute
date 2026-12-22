@@ -35,8 +35,10 @@ The product formula
 \(\dim H^{2,2}(S\times S')=2+\rho\rho'+\operatorname{rank Hom}_{\mathrm{Hdg}}(T,T')\)
 is a tested library covering \(\mathrm{End}=\mathbb Q\), real multiplication,
 and CM. Regression tests lock 103, 123, the falsified 126, 404, and the
-error-3 identity. Details are in
-`research/proofs/iteration_605_product_formula.md`.
+error-3 identity. On the split fourfold \(E^4\) with \(K=\mathbb Q(i)\)
+and Hermitian discriminant \(1\), the Weil plane equals an explicit
+Hom-divisor cup (two methods). The general Weil fourfold remains open.
+Details are in `research/proofs/iteration_605_product_formula.md`.
 
 ## Computed in iteration 604
 

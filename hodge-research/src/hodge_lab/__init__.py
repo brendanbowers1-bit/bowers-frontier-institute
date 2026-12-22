@@ -1,7 +1,8 @@
 """Exact checks for the Hodge research lab.
 
 The unrestricted rational Hodge conjecture is open. Import
-`product_formula` for the K3 × K3 Hodge-class count.
+`product_formula` for the K3 × K3 Hodge-class count, and `weil_type`
+for the discriminant-1 Weil plane on the split E^4 model.
 """
 
 from .product_formula import (

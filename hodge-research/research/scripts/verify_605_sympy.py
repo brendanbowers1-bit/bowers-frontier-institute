@@ -77,9 +77,60 @@ def degrees_feed_formula() -> None:
     print("field degrees plug into 404 / 126 / 123 / 330")
 
 
+def disc1_eigenwedge_over_i() -> None:
+    """Independent expansion of det H_σ with sympy Gaussian integers."""
+    from itertools import combinations, product
+
+    combos = list(combinations(range(8), 4))
+    index = {c: i for i, c in enumerate(combos)}
+
+    def perm_sign(idxs):
+        vals = list(idxs)
+        sign = 1
+        for a in range(4):
+            m = min(range(a, 4), key=lambda t: vals[t])
+            if m != a:
+                vals[a], vals[m] = vals[m], vals[a]
+                sign = -sign
+            if a and vals[a] == vals[a - 1]:
+                return None, None
+        return sign, tuple(vals)
+
+    i = sp.I
+    # u_j = α_j - i β_j on + factors, α_j + i β_j on - factors.
+    vecs = []
+    signs = (1, 1, -1, -1)
+    for j, s in enumerate(signs):
+        v = [sp.Integer(0)] * 8
+        v[2 * j] = sp.Integer(1)
+        v[2 * j + 1] = -s * i
+        vecs.append(v)
+    re = [0] * 70
+    im = [0] * 70
+    supports = [[(k, v[k]) for k in range(8) if v[k] != 0] for v in vecs]
+    for choice in product(*supports):
+        idxs = [c[0] for c in choice]
+        coeff = sp.Integer(1)
+        for _, c in choice:
+            coeff *= c
+        sign, key = perm_sign(idxs)
+        if sign is None:
+            continue
+        coeff = sp.expand(sign * coeff)
+        re[index[key]] += int(sp.re(coeff))
+        im[index[key]] += int(sp.im(coeff))
+    from hodge_lab.weil_type import disc1_identity
+
+    data = disc1_identity()
+    if re != data["re"] or im != data["im"]:
+        fail("sympy eigenwedge disagrees with stdlib identity")
+    print("sympy Gaussian expansion matches the disc=1 identity")
+
+
 def main() -> None:
     field_degrees()
     degrees_feed_formula()
+    disc1_eigenwedge_over_i()
     print("ALL_605_SYMPY_CHECKS_PASSED")
 
 

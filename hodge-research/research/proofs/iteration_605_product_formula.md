@@ -67,6 +67,40 @@ on \(S_3\times S_3\). The graph of \((X:Y:Z:W)\mapsto(iX:Y:Z:W)\) supplies
 here) says every Hodge isometry of K3 transcendental lattices is algebraic;
 the laboratory uses it only as a citation, not as a verified claim.
 
+## Discriminant 1 on the split fourfold \(E^4\)
+
+Let \(E:y^2=x^3-x\), so \(\mathrm{End}(E)=\mathbb Z[i]\), and let
+\(A=E^4\) with Weil action \(\varphi(i)=(i,i,-i,-i)\). This is of Weil
+type for \(K=\mathbb Q(i)\) with Hermitian discriminant \(1\). The
+\(+\mathrm i\)-eigenspace \(H_\sigma\) is four-dimensional over \(\mathbb C\),
+split as two of type \((1,0)\) and two of type \((0,1)\). The determinant
+\(\det H_\sigma\) is therefore of type \((2,2)\). Its real and imaginary
+parts span a rank-\(2\) \(\mathbb Q\)-plane \(W_K\subset H^4(A,\mathbb Q)\).
+
+The same plane is equal, as spanning \(4\)-vectors in \(\bigwedge^4\mathbb Q^8\),
+to the cup-product combination of Hom-divisors
+\[
+\begin{aligned}
+w_{\mathrm{re}}
+&= -[\mathrm{id}_{01}]\cup[\mathrm{id}_{23}]
++[\mathrm i_{01}]\cup[\mathrm i_{23}]
+-2[\mathrm{id}_{02}]\cup[\mathrm{id}_{13}],\\
+w_{\mathrm{im}}
+&= [\mathrm{id}_{01}]\cup[\mathrm i_{23}]
++[\mathrm i_{01}]\cup[\mathrm{id}_{23}]
++2[\mathrm{id}_{02}]\cup[\mathrm i_{13}].
+\end{aligned}
+\]
+Each factor is the class of a graph of an endomorphism of \(E\), hence
+algebraic. Thus \(W_K\) is algebraic on this split model. It does not lie
+in the span of the six polarization products \(\omega_j\wedge\omega_k\).
+Together with \(h^2\) it is three-dimensional, matching the Hodge number of
+a general Weil fourfold.
+
+This is Schoen's / Markman's discriminant-\(1\) algebraicity on one
+explicit split member. It is not the general member of the family, and it
+is not the unrestricted Hodge conjecture.
+
 ## Verifiers
 
 ```text

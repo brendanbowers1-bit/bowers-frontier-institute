@@ -1,0 +1,34 @@
+{
+  "iteration": 605,
+  "rank": 2,
+  "hodge_type": [2, 2],
+  "methods": ["hodge_eigenwedge", "hom_divisor_cups"],
+  "vectors_equal": true,
+  "re_cups": [["id01_id23", -1], ["i01_i23", 1], ["id02_id13", -2]],
+  "im_cups": [["id01_i23", 1], ["i01_id23", 1], ["id02_i13", 2]],
+  "re_support": [
+    [[0, 2, 4, 6], 1],
+    [[0, 2, 5, 7], -1],
+    [[0, 3, 4, 7], 1],
+    [[0, 3, 5, 6], 1],
+    [[1, 2, 4, 7], 1],
+    [[1, 2, 5, 6], 1],
+    [[1, 3, 4, 6], -1],
+    [[1, 3, 5, 7], 1]
+  ],
+  "im_support": [
+    [[0, 2, 4, 7], 1],
+    [[0, 2, 5, 6], 1],
+    [[0, 3, 4, 6], -1],
+    [[0, 3, 5, 7], 1],
+    [[1, 2, 4, 6], -1],
+    [[1, 2, 5, 7], 1],
+    [[1, 3, 4, 7], -1],
+    [[1, 3, 5, 6], -1]
+  ],
+  "in_polarization_products": false,
+  "dim_W_plus_h2": 3,
+  "algebraic_on": "split E^4, K=Q(i), Hermitian disc 1",
+  "general_weil_fourfold": "open",
+  "unrestricted_HC": "open"
+}

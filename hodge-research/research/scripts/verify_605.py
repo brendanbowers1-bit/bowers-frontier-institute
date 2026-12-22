@@ -27,6 +27,7 @@ def run(script: str, token: str) -> None:
 def main() -> None:
     run("verify_605_stdlib.py", "ALL_605_STDLIB_CHECKS_PASSED")
     run("verify_605_sympy.py", "ALL_605_SYMPY_CHECKS_PASSED")
+    run("verify_605_weil.py", "ALL_605_WEIL_CHECKS_PASSED")
     print("ALL_605_CHECKS_PASSED")
 
 

@@ -25,8 +25,10 @@ a published theorem.
 
 ## Not settled
 
-- The Weil class on a general abelian fourfold of Weil type is pre-registered
-  (`research/registries/preregistration_604.json`) and remains open.
+- On the split model \(A=E^4\) with \(K=\mathbb Q(i)\) and Hermitian
+  discriminant \(1\), the Weil plane equals an explicit Hom-divisor cup
+  (iteration 605). The general Weil fourfold remains open
+  (`research/registries/preregistration_604.json`).
 - The unrestricted rational Hodge conjecture is open. Do not announce a proof
   without a complete argument that an independent verifier can check.
 
