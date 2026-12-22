@@ -7,7 +7,7 @@
   "noExchangeApiKeys": true,
   "noTradingSignals": true,
   "noLiveFetchAtRuntime": true,
-  "updated": "2026-12-17",
+  "updated": "2026-12-22",
   "pin": {
     "schemaVersion": "1.0.0",
     "paperResearchOnly": true,
@@ -17,7 +17,7 @@
     "noRealFunds": true,
     "noExchangeApiKeys": true,
     "noTradingSignals": true,
-    "pinnedAt": "2026-12-17T20:00:00Z",
+    "pinnedAt": "2026-12-22T15:00:00Z",
     "sources": [
       {
         "lab": "bfi-arbitrage",
@@ -82,10 +82,65 @@
           "fx_realized_vol_wf.json",
           "research/falsification/registry.json",
           "research/falsification/schema.json",
-          "pit_capture_versions.json"
+          "pit_capture_versions.json",
+          "round10-vrp-dispersion.json",
+          "round10-phase144-prospective.json",
+          "round10-garch-evt-other-five.json",
+          "round10-har-shrink-factor.json",
+          "round10-holm-bh-ledger.json"
         ],
-        "registrySha": "39b6e3f2f4272a3d61dddcf60958f360b5e1ed82",
-        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/18"
+        "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
+        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
+        "overlays": [
+          {
+            "sha": "4ab871bb3eda0c93d23ee71aaeb8c171ba7ebfb7",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/19",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-vrp-dispersion-proxy",
+              "fx-vrp-dispersion-proxy-v1"
+            ]
+          },
+          {
+            "sha": "a4a4a5af7fc25add81eaafb2f5e7b493f511fdd0",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/20",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-phase144-prospective-lock",
+              "fx-phase144-prospective-har-cf-v1",
+              "fx-phase144-prospective-garch-evt-v1",
+              "fx-phase144-prospective-vrp-v1"
+            ]
+          },
+          {
+            "sha": "1455657c1913074f6b58b0d1f207d46cd44e2fd3",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/21",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-garch-evt-other-five",
+              "fx-garch-evt-other-five-v1",
+              "fx-garch-evt-eurcad-overconservative-v1"
+            ]
+          },
+          {
+            "sha": "cbc70cf528789e32e24245c1a027fe86fe8138ee",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/22",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-har-shrink-factor",
+              "fx-har-shrink-factor-v1"
+            ]
+          },
+          {
+            "sha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-rounds-1-10-holm-bh-ledger",
+              "fx-rounds-1-10-holm-bh-ledger-v1"
+            ]
+          }
+        ]
       },
       {
         "lab": "bowers-frontier-institute",
@@ -106,12 +161,41 @@
           "end-hdg.json",
           "fivefold-123.json",
           "fermat-404.json",
-          "hc-604-weil.json"
+          "hc-604-weil.json",
+          "iter-605-regression.json",
+          "iter-606-nonsplit.json",
+          "iter-607-mt-decomposition.json"
         ],
         "freshness": {
           "headBranchPrefix": "cursor/hodge-",
           "requireMerged": true
-        }
+        },
+        "overlays": [
+          {
+            "sha": "760964255034bbb4778747eeaee896e8f789a700",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/57",
+            "unmergedStacked": true,
+            "ids": [
+              "hodge-iter-605-product-formula"
+            ]
+          },
+          {
+            "sha": "a2854fa49a8bbe637142318028659a4a743cd25e",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/58",
+            "unmergedStacked": true,
+            "ids": [
+              "hodge-iter-606-nonsplit-weil"
+            ]
+          },
+          {
+            "sha": "bab63845797f76ed0f6a825597f886f6e867765f",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/61",
+            "unmergedStacked": true,
+            "ids": [
+              "hodge-iter-607-mt-decomposition"
+            ]
+          }
+        ]
       },
       {
         "lab": "bfi-kalshi-mm",
@@ -281,6 +365,99 @@
         }
       ],
       "verdict": "OPEN. Registered test, not a counterexample. The class is certified not to lie in NS∪NS. No cycle was found. The unrestricted Hodge conjecture remains open. Paper only."
+    },
+    {
+      "id": "hodge-iter-605-product-formula",
+      "title": "Iteration 605 product formula 103 / 123 / 404",
+      "lab": "hodge-research",
+      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/57",
+      "prLabel": "bowers-frontier-institute#57",
+      "status": "open",
+      "hypothesis": "The product formula 2 + ρ ρ' + rank Hom_Hdg(T, T') still yields 103 algebraic classes on S₃×S₃, 123 on S₃×S₃×P¹, and 404 on F×F. On split E⁴ with K=Q(i) Hermitian disc 1 the Weil plane is rank 2 of type (2,2). Unrestricted Hodge remains open.",
+      "holdout": "SageMath iteration 605; unmerged stacked PR #57. Picard bound [10, 13] from PR #35 is unchanged. End_Hdg(T)=Q from PR #41 is unchanged. Fivefold 123 and Fermat 404 from PR #42 are unchanged.",
+      "n": 3,
+      "registrationHash": "sha256:760964255034bbb4778747eeaee896e8f789a700",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "S₃×S₃ algebraic classes",
+          "value": "103",
+          "detail": "2 + rho * rho_prime + rank Hom_Hdg(T, T')"
+        },
+        {
+          "label": "S₃×S₃×P¹ dim Hdg⁴",
+          "value": "123",
+          "detail": "error_3 remains 3"
+        },
+        {
+          "label": "F×F Hodge classes",
+          "value": "404",
+          "detail": "split disc-1 Weil plane rank 2 type (2,2)"
+        }
+      ],
+      "verdict": "OPEN. Product formula 103/123/404 is preserved. Split disc-1 Weil plane is rank 2 type (2,2). Unrestricted rational Hodge conjecture remains open. Unmerged stacked PR. Paper only; not a proof."
+    },
+    {
+      "id": "hodge-iter-606-nonsplit-weil",
+      "title": "HC-606-nonsplit: Weil class on non-split abelian fourfolds",
+      "lab": "hodge-research",
+      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/58",
+      "prLabel": "bowers-frontier-institute#58",
+      "status": "open",
+      "hypothesis": "The 2-dimensional Q-plane W_K = ∧⁴_K H¹ on a general polarized abelian fourfold of Weil type for K=Q(√−d), d in {2,3,5}, Hermitian discriminant not a norm from K, is Hodge type (2,2). The split Hom-divisor cup that works for Q(i) disc=1 cannot start. Sixteen wrong Hodge signatures are rejected. Not a counterexample.",
+      "holdout": "SageMath iteration 606; unmerged stacked PR #58. Negative-control harness rejects 16 non-Weil signatures. Algebraicity of the non-split Weil class remains open.",
+      "n": 16,
+      "registrationHash": "sha256:a2854fa49a8bbe637142318028659a4a743cd25e",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Registration",
+          "value": "HC-606-nonsplit",
+          "detail": "non-split Weil fourfolds d in {2,3,5}"
+        },
+        {
+          "label": "Rejected signatures",
+          "value": "16",
+          "detail": "wrong Hodge types rejected"
+        },
+        {
+          "label": "Counterexample",
+          "value": "no",
+          "detail": "cycle not constructed; algebraicity open"
+        }
+      ],
+      "verdict": "OPEN. Registered test HC-606-nonsplit, not a counterexample. Three non-split discs (5/2/2) and Q(i) disc 3 stay open. 16 wrong signatures rejected. Unrestricted Hodge remains open. Unmerged stacked PR. Paper only."
+    },
+    {
+      "id": "hodge-iter-607-mt-decomposition",
+      "title": "Iteration 607 SU(2,2) H⁴ decomposition",
+      "lab": "hodge-research",
+      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/61",
+      "prLabel": "bowers-frontier-institute#61",
+      "status": "open",
+      "hypothesis": "Under SU(2,2) the H⁴ of the laboratory Weil fourfolds decomposes with b₄=70, h^{2,2}=36, h^{4,0}=1, h^{3,1}=16. Generic rational Hodge classes of type (2,2) are dim Sym² NS + dim W_K = 1+2 = 3. Split Q(i) disc 1 is algebraic on E⁴. Non-split members stay open. Unrestricted Hodge remains open.",
+      "holdout": "SageMath iteration 607; unmerged stacked PR #61. Geometric negative controls: split Hom-divisor cups miss other fields; polarization products and the (4,0) eigenwedge miss W_K. HC-608 K3 Mumford–Tate / generalized Kummer is pre-registered and uncomputed.",
+      "n": 70,
+      "registrationHash": "sha256:bab63845797f76ed0f6a825597f886f6e867765f",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "b₄ / h²²",
+          "value": "70 / 36",
+          "detail": "h⁴⁰=1, h³¹=16"
+        },
+        {
+          "label": "Generic rational Hdg²²",
+          "value": "3",
+          "detail": "dim Sym² NS + dim W_K = 1+2"
+        },
+        {
+          "label": "Unrestricted Hodge conjecture",
+          "value": "open",
+          "detail": "non-split algebraicity open"
+        }
+      ],
+      "verdict": "OPEN. SU(2,2) H⁴ decomposition is classified. Split disc-1 is algebraic on E⁴. Non-split algebraicity and the unrestricted rational Hodge conjecture remain open. Unmerged stacked PR. Paper only; not a proof."
     },
     {
       "id": "fx-har-rs-v2",
@@ -551,6 +728,161 @@
         }
       ],
       "verdict": "OPEN as a provenance pin of versioned PIT identity. phase133 SHA-256 frozen. Not a trading edge."
+    },
+    {
+      "id": "fx-vrp-dispersion-proxy",
+      "title": "FX VRP dispersion proxy",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/19",
+      "prLabel": "bfi-finance-lab#19",
+      "status": "open",
+      "hypothesis": "Lagged leave-one-out mean RV of the other five ECB euro pairs minus own RV predicts next-day ΔRV. HAC Newey–West slope > 0 with one-sided p < 0.10 on at least 4 of 6 pairs. Origins 1–108 only; origin 109 and EURUSD origin 9 stay frozen. phase133 is not mutated.",
+      "holdout": "Development origins 1–108; origin 109 frozen. Locked in-sample VRP on phase133. Source: ECB statistics. Unmerged stacked PR #19.",
+      "n": 40824,
+      "registrationHash": "sha256:98b785a7dc7e8f49f8cccc7dc76b547acd43edd4a775b5423df05caf5471b7bc",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "HAC pairs pass",
+          "value": "6/6 pairs",
+          "detail": "one-sided p < 0.10; gate ≥4/6"
+        },
+        {
+          "label": "EURUSD one-sided p",
+          "value": "0.001687",
+          "detail": "n=6804 per pair; pooled 40824"
+        },
+        {
+          "label": "Origin 109",
+          "value": "untouched",
+          "detail": "unmerged stacked PR; not a trading edge"
+        }
+      ],
+      "verdict": "OPEN as a statistical PASS of VRP HAC 6/6. Unmerged stacked PR #19. Not a trading edge."
+    },
+    {
+      "id": "fx-phase144-prospective-lock",
+      "title": "Prospective phase144 HAR-CF / GARCH-EVT / VRP lock",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/20",
+      "prLabel": "bfi-finance-lab#20",
+      "status": "open",
+      "hypothesis": "On prospective phase144 decision dates 2026-11-05 through 2026-12-16 (n=30 per pair), equal-weight HAR-CF stays in the pair-count QLIKE MCS on ≥4/6 pairs, EURCHF 90% POT GARCH-EVT stays adequate at 5%, and VRP HAC slope > 0 on ≥4/6 pairs. phase133 is not mutated. 1% VaR is pre-registered underpowered (E[exceptions]=0.30 < 5).",
+      "holdout": "Prospective phase144 n=30 per pair; labels through 2026-12-17. Capture sha256 d5153a654a4c0c9409594a87a338f48f8508e35903e3cc50497cb0c672c48a53. Origin 109 frozen. Unmerged stacked PR #20.",
+      "n": 30,
+      "registrationHash": "sha256:d5153a654a4c0c9409594a87a338f48f8508e35903e3cc50497cb0c672c48a53",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "HAR-CF MCS",
+          "value": "5/6 pairs",
+          "detail": "EURGBP out; DM two-sided p=0.718908"
+        },
+        {
+          "label": "EURCHF Kupiec/CC/Z2",
+          "value": "0.311436 / 0.578099 / 0.258452",
+          "detail": "underpowered VaR; 1 exception"
+        },
+        {
+          "label": "VRP HAC",
+          "value": "5/6 pairs",
+          "detail": "EURGBP fail p=0.115281"
+        }
+      ],
+      "verdict": "OPEN as a statistical PASS of the prospective phase144 lock (underpowered VaR). Unmerged stacked PR #20. Not a trading edge."
+    },
+    {
+      "id": "fx-garch-evt-other-five",
+      "title": "Other-five 90% POT GARCH-EVT",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/21",
+      "prLabel": "bfi-finance-lab#21",
+      "status": "open",
+      "hypothesis": "Expanding-window 90% POT GARCH-EVT is adequate on Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 at 5% on at least 4 of 5 non-CHF ECB euro pairs on origins 1–108. EURCHF locked Round 8 snapshot is a reference, not re-scored. Origin 109 stays frozen.",
+      "holdout": "Five non-CHF pairs, origins 1–108, n=6804 per pair, pooled n=34020. Origin 109 frozen. Unmerged stacked PR #21.",
+      "n": 34020,
+      "registrationHash": "sha256:86b1db2b26a61f18928ce34f4af66c3e58a9e319c15e0fa4a99cb8cb6f52c82b",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Pairs adequate",
+          "value": "4/5 pairs",
+          "detail": "gate ≥4/5; EURCHF reference not scored"
+        },
+        {
+          "label": "EURCAD exceptions",
+          "value": "43",
+          "detail": "over-conservative vs ~68 expected"
+        },
+        {
+          "label": "EURCAD Kupiec / CC",
+          "value": "0.001067 / 0.003598",
+          "detail": "pair miss published separately"
+        }
+      ],
+      "verdict": "OPEN as a statistical PASS of other-five GARCH-EVT 4/5. EURCAD miss is FALSIFIED. Unmerged stacked PR #21. Not a trading edge."
+    },
+    {
+      "id": "fx-har-shrink-factor",
+      "title": "HAR-shrink common-factor",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/22",
+      "prLabel": "bfi-finance-lab#22",
+      "status": "falsified",
+      "hypothesis": "HAR-shrink (own HAR plus a leave-one-out shrink of the other five ECB euro pairs' same-decision-date RV, λ selected on the train window from {0, 0.25, 0.5, 0.75, 1}) is in the pair-count QLIKE MCS on at least 4 of 6 pairs versus naive last RV, EWMA, GARCH(1,1), and HAR-RV, AND beats HAR-RV on pooled QLIKE under a Diebold-Mariano test with Newey-West HAC errors (mean QLIKE_shrink - QLIKE_har_rv < 0 and one-sided p < 0.10). Origins 1–108 only; origin 109 stays frozen.",
+      "holdout": "Six ECB euro pairs, pooled n=40,824; origin 109 frozen. Unmerged stacked PR #22.",
+      "n": 40824,
+      "registrationHash": "sha256:0234f3ce49c7c27c556785f5cf16f1b18c1288965ac565ed599e518660b7c3a8",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "HAR-shrink MCS inclusion",
+          "value": "4/6 pairs",
+          "detail": "MCS gate holds; combined gate FALSIFIED"
+        },
+        {
+          "label": "HAR-shrink QLIKE",
+          "value": "-9.4934146034",
+          "detail": "worse than HAR-RV −9.5139086404"
+        },
+        {
+          "label": "DM two-sided p",
+          "value": "0.430542",
+          "detail": "one-sided p=1.0; does not beat HAR-RV"
+        }
+      ],
+      "verdict": "FALSIFIED. MCS 4/6 holds but pooled DM-HAC does not beat HAR-RV (two-sided p=0.430542). Unmerged stacked PR #22. Not a trading edge."
+    },
+    {
+      "id": "fx-rounds-1-10-holm-bh-ledger",
+      "title": "Rounds 1–10 FX Holm/BH ledger",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
+      "prLabel": "bfi-finance-lab#23",
+      "status": "open",
+      "hypothesis": "A locked Holm–Bonferroni and Benjamini–Hochberg ledger over Rounds 1–10 FX/VRP/EVT tests with Discovery m=21 and Calibration m=27 (combined m=48) is published. Romano–Wolf is not computed. This row is the ledger pin, not a new confirmatory holdout.",
+      "holdout": "Locked Rounds 1–10 snapshot p-values. Unmerged stacked PR #23. Not a confirmatory claim.",
+      "n": 48,
+      "registrationHash": "sha256:7364fa8c08226f0c7eef099672376b03ae7c8efb438078a958dfdcf10404c06f",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Discovery Holm / BH 5%",
+          "value": "9 / 12",
+          "detail": "m=21; VRP HAC survivors"
+        },
+        {
+          "label": "Calibration Holm / BH 5%",
+          "value": "4 / 6",
+          "detail": "m=27; SNB plus EURCAD Kupiec"
+        },
+        {
+          "label": "Combined m",
+          "value": "48",
+          "detail": "Romano–Wolf not computed"
+        }
+      ],
+      "verdict": "OPEN as a published multiplicity ledger pin, not a confirmatory holdout. Discovery Holm 5% 9 / BH 5% 12. Calibration Holm 5% 4 / BH 5% 6. Unmerged stacked PR #23. Not a trading edge."
     },
     {
       "id": "kalshi-inventory-quoting",

@@ -1,0 +1,10 @@
+# Cloudflare Pages publish config. Optional extra host; GitHub Pages remains primary.
+# Do not deploy from this agent. Paper/research only: no live orders.
+name = "bowers-frontier-institute"
+compatibility_date = "2026-12-22"
+pages_build_output_dir = "dist"
+
+[vars]
+PAPER_RESEARCH_ONLY = "true"
+NO_LIVE_ORDERS = "true"
+NO_EXCHANGE_API_KEYS = "true"

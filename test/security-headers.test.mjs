@@ -4,6 +4,8 @@ import test from "node:test";
 
 const vercel = JSON.parse(readFileSync("vercel.json", "utf8"));
 const netlify = readFileSync("netlify.toml", "utf8");
+const wrangler = readFileSync("wrangler.toml", "utf8");
+const cloudflareHeaders = readFileSync("public/_headers", "utf8");
 
 const required = [
   "Content-Security-Policy",
@@ -24,6 +26,9 @@ test("Vercel and Netlify ship the same strict security headers", () => {
   assert.match(csp, /default-src 'self'/);
   assert.match(csp, /object-src 'none'/);
   assert.match(csp, /frame-ancestors 'none'/);
+  assert.doesNotMatch(csp, /fonts\.googleapis\.com/);
+  assert.doesNotMatch(csp, /fonts\.gstatic\.com/);
+  assert.match(csp, /font-src 'self'/);
   const hsts = global.headers.find((header) => header.key === "Strict-Transport-Security").value;
   assert.equal(hsts, "max-age=31536000; includeSubDomains");
   const referrer = global.headers.find((header) => header.key === "Referrer-Policy").value;
@@ -31,4 +36,8 @@ test("Vercel and Netlify ship the same strict security headers", () => {
   const permissions = global.headers.find((header) => header.key === "Permissions-Policy").value;
   assert.match(permissions, /camera=\(\)/);
   assert.match(permissions, /usb=\(\)/);
+  assert.match(wrangler, /pages_build_output_dir = "dist"/);
+  assert.match(cloudflareHeaders, /object-src 'none'/);
+  assert.match(vercel.rewrites[0].source, /falsification/);
+  assert.match(vercel.rewrites[0].source, /methods/);
 });

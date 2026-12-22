@@ -18,7 +18,7 @@ test("research JSON is paper-only with no live trading surface", () => {
 
 test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(hypotheses.noLiveFetchAtRuntime, true);
-  assert.equal(hypotheses.hypotheses.length >= 36, true);
+  assert.equal(hypotheses.hypotheses.length >= 44, true);
   const byId = Object.fromEntries(hypotheses.hypotheses.map((item) => [item.id, item]));
 
   const hodge = byId["hodge-picard-bound"];
@@ -154,4 +154,44 @@ test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(onesided.n, 556);
   assert.match(onesided.metrics[2].value, /−\$1\.59/);
   assert.equal(onesided.prUrl, "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10");
+
+  const vrp = byId["fx-vrp-dispersion-proxy"];
+  assert.equal(vrp.status, "open");
+  assert.equal(vrp.n, 40824);
+  assert.match(vrp.metrics[0].value, /6\/6/);
+  assert.equal(vrp.metrics[1].value, "0.001687");
+  assert.equal(vrp.unmergedStacked, true);
+
+  const prospective = byId["fx-phase144-prospective-lock"];
+  assert.equal(prospective.n, 30);
+  assert.match(prospective.metrics[1].value, /0\.311436/);
+  assert.match(prospective.metrics[2].detail, /0\.115281/);
+
+  const otherFive = byId["fx-garch-evt-other-five"];
+  assert.equal(otherFive.n, 34020);
+  assert.equal(otherFive.metrics[1].value, "43");
+  assert.match(otherFive.metrics[2].value, /0\.001067/);
+
+  const shrink = byId["fx-har-shrink-factor"];
+  assert.equal(shrink.status, "falsified");
+  assert.equal(shrink.metrics[2].value, "0.430542");
+
+  const ledger = byId["fx-rounds-1-10-holm-bh-ledger"];
+  assert.equal(ledger.n, 48);
+  assert.match(ledger.metrics[0].value, /9 \/ 12/);
+  assert.match(ledger.metrics[1].value, /4 \/ 6/);
+
+  const hodge605 = byId["hodge-iter-605-product-formula"];
+  assert.equal(hodge605.n, 3);
+  assert.equal(hodge605.metrics[0].value, "103");
+  assert.equal(hodge605.metrics[1].value, "123");
+  assert.equal(hodge605.metrics[2].value, "404");
+
+  const hodge606 = byId["hodge-iter-606-nonsplit-weil"];
+  assert.equal(hodge606.n, 16);
+  assert.match(hodge606.verdict, /not a counterexample/i);
+
+  const hodge607 = byId["hodge-iter-607-mt-decomposition"];
+  assert.equal(hodge607.n, 70);
+  assert.match(hodge607.metrics[0].value, /70 \/ 36/);
 });

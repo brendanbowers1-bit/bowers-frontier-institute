@@ -1,0 +1,14 @@
+{
+  "iteration": 605,
+  "formula": "2 + rho * rho_prime + rank Hom_Hdg(T, T')",
+  "S3xS3": 103,
+  "S3xS3xP1": 123,
+  "false_RM_fivefold": 126,
+  "FxF": 404,
+  "error_3": 3,
+  "S3xF_hom0": 202,
+  "RM_degree_4_square": 106,
+  "CM_degree_2_square": 404,
+  "CM_degree_4_rho18_square": 330,
+  "notes": "error_3 is false_RM_fivefold minus S3xS3xP1; it is the three non-identity embeddings of Q(mu). The library must keep this identity."
+}

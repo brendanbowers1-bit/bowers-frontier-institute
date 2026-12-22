@@ -82,6 +82,38 @@ test("research page counts match pinned hypotheses.json", async ({ page, request
     "href",
     "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/18",
   );
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#19" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/19",
+  );
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#20" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/20",
+  );
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#21" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/21",
+  );
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#22" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/22",
+  );
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#23" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
+  );
+  await expect(page.getByRole("link", { name: "bowers-frontier-institute#57" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/57",
+  );
+  await expect(page.getByRole("link", { name: "bowers-frontier-institute#61" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/61",
+  );
+  await expect(page.getByTestId("unmerged-fx-vrp-dispersion-proxy")).toBeVisible();
+  await expect(page.getByTestId("unmerged-fx-har-shrink-factor")).toBeVisible();
+  await expect(page.getByText("0.430542", { exact: true })).toBeVisible();
+  await expect(page.getByText("6/6 pairs").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "bfi-kalshi-mm#10" }).first()).toHaveAttribute(
     "href",
     "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
@@ -243,11 +275,22 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   );
   await expect(page.getByTestId("falsification-count-PASS")).toHaveText(String(payload.statusCounts.PASS));
   await expect(page.getByRole("heading", { name: /Multiple testing, per lab/i })).toBeVisible();
-  await expect(page.getByTestId("multiple-testing-tests-bfi-finance-lab")).toHaveText("21");
-  await expect(page.getByTestId("multiple-testing-pass-bfi-finance-lab")).toHaveText("8");
-  await expect(page.getByTestId("multiple-testing-fp-bfi-finance-lab")).toHaveText("1.05");
+  const financePanel = payload.multipleTesting.labs.find((row) => row.lab === "bfi-finance-lab");
+  await expect(page.getByTestId("multiple-testing-tests-bfi-finance-lab")).toHaveText(String(financePanel.testsRun));
+  await expect(page.getByTestId("multiple-testing-pass-bfi-finance-lab")).toHaveText(String(financePanel.passCount));
+  await expect(page.getByTestId("multiple-testing-fp-bfi-finance-lab")).toHaveText(financePanel.expectedFalsePositives.toFixed(2));
   await expect(page.getByTestId("multiple-testing-holm-bfi-finance-lab")).toHaveText("0.0%");
   await expect(page.getByTestId("multiple-testing-fdr-bfi-finance-lab")).toHaveText("0.0%");
+  await expect(page.getByTestId("published-ledger-holm5-Discovery")).toHaveText("9");
+  await expect(page.getByTestId("published-ledger-bh5-Discovery")).toHaveText("12");
+  await expect(page.getByTestId("published-ledger-holm5-Calibration")).toHaveText("4");
+  await expect(page.getByTestId("published-ledger-bh5-Calibration")).toHaveText("6");
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#23" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
+  );
+  await expect(page.getByTestId("unmerged-fx-vrp-dispersion-proxy-v1")).toBeVisible();
+  await expect(page.getByTestId("unmerged-fx-har-shrink-factor-v1")).toBeVisible();
   await expect(page.getByText(/not a trading edge/i).first()).toBeVisible();
   await expect(page.locator(".research-card")).toHaveCount(expectedTotal);
   await expect(page.getByText("FAIL-N", { exact: true }).first()).toBeVisible();

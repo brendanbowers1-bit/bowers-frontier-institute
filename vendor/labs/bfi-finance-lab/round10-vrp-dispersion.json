@@ -1,0 +1,41 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Transcribed from published bfi-finance-lab#19 PR body. Private lab registry.json is not cloned. Counts and p-values match the PR text exactly.",
+  "pr": 19,
+  "sha": "4ab871bb3eda0c93d23ee71aaeb8c171ba7ebfb7",
+  "hypotheses": [
+    {
+      "id": "fx-vrp-dispersion-proxy-v1",
+      "title": "FX VRP dispersion proxy",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 19,
+      "registration": "pre_registered",
+      "spec_path": "research/falsification/hypotheses/fx-vrp-dispersion-proxy-v1.json",
+      "snapshot_path": "reports/modeling/phase133_fx_vrp_dispersion.json",
+      "hypothesis": "Lagged leave-one-out mean RV of the other five ECB euro pairs minus own RV predicts next-day \u0394RV. HAC Newey\u2013West slope > 0 with one-sided p < 0.10 on at least 4 of 6 pairs. Origins 1\u2013108 only; origin 109 and EURUSD origin 9 stay frozen. phase133 is not mutated.",
+      "holdout": "Development origins 1\u2013108; origin 109 frozen. Locked in-sample VRP on phase133. Source: ECB statistics. Unmerged stacked PR #19.",
+      "result": {
+        "pairs_pass": 6,
+        "pairs_total": 6,
+        "effect": 6,
+        "effect_unit": "pairs_hac_pass",
+        "eurusd_one_sided_p": 0.001687,
+        "eurgbp_one_sided_p": 0.016992,
+        "eurjpy_one_sided_p": 0.0,
+        "eurchf_one_sided_p": 0.0,
+        "eurcad_one_sided_p": 0.006207,
+        "euraud_one_sided_p": 0.0,
+        "holdout_touched": false,
+        "n": 40824,
+        "n_per_pair": 6804,
+        "note": "PASS 6/6. Pooled n=40824 (6804\u00d76). One-sided HAC p: EURUSD 0.001687, EURGBP 0.016992, EURJPY 0.0, EURCHF 0.0, EURCAD 0.006207, EURAUD 0.0. T88 remains 9. Origin 109 untouched. Unmerged stacked PR.",
+        "verdict": "PASS"
+      },
+      "spec_hash": "98b785a7dc7e8f49f8cccc7dc76b547acd43edd4a775b5423df05caf5471b7bc"
+    }
+  ]
+}

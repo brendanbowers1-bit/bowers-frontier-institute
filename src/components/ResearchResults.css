@@ -240,6 +240,32 @@
   color: #ddd8cc;
 }
 
+.published-ledger {
+  margin: 1.25rem 0 0;
+}
+
+.published-ledger h3 {
+  margin: 0 0 0.55rem;
+  color: #f4f4ef;
+}
+
+.published-ledger p {
+  margin: 0 0 0.75rem;
+  color: #ddd8cc;
+}
+
+.research-unmerged {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  margin-left: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  color: #050506;
+  background: #ddd8cc;
+  border-radius: 0.4rem;
+  font-size: 0.8rem;
+}
+
 .multiple-testing-scroll {
   overflow-x: auto;
 }

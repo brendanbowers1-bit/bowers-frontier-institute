@@ -69,7 +69,8 @@
     "hash": "Registration hash",
     "back": "Back to dashboard",
     "empty": "No hypotheses published.",
-    "methodsLink": "How this was scored"
+    "methodsLink": "How this was scored",
+    "unmergedStacked": "Unmerged stacked PR"
   },
   "methods": {
     "kicker": "Paper / research only",
@@ -135,6 +136,15 @@
     "multipleTestingRawRate": "Raw pass rate",
     "multipleTestingHolm": "Holm pass rate",
     "multipleTestingFdr": "FDR pass rate",
+    "publishedLedgerTitle": "Published Holm/BH ledger",
+    "publishedLedgerLede": "Pinned from the lab PR body. Not recomputed on this site. Conservative Holm/FDR in the table above stay 0 unless a discovery p-value is published on a scored row. Not a trading edge.",
+    "romanoWolfSkipped": "Romano–Wolf not computed",
+    "ledgerFamily": "Family",
+    "ledgerM": "m",
+    "ledgerHolm5": "Holm 5%",
+    "ledgerBh5": "BH 5%",
+    "ledgerHolm10": "Holm 10%",
+    "ledgerBh10": "BH 10%",
     "openDetails": "Open details",
     "closeDetails": "Close",
     "drawerCi": "95% CI",

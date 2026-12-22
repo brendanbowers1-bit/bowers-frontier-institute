@@ -105,8 +105,8 @@ try {
   }
 
   const hypotheses = JSON.parse(await fetchText(origin, `${basePath}/research/hypotheses.json`));
-  if (hypotheses.noLiveFetchAtRuntime !== true || hypotheses.hypotheses?.length < 36) {
-    throw new Error("Published hypotheses.json must be a pinned 36-hypothesis registry.");
+  if (hypotheses.noLiveFetchAtRuntime !== true || hypotheses.hypotheses?.length < 44) {
+    throw new Error("Published hypotheses.json must be a pinned 44-hypothesis registry.");
   }
   const hodge = hypotheses.hypotheses.find((item) => item.id === "hodge-picard-bound");
   if (!hodge?.metrics?.[0]?.value?.includes("[10, 13]") || hodge.status !== "open" || hodge.n !== 9) {
@@ -172,6 +172,18 @@ try {
   if (onesided?.n !== 556 || !onesided.metrics?.[2]?.value?.includes("−$1.59")) {
     throw new Error("Published hypotheses.json is missing Kalshi #10 onesided-lag-idle FAIL CI [−$1.59, −$0.62].");
   }
+  const vrp = hypotheses.hypotheses.find((item) => item.id === "fx-vrp-dispersion-proxy");
+  if (vrp?.n !== 40824 || vrp.metrics?.[1]?.value !== "0.001687" || vrp.unmergedStacked !== true) {
+    throw new Error("Published hypotheses.json is missing Finance #19 VRP PASS 6/6 p=0.001687.");
+  }
+  const shrink = hypotheses.hypotheses.find((item) => item.id === "fx-har-shrink-factor");
+  if (shrink?.status !== "falsified" || shrink.metrics?.[2]?.value !== "0.430542") {
+    throw new Error("Published hypotheses.json is missing Finance #22 HAR-shrink DM p=0.430542.");
+  }
+  const hodge605 = hypotheses.hypotheses.find((item) => item.id === "hodge-iter-605-product-formula");
+  if (hodge605?.metrics?.[0]?.value !== "103" || hodge605.metrics?.[2]?.value !== "404") {
+    throw new Error("Published hypotheses.json is missing Hodge #57 product formula 103/123/404.");
+  }
   const kalshiTape = hypotheses.hypotheses.find((item) => item.id === "kalshi-maker-spread-n556");
   if (kalshiTape?.n !== 556 || !kalshiTape.metrics?.[2]?.value?.includes("−$2.04")) {
     throw new Error("Published hypotheses.json is missing Kalshi #7 n=556 CI [−$2.04, −$0.94].");
@@ -212,11 +224,11 @@ try {
   }
 
   const falsification = JSON.parse(await fetchText(origin, `${basePath}/research/falsification.json`));
-  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length < 43) {
-    throw new Error("Published falsification.json must be a pinned 43-row paper registry.");
+  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length < 51) {
+    throw new Error("Published falsification.json must be a pinned 51-row paper registry.");
   }
   const counts = falsification.statusCounts;
-  if (counts.FALSIFIED < 24 || counts["FAIL-N"] < 8 || counts.UNSCORED < 3 || counts.PASS < 8) {
+  if (counts.FALSIFIED < 26 || counts["FAIL-N"] < 8 || counts.UNSCORED < 4 || counts.PASS < 13) {
     throw new Error("Published falsification.json has unexpected status counts.");
   }
   const makerRow = falsification.hypotheses.find((item) => item.id === "kalshi-maker-spread-queue-as-v1");

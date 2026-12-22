@@ -1,0 +1,65 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Transcribed from published bfi-finance-lab#23 PR body. Pin published family rejection counts. Do not recompute p-values. Romano\u2013Wolf was not computed.",
+  "pr": 23,
+  "sha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
+  "publishedLedger": {
+    "lab": "bfi-finance-lab",
+    "sourcePr": 23,
+    "sourcePrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
+    "sourceSha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
+    "unmergedStacked": true,
+    "romanoWolfComputed": false,
+    "m": 48,
+    "families": [
+      {
+        "name": "Discovery",
+        "m": 21,
+        "holm5": 9,
+        "bh5": 12,
+        "holm10": 10,
+        "bh10": 12,
+        "note": "VRP HAC slopes. HAR DM-HAC vs HAR-RV does not survive multiplicity."
+      },
+      {
+        "name": "Calibration",
+        "m": 27,
+        "holm5": 4,
+        "bh5": 6,
+        "holm10": 5,
+        "bh10": 6,
+        "note": "Holm 5% rejects SNB (already FALSIFIED) plus EURCAD Kupiec (other-five miss)."
+      }
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "fx-rounds-1-10-holm-bh-ledger-v1",
+      "title": "Rounds 1\u201310 FX Holm/BH ledger",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 23,
+      "registration": "pre_registered",
+      "hypothesis": "A locked Holm\u2013Bonferroni and Benjamini\u2013Hochberg ledger over Rounds 1\u201310 FX/VRP/EVT tests with Discovery m=21 and Calibration m=27 (combined m=48) is published. Romano\u2013Wolf is not computed. This row is the ledger pin, not a new confirmatory holdout.",
+      "holdout": "Locked Rounds 1\u201310 snapshot p-values. Unmerged stacked PR #23. Not a confirmatory claim.",
+      "result": {
+        "discovery_m": 21,
+        "discovery_holm5": 9,
+        "discovery_bh5": 12,
+        "calibration_m": 27,
+        "calibration_holm5": 4,
+        "calibration_bh5": 6,
+        "combined_m": 48,
+        "effect": 9,
+        "effect_unit": "discovery_holm5_rejections",
+        "n": 48,
+        "note": "UNSCORED published multiplicity ledger. Discovery Holm 5% 9 / BH 5% 12 (m=21). Calibration Holm 5% 4 / BH 5% 6 (m=27). Combined m=48. Romano\u2013Wolf not computed. Not a confirmatory claim. Unmerged stacked PR.",
+        "verdict": "UNSCORED"
+      },
+      "spec_hash": "7364fa8c08226f0c7eef099672376b03ae7c8efb438078a958dfdcf10404c06f"
+    }
+  ]
+}

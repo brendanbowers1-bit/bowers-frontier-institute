@@ -7,7 +7,7 @@
   "noLiveOrders": true,
   "noLiveFetchAtRuntime": true,
   "errorTrackerDsnConfigured": false,
-  "updated": "2026-12-17",
+  "updated": "2026-12-22",
   "checks": {
     "staticArtifact": true,
     "falsificationRegistry": true,
@@ -22,12 +22,12 @@
   "registry": {
     "route": "/research/falsification.json",
     "page": "/falsification.html",
-    "hypothesisCount": 43,
+    "hypothesisCount": 51,
     "statusCounts": {
-      "FALSIFIED": 24,
+      "FALSIFIED": 26,
       "FAIL-N": 8,
-      "UNSCORED": 3,
-      "PASS": 8
+      "UNSCORED": 4,
+      "PASS": 13
     }
   }
 }

@@ -1,0 +1,28 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "id": "hodge-iter-605-product-formula",
+  "title": "Iteration 605 product formula 103 / 123 / 404",
+  "status": "open",
+  "n": 3,
+  "iteration": 605,
+  "S3xS3": 103,
+  "S3xS3xP1": 123,
+  "FxF": 404,
+  "error_3": 3,
+  "formula": "2 + rho * rho_prime + rank Hom_Hdg(T, T')",
+  "weilDisc1": {
+    "rank": 2,
+    "hodge_type": [2, 2],
+    "algebraic_on": "split E^4, K=Q(i), Hermitian disc 1",
+    "unrestricted_HC": "open"
+  },
+  "hypothesis": "The product formula 2 + ρ ρ' + rank Hom_Hdg(T, T') still yields 103 algebraic classes on S₃×S₃, 123 on S₃×S₃×P¹, and 404 on F×F. On split E⁴ with K=Q(i) Hermitian disc 1 the Weil plane is rank 2 of type (2,2). Unrestricted Hodge remains open.",
+  "holdout": "SageMath iteration 605; unmerged stacked PR #57. Picard bound [10, 13] from PR #35 is unchanged. End_Hdg(T)=Q from PR #41 is unchanged. Fivefold 123 and Fermat 404 from PR #42 are unchanged.",
+  "verdict": "OPEN. Product formula 103/123/404 is preserved. Split disc-1 Weil plane is rank 2 type (2,2). Unrestricted rational Hodge conjecture remains open. Unmerged stacked PR. Paper only; not a proof.",
+  "pr": 57,
+  "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/57",
+  "prLabel": "bowers-frontier-institute#57",
+  "sha": "760964255034bbb4778747eeaee896e8f789a700",
+  "unmergedStacked": true
+}
