@@ -7,6 +7,7 @@ import { falsificationEntryBibtex } from "../lib/citations.js";
 import { ciValue, isSealedHoldout, verifyCommandFor } from "../lib/verifyCommands.js";
 import { CopyBibtex } from "./CopyBibtex.jsx";
 import { FalsificationStructuredData } from "./FalsificationStructuredData.jsx";
+import { HypothesisLineage } from "./HypothesisLineage.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
 import "./ResearchResults.css";
 
@@ -32,6 +33,7 @@ export function FalsificationRegistry() {
   const { t, locale } = useLocale();
   const methodsScoringHref = `${methodsHref(import.meta.env.BASE_URL)}?lang=${encodeURIComponent(locale)}#scoring`;
   const hypotheses = registry.hypotheses;
+  const byId = useMemo(() => Object.fromEntries(hypotheses.map((item) => [item.id, item])), [hypotheses]);
   const counts = registry.statusCounts ?? {};
   const labs = useMemo(() => uniqueLabs(hypotheses), [hypotheses]);
   const [lab, setLab] = useState("ALL");
@@ -347,6 +349,7 @@ export function FalsificationRegistry() {
                     </li>
                   ))}
                 </ul>
+                <HypothesisLineage item={item} byId={byId} t={t} locale={locale} book="falsification" compact />
                 <h3>{t("research.verdict", "Verdict")}</h3>
                 <p className="research-verdict">{item.verdict}</p>
                 <p className="research-methods-link">
@@ -401,6 +404,7 @@ export function FalsificationRegistry() {
                   <dd>{t(STATUS_KEYS[selected.displayStatus], STATUS_FALLBACKS[selected.displayStatus])}</dd>
                 </div>
               </dl>
+              <HypothesisLineage item={selected} byId={byId} t={t} locale={locale} book="falsification" />
               <h3>{t("methods.provenanceVerifyTitle", "Verification commands")}</h3>
               <pre>
                 <code data-testid="falsification-drawer-command">{verifyCommandFor(selected)}</code>

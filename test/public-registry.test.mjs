@@ -16,13 +16,13 @@ test("public registry is paper-only and matches UI counts", () => {
   assert.equal(registry.noLiveFetchAtRuntime, true);
   assert.equal(registry.counts.research, hypotheses.hypotheses.length);
   assert.equal(registry.counts.falsification, falsification.hypotheses.length);
-  assert.equal(registry.research.length >= 44, true);
-  assert.equal(registry.falsification.length >= 51, true);
+  assert.equal(registry.research.length >= 47, true);
+  assert.equal(registry.falsification.length >= 53, true);
   assert.deepEqual(registry.counts.statusCounts, falsification.statusCounts);
-  assert.equal(registry.counts.statusCounts.FALSIFIED >= 26, true);
+  assert.equal(registry.counts.statusCounts.FALSIFIED >= 27, true);
   assert.equal(registry.counts.statusCounts["FAIL-N"], 8);
   assert.equal(registry.counts.statusCounts.UNSCORED >= 4, true);
-  assert.equal(registry.counts.statusCounts.PASS >= 13, true);
+  assert.equal(registry.counts.statusCounts.PASS >= 14, true);
 });
 
 test("every public registry row has PR, commit, taxonomy, and provenance", () => {
@@ -31,6 +31,7 @@ test("every public registry row has PR, commit, taxonomy, and provenance", () =>
     assert.match(row.prUrl, PR_RE, row.id);
     assert.match(row.commitSha, SHA_RE, row.id);
     assert.equal(Boolean(row.provenanceHash || row.artifactPath), true, row.id);
+    assert.equal(typeof row.verifyCommand, "string", row.id);
   }
   const researchIds = registry.research.map((row) => row.id).sort();
   const expectedResearch = hypotheses.hypotheses.map((row) => row.id).sort();
@@ -38,6 +39,24 @@ test("every public registry row has PR, commit, taxonomy, and provenance", () =>
   const falsificationIds = registry.falsification.map((row) => row.id).sort();
   const expectedFalsification = falsification.hypotheses.map((row) => row.id).sort();
   assert.deepEqual(falsificationIds, expectedFalsification);
+});
+
+test("CSV and Atom exports stay in parity with registry.json", async () => {
+  const csv = await readFile("public/registry.csv", "utf8");
+  const atom = await readFile("public/feed.xml", "utf8");
+  const csvRows = csv.trim().split("\n");
+  assert.equal(
+    csvRows[0],
+    "id,book,lab,title,displayStatus,n,prUrl,commitSha,provenanceHash,artifactPath,predecessorId,verifyCommand,unmergedStacked,sealedHoldout",
+  );
+  assert.equal(csvRows.length, 1 + registry.research.length + registry.falsification.length);
+  assert.match(csv, /fx-garch-evt-xi-bound/);
+  assert.match(csv, /fx-vrp-robust-placebo-v1/);
+  assert.match(csv, /hodge-iter-608-k3-mt-kummer/);
+  assert.match(atom, /http:\/\/www\.w3\.org\/2005\/Atom/);
+  assert.match(atom, /Not a trading feed/);
+  assert.match(atom, /fx-garch-evt-xi-bound/);
+  assert.match(atom, /python3 scripts\/validate_fx_vrp_robust_placebo.py/);
 });
 
 test("public registry check is wired into CI Frontend", async () => {

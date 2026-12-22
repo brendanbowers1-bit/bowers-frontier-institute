@@ -1,0 +1,47 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-lab#24 registry.json and phase146 snapshot. Counts match the PR body exactly.",
+  "pr": 24,
+  "sha": "6e1b0a10d89a30ba770ba6f63cef61112dbc73b8",
+  "hypotheses": [
+    {
+      "id": "fx-garch-evt-xi-bound-v1",
+      "title": "Bounded GPD shape GARCH-EVT on six pairs",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 24,
+      "registration": "pre_registered",
+      "spec_path": "research/falsification/hypotheses/fx-garch-evt-xi-bound-v1.json",
+      "snapshot_path": "reports/modeling/phase146_fx_garch_evt_xi_bound.json",
+      "hypothesis": "EURCAD's 90% POT GARCH-EVT over-conservatism (43 exceptions, Kupiec p=0.001067 on the locked ξ∈[-0.45,0.45] spec) is a GPD shape-clip artifact. A single frozen cross-pair specification — the same GARCH(1,1) one-step-ahead residual filter and 90% POT GPD MOM, with ξ clipped to [-0.15, 0.15] instead of [-0.45, 0.45] — is statistically adequate on at least 5 of 6 ECB major pairs under Kupiec UC, Christoffersen CC, Acerbi-Szekely Z2 (all p≥0.05) and mean ES ≥ mean VaR. Diagnosis of rolling ξ_raw, residual excess kurtosis, and GARCH scale is reported but is not a gate. Origins 1-108; origin 109 stays frozen. The locked ξ∈[-0.45,0.45] EURCHF and other-five verdicts are not restated.",
+      "holdout": "Six ECB euro pairs, origins 1–108, n=6804 per pair, pooled n=40824. Origin 109 frozen. Unmerged stacked PR #24.",
+      "predecessorId": "fx-garch-evt-eurcad-overconservative-v1",
+      "verifyCommand": "python3 scripts/validate_fx_garch_evt_xi_bound.py",
+      "result": {
+        "pairs_pass": 4,
+        "pairs_total": 6,
+        "pairs_xi_bound_adequate": 4,
+        "effect": 4,
+        "effect_unit": "pairs_xi_bound_adequate",
+        "garch_evt_xi_bound_pass": false,
+        "cad_xi_raw": 0.0,
+        "eurchf_exceptions": 92,
+        "eurchf_kupiec_p": 0.005594,
+        "eurchf_cc_p": 0.020968,
+        "eurchf_z2_p": 0.023815,
+        "eurcad_exceptions": 43,
+        "eurcad_kupiec_p": 0.001067,
+        "eurcad_cc_p": 0.003598,
+        "holdout_touched": false,
+        "n": 40824,
+        "n_per_pair": 6804,
+        "note": "FALSIFIED 4/6. CAD unclipped ξ is identically 0 and never hits the 0.45 clip. EURCHF exceptions 92, Kupiec p=0.005594, CC p=0.020968, Z2 p=0.023815. Origin 109 frozen. Unmerged stacked PR.",
+        "verdict": "FALSIFIED"
+      },
+      "spec_hash": "ef268d6cc679d497c4ab4509d547b90f1d5018eec5a7504a75a039de6b7175dd"
+    }
+  ]
+}

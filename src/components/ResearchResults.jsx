@@ -3,12 +3,16 @@ import { useLocale } from "../i18n/LocaleContext.jsx";
 import { methodsHref } from "../i18n/messages.js";
 import { researchEntryBibtex } from "../lib/citations.js";
 import { CopyBibtex } from "./CopyBibtex.jsx";
+import { HypothesisLineage } from "./HypothesisLineage.jsx";
 import { ProvenancePanel } from "./ProvenancePanel.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
 import { ResearchStructuredData } from "./ResearchStructuredData.jsx";
 import "./ResearchResults.css";
 
 const LATEST_IDS = new Set([
+  "fx-garch-evt-xi-bound",
+  "fx-vrp-robust-placebo",
+  "hodge-iter-608-k3-mt-kummer",
   "fx-vrp-dispersion-proxy",
   "fx-phase144-prospective-lock",
   "fx-garch-evt-other-five",
@@ -53,6 +57,7 @@ export function ResearchResults() {
   const { t, locale } = useLocale();
   const methodsScoringHref = `${methodsHref(import.meta.env.BASE_URL)}?lang=${encodeURIComponent(locale)}#scoring`;
   const hypotheses = hypothesesDoc.hypotheses ?? [];
+  const byId = Object.fromEntries(hypotheses.map((item) => [item.id, item]));
   const counts = hypotheses.reduce(
     (acc, item) => {
       acc[item.status] += 1;
@@ -154,6 +159,7 @@ export function ResearchResults() {
                     </li>
                   ))}
                 </ul>
+                <HypothesisLineage item={item} byId={byId} t={t} locale={locale} book="research" compact />
                 <h3>{t("research.verdict", "Verdict")}</h3>
                 <p className="research-verdict">{item.verdict}</p>
                 <p className="research-methods-link">

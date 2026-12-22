@@ -8,6 +8,7 @@ import {
   holmRejectCount,
   rate,
 } from "../src/lib/multipleTesting.js";
+import { attachLineage } from "../src/lib/lineage.js";
 
 const DISPLAY_STATUSES = ["FALSIFIED", "FAIL-N", "UNSCORED", "PASS"];
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -33,6 +34,8 @@ const financeOverlays = [
   await readJson("bfi-finance-lab/round10-garch-evt-other-five.json"),
   await readJson("bfi-finance-lab/round10-har-shrink-factor.json"),
   await readJson("bfi-finance-lab/round10-holm-bh-ledger.json"),
+  await readJson("bfi-finance-lab/round11-garch-evt-xi-bound.json"),
+  await readJson("bfi-finance-lab/round11-vrp-robust-placebo.json"),
 ];
 const overlayHypotheses = financeOverlays.flatMap((doc) => doc.hypotheses ?? []);
 const holmBhLedger = financeOverlays.find((doc) => doc.publishedLedger)?.publishedLedger;
@@ -58,8 +61,8 @@ if (kalshiLowvol.paper_only !== true || kalshiLowvol.live_orders !== false || ka
 if (kalshiOnesided.paper_only !== true || kalshiOnesided.live_orders !== false || kalshiOnesided.verdict !== "FAIL") {
   throw new Error("Kalshi onesided-lag-idle quoting must be paper-only with lab verdict FAIL.");
 }
-if (overlayHypotheses.length !== 8) {
-  throw new Error("Finance #19–#23 overlays must contribute exactly 8 falsification rows.");
+if (overlayHypotheses.length !== 10) {
+  throw new Error("Finance #19–#25 overlays must contribute exactly 10 falsification rows.");
 }
 if (
   !holmBhLedger ||
@@ -82,7 +85,7 @@ const hypotheses = [
   fromKalshi(kalshiToxicity),
   fromKalshi(kalshiLowvol),
   fromKalshi(kalshiOnesided),
-];
+].map(attachLineage);
 const ids = new Set();
 for (const item of hypotheses) {
   if (ids.has(item.id)) {
@@ -293,6 +296,8 @@ function fromFinance(item) {
     metrics,
     verdict: financeVerdictCopy(item, displayStatus),
     note: result.note ?? "",
+    predecessorId: item.predecessorId ?? null,
+    verifyCommand: item.verifyCommand ?? null,
   };
 }
 

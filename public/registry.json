@@ -11,13 +11,13 @@
   "updated": "2026-12-22",
   "disclaimer": "Combined public export of pinned research cards and falsification rows. Statuses are PASS, FALSIFIED, FAIL-N, or UNSCORED. PASS is a pre-registered statistical gate only. Not a trading edge. No live orders.",
   "counts": {
-    "research": 44,
-    "falsification": 51,
+    "research": 47,
+    "falsification": 53,
     "statusCounts": {
-      "FALSIFIED": 26,
+      "FALSIFIED": 27,
       "FAIL-N": 8,
       "UNSCORED": 4,
-      "PASS": 13
+      "PASS": 14
     }
   },
   "research": [
@@ -34,7 +34,10 @@
       "n": 40796,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "cat PIN.json",
+      "unmergedStacked": false
     },
     {
       "id": "fade-the-favorite",
@@ -49,7 +52,10 @@
       "n": 800,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": false
+      "sealedHoldout": false,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "fx-eurchf-evt-pot",
@@ -64,7 +70,10 @@
       "n": 6804,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-eurchf-garch-evt",
@@ -79,7 +88,10 @@
       "n": 6804,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-eurchf-garch-evt-robustness",
@@ -94,7 +106,10 @@
       "n": 15,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-eurchf-snb-garch",
@@ -109,7 +124,10 @@
       "n": 6804,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-garch-evt-other-five",
@@ -124,7 +142,28 @@
       "n": 34020,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": "fx-eurchf-garch-evt",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": true
+    },
+    {
+      "id": "fx-garch-evt-xi-bound",
+      "title": "Bounded GPD shape GARCH-EVT on six pairs",
+      "lab": "bfi-finance-lab",
+      "book": "research",
+      "displayStatus": "FALSIFIED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/24",
+      "commitSha": "6e1b0a10d89a30ba770ba6f63cef61112dbc73b8",
+      "provenanceHash": "sha256:ef268d6cc679d497c4ab4509d547b90f1d5018eec5a7504a75a039de6b7175dd",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round11-garch-evt-xi-bound.json",
+      "n": 40824,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "fx-garch-evt-other-five",
+      "verifyCommand": "python3 scripts/validate_fx_garch_evt_xi_bound.py",
+      "unmergedStacked": true
     },
     {
       "id": "fx-har-common-factor",
@@ -139,7 +178,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-har-pca-factor",
@@ -154,7 +196,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-har-rs",
@@ -169,7 +214,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-har-rs-v2",
@@ -184,7 +232,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": "fx-har-rs",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-har-shrink-factor",
@@ -199,7 +250,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": true
     },
     {
       "id": "fx-har-weekend-gap",
@@ -214,7 +268,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-har-x-usd-spillover",
@@ -229,7 +286,10 @@
       "n": 34020,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-heavy-tail-var",
@@ -244,7 +304,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-phase144-prospective-lock",
@@ -259,7 +322,10 @@
       "n": 30,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": true
     },
     {
       "id": "fx-pit-phase144",
@@ -274,7 +340,10 @@
       "n": 2,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-realized-vol",
@@ -289,7 +358,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-regime-conditional-var",
@@ -304,7 +376,10 @@
       "n": 5953,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-regime-var-nu-12",
@@ -319,7 +394,10 @@
       "n": 5953,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-reversal-vs-random-walk",
@@ -334,7 +412,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-rounds-1-10-holm-bh-ledger",
@@ -349,7 +430,10 @@
       "n": 48,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": false
+      "sealedHoldout": false,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": true
     },
     {
       "id": "fx-vrp-dispersion-proxy",
@@ -364,7 +448,28 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_fx_vrp_dispersion_proxy.py",
+      "unmergedStacked": true
+    },
+    {
+      "id": "fx-vrp-robust-placebo",
+      "title": "VRP regime/subperiod/horizon robustness plus placebo",
+      "lab": "bfi-finance-lab",
+      "book": "research",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/25",
+      "commitSha": "647b7c8a080e1b9c9e8e0501af699681d74a986b",
+      "provenanceHash": "sha256:dcbe3e867a57701e5164672202b3a0195c742757664d2ee07e2a5bc39c1cc937",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round11-vrp-robust-placebo.json",
+      "n": 40824,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "fx-vrp-dispersion-proxy",
+      "verifyCommand": "python3 scripts/validate_fx_vrp_robust_placebo.py",
+      "unmergedStacked": true
     },
     {
       "id": "hl-funding-carry",
@@ -379,7 +484,10 @@
       "n": 16,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "hodge-end-hdg",
@@ -394,7 +502,10 @@
       "n": 103,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": false
+      "sealedHoldout": false,
+      "predecessorId": null,
+      "verifyCommand": "cat PIN.json",
+      "unmergedStacked": false
     },
     {
       "id": "hodge-fermat-404",
@@ -409,7 +520,10 @@
       "n": 404,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": false
+      "sealedHoldout": false,
+      "predecessorId": "hodge-picard-bound",
+      "verifyCommand": "cat PIN.json",
+      "unmergedStacked": false
     },
     {
       "id": "hodge-fivefold-123",
@@ -424,7 +538,10 @@
       "n": 123,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": false
+      "sealedHoldout": false,
+      "predecessorId": "hodge-picard-bound",
+      "verifyCommand": "cat PIN.json",
+      "unmergedStacked": false
     },
     {
       "id": "hodge-hc-604-weil",
@@ -439,7 +556,10 @@
       "n": 1,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": false
+      "sealedHoldout": false,
+      "predecessorId": "hodge-end-hdg",
+      "verifyCommand": "cat PIN.json",
+      "unmergedStacked": false
     },
     {
       "id": "hodge-iter-605-product-formula",
@@ -454,7 +574,10 @@
       "n": 3,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": false
+      "sealedHoldout": false,
+      "predecessorId": "hodge-fivefold-123",
+      "verifyCommand": "python3 research/scripts/verify_608.py",
+      "unmergedStacked": true
     },
     {
       "id": "hodge-iter-606-nonsplit-weil",
@@ -469,7 +592,10 @@
       "n": 16,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": false
+      "sealedHoldout": false,
+      "predecessorId": "hodge-iter-605-product-formula",
+      "verifyCommand": "python3 research/scripts/verify_608.py",
+      "unmergedStacked": true
     },
     {
       "id": "hodge-iter-607-mt-decomposition",
@@ -484,7 +610,28 @@
       "n": 70,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": false
+      "sealedHoldout": false,
+      "predecessorId": "hodge-iter-606-nonsplit-weil",
+      "verifyCommand": "python3 research/scripts/verify_608.py",
+      "unmergedStacked": true
+    },
+    {
+      "id": "hodge-iter-608-k3-mt-kummer",
+      "title": "Iteration 608 K3 Mumford–Tate and BBF lattices",
+      "lab": "hodge-research",
+      "book": "research",
+      "displayStatus": "UNSCORED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/64",
+      "commitSha": "417833b18a2525875cc78154ae89a23bf59291be",
+      "provenanceHash": "sha256:417833b18a2525875cc78154ae89a23bf59291be",
+      "artifactPath": "vendor/labs/hodge-research/iter-608-k3-mt-kummer.json",
+      "n": 202,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "hodge-iter-607-mt-decomposition",
+      "verifyCommand": "python3 research/scripts/verify_608.py",
+      "unmergedStacked": true
     },
     {
       "id": "hodge-picard-bound",
@@ -499,7 +646,10 @@
       "n": 9,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": false
+      "sealedHoldout": false,
+      "predecessorId": null,
+      "verifyCommand": "cat PIN.json",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-inventory-quoting",
@@ -514,7 +664,10 @@
       "n": 556,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\"",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-maker-spread",
@@ -529,7 +682,10 @@
       "n": 327,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-maker-spread-n556",
@@ -544,7 +700,10 @@
       "n": 556,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\"",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-momentum-category",
@@ -559,7 +718,10 @@
       "n": 6,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-near-res-time-decay",
@@ -574,7 +736,10 @@
       "n": 200,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-quoting-lowvol",
@@ -589,7 +754,10 @@
       "n": 556,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\"",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-quoting-onesided-lag-idle",
@@ -604,7 +772,10 @@
       "n": 556,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\"",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-quoting-toxicity",
@@ -619,7 +790,10 @@
       "n": 556,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\"",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-shock-reversal",
@@ -634,7 +808,10 @@
       "n": 200,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "pm-btc15m-overreaction",
@@ -649,7 +826,10 @@
       "n": 473,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "pm-btc15m-spot-oracle-late",
@@ -664,7 +844,10 @@
       "n": 22,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "pm-spot-lead-lag",
@@ -679,7 +862,10 @@
       "n": 1057,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": false
+      "sealedHoldout": false,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     }
   ],
   "falsification": [
@@ -696,7 +882,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "cross-market-nested-consistency-v1",
@@ -711,7 +900,10 @@
       "n": 0,
       "nTarget": 80,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "cross-venue-kalshi-pm-settled-lock-v1",
@@ -726,7 +918,10 @@
       "n": 0,
       "nTarget": 80,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "cross-venue-resolution-rule-divergence-v1",
@@ -741,7 +936,10 @@
       "n": 0,
       "nTarget": 80,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "direction-density-crps-v1",
@@ -756,7 +954,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-eurchf-evt-pot-var-99-v1",
@@ -771,7 +972,10 @@
       "n": 6804,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-eurchf-garch-evt-pot-var-99-v1",
@@ -786,7 +990,10 @@
       "n": 6804,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-eurchf-garch-evt-robustness-v1",
@@ -801,7 +1008,10 @@
       "n": 15,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-eurchf-snb-dummy-garch-var-99-v1",
@@ -816,7 +1026,10 @@
       "n": 6804,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-garch-evt-eurcad-overconservative-v1",
@@ -831,7 +1044,10 @@
       "n": 6804,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": "fx-eurchf-garch-evt-pot-var-99-v1",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": true
     },
     {
       "id": "fx-garch-evt-other-five-v1",
@@ -846,7 +1062,28 @@
       "n": 34020,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": "fx-eurchf-garch-evt-pot-var-99-v1",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": true
+    },
+    {
+      "id": "fx-garch-evt-xi-bound-v1",
+      "title": "Bounded GPD shape GARCH-EVT on six pairs",
+      "lab": "bfi-finance-lab",
+      "book": "falsification",
+      "displayStatus": "FALSIFIED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/24",
+      "commitSha": "6e1b0a10d89a30ba770ba6f63cef61112dbc73b8",
+      "provenanceHash": "sha256:ef268d6cc679d497c4ab4509d547b90f1d5018eec5a7504a75a039de6b7175dd",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round11-garch-evt-xi-bound.json",
+      "n": 40824,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "fx-garch-evt-eurcad-overconservative-v1",
+      "verifyCommand": "python3 scripts/validate_fx_garch_evt_xi_bound.py",
+      "unmergedStacked": true
     },
     {
       "id": "fx-har-common-factor-v1",
@@ -861,7 +1098,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-har-pca-factor-v1",
@@ -876,7 +1116,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-har-rs-semivariance-v1",
@@ -891,7 +1134,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-har-rs-semivariance-v2",
@@ -906,7 +1152,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": "fx-har-rs-semivariance-v1",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-har-shrink-factor-v1",
@@ -921,7 +1170,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": true
     },
     {
       "id": "fx-har-weekend-gap-v1",
@@ -936,7 +1188,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-har-x-usd-spillover-v1",
@@ -951,7 +1206,10 @@
       "n": 34020,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-heavy-tail-var-99-v1",
@@ -966,7 +1224,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-phase144-prospective-garch-evt-v1",
@@ -981,7 +1242,10 @@
       "n": 30,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": true
     },
     {
       "id": "fx-phase144-prospective-har-cf-v1",
@@ -996,7 +1260,10 @@
       "n": 180,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": true
     },
     {
       "id": "fx-phase144-prospective-vrp-v1",
@@ -1011,7 +1278,10 @@
       "n": 180,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": true
     },
     {
       "id": "fx-realized-vol-1d-v1",
@@ -1026,7 +1296,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-regime-conditional-var-99-v1",
@@ -1041,7 +1314,10 @@
       "n": 5953,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-regime-var-nu-floor-12-v1",
@@ -1056,7 +1332,10 @@
       "n": 5953,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-reversal-calendar-v1",
@@ -1071,7 +1350,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-rounds-1-10-holm-bh-ledger-v1",
@@ -1086,7 +1368,10 @@
       "n": 48,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": false
+      "sealedHoldout": false,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": true
     },
     {
       "id": "fx-rv-horizon-5-22-v1",
@@ -1101,7 +1386,10 @@
       "n": 40800,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-var-es-1d-v1",
@@ -1116,7 +1404,10 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "fx-vrp-dispersion-proxy-v1",
@@ -1131,7 +1422,28 @@
       "n": 40824,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_fx_vrp_dispersion_proxy.py",
+      "unmergedStacked": true
+    },
+    {
+      "id": "fx-vrp-robust-placebo-v1",
+      "title": "VRP regime/subperiod/horizon robustness plus placebo",
+      "lab": "bfi-finance-lab",
+      "book": "falsification",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/25",
+      "commitSha": "647b7c8a080e1b9c9e8e0501af699681d74a986b",
+      "provenanceHash": "sha256:dcbe3e867a57701e5164672202b3a0195c742757664d2ee07e2a5bc39c1cc937",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round11-vrp-robust-placebo.json",
+      "n": 40824,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "fx-vrp-dispersion-proxy-v1",
+      "verifyCommand": "python3 scripts/validate_fx_vrp_robust_placebo.py",
+      "unmergedStacked": true
     },
     {
       "id": "hl-funding-carry-after-fee-v1",
@@ -1146,7 +1458,10 @@
       "n": 16,
       "nTarget": 200,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-buy-favorite-v1",
@@ -1161,7 +1476,10 @@
       "n": null,
       "nTarget": 400,
       "ci": null,
-      "sealedHoldout": false
+      "sealedHoldout": false,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-fade-favorite-calibration-v1",
@@ -1176,7 +1494,10 @@
       "n": 800,
       "nTarget": 400,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-flb-category-ttr-v1",
@@ -1191,7 +1512,10 @@
       "n": 793,
       "nTarget": 400,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-inventory-as-quoting-v1",
@@ -1206,7 +1530,10 @@
       "n": 556,
       "nTarget": 400,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\"",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-maker-spread-n556",
@@ -1221,7 +1548,10 @@
       "n": 556,
       "nTarget": 400,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\"",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-maker-spread-queue-as-v1",
@@ -1236,7 +1566,10 @@
       "n": 327,
       "nTarget": 400,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-momentum-category-v1",
@@ -1251,7 +1584,10 @@
       "n": 6,
       "nTarget": 200,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-near-res-time-decay-v1",
@@ -1266,7 +1602,10 @@
       "n": 200,
       "nTarget": 200,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-quoting-lowvol-regime-v1",
@@ -1281,7 +1620,10 @@
       "n": 556,
       "nTarget": 400,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\"",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-quoting-onesided-lag-idle-v1",
@@ -1296,7 +1638,10 @@
       "n": 556,
       "nTarget": 400,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\"",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-quoting-toxicity-filter-v1",
@@ -1311,7 +1656,10 @@
       "n": 556,
       "nTarget": 400,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\"",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-resolution-delay-premium-v1",
@@ -1326,7 +1674,10 @@
       "n": null,
       "nTarget": 200,
       "ci": null,
-      "sealedHoldout": false
+      "sealedHoldout": false,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-shock-reversal-volume-v1",
@@ -1341,7 +1692,10 @@
       "n": 200,
       "nTarget": 200,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "kalshi-term-structure-inversion-v1",
@@ -1356,7 +1710,10 @@
       "n": 0,
       "nTarget": 80,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "leakage-safe-ml-screen-v1",
@@ -1371,7 +1728,10 @@
       "n": 39690,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "major-pair-nested-logistic-v1",
@@ -1386,7 +1746,10 @@
       "n": 39690,
       "nTarget": null,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
+      "unmergedStacked": false
     },
     {
       "id": "pm-arb-taker-taker-retrospective-v1",
@@ -1401,7 +1764,10 @@
       "n": 82,
       "nTarget": 30,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "pm-btc15m-overreaction-volregime-v1",
@@ -1416,7 +1782,10 @@
       "n": 473,
       "nTarget": 400,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "pm-btc15m-spot-oracle-late-v1",
@@ -1431,7 +1800,10 @@
       "n": 22,
       "nTarget": 200,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     },
     {
       "id": "pm-spot-leadlag-btc15m-v1",
@@ -1446,7 +1818,10 @@
       "n": 1057,
       "nTarget": 400,
       "ci": null,
-      "sealedHoldout": true
+      "sealedHoldout": true,
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
+      "unmergedStacked": false
     }
   ]
 }

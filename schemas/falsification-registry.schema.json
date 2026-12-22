@@ -131,7 +131,9 @@
           },
           "verdict": { "type": "string", "minLength": 1 },
           "note": { "type": "string" },
-          "unmergedStacked": { "type": "boolean" }
+          "unmergedStacked": { "type": "boolean" },
+          "predecessorId": { "type": ["string", "null"] },
+          "verifyCommand": { "type": "string" }
         }
       }
     }

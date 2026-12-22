@@ -105,8 +105,8 @@ try {
   }
 
   const hypotheses = JSON.parse(await fetchText(origin, `${basePath}/research/hypotheses.json`));
-  if (hypotheses.noLiveFetchAtRuntime !== true || hypotheses.hypotheses?.length < 44) {
-    throw new Error("Published hypotheses.json must be a pinned 44-hypothesis registry.");
+  if (hypotheses.noLiveFetchAtRuntime !== true || hypotheses.hypotheses?.length < 47) {
+    throw new Error("Published hypotheses.json must be a pinned 47-hypothesis registry.");
   }
   const hodge = hypotheses.hypotheses.find((item) => item.id === "hodge-picard-bound");
   if (!hodge?.metrics?.[0]?.value?.includes("[10, 13]") || hodge.status !== "open" || hodge.n !== 9) {
@@ -184,6 +184,18 @@ try {
   if (hodge605?.metrics?.[0]?.value !== "103" || hodge605.metrics?.[2]?.value !== "404") {
     throw new Error("Published hypotheses.json is missing Hodge #57 product formula 103/123/404.");
   }
+  const xiBound = hypotheses.hypotheses.find((item) => item.id === "fx-garch-evt-xi-bound");
+  if (xiBound?.status !== "falsified" || xiBound.metrics?.[2]?.value !== "92" || xiBound.unmergedStacked !== true) {
+    throw new Error("Published hypotheses.json is missing Finance #24 ξ-bound FALSIFIED 4/6 with EURCHF 92.");
+  }
+  const vrpPlacebo = hypotheses.hypotheses.find((item) => item.id === "fx-vrp-robust-placebo");
+  if (vrpPlacebo?.n !== 40824 || !vrpPlacebo.metrics?.[1]?.value?.includes("0.097152")) {
+    throw new Error("Published hypotheses.json is missing Finance #25 VRP placebo 0.097152.");
+  }
+  const hodge608 = hypotheses.hypotheses.find((item) => item.id === "hodge-iter-608-k3-mt-kummer");
+  if (hodge608?.n !== 202 || hodge608.metrics?.[1]?.value !== "2 & 6" || hodge608.unmergedStacked !== true) {
+    throw new Error("Published hypotheses.json is missing Hodge #64 S₃×F=202 and BBF discs 2 & 6.");
+  }
   const kalshiTape = hypotheses.hypotheses.find((item) => item.id === "kalshi-maker-spread-n556");
   if (kalshiTape?.n !== 556 || !kalshiTape.metrics?.[2]?.value?.includes("−$2.04")) {
     throw new Error("Published hypotheses.json is missing Kalshi #7 n=556 CI [−$2.04, −$0.94].");
@@ -224,11 +236,11 @@ try {
   }
 
   const falsification = JSON.parse(await fetchText(origin, `${basePath}/research/falsification.json`));
-  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length < 51) {
-    throw new Error("Published falsification.json must be a pinned 51-row paper registry.");
+  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length < 53) {
+    throw new Error("Published falsification.json must be a pinned 53-row paper registry.");
   }
   const counts = falsification.statusCounts;
-  if (counts.FALSIFIED < 26 || counts["FAIL-N"] < 8 || counts.UNSCORED < 4 || counts.PASS < 13) {
+  if (counts.FALSIFIED < 27 || counts["FAIL-N"] < 8 || counts.UNSCORED < 4 || counts.PASS < 14) {
     throw new Error("Published falsification.json has unexpected status counts.");
   }
   const makerRow = falsification.hypotheses.find((item) => item.id === "kalshi-maker-spread-queue-as-v1");
@@ -254,6 +266,15 @@ try {
     publicRegistry.counts.statusCounts.PASS !== counts.PASS
   ) {
     throw new Error("Published registry.json statusCounts must match the UI.");
+  }
+
+  const csv = await fetchText(origin, `${basePath}/registry.csv`);
+  if (!csv.startsWith("id,book,lab,title") || !csv.includes("fx-garch-evt-xi-bound")) {
+    throw new Error("Published registry.csv must match the public registry schema.");
+  }
+  const atom = await fetchText(origin, `${basePath}/feed.xml`);
+  if (!atom.includes("http://www.w3.org/2005/Atom") || !atom.includes("Not a trading feed")) {
+    throw new Error("Published feed.xml must be a paper-only Atom feed.");
   }
 
   const citation = await fetchText(origin, `${basePath}/CITATION.cff`);

@@ -70,7 +70,11 @@
     "back": "Back to dashboard",
     "empty": "No hypotheses published.",
     "methodsLink": "How this was scored",
-    "unmergedStacked": "Unmerged stacked PR"
+    "unmergedStacked": "Unmerged stacked PR",
+    "lineageTitle": "Hypothesis lineage",
+    "predecessor": "Predecessor",
+    "noPredecessor": "No published predecessor",
+    "verifyCommand": "Verification command"
   },
   "methods": {
     "kicker": "Paper / research only",
@@ -98,7 +102,12 @@
     "provenanceSealed": "Sealed holdouts",
     "provenanceSealedBody": "Origin 109 on ECB FX work stays frozen. Arb and Kalshi second holdouts stay sealed until primary n_target is met and the after-fee 95% CI is entirely above zero.",
     "provenanceVerifyTitle": "Verification commands",
-    "provenanceVerifyLede": "Run in the lab checkout named on the card. These commands do not place orders or call exchange APIs."
+    "provenanceVerifyLede": "Run in the lab checkout named on the card. These commands do not place orders or call exchange APIs.",
+    "lineageTitle": "Falsification chains",
+    "lineageLede": "Each published hypothesis names its predecessor and the lab command that reproduces the pin. Chains below are transcribed from published PRs. They are paper/research only and not a trading signal.",
+    "lineageCsv": "Machine-readable CSV",
+    "lineageAtom": "Atom feed",
+    "lineagePredecessorOf": "predecessor of the previous row"
   },
   "falsification": {
     "kicker": "Paper / research only",

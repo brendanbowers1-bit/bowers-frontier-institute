@@ -61,8 +61,20 @@ if (!vercelConfig.includes("falsification") || !vercelConfig.includes("methods")
   fail("Vercel rewrites must keep falsification.html and methods.html as static routes.");
 }
 
+const vercelRewrites = JSON.parse(vercelConfig).rewrites?.map((rule) => rule.source).join(" ") ?? "";
+if (!vercelRewrites.includes("registry.csv") && !vercelRewrites.includes("registry\\.csv")) {
+  fail("Vercel rewrites must keep registry.csv as a static route.");
+}
+if (!vercelRewrites.includes("feed.xml") && !vercelRewrites.includes("feed\\.xml")) {
+  fail("Vercel rewrites must keep feed.xml as a static route.");
+}
+
 if (!sitemap.includes("research.html") || !sitemap.includes("falsification.html") || !sitemap.includes("methods.html")) {
   fail("sitemap.xml must list research, falsification, and methods.");
+}
+
+if (!sitemap.includes("registry.csv") || !sitemap.includes("feed.xml")) {
+  fail("sitemap.xml must list registry.csv and feed.xml.");
 }
 
 if (!robots.includes("Sitemap:")) {

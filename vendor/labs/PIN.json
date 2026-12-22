@@ -77,7 +77,9 @@
         "round10-phase144-prospective.json",
         "round10-garch-evt-other-five.json",
         "round10-har-shrink-factor.json",
-        "round10-holm-bh-ledger.json"
+        "round10-holm-bh-ledger.json",
+        "round11-garch-evt-xi-bound.json",
+        "round11-vrp-robust-placebo.json"
       ],
       "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -129,6 +131,24 @@
             "fx-rounds-1-10-holm-bh-ledger",
             "fx-rounds-1-10-holm-bh-ledger-v1"
           ]
+        },
+        {
+          "sha": "6e1b0a10d89a30ba770ba6f63cef61112dbc73b8",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/24",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-garch-evt-xi-bound",
+            "fx-garch-evt-xi-bound-v1"
+          ]
+        },
+        {
+          "sha": "647b7c8a080e1b9c9e8e0501af699681d74a986b",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/25",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-vrp-robust-placebo",
+            "fx-vrp-robust-placebo-v1"
+          ]
         }
       ]
     },
@@ -154,7 +174,8 @@
         "hc-604-weil.json",
         "iter-605-regression.json",
         "iter-606-nonsplit.json",
-        "iter-607-mt-decomposition.json"
+        "iter-607-mt-decomposition.json",
+        "iter-608-k3-mt-kummer.json"
       ],
       "freshness": {
         "headBranchPrefix": "cursor/hodge-",
@@ -183,6 +204,14 @@
           "unmergedStacked": true,
           "ids": [
             "hodge-iter-607-mt-decomposition"
+          ]
+        },
+        {
+          "sha": "417833b18a2525875cc78154ae89a23bf59291be",
+          "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/64",
+          "unmergedStacked": true,
+          "ids": [
+            "hodge-iter-608-k3-mt-kummer"
           ]
         }
       ]
