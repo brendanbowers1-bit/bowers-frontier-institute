@@ -16,6 +16,7 @@ import {
 test("PIN freshness keeps Hodge on hodge- branches so site PRs do not look like lab results", () => {
   const hodge = pin.sources.find((source) => source.lab === "hodge-research");
   assert.equal(hodge.freshness.headBranchPrefix, "cursor/hodge-");
+  assert.equal(hodge.freshness.requireMerged, true);
   assert.equal(pinnedPrNumber(hodge), 42);
 });
 
@@ -32,6 +33,11 @@ test("Hodge filter ignores site-stack branches", () => {
     true,
   );
   assert.equal(matchesLabFilter({ head: { ref: "cursor/lab-pin-round8-5714" } }, source), false);
+});
+
+test("Hodge freshness ignores open unmerged lab PRs until they land on main", () => {
+  const pinHodge = pin.sources.find((source) => source.lab === "hodge-research");
+  assert.equal(pinHodge.freshness.requireMerged, true);
 });
 
 test("green means merged or completed checks without failures", () => {
@@ -104,6 +110,7 @@ test("freshness plan skips private labs without a registry token", () => {
   assert.equal(byLab["bfi-arbitrage"].pinnedPr, 38);
   assert.equal(byLab["bfi-finance-lab"].pinnedPr, 18);
   assert.equal(byLab["bfi-kalshi-mm"].pinnedPr, 10);
+  assert.equal(byLab["hodge-research"].pinnedPr, 42);
 });
 
 test("CI runs the freshness check and never mentions exchange APIs", async () => {

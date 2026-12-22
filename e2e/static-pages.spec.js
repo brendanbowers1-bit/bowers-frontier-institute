@@ -20,6 +20,35 @@ test("static health document is research-only", async ({ request }) => {
   expect(payload.registry.route).toBe("/research/falsification.json");
 });
 
+test("public registry.json matches UI research and falsification counts", async ({ request }) => {
+  const [registryRes, hypothesesRes, falsificationRes, schemaRes] = await Promise.all([
+    request.get("/registry.json"),
+    request.get("/research/hypotheses.json"),
+    request.get("/research/falsification.json"),
+    request.get("/registry.schema.json"),
+  ]);
+  expect(registryRes.ok()).toBeTruthy();
+  expect(schemaRes.ok()).toBeTruthy();
+  const registry = await registryRes.json();
+  const hypotheses = await hypothesesRes.json();
+  const falsification = await falsificationRes.json();
+  const schema = await schemaRes.json();
+  expect(registry.paperResearchOnly).toBe(true);
+  expect(registry.notATradingEdge).toBe(true);
+  expect(registry.counts.research).toBe(hypotheses.hypotheses.length);
+  expect(registry.counts.falsification).toBe(falsification.hypotheses.length);
+  expect(registry.research).toHaveLength(hypotheses.hypotheses.length);
+  expect(registry.falsification).toHaveLength(falsification.hypotheses.length);
+  expect(registry.counts.statusCounts).toEqual(falsification.statusCounts);
+  expect(schema.$id).toContain("public-registry.schema.json");
+  for (const row of [...registry.research, ...registry.falsification]) {
+    expect(row.prUrl).toMatch(/^https:\/\/github.com\/.+\/pull\/\d+$/);
+    expect(row.commitSha).toMatch(/^[0-9a-f]{40}$/);
+    expect(["PASS", "FALSIFIED", "FAIL-N", "UNSCORED"]).toContain(row.displayStatus);
+    expect(Boolean(row.provenanceHash || row.artifactPath)).toBe(true);
+  }
+});
+
 test("static trades board is research-only", async ({ page }) => {
   await page.goto("/trades.html", { waitUntil: "domcontentloaded" });
   await expect(page).toHaveTitle(/Credit Collar Trades/i);

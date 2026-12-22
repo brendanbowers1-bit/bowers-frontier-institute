@@ -1,0 +1,48 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import test from "node:test";
+import { readFile } from "node:fs/promises";
+import registry from "../public/registry.json" with { type: "json" };
+import hypotheses from "../data/research/hypotheses.json" with { type: "json" };
+import falsification from "../data/research/falsification.json" with { type: "json" };
+
+const PR_RE = /^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/[0-9]+$/;
+const SHA_RE = /^[0-9a-f]{40}$/;
+const DISPLAY = ["PASS", "FALSIFIED", "FAIL-N", "UNSCORED"];
+
+test("public registry is paper-only and matches UI counts", () => {
+  assert.equal(registry.paperResearchOnly, true);
+  assert.equal(registry.notATradingEdge, true);
+  assert.equal(registry.noLiveFetchAtRuntime, true);
+  assert.equal(registry.counts.research, hypotheses.hypotheses.length);
+  assert.equal(registry.counts.falsification, falsification.hypotheses.length);
+  assert.equal(registry.research.length, 36);
+  assert.equal(registry.falsification.length, 43);
+  assert.deepEqual(registry.counts.statusCounts, falsification.statusCounts);
+  assert.equal(registry.counts.statusCounts.FALSIFIED, 24);
+  assert.equal(registry.counts.statusCounts["FAIL-N"], 8);
+  assert.equal(registry.counts.statusCounts.UNSCORED, 3);
+  assert.equal(registry.counts.statusCounts.PASS, 8);
+});
+
+test("every public registry row has PR, commit, taxonomy, and provenance", () => {
+  for (const row of [...registry.research, ...registry.falsification]) {
+    assert.equal(DISPLAY.includes(row.displayStatus), true, row.id);
+    assert.match(row.prUrl, PR_RE, row.id);
+    assert.match(row.commitSha, SHA_RE, row.id);
+    assert.equal(Boolean(row.provenanceHash || row.artifactPath), true, row.id);
+  }
+  const researchIds = registry.research.map((row) => row.id).sort();
+  const expectedResearch = hypotheses.hypotheses.map((row) => row.id).sort();
+  assert.deepEqual(researchIds, expectedResearch);
+  const falsificationIds = registry.falsification.map((row) => row.id).sort();
+  const expectedFalsification = falsification.hypotheses.map((row) => row.id).sort();
+  assert.deepEqual(falsificationIds, expectedFalsification);
+});
+
+test("public registry check is wired into CI Frontend", async () => {
+  const yaml = await readFile(".github/workflows/ci.yml", "utf8");
+  assert.match(yaml, /check:public-registry/);
+  const result = spawnSync("node", ["scripts/build-public-registry.mjs", "--check"], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+});
