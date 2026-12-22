@@ -1,0 +1,75 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-lab#29 registry.json and phase148 snapshot. Pin published family rejection counts. Do not recompute p-values.",
+  "pr": 29,
+  "sha": "45e982224355815638bbe6d919fcd31698d74dc0",
+  "publishedLedger": {
+    "lab": "bfi-finance-lab",
+    "sourcePr": 29,
+    "sourcePrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/29",
+    "sourceSha": "45e982224355815638bbe6d919fcd31698d74dc0",
+    "unmergedStacked": true,
+    "romanoWolfComputed": true,
+    "m": 90,
+    "families": [
+      {
+        "name": "Expanded discovery",
+        "m": 45,
+        "holm5": 17,
+        "bh5": 29,
+        "rw5": 16,
+        "rwScored": 44,
+        "note": "RW 5% 16/44 scored. Prospective HAR-CF pooled has no stored score series."
+      },
+      {
+        "name": "Expanded calibration",
+        "m": 45,
+        "holm5": 5,
+        "bh5": 9,
+        "rw5": 1,
+        "rwScored": 15,
+        "note": "Kupiec parametric RW 5% 1/15 (EURCHF SNB, already FALSIFIED)."
+      }
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "fx-romano-wolf-ledger-v1",
+      "title": "Rounds 1-12 Romano-Wolf multiple-testing ledger",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 29,
+      "registration": "pre_registered",
+      "spec_path": "research/falsification/hypotheses/fx-romano-wolf-ledger-v1.json",
+      "snapshot_path": "reports/modeling/phase148_fx_romano_wolf_ledger.json",
+      "hypothesis": "A studentized Romano-Wolf stepdown ledger on reconstructed score series (VRP HAC influence, expanding Clark-West f_t, HAR QLIKE Diebold-Mariano diffs) plus parametric binomial Westfall-Young Kupiec stepdown is published for Rounds 1-12 without mutating the Rounds 1-10 Holm/BH snapshot.",
+      "holdout": "Confirmation origins 73–108. Origin 109 frozen. Unmerged stacked PR #29. Ledger pin, not a new confirmatory holdout.",
+      "predecessorId": "fx-rounds-1-10-holm-bh-ledger-v1",
+      "verifyCommand": "python3 scripts/validate_fx_romano_wolf_ledger.py",
+      "result": {
+        "discovery_n_tests": 45,
+        "discovery_holm_rejections_0p05": 17,
+        "discovery_bh_rejections_0p05": 29,
+        "discovery_rw_rejections_0p05": 16,
+        "discovery_rw_n_scored": 44,
+        "calibration_n_tests": 45,
+        "calibration_holm_rejections_0p05": 5,
+        "calibration_bh_rejections_0p05": 9,
+        "calibration_rw_rejections_0p05": 1,
+        "calibration_rw_n_scored": 15,
+        "romano_wolf_computed": true,
+        "effect": 2,
+        "effect_unit": "families_scored",
+        "families_scored": 2,
+        "holdout_touched": false,
+        "n": 90,
+        "note": "PASS as a scored multiplicity ledger. Discovery RW 5% 16/44. Calibration Kupiec RW 5% 1/15. Not a confirmatory holdout. Unmerged stacked PR.",
+        "verdict": "PASS"
+      },
+      "spec_hash": "58bc05d6cf7dee42026190597a5ee1ee86be71a387141929093b4217a1f9eceb"
+    }
+  ]
+}

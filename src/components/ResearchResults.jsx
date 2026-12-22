@@ -7,9 +7,16 @@ import { HypothesisLineage } from "./HypothesisLineage.jsx";
 import { ProvenancePanel } from "./ProvenancePanel.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
 import { ResearchStructuredData } from "./ResearchStructuredData.jsx";
+import { WeilObstructionMap } from "./WeilObstructionMap.jsx";
 import "./ResearchResults.css";
 
 const LATEST_IDS = new Set([
+  "fx-vrp-oos-spa",
+  "fx-vrp-idiosyncratic-resid",
+  "fx-romano-wolf-ledger",
+  "fx-phase147-academic-suite",
+  "hodge-iter-609-schoen-qsqrt3",
+  "hodge-iter-610-remaining-weil",
   "fx-garch-evt-xi-bound",
   "fx-vrp-robust-placebo",
   "hodge-iter-608-k3-mt-kummer",
@@ -100,6 +107,7 @@ export function ResearchResults() {
         </ul>
 
         <ProvenancePanel t={t} variant="compact" />
+        <WeilObstructionMap t={t} />
 
         <h2 className="research-latest">{t("research.latest", "Latest from the pinned registry")}</h2>
 

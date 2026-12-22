@@ -16,13 +16,13 @@ test("public registry is paper-only and matches UI counts", () => {
   assert.equal(registry.noLiveFetchAtRuntime, true);
   assert.equal(registry.counts.research, hypotheses.hypotheses.length);
   assert.equal(registry.counts.falsification, falsification.hypotheses.length);
-  assert.equal(registry.research.length >= 47, true);
-  assert.equal(registry.falsification.length >= 53, true);
+  assert.equal(registry.research.length >= 53, true);
+  assert.equal(registry.falsification.length >= 64, true);
   assert.deepEqual(registry.counts.statusCounts, falsification.statusCounts);
-  assert.equal(registry.counts.statusCounts.FALSIFIED >= 27, true);
+  assert.equal(registry.counts.statusCounts.FALSIFIED >= 29, true);
   assert.equal(registry.counts.statusCounts["FAIL-N"], 8);
   assert.equal(registry.counts.statusCounts.UNSCORED >= 4, true);
-  assert.equal(registry.counts.statusCounts.PASS >= 14, true);
+  assert.equal(registry.counts.statusCounts.PASS >= 23, true);
 });
 
 test("every public registry row has PR, commit, taxonomy, and provenance", () => {
@@ -53,6 +53,10 @@ test("CSV and Atom exports stay in parity with registry.json", async () => {
   assert.match(csv, /fx-garch-evt-xi-bound/);
   assert.match(csv, /fx-vrp-robust-placebo-v1/);
   assert.match(csv, /hodge-iter-608-k3-mt-kummer/);
+  assert.match(csv, /fx-vrp-oos-spa/);
+  assert.match(csv, /fx-romano-wolf-ledger-v1/);
+  assert.match(csv, /hodge-iter-610-remaining-weil/);
+  assert.match(csv, /fx-overhedge-replication-v1/);
   assert.match(atom, /http:\/\/www\.w3\.org\/2005\/Atom/);
   assert.match(atom, /Not a trading feed/);
   assert.match(atom, /fx-garch-evt-xi-bound/);

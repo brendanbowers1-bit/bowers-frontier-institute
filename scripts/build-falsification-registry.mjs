@@ -36,9 +36,16 @@ const financeOverlays = [
   await readJson("bfi-finance-lab/round10-holm-bh-ledger.json"),
   await readJson("bfi-finance-lab/round11-garch-evt-xi-bound.json"),
   await readJson("bfi-finance-lab/round11-vrp-robust-placebo.json"),
+  await readJson("bfi-finance-lab/round12-vrp-oos-spa.json"),
+  await readJson("bfi-finance-lab/round12-vrp-idio-resid.json"),
+  await readJson("bfi-finance-lab/round12-romano-wolf-ledger.json"),
+  await readJson("bfi-finance-lab/round12-phase147-academic.json"),
 ];
 const overlayHypotheses = financeOverlays.flatMap((doc) => doc.hypotheses ?? []);
-const holmBhLedger = financeOverlays.find((doc) => doc.publishedLedger)?.publishedLedger;
+const publishedLedgers = financeOverlays.map((doc) => doc.publishedLedger).filter(Boolean);
+const holmBhLedger = publishedLedgers.find((item) => item.sourcePr === 23);
+const romanoWolfLedger = publishedLedgers.find((item) => item.sourcePr === 29);
+const academicLedger = publishedLedgers.find((item) => item.sourcePr === 30);
 
 if (arb.version !== "v1" || arb.paper_only !== true || arb.live_orders !== false) {
   throw new Error("Arb registry.v1.json must be paper-only v1 with live_orders false.");
@@ -61,8 +68,8 @@ if (kalshiLowvol.paper_only !== true || kalshiLowvol.live_orders !== false || ka
 if (kalshiOnesided.paper_only !== true || kalshiOnesided.live_orders !== false || kalshiOnesided.verdict !== "FAIL") {
   throw new Error("Kalshi onesided-lag-idle quoting must be paper-only with lab verdict FAIL.");
 }
-if (overlayHypotheses.length !== 10) {
-  throw new Error("Finance #19–#25 overlays must contribute exactly 10 falsification rows.");
+if (overlayHypotheses.length !== 21) {
+  throw new Error("Finance #19–#30 overlays must contribute exactly 21 falsification rows.");
 }
 if (
   !holmBhLedger ||
@@ -74,6 +81,26 @@ if (
   holmBhLedger.romanoWolfComputed !== false
 ) {
   throw new Error("Finance #23 published Holm/BH ledger must pin Discovery 9/12, Calibration 4/6, m=48, no Romano–Wolf.");
+}
+if (
+  !romanoWolfLedger ||
+  romanoWolfLedger.families?.[0]?.rw5 !== 16 ||
+  romanoWolfLedger.families?.[0]?.rwScored !== 44 ||
+  romanoWolfLedger.families?.[1]?.rw5 !== 1 ||
+  romanoWolfLedger.families?.[1]?.rwScored !== 15 ||
+  romanoWolfLedger.romanoWolfComputed !== true
+) {
+  throw new Error("Finance #29 published Romano–Wolf ledger must pin Discovery RW 16/44 and Calibration Kupiec RW 1/15.");
+}
+if (
+  !academicLedger ||
+  academicLedger.nPapers !== 55 ||
+  academicLedger.nChallenges !== 6 ||
+  academicLedger.families?.[0]?.holm5 !== 0 ||
+  academicLedger.families?.[1]?.holm5 !== 1 ||
+  academicLedger.romanoWolfComputed !== false
+) {
+  throw new Error("Finance #30 academic ledger must pin 55 papers, 6 challenges, Family A Holm 0, Family B Holm 1, no Romano–Wolf.");
 }
 
 const hypotheses = [
@@ -104,7 +131,7 @@ const multipleTesting = {
   alpha: ALPHA,
   note: ADJUSTMENT_NOTE,
   labs: buildMultipleTesting(hypotheses, ALPHA),
-  publishedLedgers: [holmBhLedger],
+  publishedLedgers: [holmBhLedger, romanoWolfLedger, academicLedger],
 };
 
 const registry = {
@@ -522,6 +549,16 @@ function validateRegistry(doc, schemaDoc) {
     ledger.families?.[1]?.bh5 !== 6
   ) {
     throw new Error("Falsification registry must publish the Finance #23 Holm/BH ledger exactly.");
+  }
+  const rwLedger = doc.multipleTesting.publishedLedgers?.find((item) => item.sourcePr === 29);
+  if (
+    !rwLedger ||
+    rwLedger.families?.[0]?.rw5 !== 16 ||
+    rwLedger.families?.[0]?.rwScored !== 44 ||
+    rwLedger.families?.[1]?.rw5 !== 1 ||
+    rwLedger.families?.[1]?.rwScored !== 15
+  ) {
+    throw new Error("Falsification registry must publish the Finance #29 Romano–Wolf 16/44 and 1/15 counts exactly.");
   }
   const expectedPass = doc.multipleTesting.labs.reduce((sum, lab) => sum + lab.passCount, 0);
   if (expectedPass !== counts.PASS) {

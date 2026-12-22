@@ -18,7 +18,7 @@ test("research JSON is paper-only with no live trading surface", () => {
 
 test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(hypotheses.noLiveFetchAtRuntime, true);
-  assert.equal(hypotheses.hypotheses.length >= 47, true);
+  assert.equal(hypotheses.hypotheses.length >= 53, true);
   const byId = Object.fromEntries(hypotheses.hypotheses.map((item) => [item.id, item]));
 
   const hodge = byId["hodge-picard-bound"];
@@ -216,4 +216,37 @@ test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(hodge608.metrics[1].value, "2 & 6");
   assert.equal(hodge608.unmergedStacked, true);
   assert.equal(hodge608.predecessorId, "hodge-iter-607-mt-decomposition");
+
+  const oos = byId["fx-vrp-oos-spa"];
+  assert.equal(oos.status, "falsified");
+  assert.equal(oos.n, 13608);
+  assert.match(oos.metrics[2].value, /0\.19933/);
+  assert.equal(oos.predecessorId, "fx-vrp-robust-placebo");
+
+  const idio = byId["fx-vrp-idiosyncratic-resid"];
+  assert.equal(idio.status, "falsified");
+  assert.match(idio.metrics[0].value, /5\/6/);
+  assert.match(idio.verdict, /0\.252094/);
+
+  const rw = byId["fx-romano-wolf-ledger"];
+  assert.equal(rw.n, 90);
+  assert.equal(rw.metrics[0].value, "16/44");
+  assert.equal(rw.metrics[1].value, "1/15");
+
+  const academic = byId["fx-phase147-academic-suite"];
+  assert.equal(academic.n, 55);
+  assert.equal(academic.metrics[0].value, "55 / 6");
+  assert.equal(academic.metrics[1].value, "0 / 0");
+  assert.equal(academic.metrics[2].value, "1 / 1");
+
+  const hodge609 = byId["hodge-iter-609-schoen-qsqrt3"];
+  assert.equal(hodge609.n, 3);
+  assert.equal(hodge609.metrics[0].value, "Q(sqrt(-3))");
+  assert.match(hodge609.verdict, /unrestricted Hodge remain open/i);
+
+  const hodge610 = byId["hodge-iter-610-remaining-weil"];
+  assert.equal(hodge610.n, 3);
+  assert.equal(hodge610.metrics[1].value, "5 / 3 / 2");
+  assert.match(hodge610.verdict, /not a cycle/i);
+  assert.equal(hodge610.predecessorId, "hodge-iter-609-schoen-qsqrt3");
 });

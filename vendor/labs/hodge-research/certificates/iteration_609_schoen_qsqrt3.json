@@ -1,0 +1,20 @@
+{
+  "iteration": 609,
+  "field": "Q(sqrt(-3))",
+  "not_the_real_quadratic": "Q(sqrt(3))",
+  "eisenstein_minpoly": [1, 1, 1],
+  "split_det": 1,
+  "nonsplit_det": 2,
+  "hom_cups_succeed_on_Q_i": true,
+  "hom_cups_fail_on_schoen_field": true,
+  "qi_cups_hit_Q_sqrt_minus_3": false,
+  "gram_d1": [[24, 0, 0], [0, 8, 0], [0, 0, 8]],
+  "gram_d3": [[24, 0, 0], [0, 72, 0], [0, 0, 24]],
+  "mu3_preserves_W": true,
+  "dim_h2_plus_W": 3,
+  "hodge_type": [2, 2],
+  "lab_cycle": false,
+  "schoen_citation": true,
+  "algebraicity_nonsplit": "open",
+  "unrestricted_HC": "open"
+}

@@ -9,6 +9,7 @@ import { CopyBibtex } from "./CopyBibtex.jsx";
 import { FalsificationStructuredData } from "./FalsificationStructuredData.jsx";
 import { HypothesisLineage } from "./HypothesisLineage.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
+import { RomanoWolfComparison } from "./RomanoWolfComparison.jsx";
 import "./ResearchResults.css";
 
 const STATUS_KEYS = {
@@ -143,7 +144,7 @@ export function FalsificationRegistry() {
                 )}
               </p>
               {(registry.multipleTesting.publishedLedgers ?? []).map((ledger) => (
-                <div key={`${ledger.lab}-${ledger.sourcePr}`} data-testid={`published-ledger-${ledger.lab}`}>
+                <div key={`${ledger.lab}-${ledger.sourcePr}`} data-testid={`published-ledger-${ledger.lab}-${ledger.sourcePr}`}>
                   <p>
                     <a href={ledger.sourcePrUrl} rel="noreferrer noopener" target="_blank">
                       {ledger.lab}#{ledger.sourcePr}
@@ -155,7 +156,9 @@ export function FalsificationRegistry() {
                     ) : null}
                     {ledger.romanoWolfComputed === false
                       ? ` · ${t("falsification.romanoWolfSkipped", "Romano–Wolf not computed")}`
-                      : null}
+                      : ledger.romanoWolfComputed === true
+                        ? ` · ${t("falsification.romanoWolfComputed", "Romano–Wolf computed")}`
+                        : null}
                   </p>
                   <div className="multiple-testing-scroll">
                     <table className="multiple-testing-table">
@@ -168,6 +171,7 @@ export function FalsificationRegistry() {
                           <th scope="col">{t("falsification.ledgerBh5", "BH 5%")}</th>
                           <th scope="col">{t("falsification.ledgerHolm10", "Holm 10%")}</th>
                           <th scope="col">{t("falsification.ledgerBh10", "BH 10%")}</th>
+                          <th scope="col">{t("falsification.ledgerRw5", "Romano–Wolf 5%")}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -177,8 +181,11 @@ export function FalsificationRegistry() {
                             <td>{family.m}</td>
                             <td data-testid={`published-ledger-holm5-${family.name}`}>{family.holm5}</td>
                             <td data-testid={`published-ledger-bh5-${family.name}`}>{family.bh5}</td>
-                            <td>{family.holm10}</td>
-                            <td>{family.bh10}</td>
+                            <td>{family.holm10 ?? "—"}</td>
+                            <td>{family.bh10 ?? "—"}</td>
+                            <td data-testid={`published-ledger-rw5-${family.name}`}>
+                              {family.rw5 == null ? t("falsification.romanoWolfSkipped", "Romano–Wolf not computed") : family.rw5}
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -188,6 +195,7 @@ export function FalsificationRegistry() {
               ))}
             </div>
           ) : null}
+          <RomanoWolfComparison t={t} />
         </section>
 
         <form

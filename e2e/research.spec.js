@@ -110,6 +110,22 @@ test("research page counts match pinned hypotheses.json", async ({ page, request
     "href",
     "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/25",
   );
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#27" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/27",
+  );
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#28" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/28",
+  );
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#29" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/29",
+  );
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#30" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+  );
   await expect(page.getByRole("link", { name: "bowers-frontier-institute#57" }).first()).toHaveAttribute(
     "href",
     "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/57",
@@ -122,10 +138,23 @@ test("research page counts match pinned hypotheses.json", async ({ page, request
     "href",
     "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/64",
   );
+  await expect(page.getByRole("link", { name: "bowers-frontier-institute#66" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/66",
+  );
+  await expect(page.getByRole("link", { name: "bowers-frontier-institute#67" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/67",
+  );
   await expect(page.getByTestId("unmerged-fx-vrp-dispersion-proxy")).toBeVisible();
   await expect(page.getByTestId("unmerged-fx-har-shrink-factor")).toBeVisible();
   await expect(page.getByTestId("unmerged-fx-garch-evt-xi-bound")).toBeVisible();
   await expect(page.getByTestId("unmerged-fx-vrp-robust-placebo")).toBeVisible();
+  await expect(page.getByTestId("unmerged-fx-vrp-oos-spa")).toBeVisible();
+  await expect(page.getByTestId("unmerged-fx-romano-wolf-ledger")).toBeVisible();
+  await expect(page.getByTestId("unmerged-hodge-iter-610-remaining-weil")).toBeVisible();
+  await expect(page.getByTestId("weil-obstruction-map")).toBeVisible();
+  await expect(page.getByTestId("weil-unrestricted-open")).toContainText("open");
   await expect(page.getByTestId("lineage-cmd-fx-garch-evt-xi-bound")).toContainText(
     "python3 scripts/validate_fx_garch_evt_xi_bound.py",
   );
@@ -304,6 +333,12 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByTestId("published-ledger-bh5-Discovery")).toHaveText("12");
   await expect(page.getByTestId("published-ledger-holm5-Calibration")).toHaveText("4");
   await expect(page.getByTestId("published-ledger-bh5-Calibration")).toHaveText("6");
+  await expect(page.getByTestId("romano-wolf-comparison")).toBeVisible();
+  await expect(page.getByTestId("rw-holm5-Expanded discovery")).toHaveText("17");
+  await expect(page.getByTestId("rw-rw5-Expanded discovery")).toHaveText("16");
+  await expect(page.getByTestId("rw-rw5-Expanded calibration (Kupiec)")).toHaveText("1");
+  await expect(page.getByTestId("rw-holm5-Academic Family A (over-hedging OOS)")).toHaveText("0");
+  await expect(page.getByTestId("rw-holm5-Academic Family B (literature challenges)")).toHaveText("1");
   await expect(page.getByRole("link", { name: "bfi-finance-lab#23" }).first()).toHaveAttribute(
     "href",
     "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -383,6 +418,11 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByTestId("lineage-chain-fx-garch-evt-xi-bound")).toBeVisible();
   await expect(page.getByTestId("lineage-chain-fx-vrp-robust-placebo")).toBeVisible();
   await expect(page.getByTestId("lineage-chain-hodge-iter-608-k3-mt-kummer")).toBeVisible();
+  await expect(page.getByTestId("romano-wolf-comparison")).toBeVisible();
+  await expect(page.getByTestId("weil-obstruction-map")).toBeVisible();
+  await expect(page.getByTestId("weil-unrestricted-open")).toContainText("open");
+  await expect(page.getByTestId("rw-rw5-Expanded discovery")).toHaveText("16");
+  await expect(page.getByTestId("weil-member-qsqrt3-schoen")).toBeVisible();
   await expect(page.getByRole("link", { name: /Machine-readable CSV/i })).toHaveAttribute("href", /registry\.csv$/);
   await expect(page.getByRole("link", { name: /Atom feed/i })).toHaveAttribute("href", /feed\.xml$/);
   await expect(page.getByTestId("provenance-cmd-bfi-arbitrage")).toContainText("run_pm_rule.py");
