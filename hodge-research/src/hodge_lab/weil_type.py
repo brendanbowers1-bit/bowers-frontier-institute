@@ -424,3 +424,82 @@ def reject_non_weil(d: int, signs: tuple[int, int, int, int]) -> dict:
         "is_weil": plane["is_weil"],
         "rejected": not plane["is_weil"],
     }
+
+
+def legendre(a: int, p: int) -> int:
+    if p <= 2:
+        raise HodgeLabError("Legendre symbol needs an odd prime")
+    a %= p
+    if a == 0:
+        return 0
+    r = pow(a, (p - 1) // 2, p)
+    if r == p - 1:
+        return -1
+    return 1
+
+
+def _odd_prime_factors(n: int) -> list[int]:
+    n = abs(n)
+    out = []
+    p = 3
+    while p * p <= n:
+        if n % p == 0:
+            out.append(p)
+            while n % p == 0:
+                n //= p
+        p += 2
+    if n > 2:
+        out.append(n)
+    return out
+
+
+def residue_obstruction(n: int, d: int) -> dict:
+    """Second method: a local square-class obstruction to n ∈ Nm(K*).
+
+    If p is an odd prime dividing the square-free kernel of n, p does not
+    divide d, and (-d/p)=-1, then x^2 + d y^2 = n t^2 has no primitive
+    solution (descent on v_p). Likewise if p divides d, p does not divide
+    n, and (n/p)=-1. For K=Q(i), n≡3 mod 4 is the 2-adic obstruction.
+    """
+    n_sf = _square_free_kernel(abs(n))
+    d_sf = _square_free_kernel(abs(d))
+    for p in _odd_prime_factors(n_sf):
+        if d_sf % p != 0 and legendre(-d_sf, p) == -1:
+            return {
+                "n": n_sf,
+                "d": d_sf,
+                "prime": p,
+                "kind": "divides_n",
+                "legendre": -1,
+            }
+    for p in _odd_prime_factors(d_sf):
+        if n_sf % p != 0 and legendre(n_sf, p) == -1:
+            return {
+                "n": n_sf,
+                "d": d_sf,
+                "prime": p,
+                "kind": "divides_d",
+                "legendre": -1,
+            }
+    if d_sf == 1 and n_sf % 4 == 3:
+        return {"n": n_sf, "d": d_sf, "prime": 2, "kind": "mod4", "legendre": None}
+    return {"n": n_sf, "d": d_sf, "prime": None, "kind": None, "legendre": None}
+
+
+# Three non-split polarized Weil types, one for each field Q(√(-d)), d=2,3,5.
+# Hermitian det is chosen not to be a Q-norm from that field.
+NONSPLIT_CASES = (
+    {"d": 2, "field": "Q(sqrt(-2))", "hermitian": (1, 1, -1, -5), "det": 5},
+    {"d": 3, "field": "Q(sqrt(-3))", "hermitian": (1, 1, -1, -2), "det": 2},
+    {"d": 5, "field": "Q(sqrt(-5))", "hermitian": (1, 1, -1, -2), "det": 2},
+)
+
+# The next discriminant after 1 for K=Q(i), used to document the E^4 break.
+QI_NEXT_DISC = {"d": 1, "field": "Q(i)", "hermitian": (1, 1, -1, -3), "det": 3}
+
+BAD_SIGNATURES = (
+    (1, 1, 1, 1),
+    (1, 1, 1, -1),
+    (1, -1, -1, -1),
+    (-1, -1, -1, -1),
+)

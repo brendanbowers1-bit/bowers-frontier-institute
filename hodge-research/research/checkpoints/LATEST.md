@@ -1,3 +1,21 @@
+# Checkpoint 606
+
+Date: 21 December 2026 (America/Denver).
+
+## Non-split Weil type
+
+For \(K=\mathbb Q(\sqrt{-2})\), \(\mathbb Q(\sqrt{-3})\), \(\mathbb Q(\sqrt{-5})\)
+the plane \(W_K\) has rank \(2\) and Hodge type \((2,2)\). Hermitian
+discriminants \(5\), \(2\), \(2\) are not norms. The split \(E^4\) method
+breaks. Sixteen wrong signatures are rejected. Product formula 103 / 123 /
+404 still holds. Algebraicity of the non-split class is open.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_606.py
+```
+
 # Checkpoint 605
 
 Date: 17 December 2026 (America/Denver).

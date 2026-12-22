@@ -1,0 +1,16 @@
+{
+  "title": "Negative controls for the Weil-type harness",
+  "purpose": "can_say_no: the harness must reject non-Weil Hodge signatures",
+  "rejected_signatures": 16,
+  "signatures": [
+    {"signs": [1, 1, 1, 1], "hodge_type": [4, 0], "name": "pure CM type (4,0)"},
+    {"signs": [1, 1, 1, -1], "hodge_type": [3, 1], "name": "unbalanced (3,1)"},
+    {"signs": [1, -1, -1, -1], "hodge_type": [1, 3], "name": "unbalanced (1,3)"},
+    {"signs": [-1, -1, -1, -1], "hodge_type": [0, 4], "name": "conjugate CM type (0,4)"}
+  ],
+  "fields_tested": ["Q(i)", "Q(sqrt(-2))", "Q(sqrt(-3))", "Q(sqrt(-5))"],
+  "rank_still_2": true,
+  "is_weil": false,
+  "false_negative_on_disc1": false,
+  "comment": "W_K as a Q-plane still has rank 2 for any signature; only (2,2) is Weil type. A harness that cannot reject (4,0) is not testing Hodge type."
+}

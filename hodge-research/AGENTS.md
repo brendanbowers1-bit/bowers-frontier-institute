@@ -22,13 +22,15 @@ a published theorem.
   \(\dim H^{2,2}(S\times S')=2+\rho\rho'+\operatorname{rank Hom}_{\mathrm{Hdg}}(T,T')\).
   The library is `src/hodge_lab/product_formula.py`. It must keep 103, 123,
   126 (falsified), 404, and the error-3 identity.
+- On the split model \(A=E^4\) with \(K=\mathbb Q(i)\) and Hermitian
+  discriminant \(1\), the Weil plane equals an explicit Hom-divisor cup.
 
 ## Not settled
 
-- On the split model \(A=E^4\) with \(K=\mathbb Q(i)\) and Hermitian
-  discriminant \(1\), the Weil plane equals an explicit Hom-divisor cup
-  (iteration 605). The general Weil fourfold remains open
-  (`research/registries/preregistration_604.json`).
+- For \(K=\mathbb Q(\sqrt{-d})\), \(d=2,3,5\), and for \(\mathbb Q(i)\)
+  disc \(3\), \(W_K\) is rank \(2\) of type \((2,2)\) but the \(E^4\) cup
+  cannot start (`HC-606-nonsplit` is open). The general Weil fourfold
+  remains open (`research/registries/preregistration_604.json`).
 - The unrestricted rational Hodge conjecture is open. Do not announce a proof
   without a complete argument that an independent verifier can check.
 
@@ -39,6 +41,7 @@ From `hodge-research/`,
 ```bash
 python3 research/scripts/verify_595.py
 python3 research/scripts/verify_605.py
+python3 research/scripts/verify_606.py
 ```
 
 must exit 0. New claims need a new verifier that fails on a false assertion.
