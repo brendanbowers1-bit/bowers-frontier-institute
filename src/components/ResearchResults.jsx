@@ -6,6 +6,10 @@ import { ResearchStructuredData } from "./ResearchStructuredData.jsx";
 import "./ResearchResults.css";
 
 const LATEST_IDS = new Set([
+  "fx-eurchf-garch-evt-robustness",
+  "fx-har-pca-factor",
+  "fx-pit-phase144",
+  "kalshi-quoting-onesided-lag-idle",
   "hodge-fivefold-123",
   "hodge-fermat-404",
   "hodge-hc-604-weil",

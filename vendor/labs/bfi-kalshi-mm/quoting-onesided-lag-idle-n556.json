@@ -1,0 +1,28 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "id": "kalshi-quoting-onesided-lag-idle-v1",
+  "name": "Kalshi onesided-lag-idle join-the-touch quoting",
+  "title": "Kalshi onesided-lag-idle join-the-touch quoting",
+  "freeze_hash": "b090f1364bd7f620d82cca2403de16983887aee109113d65cc7e9f56fa0364b0",
+  "n": 556,
+  "n_target": 400,
+  "n_holdout": 556,
+  "effect": -1.059353,
+  "ci": [
+    -1.586331,
+    -0.616906
+  ],
+  "mde": 0.71,
+  "verdict": "FAIL",
+  "effect_unit": "usd_per_100_contracts",
+  "holdout": {
+    "start": "2026-10-01T00:00:00Z",
+    "end": "2027-03-01T00:00:00Z",
+    "timezone": "UTC",
+    "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Idle after lagged one-sided fill_kind. Distinct from toxicity and low-vol FAILs. Second holdout sealed."
+  },
+  "pr": 10,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
+  "hypothesis": "Onesided-lag-idle join-the-touch quoting (idle when lagged fill_kind is yes_only or no_only) on the frozen Kalshi paper tape reaches n≥400 with a strictly positive after-fee mean EV and a 95% CI entirely above zero."
+}

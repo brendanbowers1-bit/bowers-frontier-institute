@@ -31,6 +31,8 @@ const kalshiN556 = await readJson("bfi-kalshi-mm/maker-spread-n556.json");
 const kalshiInventory = await readJson("bfi-kalshi-mm/inventory-quoting-n556.json");
 const kalshiToxicity = await readJson("bfi-kalshi-mm/quoting-toxicity-n556.json");
 const kalshiLowvol = await readJson("bfi-kalshi-mm/quoting-lowvol-n556.json");
+const kalshiOnesided = await readJson("bfi-kalshi-mm/quoting-onesided-lag-idle-n556.json");
+const pitVersions = await readJson("bfi-finance-lab/pit_capture_versions.json");
 const heavyTail = financeRegistry.hypotheses.find((item) => item.id === "fx-heavy-tail-var-99-v1");
 const harX = financeRegistry.hypotheses.find((item) => item.id === "fx-har-x-usd-spillover-v1");
 const regimeVar = financeRegistry.hypotheses.find((item) => item.id === "fx-regime-conditional-var-99-v1");
@@ -42,6 +44,9 @@ const evtPot = financeRegistry.hypotheses.find((item) => item.id === "fx-eurchf-
 const garchEvt = financeRegistry.hypotheses.find((item) => item.id === "fx-eurchf-garch-evt-pot-var-99-v1");
 const weekendGap = financeRegistry.hypotheses.find((item) => item.id === "fx-har-weekend-gap-v1");
 const harCf = financeRegistry.hypotheses.find((item) => item.id === "fx-har-common-factor-v1");
+const garchEvtRobust = financeRegistry.hypotheses.find((item) => item.id === "fx-eurchf-garch-evt-robustness-v1");
+const harPca = financeRegistry.hypotheses.find((item) => item.id === "fx-har-pca-factor-v1");
+const resolutionRule = arbRegistry.hypotheses.find((item) => item.id === "cross-venue-resolution-rule-divergence-v1");
 const fundingCarry = arbRegistry.hypotheses.find((item) => item.id === "hl-funding-carry-after-fee-v1");
 const shockReversal = arbRegistry.hypotheses.find((item) => item.id === "kalshi-shock-reversal-volume-v1");
 const momentumCategory = arbRegistry.hypotheses.find((item) => item.id === "kalshi-momentum-category-v1");
@@ -147,6 +152,36 @@ if (kalshiToxicity.n !== 556 || kalshiToxicity.verdict !== "FAIL") {
 }
 if (kalshiLowvol.n !== 556 || kalshiLowvol.verdict !== "FAIL") {
   throw new Error("Kalshi #9 low-vol-regime quoting must be pinned FAIL at n=556.");
+}
+if (
+  !garchEvtRobust ||
+  garchEvtRobust.result?.verdict !== "PASS" ||
+  garchEvtRobust.result.n_configs_adequate !== 8 ||
+  garchEvtRobust.result.n_configs !== 15
+) {
+  throw new Error("Finance #16 GARCH-EVT robustness must be pinned PASS at 8/15 configs.");
+}
+if (
+  !harPca ||
+  harPca.result?.verdict !== "FALSIFIED" ||
+  harPca.result.har_pca_in_mcs !== true ||
+  harPca.result.dm_hac_beats_har_rv !== false
+) {
+  throw new Error("Finance #17 HAR-PCA must be pinned FALSIFIED (MCS 4/6, DM-HAC does not beat HAR-RV).");
+}
+if (
+  pitVersions.locked_capture_id !== "phase133" ||
+  pitVersions.locked_capture_sha256 !==
+    "c5e67f427362523541b041d0d2971791e6a65f16fdbf212ced649f006e41d67b" ||
+  pitVersions.pr !== 18
+) {
+  throw new Error("Finance #18 must pin frozen phase133 SHA-256 and versioned phase144 PIT.");
+}
+if (!resolutionRule || resolutionRule.n !== 0 || resolutionRule.verdict !== "FAIL-N") {
+  throw new Error("Arb #38 resolution-rule divergence must be pinned FAIL-N at n=0.");
+}
+if (kalshiOnesided.n !== 556 || kalshiOnesided.verdict !== "FAIL") {
+  throw new Error("Kalshi #10 onesided-lag-idle quoting must be pinned FAIL at n=556.");
 }
 
 for (const doc of [makerSpec, makerSnap, calibSpec, calibSnap, leadSpec, leadSnap]) {
@@ -394,6 +429,68 @@ const registry = {
         "OPEN as a statistical PASS of MCS-inclusion only. HAR-CF is in 4/6 pair MCS sets. DXY is out of contract. Not a trading edge.",
     }),
     hypothesis({
+      id: "fx-eurchf-garch-evt-robustness",
+      title: garchEvtRobust.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/16",
+      prLabel: "bfi-finance-lab#16",
+      status: "open",
+      hypothesis: garchEvtRobust.hypothesis,
+      holdout: "EURCHF origins 1–108; origin 109 frozen. Expanding-window 90% POT stays locked. Source: ECB statistics.",
+      n: garchEvtRobust.result.n,
+      registrationHash: `sha256:${garchEvtRobust.spec_hash}`,
+      metrics: [
+        { label: "Configs adequate", value: "8/15", detail: "pre-registered ≥8/15 Kupiec/CC/Z2 at 5%" },
+        { label: "POT 90%", value: "robust 252/504/1008", detail: "252-day 95/97.5 fail; Student-t fails all windows" },
+        { label: "Origin 109", value: "untouched", detail: "not a trading edge" },
+      ],
+      verdict:
+        "OPEN as a statistical PASS of GARCH-EVT robustness 8/15. Expanding 90% snapshot unchanged. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-har-pca-factor",
+      title: harPca.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/17",
+      prLabel: "bfi-finance-lab#17",
+      status: "falsified",
+      hypothesis: harPca.hypothesis,
+      holdout: "Six ECB euro pairs, pooled n=40,824; origin 109 frozen. Source: ECB statistics.",
+      n: harPca.result.n,
+      registrationHash: `sha256:${harPca.spec_hash}`,
+      metrics: [
+        { label: "HAR-PCA MCS inclusion", value: "4/6 pairs", detail: "MCS gate holds; combined gate FALSIFIED" },
+        { label: "HAR-PCA QLIKE", value: String(harPca.result.har_pca_qlike), detail: "worse than HAR-RV" },
+        { label: "HAR-RV QLIKE", value: String(harPca.result.har_rv_qlike), detail: "equal-weight HAR-CF remains the passing spec" },
+      ],
+      verdict:
+        "FALSIFIED. MCS 4/6 holds but pooled DM-HAC does not beat HAR-RV (QLIKE −9.502 vs −9.514). Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-pit-phase144",
+      title: "Versioned phase144 PIT capture refresh",
+      lab: "bfi-finance-lab",
+      prUrl: pitVersions.prUrl,
+      prLabel: pitVersions.prLabel,
+      status: "open",
+      hypothesis:
+        "A versioned PIT refresh (phase144) extends the frozen phase133 ECB major-pair capture without mutating it. Overlap through 2026-11-04 stays bit-identical.",
+      holdout: "phase133 last observation 2026-11-04 frozen; phase144 last observation 2026-12-17. Origin 109 frozen.",
+      n: pitVersions.snapshots.length,
+      registrationHash: `sha256:${pitVersions.locked_capture_sha256}`,
+      metrics: [
+        {
+          label: "phase133 SHA-256",
+          value: pitVersions.locked_capture_sha256.slice(0, 16),
+          detail: "frozen; never mutated",
+        },
+        { label: "phase144 last date", value: "2026-12-17", detail: "overlap ≤2026-11-04 bit-identical" },
+        { label: "Verify", value: "validate_pit_capture_replay_identity.py", detail: "not a scored forecast; not a trading edge" },
+      ],
+      verdict:
+        "OPEN as a provenance pin of versioned PIT identity. phase133 SHA-256 frozen. Not a trading edge.",
+    }),
+    hypothesis({
       id: "kalshi-inventory-quoting",
       title: kalshiInventory.title,
       lab: "bfi-kalshi-mm",
@@ -449,6 +546,25 @@ const registry = {
       ],
       verdict:
         "FALSIFIED (lab FAIL). n=556 low-vol-regime quoting. After-fee 95% CI [−$1.28, −$0.60] per $100. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "kalshi-quoting-onesided-lag-idle",
+      title: kalshiOnesided.title,
+      lab: "bfi-kalshi-mm",
+      prUrl: kalshiOnesided.pr_url,
+      prLabel: "bfi-kalshi-mm#10",
+      status: "falsified",
+      hypothesis: kalshiOnesided.hypothesis,
+      holdout: "Paper tape n=556; second holdout sealed. Idle after lagged one-sided fill_kind. Distinct from toxicity and low-vol FAILs.",
+      n: kalshiOnesided.n,
+      registrationHash: `sha256:${kalshiOnesided.freeze_hash}`,
+      metrics: [
+        { label: "Mean after-fee EV", value: "−$1.06 / $100", detail: "lab verdict FAIL" },
+        { label: "n / n_target", value: "556 / 400", detail: "n met; CI entirely negative" },
+        { label: "95% CI after fees", value: "[−$1.59, −$0.62]", detail: "per $100 notional" },
+      ],
+      verdict:
+        "FALSIFIED (lab FAIL). n=556 onesided-lag-idle quoting. After-fee 95% CI [−$1.59, −$0.62] per $100. Not a trading edge.",
     }),
     hypothesis({
       id: "fx-regime-conditional-var",
@@ -922,8 +1038,8 @@ function validateRegistry(doc, schemaDoc) {
   if (!doc.paperResearchOnly || !doc.noLiveFetchAtRuntime) {
     throw new Error("Canonical registry must be paper-only with no live fetch.");
   }
-  if (!Array.isArray(doc.hypotheses) || doc.hypotheses.length < 32) {
-    throw new Error("Canonical registry must include Hodge #42, finance #15, Arb Round 7, and Kalshi #9.");
+  if (!Array.isArray(doc.hypotheses) || doc.hypotheses.length < 36) {
+    throw new Error("Canonical registry must include Hodge #42, finance #18, Arb #38, and Kalshi #10.");
   }
   const ids = new Set();
   for (const item of doc.hypotheses) {
@@ -982,5 +1098,13 @@ function validateRegistry(doc, schemaDoc) {
     !ids.has("kalshi-quoting-lowvol")
   ) {
     throw new Error("Canonical registry is missing Hodge #42, finance #15, or Kalshi #9.");
+  }
+  if (
+    !ids.has("fx-eurchf-garch-evt-robustness") ||
+    !ids.has("fx-har-pca-factor") ||
+    !ids.has("fx-pit-phase144") ||
+    !ids.has("kalshi-quoting-onesided-lag-idle")
+  ) {
+    throw new Error("Canonical registry is missing finance #16/#17/#18 or Kalshi #10.");
   }
 }

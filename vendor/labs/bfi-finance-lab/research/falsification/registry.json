@@ -1028,8 +1028,7 @@
       "spec_hash": "09ab6a0e1671fb527f0e173bd1f33672bc75151736c513c1d4fe7ddad2f3830f",
       "spec_path": "research/falsification/hypotheses/fx-eurchf-garch-evt-pot-var-99-v1.json",
       "status": "pass",
-      "title": "EURCHF GARCH-filtered EVT-POT 99% VaR",
-      "pr": 15
+      "title": "EURCHF GARCH-filtered EVT-POT 99% VaR"
     },
     {
       "dataset_id": "ecb-major-pairs-dev-origins-1-108",
@@ -1090,8 +1089,7 @@
       "spec_hash": "7ec5454575b68ce39388fdd53cd516bc177da5c52ffdbc5a7963355757b7a766",
       "spec_path": "research/falsification/hypotheses/fx-har-weekend-gap-v1.json",
       "status": "falsified",
-      "title": "Weekend-gap HAR",
-      "pr": 15
+      "title": "Weekend-gap HAR"
     },
     {
       "dataset_id": "ecb-major-pairs-dev-origins-1-108",
@@ -1152,8 +1150,164 @@
       "spec_hash": "7a97b11e12cbe393e6bda38b3fbb451d45ce8da5360c7496cdf8696803e66841",
       "spec_path": "research/falsification/hypotheses/fx-har-common-factor-v1.json",
       "status": "pass",
-      "title": "Common-factor HAR",
-      "pr": 15
+      "title": "Common-factor HAR"
+    },
+    {
+      "dataset_id": "ecb-eurchf-dev-origins-1-108",
+      "frozen_criteria": [
+        {
+          "id": "n_adequate",
+          "metric": "n_configs_adequate",
+          "op": ">=",
+          "threshold": 8
+        },
+        {
+          "id": "n_configs",
+          "metric": "n_configs",
+          "op": "==",
+          "threshold": 15
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
+      ],
+      "hypothesis": "The Round 8 EURCHF GARCH-EVT PASS is not a lucky specification: at least 8 of 15 pre-registered configs still pass Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 at 5% on origins 1-108. Grid = {POT 90/95/97.5} \u00d7 {rolling 252/504/1008} plus {Student-t, Fernandez-Steel skew-t} \u00d7 {rolling 252/504/1008}. Origin 109 stays frozen. Expanding-window 90% POT remains the locked Round 8 snapshot and is not re-scored here.",
+      "id": "fx-eurchf-garch-evt-robustness-v1",
+      "live_orders": false,
+      "paper_only": true,
+      "power": {
+        "alpha": 0.01,
+        "min_adequate": 8,
+        "n_configs": 15,
+        "pair_id": "EURCHF",
+        "rolling_windows": [
+          252,
+          504,
+          1008
+        ],
+        "thresholds": [
+          0.9,
+          0.95,
+          0.975
+        ]
+      },
+      "registration": "pre_registered",
+      "result": {
+        "effect": 8,
+        "effect_unit": "n_configs_adequate",
+        "fail_ids": [
+          "evt_q950_w252",
+          "evt_q975_w252",
+          "student_t_w252",
+          "student_t_w504",
+          "student_t_w1008",
+          "skew_t_w252",
+          "skew_t_w1008"
+        ],
+        "holdout_touched": false,
+        "n": 15,
+        "n_configs": 15,
+        "n_configs_adequate": 8,
+        "note": "8/15 configs pass Kupiec+CC+Z2. POT 90% is robust across 252/504/1008. 252-day windows fail at 95/97.5. Student-t fails all three windows. Fernandez-Steel skew-t passes only 504. Round 8 expanding 90% snapshot is unchanged. Origin 109 frozen.",
+        "robustness_pass": true,
+        "verdict": "PASS"
+      },
+      "result_binding": {
+        "effect_field": "summary.n_configs_adequate",
+        "effect_unit": "n_configs_adequate",
+        "extra_fields": {
+          "holdout_touched": "summary.holdout_touched",
+          "n_configs": "summary.n_configs",
+          "n_configs_adequate": "summary.n_configs_adequate",
+          "robustness_pass": "summary.robustness_pass"
+        },
+        "n_field": "summary.n_configs",
+        "snapshot_path": "reports/modeling/phase144_fx_eurchf_garch_evt_robustness.json"
+      },
+      "scored_at": "2026-12-17T21:00:00Z",
+      "sealed_at": "2026-12-17T20:50:00Z",
+      "snapshot_path": "reports/modeling/phase144_fx_eurchf_garch_evt_robustness.json",
+      "spec_hash": "fa61d5144079de86a8546e404dad5ae63a4558f3a954260a5f922c74663a765c",
+      "spec_path": "research/falsification/hypotheses/fx-eurchf-garch-evt-robustness-v1.json",
+      "status": "pass",
+      "title": "GARCH-EVT robustness grid",
+      "pr": 16
+    },
+    {
+      "dataset_id": "ecb-major-pairs-dev-origins-1-108",
+      "frozen_criteria": [
+        {
+          "id": "har_pca_in_mcs",
+          "metric": "har_pca_in_mcs",
+          "op": "==",
+          "threshold": true
+        },
+        {
+          "id": "dm_hac_beats_har_rv",
+          "metric": "dm_hac_beats_har_rv",
+          "op": "==",
+          "threshold": true
+        },
+        {
+          "id": "holdout",
+          "metric": "holdout_touched",
+          "op": "==",
+          "threshold": false
+        }
+      ],
+      "hypothesis": "HAR-PCA (own HAR plus the leave-one-out first principal component of the other five ECB euro pairs' same-decision-date RV, with loadings fit on the train window only) is in the pair-count QLIKE MCS on at least 4 of 6 pairs versus naive last RV, EWMA, GARCH(1,1), and HAR-RV, AND beats HAR-RV on pooled QLIKE under a Diebold-Mariano test with Newey-West HAC errors (mean QLIKE_pca - QLIKE_har_rv < 0 and one-sided p < 0.10). Origins 1-108 only; origin 109 stays frozen. DXY/DTWEXBGS is not in the public-source contract. Leave-one-out equal-weight HAR-CF is a separate scored hypothesis.",
+      "id": "fx-har-pca-factor-v1",
+      "live_orders": false,
+      "paper_only": true,
+      "power": {
+        "dm_one_sided_alpha": 0.1,
+        "dm_test": "diebold_mariano_newey_west_hac",
+        "factor_definition": "leave_one_out_train_window_pc1_other_five_pairs_rv",
+        "inclusion_threshold": 4,
+        "mcs_alpha": 0.1,
+        "primary_metric": "qlike",
+        "scored_pairs": 6
+      },
+      "registration": "pre_registered",
+      "result": {
+        "dm_hac_beats_har_rv": false,
+        "dm_pooled_mean_loss_diff": 0.011728881579,
+        "dm_pooled_p_value": 0.688977,
+        "effect": false,
+        "effect_unit": "dm_hac_beats_har_rv",
+        "har_pca_in_mcs": true,
+        "har_pca_qlike": -9.5021797589,
+        "har_rv_qlike": -9.5139086404,
+        "holdout_touched": false,
+        "n": 40824,
+        "note": "MCS 4/6 holds, so PCA is not statistically worse than the best set. Pooled QLIKE is worse than HAR-RV (-9.5021797589 vs -9.5139086404); Diebold-Mariano HAC one-sided 10% fails (two-sided p=0.688977). Combined gate FALSIFIED. Equal-weight HAR-CF remains the passing common-factor spec. Origin 109 frozen.",
+        "verdict": "FALSIFIED"
+      },
+      "result_binding": {
+        "effect_field": "summary.dm_hac_beats_har_rv",
+        "effect_unit": "dm_hac_beats_har_rv",
+        "extra_fields": {
+          "dm_hac_beats_har_rv": "summary.dm_hac_beats_har_rv",
+          "dm_pooled_p_value": "summary.dm_pooled_p_value",
+          "har_pca_in_mcs": "summary.har_pca_in_mcs",
+          "har_pca_qlike": "summary.har_pca_qlike",
+          "har_rv_qlike": "summary.har_rv_qlike",
+          "holdout_touched": "summary.holdout_touched"
+        },
+        "n_field": "summary.pooled_n_obs",
+        "snapshot_path": "reports/modeling/phase144_fx_har_pca.json"
+      },
+      "scored_at": "2026-12-17T21:10:00Z",
+      "sealed_at": "2026-12-17T21:00:00Z",
+      "snapshot_path": "reports/modeling/phase144_fx_har_pca.json",
+      "spec_hash": "00eedb54a7d8caa29cb062851a3e610a994e1507730a407a00166310325681f8",
+      "spec_path": "research/falsification/hypotheses/fx-har-pca-factor-v1.json",
+      "status": "falsified",
+      "title": "PCA common-factor HAR",
+      "pr": 17
     }
   ],
   "lab": "bfi-finance-lab",
@@ -1161,6 +1315,6 @@
   "paper_only": true,
   "schema_version": 1,
   "source_registry": "research_portfolio/program_registry.yaml",
-  "updated_at": "2026-12-17T19:00:00Z",
+  "updated_at": "2026-12-17T21:10:00Z",
   "verdict_rule": "ALL frozen holdout gates must pass. Discovery cannot rescue a holdout fail. Thresholds cannot move after sealing. Insufficient n is a fail. No live orders, trading signals, or evidence advancement."
 }

@@ -18,7 +18,7 @@ test("research JSON is paper-only with no live trading surface", () => {
 
 test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(hypotheses.noLiveFetchAtRuntime, true);
-  assert.equal(hypotheses.hypotheses.length >= 32, true);
+  assert.equal(hypotheses.hypotheses.length >= 36, true);
   const byId = Object.fromEntries(hypotheses.hypotheses.map((item) => [item.id, item]));
 
   const hodge = byId["hodge-picard-bound"];
@@ -132,4 +132,26 @@ test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(walk.status, "falsified");
   assert.equal(walk.prUrl, "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/6");
   assert.match(walk.metrics[1].value, /48\.8%/);
+
+  const robustness = byId["fx-eurchf-garch-evt-robustness"];
+  assert.equal(robustness.status, "open");
+  assert.match(robustness.metrics[0].value, /8\/15/);
+  assert.equal(robustness.prUrl, "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/16");
+
+  const harPca = byId["fx-har-pca-factor"];
+  assert.equal(harPca.status, "falsified");
+  assert.match(harPca.metrics[0].value, /4\/6/);
+  assert.match(harPca.verdict, /FALSIFIED/);
+
+  const pit = byId["fx-pit-phase144"];
+  assert.equal(pit.status, "open");
+  assert.equal(pit.n, 2);
+  assert.match(pit.metrics[0].value, /c5e67f4273625235/);
+  assert.equal(pit.prUrl, "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/18");
+
+  const onesided = byId["kalshi-quoting-onesided-lag-idle"];
+  assert.equal(onesided.status, "falsified");
+  assert.equal(onesided.n, 556);
+  assert.match(onesided.metrics[2].value, /−\$1\.59/);
+  assert.equal(onesided.prUrl, "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10");
 });

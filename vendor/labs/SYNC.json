@@ -26,7 +26,7 @@
       "remotePath": "research/falsification/registry.json",
       "localPath": "vendor/labs/bfi-finance-lab/research/falsification/registry.json",
       "mergeById": false,
-      "pinnedSha": "c9da6c1089fca41d90a5e6142c92baa25ad4dbae"
+      "pinnedSha": "39b6e3f2f4272a3d61dddcf60958f360b5e1ed82"
     },
     {
       "lab": "bfi-kalshi-mm",
@@ -35,7 +35,7 @@
       "remotePath": "research/maker_spread/frozen_spec.json",
       "localPath": "vendor/labs/bfi-kalshi-mm/frozen_spec.json",
       "mergeById": false,
-      "pinnedSha": "492bd756b53a12bc5c4b823208afa952b6604364"
+      "pinnedSha": "0fea7451abea067023a727246daf6b45f074d6b5"
     },
     {
       "lab": "hodge-research",

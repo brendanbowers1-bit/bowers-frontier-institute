@@ -105,8 +105,8 @@ try {
   }
 
   const hypotheses = JSON.parse(await fetchText(origin, `${basePath}/research/hypotheses.json`));
-  if (hypotheses.noLiveFetchAtRuntime !== true || hypotheses.hypotheses?.length < 32) {
-    throw new Error("Published hypotheses.json must be a pinned 32-hypothesis registry.");
+  if (hypotheses.noLiveFetchAtRuntime !== true || hypotheses.hypotheses?.length < 36) {
+    throw new Error("Published hypotheses.json must be a pinned 36-hypothesis registry.");
   }
   const hodge = hypotheses.hypotheses.find((item) => item.id === "hodge-picard-bound");
   if (!hodge?.metrics?.[0]?.value?.includes("[10, 13]") || hodge.status !== "open" || hodge.n !== 9) {
@@ -156,6 +156,22 @@ try {
   if (oracleLate?.n !== 22 || !/FAIL-N/.test(oracleLate.verdict ?? "")) {
     throw new Error("Published hypotheses.json is missing Arb #37 late-oracle FAIL-N at n=22.");
   }
+  const robustness = hypotheses.hypotheses.find((item) => item.id === "fx-eurchf-garch-evt-robustness");
+  if (!robustness?.metrics?.[0]?.value?.includes("8/15") || robustness.status !== "open") {
+    throw new Error("Published hypotheses.json is missing Finance #16 GARCH-EVT robustness PASS 8/15.");
+  }
+  const harPca = hypotheses.hypotheses.find((item) => item.id === "fx-har-pca-factor");
+  if (harPca?.status !== "falsified" || !harPca.metrics?.[0]?.value?.includes("4/6")) {
+    throw new Error("Published hypotheses.json is missing Finance #17 HAR-PCA FALSIFIED.");
+  }
+  const pit = hypotheses.hypotheses.find((item) => item.id === "fx-pit-phase144");
+  if (pit?.n !== 2 || !pit.metrics?.[0]?.value?.includes("c5e67f4273625235")) {
+    throw new Error("Published hypotheses.json is missing Finance #18 frozen phase133 SHA-256.");
+  }
+  const onesided = hypotheses.hypotheses.find((item) => item.id === "kalshi-quoting-onesided-lag-idle");
+  if (onesided?.n !== 556 || !onesided.metrics?.[2]?.value?.includes("−$1.59")) {
+    throw new Error("Published hypotheses.json is missing Kalshi #10 onesided-lag-idle FAIL CI [−$1.59, −$0.62].");
+  }
   const kalshiTape = hypotheses.hypotheses.find((item) => item.id === "kalshi-maker-spread-n556");
   if (kalshiTape?.n !== 556 || !kalshiTape.metrics?.[2]?.value?.includes("−$2.04")) {
     throw new Error("Published hypotheses.json is missing Kalshi #7 n=556 CI [−$2.04, −$0.94].");
@@ -196,11 +212,11 @@ try {
   }
 
   const falsification = JSON.parse(await fetchText(origin, `${basePath}/research/falsification.json`));
-  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length < 39) {
-    throw new Error("Published falsification.json must be a pinned 39-row paper registry.");
+  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length < 43) {
+    throw new Error("Published falsification.json must be a pinned 43-row paper registry.");
   }
   const counts = falsification.statusCounts;
-  if (counts.FALSIFIED < 22 || counts["FAIL-N"] < 7 || counts.UNSCORED < 3 || counts.PASS < 7) {
+  if (counts.FALSIFIED < 24 || counts["FAIL-N"] < 8 || counts.UNSCORED < 3 || counts.PASS < 8) {
     throw new Error("Published falsification.json has unexpected status counts.");
   }
   const makerRow = falsification.hypotheses.find((item) => item.id === "kalshi-maker-spread-queue-as-v1");

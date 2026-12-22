@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-17T20:58:26+00:00",
+  "governance": {
+    "live_orders": false,
+    "prior_snapshot_mutated": false,
+    "trading_signal_created": false
+  },
+  "locked_capture_id": "phase133",
+  "locked_capture_path": "reports/fx/phase133_ecb_major_pair_multiyear_pit.json",
+  "locked_capture_sha256": "c5e67f427362523541b041d0d2971791e6a65f16fdbf212ced649f006e41d67b",
+  "locked_last_observation_date": "2026-11-04",
+  "mode": "research_only",
+  "snapshots": [
+    {
+      "id": "phase133",
+      "last_observation_date": "2026-11-04",
+      "mutable": false,
+      "path": "reports/fx/phase133_ecb_major_pair_multiyear_pit.json",
+      "sha256": "c5e67f427362523541b041d0d2971791e6a65f16fdbf212ced649f006e41d67b"
+    },
+    {
+      "id": "phase144",
+      "last_observation_date": "2026-12-17",
+      "mutable": false,
+      "overlap_bit_identical": true,
+      "path": "reports/fx/phase144_ecb_major_pair_multiyear_pit.json",
+      "sha256": "d5153a654a4c0c9409594a87a338f48f8508e35903e3cc50497cb0c672c48a53"
+    }
+  ],
+  "paper_only": true,
+  "live_orders": false,
+  "pr": 18,
+  "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/18",
+  "prLabel": "bfi-finance-lab#18"
+}
