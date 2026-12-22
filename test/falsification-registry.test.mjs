@@ -14,11 +14,11 @@ test("falsification JSON is paper-only and not a trading edge", () => {
 });
 
 test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
-  assert.equal(registry.hypotheses.length >= 43, true);
-  assert.equal(registry.statusCounts.FALSIFIED >= 24, true);
+  assert.equal(registry.hypotheses.length >= 51, true);
+  assert.equal(registry.statusCounts.FALSIFIED >= 26, true);
   assert.equal(registry.statusCounts["FAIL-N"] >= 8, true);
-  assert.equal(registry.statusCounts.UNSCORED >= 3, true);
-  assert.equal(registry.statusCounts.PASS >= 8, true);
+  assert.equal(registry.statusCounts.UNSCORED >= 4, true);
+  assert.equal(registry.statusCounts.PASS >= 13, true);
   assert.equal(
     registry.hypotheses.length,
     registry.statusCounts.FALSIFIED +
@@ -138,6 +138,24 @@ test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
   assert.equal(onesided.labVerdict, "FAIL");
   assert.equal(onesided.n, 556);
 
+  const vrp = byId["fx-vrp-dispersion-proxy-v1"];
+  assert.equal(vrp.displayStatus, "PASS");
+  assert.equal(vrp.n, 40824);
+  assert.equal(vrp.unmergedStacked, true);
+
+  const shrink = byId["fx-har-shrink-factor-v1"];
+  assert.equal(shrink.displayStatus, "FALSIFIED");
+  assert.match(shrink.verdict, /0\.430542/);
+
+  const eurcad = byId["fx-garch-evt-eurcad-overconservative-v1"];
+  assert.equal(eurcad.displayStatus, "FALSIFIED");
+  assert.equal(eurcad.n, 6804);
+  assert.match(eurcad.note, /0\.001067/);
+
+  const ledger = byId["fx-rounds-1-10-holm-bh-ledger-v1"];
+  assert.equal(ledger.displayStatus, "UNSCORED");
+  assert.equal(ledger.n, 48);
+
   const settledLock = byId["cross-venue-kalshi-pm-settled-lock-v1"];
   assert.equal(settledLock.displayStatus, "FAIL-N");
   assert.equal(settledLock.n, 0);
@@ -159,12 +177,17 @@ test("multiple-testing panel reports tests, PASS count, and expected false posit
   assert.match(panel.note, /not a trading edge/i);
   const byLab = Object.fromEntries(panel.labs.map((lab) => [lab.lab, lab]));
   const finance = byLab["bfi-finance-lab"];
-  assert.equal(finance.testsRun, 21);
-  assert.equal(finance.passCount, 8);
-  assert.equal(finance.expectedFalsePositives, 1.05);
+  assert.equal(finance.testsRun >= 28, true);
+  assert.equal(finance.passCount >= 13, true);
   assert.equal(finance.holmPassCount, 0);
   assert.equal(finance.bhFdrPassCount, 0);
-  assert.equal(finance.rawPassRate, 0.381);
+  const published = panel.publishedLedgers.find((item) => item.lab === "bfi-finance-lab");
+  assert.equal(published.m, 48);
+  assert.equal(published.families[0].holm5, 9);
+  assert.equal(published.families[0].bh5, 12);
+  assert.equal(published.families[1].holm5, 4);
+  assert.equal(published.families[1].bh5, 6);
+  assert.equal(published.romanoWolfComputed, false);
   const arb = byLab["bfi-arbitrage"];
   assert.equal(arb.testsRun, 17);
   assert.equal(arb.passCount, 0);

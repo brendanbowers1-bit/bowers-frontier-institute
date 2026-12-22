@@ -3,13 +3,17 @@ import { readFile } from "node:fs/promises";
 const failures = [];
 const fail = (message) => failures.push(message);
 
-const [indexHtml, manifestText, serviceWorker, vercelConfig, netlifyConfig] = await Promise.all([
-  readFile("index.html", "utf8"),
-  readFile("public/manifest.webmanifest", "utf8"),
-  readFile("public/service-worker.js", "utf8"),
-  readFile("vercel.json", "utf8"),
-  readFile("netlify.toml", "utf8"),
-]);
+const [indexHtml, manifestText, serviceWorker, vercelConfig, netlifyConfig, wranglerConfig, sitemap, robots] =
+  await Promise.all([
+    readFile("index.html", "utf8"),
+    readFile("public/manifest.webmanifest", "utf8"),
+    readFile("public/service-worker.js", "utf8"),
+    readFile("vercel.json", "utf8"),
+    readFile("netlify.toml", "utf8"),
+    readFile("wrangler.toml", "utf8"),
+    readFile("public/sitemap.xml", "utf8"),
+    readFile("public/robots.txt", "utf8"),
+  ]);
 
 const manifest = JSON.parse(manifestText);
 
@@ -47,6 +51,22 @@ if (!vercelConfig.includes("\"outputDirectory\": \"dist\"")) {
 
 if (!netlifyConfig.includes("publish = \"dist\"")) {
   fail("Netlify config must publish dist.");
+}
+
+if (!wranglerConfig.includes('pages_build_output_dir = "dist"')) {
+  fail("Cloudflare Pages wrangler.toml must publish dist.");
+}
+
+if (!vercelConfig.includes("falsification") || !vercelConfig.includes("methods")) {
+  fail("Vercel rewrites must keep falsification.html and methods.html as static routes.");
+}
+
+if (!sitemap.includes("research.html") || !sitemap.includes("falsification.html") || !sitemap.includes("methods.html")) {
+  fail("sitemap.xml must list research, falsification, and methods.");
+}
+
+if (!robots.includes("Sitemap:")) {
+  fail("robots.txt must declare the sitemap.");
 }
 
 if (failures.length > 0) {

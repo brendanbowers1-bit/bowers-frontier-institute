@@ -27,6 +27,15 @@ const kalshiInventory = await readJson("bfi-kalshi-mm/inventory-quoting-n556.jso
 const kalshiToxicity = await readJson("bfi-kalshi-mm/quoting-toxicity-n556.json");
 const kalshiLowvol = await readJson("bfi-kalshi-mm/quoting-lowvol-n556.json");
 const kalshiOnesided = await readJson("bfi-kalshi-mm/quoting-onesided-lag-idle-n556.json");
+const financeOverlays = [
+  await readJson("bfi-finance-lab/round10-vrp-dispersion.json"),
+  await readJson("bfi-finance-lab/round10-phase144-prospective.json"),
+  await readJson("bfi-finance-lab/round10-garch-evt-other-five.json"),
+  await readJson("bfi-finance-lab/round10-har-shrink-factor.json"),
+  await readJson("bfi-finance-lab/round10-holm-bh-ledger.json"),
+];
+const overlayHypotheses = financeOverlays.flatMap((doc) => doc.hypotheses ?? []);
+const holmBhLedger = financeOverlays.find((doc) => doc.publishedLedger)?.publishedLedger;
 
 if (arb.version !== "v1" || arb.paper_only !== true || arb.live_orders !== false) {
   throw new Error("Arb registry.v1.json must be paper-only v1 with live_orders false.");
@@ -49,10 +58,25 @@ if (kalshiLowvol.paper_only !== true || kalshiLowvol.live_orders !== false || ka
 if (kalshiOnesided.paper_only !== true || kalshiOnesided.live_orders !== false || kalshiOnesided.verdict !== "FAIL") {
   throw new Error("Kalshi onesided-lag-idle quoting must be paper-only with lab verdict FAIL.");
 }
+if (overlayHypotheses.length !== 8) {
+  throw new Error("Finance #19–#23 overlays must contribute exactly 8 falsification rows.");
+}
+if (
+  !holmBhLedger ||
+  holmBhLedger.m !== 48 ||
+  holmBhLedger.families?.[0]?.holm5 !== 9 ||
+  holmBhLedger.families?.[0]?.bh5 !== 12 ||
+  holmBhLedger.families?.[1]?.holm5 !== 4 ||
+  holmBhLedger.families?.[1]?.bh5 !== 6 ||
+  holmBhLedger.romanoWolfComputed !== false
+) {
+  throw new Error("Finance #23 published Holm/BH ledger must pin Discovery 9/12, Calibration 4/6, m=48, no Romano–Wolf.");
+}
 
 const hypotheses = [
   ...arb.hypotheses.map(fromArb),
   ...finance.hypotheses.map(fromFinance),
+  ...overlayHypotheses.map(fromFinance),
   fromKalshi(kalshi),
   fromKalshi(kalshiInventory),
   fromKalshi(kalshiToxicity),
@@ -77,6 +101,7 @@ const multipleTesting = {
   alpha: ALPHA,
   note: ADJUSTMENT_NOTE,
   labs: buildMultipleTesting(hypotheses, ALPHA),
+  publishedLedgers: [holmBhLedger],
 };
 
 const registry = {
@@ -89,7 +114,7 @@ const registry = {
   noTradingSignals: true,
   noLiveFetchAtRuntime: true,
   notATradingEdge: true,
-  updated: "2026-12-17",
+  updated: "2026-12-22",
   pin,
   disclaimer:
     "Pinned falsification book from Arb registry.v1.json, the finance lab registry, and the Kalshi confirmatory tape. Statuses are FALSIFIED, FAIL-N (n below the frozen n_target), UNSCORED, or PASS. PASS is a pre-registered statistical gate only. Not a trading edge. Nothing here is a live order, fund transfer, or advice.",
@@ -260,10 +285,11 @@ function fromFinance(item) {
     displayStatus,
     labVerdict: result.verdict,
     hypothesis: item.hypothesis,
-    holdout: "Development origins 1–108; origin 109 frozen. Source: ECB statistics.",
+    holdout: item.holdout ?? "Development origins 1–108; origin 109 frozen. Source: ECB statistics.",
     n: result.n ?? null,
     nTarget: item.n_target ?? null,
     registrationHash: item.spec_hash ? `sha256:${item.spec_hash}` : null,
+    ...(item.unmergedStacked === true ? { unmergedStacked: true } : {}),
     metrics,
     verdict: financeVerdictCopy(item, displayStatus),
     note: result.note ?? "",
@@ -480,6 +506,17 @@ function validateRegistry(doc, schemaDoc) {
   }
   if (!doc.multipleTesting || doc.multipleTesting.alpha !== 0.05 || !Array.isArray(doc.multipleTesting.labs)) {
     throw new Error("Falsification registry must publish a per-lab multiple-testing panel at α=0.05.");
+  }
+  const ledger = doc.multipleTesting.publishedLedgers?.[0];
+  if (
+    !ledger ||
+    ledger.m !== 48 ||
+    ledger.families?.[0]?.holm5 !== 9 ||
+    ledger.families?.[0]?.bh5 !== 12 ||
+    ledger.families?.[1]?.holm5 !== 4 ||
+    ledger.families?.[1]?.bh5 !== 6
+  ) {
+    throw new Error("Falsification registry must publish the Finance #23 Holm/BH ledger exactly.");
   }
   const expectedPass = doc.multipleTesting.labs.reduce((sum, lab) => sum + lab.passCount, 0);
   if (expectedPass !== counts.PASS) {

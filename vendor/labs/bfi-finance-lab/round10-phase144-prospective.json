@@ -1,0 +1,87 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Transcribed from published bfi-finance-lab#20 PR body. Private lab registry.json is not cloned. Counts, dates, and hashes match the PR text exactly.",
+  "pr": 20,
+  "sha": "a4a4a5af7fc25add81eaafb2f5e7b493f511fdd0",
+  "phase144_sha256": "d5153a654a4c0c9409594a87a338f48f8508e35903e3cc50497cb0c672c48a53",
+  "phase133_sha256": "c5e67f427362523541b041d0d2971791e6a65f16fdbf212ced649f006e41d67b",
+  "hypotheses": [
+    {
+      "id": "fx-phase144-prospective-har-cf-v1",
+      "title": "Prospective phase144 HAR-CF lock",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 20,
+      "registration": "pre_registered",
+      "hypothesis": "On prospective phase144 decision dates 2026-11-05 through 2026-12-16 (labels through 2026-12-17), n=30 per pair, equal-weight HAR-CF remains in the pair-count QLIKE MCS on at least 4 of 6 pairs versus naive last RV, EWMA, GARCH(1,1), and HAR-RV. Origins before frozen origin 109 test start (7057). phase133 is not mutated.",
+      "holdout": "Prospective phase144 n=30 per pair; decision dates 2026-11-05\u20132026-12-16. Capture sha256 d5153a654a4c0c9409594a87a338f48f8508e35903e3cc50497cb0c672c48a53. Origin 109 frozen. Unmerged stacked PR #20.",
+      "result": {
+        "pairs_mcs": 5,
+        "pairs_total": 6,
+        "effect": true,
+        "effect_unit": "har_cf_in_pair_count_qlike_mcs",
+        "har_cf_qlike": -10.3576596495,
+        "har_rv_qlike": -10.35439527,
+        "dm_two_sided_p": 0.718908,
+        "dm_one_sided_p": 0.359454,
+        "n": 180,
+        "n_per_pair": 30,
+        "note": "PASS MCS 5/6 (EURGBP out). Pooled n=180. HAR-CF QLIKE \u221210.3576596495 vs HAR-RV \u221210.35439527. DM-HAC two-sided p=0.718908 does not beat HAR-RV. Origin 109 frozen. Unmerged stacked PR.",
+        "verdict": "PASS"
+      },
+      "spec_hash": "e424c7db0e12310f1bca5252ff8f24e5e7a9bd4152e4a9c204f919d5fb0acbb1"
+    },
+    {
+      "id": "fx-phase144-prospective-garch-evt-v1",
+      "title": "Prospective phase144 EURCHF GARCH-EVT 90% POT",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 20,
+      "registration": "pre_registered",
+      "hypothesis": "EURCHF expanding-window 90% POT GARCH-EVT remains adequate on Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 at 5% on the prospective phase144 window n=30. Pre-registered 1% VaR is underpowered (E[exceptions]=0.30 < 5).",
+      "holdout": "Prospective phase144 n=30; expected exceptions 0.30. Origin 109 frozen. Unmerged stacked PR #20.",
+      "result": {
+        "exceptions": 1,
+        "n11": 0,
+        "kupiec_p": 0.311436,
+        "cc_p": 0.578099,
+        "z2_p": 0.258452,
+        "mean_var": 0.009558628935,
+        "mean_es": 0.016687887269,
+        "effect": true,
+        "effect_unit": "garch_evt_adequate_5pct",
+        "n": 30,
+        "note": "PASS underpowered VaR. Exceptions 1, Kupiec p=0.311436, CC p=0.578099, Z2 p=0.258452. E[exceptions]=0.30 < 5. Origin 109 frozen. Unmerged stacked PR.",
+        "verdict": "PASS"
+      },
+      "spec_hash": "df3ee8464bb66f132d4201e84a9edec841236f028a763ff9e8dfad7d69e30f27"
+    },
+    {
+      "id": "fx-phase144-prospective-vrp-v1",
+      "title": "Prospective phase144 VRP dispersion",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 20,
+      "registration": "pre_registered",
+      "hypothesis": "On prospective phase144, lagged leave-one-out VRP HAC slope > 0 with one-sided p < 0.10 on at least 4 of 6 pairs.",
+      "holdout": "Prospective phase144 n=30 per pair. Origin 109 frozen. Unmerged stacked PR #20.",
+      "result": {
+        "pairs_pass": 5,
+        "pairs_total": 6,
+        "effect": 5,
+        "effect_unit": "pairs_hac_pass",
+        "eurgbp_one_sided_p": 0.115281,
+        "n": 180,
+        "n_per_pair": 30,
+        "note": "PASS 5/6 (gate \u22654/6). EURGBP fail one-sided p=0.115281. Other pairs pass. Origin 109 frozen. Unmerged stacked PR.",
+        "verdict": "PASS"
+      },
+      "spec_hash": "e623554a579d7391f34c5f06b435aa9875c5fd976179f4424d4359439ec99195"
+    }
+  ]
+}

@@ -69,7 +69,8 @@
     "hash": "Hash de registo",
     "back": "Voltar ao painel",
     "empty": "Não há hipóteses publicadas.",
-    "methodsLink": "Como isto foi pontuado"
+    "methodsLink": "Como isto foi pontuado",
+    "unmergedStacked": "PR empilhado por fundir"
   },
   "methods": {
     "kicker": "Papel / só investigação",
@@ -135,6 +136,15 @@
     "multipleTestingRawRate": "Taxa bruta de PASS",
     "multipleTestingHolm": "Taxa Holm de PASS",
     "multipleTestingFdr": "Taxa FDR de PASS",
+    "publishedLedgerTitle": "Livro Holm/BH publicado",
+    "publishedLedgerLede": "Afixado do corpo do PR de laboratório. Não é recalculado neste sítio. Holm/FDR conservadores na tabela acima ficam em 0 salvo se um p de descoberta for publicado numa linha pontuada. Não é vantagem de negociação.",
+    "romanoWolfSkipped": "Romano–Wolf não calculado",
+    "ledgerFamily": "Família",
+    "ledgerM": "m",
+    "ledgerHolm5": "Holm 5%",
+    "ledgerBh5": "BH 5%",
+    "ledgerHolm10": "Holm 10%",
+    "ledgerBh10": "BH 10%",
     "openDetails": "Abrir detalhes",
     "closeDetails": "Fechar",
     "drawerCi": "IC 95%",

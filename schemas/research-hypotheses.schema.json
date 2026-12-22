@@ -70,7 +70,8 @@
               }
             }
           },
-          "verdict": { "type": "string", "minLength": 1 }
+          "verdict": { "type": "string", "minLength": 1 },
+          "unmergedStacked": { "type": "boolean" }
         }
       }
     }

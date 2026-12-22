@@ -130,7 +130,8 @@
             }
           },
           "verdict": { "type": "string", "minLength": 1 },
-          "note": { "type": "string" }
+          "note": { "type": "string" },
+          "unmergedStacked": { "type": "boolean" }
         }
       }
     }

@@ -129,6 +129,63 @@ export function FalsificationRegistry() {
             </tbody>
           </table>
           </div>
+          {(registry.multipleTesting?.publishedLedgers ?? []).length > 0 ? (
+            <div className="published-ledger">
+              <h3 id="published-ledger-heading">
+                {t("falsification.publishedLedgerTitle", "Published Holm/BH ledger")}
+              </h3>
+              <p className="multiple-testing-lede">
+                {t(
+                  "falsification.publishedLedgerLede",
+                  "Pinned from the lab PR body. Not recomputed on this site. Conservative Holm/FDR in the table above stay 0 unless a discovery p-value is published on a scored row. Not a trading edge.",
+                )}
+              </p>
+              {(registry.multipleTesting.publishedLedgers ?? []).map((ledger) => (
+                <div key={`${ledger.lab}-${ledger.sourcePr}`} data-testid={`published-ledger-${ledger.lab}`}>
+                  <p>
+                    <a href={ledger.sourcePrUrl} rel="noreferrer noopener" target="_blank">
+                      {ledger.lab}#{ledger.sourcePr}
+                    </a>
+                    {ledger.unmergedStacked ? (
+                      <span className="research-unmerged">
+                        {t("research.unmergedStacked", "Unmerged stacked PR")}
+                      </span>
+                    ) : null}
+                    {ledger.romanoWolfComputed === false
+                      ? ` · ${t("falsification.romanoWolfSkipped", "Romano–Wolf not computed")}`
+                      : null}
+                  </p>
+                  <div className="multiple-testing-scroll">
+                    <table className="multiple-testing-table">
+                      <caption>{t("falsification.publishedLedgerTitle", "Published Holm/BH ledger")}</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">{t("falsification.ledgerFamily", "Family")}</th>
+                          <th scope="col">{t("falsification.ledgerM", "m")}</th>
+                          <th scope="col">{t("falsification.ledgerHolm5", "Holm 5%")}</th>
+                          <th scope="col">{t("falsification.ledgerBh5", "BH 5%")}</th>
+                          <th scope="col">{t("falsification.ledgerHolm10", "Holm 10%")}</th>
+                          <th scope="col">{t("falsification.ledgerBh10", "BH 10%")}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(ledger.families ?? []).map((family) => (
+                          <tr key={family.name} data-testid={`published-ledger-family-${family.name}`}>
+                            <th scope="row">{family.name}</th>
+                            <td>{family.m}</td>
+                            <td data-testid={`published-ledger-holm5-${family.name}`}>{family.holm5}</td>
+                            <td data-testid={`published-ledger-bh5-${family.name}`}>{family.bh5}</td>
+                            <td>{family.holm10}</td>
+                            <td>{family.bh10}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : null}
         </section>
 
         <form
@@ -260,9 +317,16 @@ export function FalsificationRegistry() {
                     <dt>{t("research.sourcePr", "Source PR")}</dt>
                     <dd>
                       {item.prUrl ? (
-                        <a href={item.prUrl} rel="noreferrer noopener" target="_blank">
-                          {item.prLabel}
-                        </a>
+                        <>
+                          <a href={item.prUrl} rel="noreferrer noopener" target="_blank">
+                            {item.prLabel}
+                          </a>
+                          {item.unmergedStacked ? (
+                            <span className="research-unmerged" data-testid={`unmerged-${item.id}`}>
+                              {t("research.unmergedStacked", "Unmerged stacked PR")}
+                            </span>
+                          ) : null}
+                        </>
                       ) : (
                         t("falsification.noPr", "No source PR")
                       )}

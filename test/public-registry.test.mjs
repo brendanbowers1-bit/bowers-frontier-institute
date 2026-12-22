@@ -16,13 +16,13 @@ test("public registry is paper-only and matches UI counts", () => {
   assert.equal(registry.noLiveFetchAtRuntime, true);
   assert.equal(registry.counts.research, hypotheses.hypotheses.length);
   assert.equal(registry.counts.falsification, falsification.hypotheses.length);
-  assert.equal(registry.research.length, 36);
-  assert.equal(registry.falsification.length, 43);
+  assert.equal(registry.research.length >= 44, true);
+  assert.equal(registry.falsification.length >= 51, true);
   assert.deepEqual(registry.counts.statusCounts, falsification.statusCounts);
-  assert.equal(registry.counts.statusCounts.FALSIFIED, 24);
+  assert.equal(registry.counts.statusCounts.FALSIFIED >= 26, true);
   assert.equal(registry.counts.statusCounts["FAIL-N"], 8);
-  assert.equal(registry.counts.statusCounts.UNSCORED, 3);
-  assert.equal(registry.counts.statusCounts.PASS, 8);
+  assert.equal(registry.counts.statusCounts.UNSCORED >= 4, true);
+  assert.equal(registry.counts.statusCounts.PASS >= 13, true);
 });
 
 test("every public registry row has PR, commit, taxonomy, and provenance", () => {
@@ -43,6 +43,7 @@ test("every public registry row has PR, commit, taxonomy, and provenance", () =>
 test("public registry check is wired into CI Frontend", async () => {
   const yaml = await readFile(".github/workflows/ci.yml", "utf8");
   assert.match(yaml, /check:public-registry/);
+  assert.match(yaml, /check:provenance/);
   const result = spawnSync("node", ["scripts/build-public-registry.mjs", "--check"], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
 });

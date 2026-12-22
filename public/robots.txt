@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /bowers-frontier-institute/
+Sitemap: https://brendanbowers1-bit.github.io/bowers-frontier-institute/sitemap.xml

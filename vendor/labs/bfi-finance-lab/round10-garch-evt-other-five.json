@@ -1,0 +1,58 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Transcribed from published bfi-finance-lab#21 PR body. Private lab registry.json is not cloned. Pair table matches the PR text exactly.",
+  "pr": 21,
+  "sha": "1455657c1913074f6b58b0d1f207d46cd44e2fd3",
+  "hypotheses": [
+    {
+      "id": "fx-garch-evt-other-five-v1",
+      "title": "Other-five 90% POT GARCH-EVT",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 21,
+      "registration": "pre_registered",
+      "hypothesis": "Expanding-window 90% POT GARCH-EVT is adequate on Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 at 5% on at least 4 of 5 non-CHF ECB euro pairs on origins 1\u2013108. EURCHF locked Round 8 snapshot is a reference, not re-scored. Origin 109 stays frozen.",
+      "holdout": "Five non-CHF pairs, origins 1\u2013108, n=6804 per pair, pooled n=34020. Origin 109 frozen. Unmerged stacked PR #21.",
+      "result": {
+        "pairs_pass": 4,
+        "pairs_total": 5,
+        "effect": true,
+        "effect_unit": "garch_evt_other_five_adequate",
+        "n": 34020,
+        "n_per_pair": 6804,
+        "note": "PASS 4/5. EURUSD/EURGBP/EURJPY/EURAUD pass. EURCAD is a separate FALSIFIED pair row. Origin 109 frozen. Unmerged stacked PR.",
+        "verdict": "PASS"
+      },
+      "spec_hash": "86b1db2b26a61f18928ce34f4af66c3e58a9e319c15e0fa4a99cb8cb6f52c82b"
+    },
+    {
+      "id": "fx-garch-evt-eurcad-overconservative-v1",
+      "title": "EURCAD 90% POT GARCH-EVT over-conservative miss",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 21,
+      "registration": "pre_registered",
+      "hypothesis": "EURCAD expanding-window 90% POT GARCH-EVT is adequate on Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 at 5% on origins 1\u2013108. Origin 109 stays frozen.",
+      "holdout": "EURCAD origins 1\u2013108, n=6804. Origin 109 frozen. Unmerged stacked PR #21.",
+      "result": {
+        "exceptions": 43,
+        "n11": 0,
+        "kupiec_p": 0.001067,
+        "cc_p": 0.003598,
+        "z2_p": 1.0,
+        "mean_var": 0.014942878956,
+        "mean_es": 0.018219503228,
+        "effect": false,
+        "effect_unit": "garch_evt_adequate_5pct",
+        "n": 6804,
+        "note": "FALSIFIED. EURCAD over-conservative: 43 exceptions vs ~68 expected. Kupiec p=0.001067, CC p=0.003598, Z2 p=1.0. Origin 109 frozen. Unmerged stacked PR.",
+        "verdict": "FALSIFIED"
+      },
+      "spec_hash": "370216c515588be603f72a7e9f3680f39250268b8be4285e84ebf9469e0027b9"
+    }
+  ]
+}

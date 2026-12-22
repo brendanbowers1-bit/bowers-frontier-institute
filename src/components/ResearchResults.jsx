@@ -9,6 +9,14 @@ import { ResearchStructuredData } from "./ResearchStructuredData.jsx";
 import "./ResearchResults.css";
 
 const LATEST_IDS = new Set([
+  "fx-vrp-dispersion-proxy",
+  "fx-phase144-prospective-lock",
+  "fx-garch-evt-other-five",
+  "fx-har-shrink-factor",
+  "fx-rounds-1-10-holm-bh-ledger",
+  "hodge-iter-605-product-formula",
+  "hodge-iter-606-nonsplit-weil",
+  "hodge-iter-607-mt-decomposition",
   "fx-eurchf-garch-evt-robustness",
   "fx-har-pca-factor",
   "fx-pit-phase144",
@@ -124,6 +132,11 @@ export function ResearchResults() {
                       <a href={item.prUrl} rel="noreferrer noopener" target="_blank">
                         {item.prLabel}
                       </a>
+                      {item.unmergedStacked ? (
+                        <span className="research-unmerged" data-testid={`unmerged-${item.id}`}>
+                          {t("research.unmergedStacked", "Unmerged stacked PR")}
+                        </span>
+                      ) : null}
                     </dd>
                   </div>
                 </dl>

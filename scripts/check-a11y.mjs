@@ -126,6 +126,15 @@ if (
   fail("Open Graph images must include alt text.");
 }
 
+if (
+  !indexHtml.includes("twitter:image:alt") ||
+  !researchHtml.includes("twitter:image:alt") ||
+  !falsificationHtml.includes("twitter:image:alt") ||
+  !methodsHtml.includes("twitter:image:alt")
+) {
+  fail("Twitter card images must include alt text.");
+}
+
 if (!dashboard.includes("aria-expanded")) {
   fail("Dashboard mobile navigation must expose aria-expanded.");
 }

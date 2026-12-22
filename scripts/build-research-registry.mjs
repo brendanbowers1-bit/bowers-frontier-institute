@@ -33,6 +33,22 @@ const kalshiToxicity = await readJson("bfi-kalshi-mm/quoting-toxicity-n556.json"
 const kalshiLowvol = await readJson("bfi-kalshi-mm/quoting-lowvol-n556.json");
 const kalshiOnesided = await readJson("bfi-kalshi-mm/quoting-onesided-lag-idle-n556.json");
 const pitVersions = await readJson("bfi-finance-lab/pit_capture_versions.json");
+const vrpDispersion = await readJson("bfi-finance-lab/round10-vrp-dispersion.json");
+const prospective144 = await readJson("bfi-finance-lab/round10-phase144-prospective.json");
+const otherFiveEvt = await readJson("bfi-finance-lab/round10-garch-evt-other-five.json");
+const harShrink = await readJson("bfi-finance-lab/round10-har-shrink-factor.json");
+const holmBhLedger = await readJson("bfi-finance-lab/round10-holm-bh-ledger.json");
+const hodge605 = await readJson("hodge-research/iter-605-regression.json");
+const hodge606 = await readJson("hodge-research/iter-606-nonsplit.json");
+const hodge607 = await readJson("hodge-research/iter-607-mt-decomposition.json");
+const vrpRow = vrpDispersion.hypotheses.find((item) => item.id === "fx-vrp-dispersion-proxy-v1");
+const prospectiveHarCf = prospective144.hypotheses.find((item) => item.id === "fx-phase144-prospective-har-cf-v1");
+const prospectiveEvt = prospective144.hypotheses.find((item) => item.id === "fx-phase144-prospective-garch-evt-v1");
+const prospectiveVrp = prospective144.hypotheses.find((item) => item.id === "fx-phase144-prospective-vrp-v1");
+const otherFiveRow = otherFiveEvt.hypotheses.find((item) => item.id === "fx-garch-evt-other-five-v1");
+const eurcadRow = otherFiveEvt.hypotheses.find((item) => item.id === "fx-garch-evt-eurcad-overconservative-v1");
+const harShrinkRow = harShrink.hypotheses.find((item) => item.id === "fx-har-shrink-factor-v1");
+const holmBhRow = holmBhLedger.hypotheses.find((item) => item.id === "fx-rounds-1-10-holm-bh-ledger-v1");
 const heavyTail = financeRegistry.hypotheses.find((item) => item.id === "fx-heavy-tail-var-99-v1");
 const harX = financeRegistry.hypotheses.find((item) => item.id === "fx-har-x-usd-spillover-v1");
 const regimeVar = financeRegistry.hypotheses.find((item) => item.id === "fx-regime-conditional-var-99-v1");
@@ -183,6 +199,75 @@ if (!resolutionRule || resolutionRule.n !== 0 || resolutionRule.verdict !== "FAI
 if (kalshiOnesided.n !== 556 || kalshiOnesided.verdict !== "FAIL") {
   throw new Error("Kalshi #10 onesided-lag-idle quoting must be pinned FAIL at n=556.");
 }
+if (!vrpRow || vrpRow.result?.verdict !== "PASS" || vrpRow.result.pairs_pass !== 6 || vrpRow.result.n !== 40824) {
+  throw new Error("Finance #19 VRP dispersion must be pinned PASS 6/6 at pooled n=40824.");
+}
+if (vrpRow.result.eurusd_one_sided_p !== 0.001687) {
+  throw new Error("Finance #19 EURUSD one-sided HAC p must be 0.001687.");
+}
+if (
+  !prospectiveHarCf ||
+  prospectiveHarCf.result?.verdict !== "PASS" ||
+  prospectiveHarCf.result.pairs_mcs !== 5 ||
+  prospective144.phase144_sha256 !== "d5153a654a4c0c9409594a87a338f48f8508e35903e3cc50497cb0c672c48a53"
+) {
+  throw new Error("Finance #20 prospective HAR-CF must be pinned PASS MCS 5/6 on phase144 sha256 d5153a65….");
+}
+if (
+  !prospectiveEvt ||
+  prospectiveEvt.result?.kupiec_p !== 0.311436 ||
+  prospectiveEvt.result.cc_p !== 0.578099 ||
+  prospectiveEvt.result.z2_p !== 0.258452
+) {
+  throw new Error("Finance #20 prospective GARCH-EVT must pin Kupiec 0.311436 / CC 0.578099 / Z2 0.258452.");
+}
+if (!prospectiveVrp || prospectiveVrp.result?.pairs_pass !== 5 || prospectiveVrp.result.eurgbp_one_sided_p !== 0.115281) {
+  throw new Error("Finance #20 prospective VRP must be pinned 5/6 with EURGBP p=0.115281.");
+}
+if (!otherFiveRow || otherFiveRow.result?.pairs_pass !== 4 || otherFiveRow.result.n !== 34020) {
+  throw new Error("Finance #21 other-five GARCH-EVT must be pinned PASS 4/5 at pooled n=34020.");
+}
+if (
+  !eurcadRow ||
+  eurcadRow.result?.verdict !== "FALSIFIED" ||
+  eurcadRow.result.exceptions !== 43 ||
+  eurcadRow.result.kupiec_p !== 0.001067 ||
+  eurcadRow.result.cc_p !== 0.003598
+) {
+  throw new Error("Finance #21 EURCAD must be pinned FALSIFIED at 43 exceptions, Kupiec 0.001067, CC 0.003598.");
+}
+if (
+  !harShrinkRow ||
+  harShrinkRow.result?.verdict !== "FALSIFIED" ||
+  harShrinkRow.result.dm_two_sided_p !== 0.430542
+) {
+  throw new Error("Finance #22 HAR-shrink must be pinned FALSIFIED with DM two-sided p=0.430542.");
+}
+if (
+  !holmBhRow ||
+  holmBhLedger.publishedLedger?.families?.[0]?.holm5 !== 9 ||
+  holmBhLedger.publishedLedger?.families?.[0]?.bh5 !== 12 ||
+  holmBhLedger.publishedLedger?.families?.[1]?.holm5 !== 4 ||
+  holmBhLedger.publishedLedger?.families?.[1]?.bh5 !== 6 ||
+  holmBhLedger.publishedLedger?.m !== 48
+) {
+  throw new Error("Finance #23 Holm/BH ledger must pin Discovery 9/12 and Calibration 4/6 at m=48.");
+}
+if (!hodge605 || hodge605.S3xS3 !== 103 || hodge605.S3xS3xP1 !== 123 || hodge605.FxF !== 404 || hodge605.pr !== 57) {
+  throw new Error("Hodge #57 iteration 605 must pin product formula 103/123/404.");
+}
+if (
+  !hodge606 ||
+  hodge606.rejected_signatures !== 16 ||
+  hodge606.nonsplit_count !== 3 ||
+  hodge606.counterexampleToHC !== false ||
+  hodge606.pr !== 58
+) {
+  throw new Error("Hodge #58 HC-606-nonsplit must pin 16 rejected signatures and stay not a counterexample.");
+}
+if (!hodge607 || hodge607.b4 !== 70 || hodge607.h22 !== 36 || hodge607.unrestricted_HC !== "open" || hodge607.pr !== 61) {
+  throw new Error("Hodge #61 iteration 607 must pin b4=70 / h22=36 with unrestricted Hodge open.");
+}
 
 for (const doc of [makerSpec, makerSnap, calibSpec, calibSnap, leadSpec, leadSnap]) {
   assertPaper(doc);
@@ -211,7 +296,7 @@ const registry = {
   noExchangeApiKeys: true,
   noTradingSignals: true,
   noLiveFetchAtRuntime: true,
-  updated: "2026-12-17",
+  updated: "2026-12-22",
   pin,
   disclaimer:
     "Pre-registered lab hypotheses and holdout verdicts from pinned vendored registry files. Falsified results stay published. Nothing here is a live order, a trading signal, or advice.",
@@ -309,6 +394,63 @@ const registry = {
         { label: "Counterexample", value: "no", detail: "no cycle constructed; algebraicity open" },
       ],
       verdict: hodgeWeil.verdict,
+    }),
+    hypothesis({
+      id: "hodge-iter-605-product-formula",
+      title: hodge605.title,
+      lab: "hodge-research",
+      prUrl: hodge605.prUrl,
+      prLabel: hodge605.prLabel,
+      status: "open",
+      hypothesis: hodge605.hypothesis,
+      holdout: hodge605.holdout,
+      n: hodge605.n,
+      registrationHash: `sha256:${hodge605.sha}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "S₃×S₃ algebraic classes", value: "103", detail: hodge605.formula },
+        { label: "S₃×S₃×P¹ dim Hdg⁴", value: "123", detail: "error_3 remains 3" },
+        { label: "F×F Hodge classes", value: "404", detail: "split disc-1 Weil plane rank 2 type (2,2)" },
+      ],
+      verdict: hodge605.verdict,
+    }),
+    hypothesis({
+      id: "hodge-iter-606-nonsplit-weil",
+      title: hodge606.title,
+      lab: "hodge-research",
+      prUrl: hodge606.prUrl,
+      prLabel: hodge606.prLabel,
+      status: "open",
+      hypothesis: hodge606.hypothesis,
+      holdout: hodge606.holdout,
+      n: hodge606.n,
+      registrationHash: `sha256:${hodge606.sha}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "Registration", value: "HC-606-nonsplit", detail: "non-split Weil fourfolds d in {2,3,5}" },
+        { label: "Rejected signatures", value: "16", detail: "wrong Hodge types rejected" },
+        { label: "Counterexample", value: "no", detail: "cycle not constructed; algebraicity open" },
+      ],
+      verdict: hodge606.verdict,
+    }),
+    hypothesis({
+      id: "hodge-iter-607-mt-decomposition",
+      title: hodge607.title,
+      lab: "hodge-research",
+      prUrl: hodge607.prUrl,
+      prLabel: hodge607.prLabel,
+      status: "open",
+      hypothesis: hodge607.hypothesis,
+      holdout: hodge607.holdout,
+      n: hodge607.n,
+      registrationHash: `sha256:${hodge607.sha}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "b₄ / h²²", value: "70 / 36", detail: "h⁴⁰=1, h³¹=16" },
+        { label: "Generic rational Hdg²²", value: "3", detail: "dim Sym² NS + dim W_K = 1+2" },
+        { label: "Unrestricted Hodge conjecture", value: "open", detail: "non-split algebraicity open" },
+      ],
+      verdict: hodge607.verdict,
     }),
     hypothesis({
       id: "fx-har-rs-v2",
@@ -489,6 +631,106 @@ const registry = {
       ],
       verdict:
         "OPEN as a provenance pin of versioned PIT identity. phase133 SHA-256 frozen. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-vrp-dispersion-proxy",
+      title: vrpRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/19",
+      prLabel: "bfi-finance-lab#19",
+      status: "open",
+      hypothesis: vrpRow.hypothesis,
+      holdout: vrpRow.holdout,
+      n: vrpRow.result.n,
+      registrationHash: `sha256:${vrpRow.spec_hash}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "HAC pairs pass", value: "6/6 pairs", detail: "one-sided p < 0.10; gate ≥4/6" },
+        { label: "EURUSD one-sided p", value: "0.001687", detail: "n=6804 per pair; pooled 40824" },
+        { label: "Origin 109", value: "untouched", detail: "unmerged stacked PR; not a trading edge" },
+      ],
+      verdict: "OPEN as a statistical PASS of VRP HAC 6/6. Unmerged stacked PR #19. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-phase144-prospective-lock",
+      title: "Prospective phase144 HAR-CF / GARCH-EVT / VRP lock",
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/20",
+      prLabel: "bfi-finance-lab#20",
+      status: "open",
+      hypothesis:
+        "On prospective phase144 decision dates 2026-11-05 through 2026-12-16 (n=30 per pair), equal-weight HAR-CF stays in the pair-count QLIKE MCS on ≥4/6 pairs, EURCHF 90% POT GARCH-EVT stays adequate at 5%, and VRP HAC slope > 0 on ≥4/6 pairs. phase133 is not mutated. 1% VaR is pre-registered underpowered (E[exceptions]=0.30 < 5).",
+      holdout:
+        "Prospective phase144 n=30 per pair; labels through 2026-12-17. Capture sha256 d5153a654a4c0c9409594a87a338f48f8508e35903e3cc50497cb0c672c48a53. Origin 109 frozen. Unmerged stacked PR #20.",
+      n: 30,
+      registrationHash: `sha256:${prospective144.phase144_sha256}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "HAR-CF MCS", value: "5/6 pairs", detail: "EURGBP out; DM two-sided p=0.718908" },
+        { label: "EURCHF Kupiec/CC/Z2", value: "0.311436 / 0.578099 / 0.258452", detail: "underpowered VaR; 1 exception" },
+        { label: "VRP HAC", value: "5/6 pairs", detail: "EURGBP fail p=0.115281" },
+      ],
+      verdict:
+        "OPEN as a statistical PASS of the prospective phase144 lock (underpowered VaR). Unmerged stacked PR #20. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-garch-evt-other-five",
+      title: otherFiveRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/21",
+      prLabel: "bfi-finance-lab#21",
+      status: "open",
+      hypothesis: otherFiveRow.hypothesis,
+      holdout: otherFiveRow.holdout,
+      n: otherFiveRow.result.n,
+      registrationHash: `sha256:${otherFiveRow.spec_hash}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "Pairs adequate", value: "4/5 pairs", detail: "gate ≥4/5; EURCHF reference not scored" },
+        { label: "EURCAD exceptions", value: "43", detail: "over-conservative vs ~68 expected" },
+        { label: "EURCAD Kupiec / CC", value: "0.001067 / 0.003598", detail: "pair miss published separately" },
+      ],
+      verdict: "OPEN as a statistical PASS of other-five GARCH-EVT 4/5. EURCAD miss is FALSIFIED. Unmerged stacked PR #21. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-har-shrink-factor",
+      title: harShrinkRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/22",
+      prLabel: "bfi-finance-lab#22",
+      status: "falsified",
+      hypothesis: harShrinkRow.hypothesis,
+      holdout: harShrinkRow.holdout,
+      n: harShrinkRow.result.n,
+      registrationHash: `sha256:${harShrinkRow.spec_hash}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "HAR-shrink MCS inclusion", value: "4/6 pairs", detail: "MCS gate holds; combined gate FALSIFIED" },
+        { label: "HAR-shrink QLIKE", value: "-9.4934146034", detail: "worse than HAR-RV −9.5139086404" },
+        { label: "DM two-sided p", value: "0.430542", detail: "one-sided p=1.0; does not beat HAR-RV" },
+      ],
+      verdict:
+        "FALSIFIED. MCS 4/6 holds but pooled DM-HAC does not beat HAR-RV (two-sided p=0.430542). Unmerged stacked PR #22. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-rounds-1-10-holm-bh-ledger",
+      title: holmBhRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
+      prLabel: "bfi-finance-lab#23",
+      status: "open",
+      hypothesis: holmBhRow.hypothesis,
+      holdout: holmBhRow.holdout,
+      n: holmBhRow.result.n,
+      registrationHash: `sha256:${holmBhRow.spec_hash}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "Discovery Holm / BH 5%", value: "9 / 12", detail: "m=21; VRP HAC survivors" },
+        { label: "Calibration Holm / BH 5%", value: "4 / 6", detail: "m=27; SNB plus EURCAD Kupiec" },
+        { label: "Combined m", value: "48", detail: "Romano–Wolf not computed" },
+      ],
+      verdict:
+        "OPEN as a published multiplicity ledger pin, not a confirmatory holdout. Discovery Holm 5% 9 / BH 5% 12. Calibration Holm 5% 4 / BH 5% 6. Unmerged stacked PR #23. Not a trading edge.",
     }),
     hypothesis({
       id: "kalshi-inventory-quoting",
@@ -1106,5 +1348,17 @@ function validateRegistry(doc, schemaDoc) {
     !ids.has("kalshi-quoting-onesided-lag-idle")
   ) {
     throw new Error("Canonical registry is missing finance #16/#17/#18 or Kalshi #10.");
+  }
+  if (
+    !ids.has("fx-vrp-dispersion-proxy") ||
+    !ids.has("fx-phase144-prospective-lock") ||
+    !ids.has("fx-garch-evt-other-five") ||
+    !ids.has("fx-har-shrink-factor") ||
+    !ids.has("fx-rounds-1-10-holm-bh-ledger") ||
+    !ids.has("hodge-iter-605-product-formula") ||
+    !ids.has("hodge-iter-606-nonsplit-weil") ||
+    !ids.has("hodge-iter-607-mt-decomposition")
+  ) {
+    throw new Error("Canonical registry is missing finance #19–#23 or Hodge #57/#58/#61.");
   }
 }

@@ -8,7 +8,7 @@
   "noTradingSignals": true,
   "noLiveFetchAtRuntime": true,
   "notATradingEdge": true,
-  "updated": "2026-12-17",
+  "updated": "2026-12-22",
   "pin": {
     "schemaVersion": "1.0.0",
     "paperResearchOnly": true,
@@ -18,7 +18,7 @@
     "noRealFunds": true,
     "noExchangeApiKeys": true,
     "noTradingSignals": true,
-    "pinnedAt": "2026-12-17T20:00:00Z",
+    "pinnedAt": "2026-12-22T15:00:00Z",
     "sources": [
       {
         "lab": "bfi-arbitrage",
@@ -83,10 +83,65 @@
           "fx_realized_vol_wf.json",
           "research/falsification/registry.json",
           "research/falsification/schema.json",
-          "pit_capture_versions.json"
+          "pit_capture_versions.json",
+          "round10-vrp-dispersion.json",
+          "round10-phase144-prospective.json",
+          "round10-garch-evt-other-five.json",
+          "round10-har-shrink-factor.json",
+          "round10-holm-bh-ledger.json"
         ],
-        "registrySha": "39b6e3f2f4272a3d61dddcf60958f360b5e1ed82",
-        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/18"
+        "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
+        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
+        "overlays": [
+          {
+            "sha": "4ab871bb3eda0c93d23ee71aaeb8c171ba7ebfb7",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/19",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-vrp-dispersion-proxy",
+              "fx-vrp-dispersion-proxy-v1"
+            ]
+          },
+          {
+            "sha": "a4a4a5af7fc25add81eaafb2f5e7b493f511fdd0",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/20",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-phase144-prospective-lock",
+              "fx-phase144-prospective-har-cf-v1",
+              "fx-phase144-prospective-garch-evt-v1",
+              "fx-phase144-prospective-vrp-v1"
+            ]
+          },
+          {
+            "sha": "1455657c1913074f6b58b0d1f207d46cd44e2fd3",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/21",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-garch-evt-other-five",
+              "fx-garch-evt-other-five-v1",
+              "fx-garch-evt-eurcad-overconservative-v1"
+            ]
+          },
+          {
+            "sha": "cbc70cf528789e32e24245c1a027fe86fe8138ee",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/22",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-har-shrink-factor",
+              "fx-har-shrink-factor-v1"
+            ]
+          },
+          {
+            "sha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-rounds-1-10-holm-bh-ledger",
+              "fx-rounds-1-10-holm-bh-ledger-v1"
+            ]
+          }
+        ]
       },
       {
         "lab": "bowers-frontier-institute",
@@ -107,12 +162,41 @@
           "end-hdg.json",
           "fivefold-123.json",
           "fermat-404.json",
-          "hc-604-weil.json"
+          "hc-604-weil.json",
+          "iter-605-regression.json",
+          "iter-606-nonsplit.json",
+          "iter-607-mt-decomposition.json"
         ],
         "freshness": {
           "headBranchPrefix": "cursor/hodge-",
           "requireMerged": true
-        }
+        },
+        "overlays": [
+          {
+            "sha": "760964255034bbb4778747eeaee896e8f789a700",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/57",
+            "unmergedStacked": true,
+            "ids": [
+              "hodge-iter-605-product-formula"
+            ]
+          },
+          {
+            "sha": "a2854fa49a8bbe637142318028659a4a743cd25e",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/58",
+            "unmergedStacked": true,
+            "ids": [
+              "hodge-iter-606-nonsplit-weil"
+            ]
+          },
+          {
+            "sha": "bab63845797f76ed0f6a825597f886f6e867765f",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/61",
+            "unmergedStacked": true,
+            "ids": [
+              "hodge-iter-607-mt-decomposition"
+            ]
+          }
+        ]
       },
       {
         "lab": "bfi-kalshi-mm",
@@ -133,10 +217,10 @@
   },
   "disclaimer": "Pinned falsification book from Arb registry.v1.json, the finance lab registry, and the Kalshi confirmatory tape. Statuses are FALSIFIED, FAIL-N (n below the frozen n_target), UNSCORED, or PASS. PASS is a pre-registered statistical gate only. Not a trading edge. Nothing here is a live order, fund transfer, or advice.",
   "statusCounts": {
-    "FALSIFIED": 24,
+    "FALSIFIED": 26,
     "FAIL-N": 8,
-    "UNSCORED": 3,
-    "PASS": 8
+    "UNSCORED": 4,
+    "PASS": 13
   },
   "multipleTesting": {
     "alpha": 0.05,
@@ -158,17 +242,17 @@
       },
       {
         "lab": "bfi-finance-lab",
-        "testsRun": 21,
-        "passCount": 8,
+        "testsRun": 29,
+        "passCount": 13,
         "alpha": 0.05,
-        "expectedFalsePositives": 1.05,
-        "scoredTests": 21,
-        "rawPassRate": 0.381,
+        "expectedFalsePositives": 1.45,
+        "scoredTests": 28,
+        "rawPassRate": 0.4483,
         "holmPassCount": 0,
         "holmPassRate": 0,
         "bhFdrPassCount": 0,
         "bhFdrPassRate": 0,
-        "holmAlpha": 0.002381
+        "holmAlpha": 0.001786
       },
       {
         "lab": "bfi-kalshi-mm",
@@ -183,6 +267,37 @@
         "bhFdrPassCount": 0,
         "bhFdrPassRate": 0,
         "holmAlpha": 0.0125
+      }
+    ],
+    "publishedLedgers": [
+      {
+        "lab": "bfi-finance-lab",
+        "sourcePr": 23,
+        "sourcePrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
+        "sourceSha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
+        "unmergedStacked": true,
+        "romanoWolfComputed": false,
+        "m": 48,
+        "families": [
+          {
+            "name": "Discovery",
+            "m": 21,
+            "holm5": 9,
+            "bh5": 12,
+            "holm10": 10,
+            "bh10": 12,
+            "note": "VRP HAC slopes. HAR DM-HAC vs HAR-RV does not survive multiplicity."
+          },
+          {
+            "name": "Calibration",
+            "m": 27,
+            "holm5": 4,
+            "bh5": 6,
+            "holm10": 5,
+            "bh10": 6,
+            "note": "Holm 5% rejects SNB (already FALSIFIED) plus EURCAD Kupiec (other-five miss)."
+          }
+        ]
       }
     ]
   },
@@ -1440,6 +1555,278 @@
       ],
       "verdict": "FALSIFIED. MCS 4/6 holds, so PCA is not statistically worse than the best set. Pooled QLIKE is worse than HAR-RV (-9.5021797589 vs -9.5139086404); Diebold-Mariano HAC one-sided 10% fails (two-sided p=0.688977). Combined gate FALSIFIED. Equal-weight HAR-CF remains the passing common-factor spec. Origin 109 frozen. Not a trading edge.",
       "note": "MCS 4/6 holds, so PCA is not statistically worse than the best set. Pooled QLIKE is worse than HAR-RV (-9.5021797589 vs -9.5139086404); Diebold-Mariano HAC one-sided 10% fails (two-sided p=0.688977). Combined gate FALSIFIED. Equal-weight HAR-CF remains the passing common-factor spec. Origin 109 frozen."
+    },
+    {
+      "id": "fx-vrp-dispersion-proxy-v1",
+      "title": "FX VRP dispersion proxy",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/19",
+      "prLabel": "bfi-finance-lab#19",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "Lagged leave-one-out mean RV of the other five ECB euro pairs minus own RV predicts next-day ΔRV. HAC Newey–West slope > 0 with one-sided p < 0.10 on at least 4 of 6 pairs. Origins 1–108 only; origin 109 and EURUSD origin 9 stay frozen. phase133 is not mutated.",
+      "holdout": "Development origins 1–108; origin 109 frozen. Locked in-sample VRP on phase133. Source: ECB statistics. Unmerged stacked PR #19.",
+      "n": 40824,
+      "nTarget": null,
+      "registrationHash": "sha256:98b785a7dc7e8f49f8cccc7dc76b547acd43edd4a775b5423df05caf5471b7bc",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "6.0000",
+          "detail": "pairs_hac_pass"
+        },
+        {
+          "label": "n",
+          "value": "40,824",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:98b785a7dc7e…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. PASS 6/6. Pooled n=40824 (6804×6). One-sided HAC p: EURUSD 0.001687, EURGBP 0.016992, EURJPY 0.0, EURCHF 0.0, EURCAD 0.006207, EURAUD 0.0. T88 remains 9. Origin 109 untouched. Unmerged stacked PR. Evidence advancement denied. Not a trading edge.",
+      "note": "PASS 6/6. Pooled n=40824 (6804×6). One-sided HAC p: EURUSD 0.001687, EURGBP 0.016992, EURJPY 0.0, EURCHF 0.0, EURCAD 0.006207, EURAUD 0.0. T88 remains 9. Origin 109 untouched. Unmerged stacked PR."
+    },
+    {
+      "id": "fx-phase144-prospective-har-cf-v1",
+      "title": "Prospective phase144 HAR-CF lock",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/20",
+      "prLabel": "bfi-finance-lab#20",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "On prospective phase144 decision dates 2026-11-05 through 2026-12-16 (labels through 2026-12-17), n=30 per pair, equal-weight HAR-CF remains in the pair-count QLIKE MCS on at least 4 of 6 pairs versus naive last RV, EWMA, GARCH(1,1), and HAR-RV. Origins before frozen origin 109 test start (7057). phase133 is not mutated.",
+      "holdout": "Prospective phase144 n=30 per pair; decision dates 2026-11-05–2026-12-16. Capture sha256 d5153a654a4c0c9409594a87a338f48f8508e35903e3cc50497cb0c672c48a53. Origin 109 frozen. Unmerged stacked PR #20.",
+      "n": 180,
+      "nTarget": null,
+      "registrationHash": "sha256:e424c7db0e12310f1bca5252ff8f24e5e7a9bd4152e4a9c204f919d5fb0acbb1",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "har_cf_in_pair_count_qlike_mcs"
+        },
+        {
+          "label": "n",
+          "value": "180",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:e424c7db0e12…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. PASS MCS 5/6 (EURGBP out). Pooled n=180. HAR-CF QLIKE −10.3576596495 vs HAR-RV −10.35439527. DM-HAC two-sided p=0.718908 does not beat HAR-RV. Origin 109 frozen. Unmerged stacked PR. Evidence advancement denied. Not a trading edge.",
+      "note": "PASS MCS 5/6 (EURGBP out). Pooled n=180. HAR-CF QLIKE −10.3576596495 vs HAR-RV −10.35439527. DM-HAC two-sided p=0.718908 does not beat HAR-RV. Origin 109 frozen. Unmerged stacked PR."
+    },
+    {
+      "id": "fx-phase144-prospective-garch-evt-v1",
+      "title": "Prospective phase144 EURCHF GARCH-EVT 90% POT",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/20",
+      "prLabel": "bfi-finance-lab#20",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "EURCHF expanding-window 90% POT GARCH-EVT remains adequate on Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 at 5% on the prospective phase144 window n=30. Pre-registered 1% VaR is underpowered (E[exceptions]=0.30 < 5).",
+      "holdout": "Prospective phase144 n=30; expected exceptions 0.30. Origin 109 frozen. Unmerged stacked PR #20.",
+      "n": 30,
+      "nTarget": null,
+      "registrationHash": "sha256:df3ee8464bb66f132d4201e84a9edec841236f028a763ff9e8dfad7d69e30f27",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "garch_evt_adequate_5pct"
+        },
+        {
+          "label": "n",
+          "value": "30",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:df3ee8464bb6…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. PASS underpowered VaR. Exceptions 1, Kupiec p=0.311436, CC p=0.578099, Z2 p=0.258452. E[exceptions]=0.30 < 5. Origin 109 frozen. Unmerged stacked PR. Evidence advancement denied. Not a trading edge.",
+      "note": "PASS underpowered VaR. Exceptions 1, Kupiec p=0.311436, CC p=0.578099, Z2 p=0.258452. E[exceptions]=0.30 < 5. Origin 109 frozen. Unmerged stacked PR."
+    },
+    {
+      "id": "fx-phase144-prospective-vrp-v1",
+      "title": "Prospective phase144 VRP dispersion",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/20",
+      "prLabel": "bfi-finance-lab#20",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "On prospective phase144, lagged leave-one-out VRP HAC slope > 0 with one-sided p < 0.10 on at least 4 of 6 pairs.",
+      "holdout": "Prospective phase144 n=30 per pair. Origin 109 frozen. Unmerged stacked PR #20.",
+      "n": 180,
+      "nTarget": null,
+      "registrationHash": "sha256:e623554a579d7391f34c5f06b435aa9875c5fd976179f4424d4359439ec99195",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "5.0000",
+          "detail": "pairs_hac_pass"
+        },
+        {
+          "label": "n",
+          "value": "180",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:e623554a579d…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. PASS 5/6 (gate ≥4/6). EURGBP fail one-sided p=0.115281. Other pairs pass. Origin 109 frozen. Unmerged stacked PR. Evidence advancement denied. Not a trading edge.",
+      "note": "PASS 5/6 (gate ≥4/6). EURGBP fail one-sided p=0.115281. Other pairs pass. Origin 109 frozen. Unmerged stacked PR."
+    },
+    {
+      "id": "fx-garch-evt-other-five-v1",
+      "title": "Other-five 90% POT GARCH-EVT",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/21",
+      "prLabel": "bfi-finance-lab#21",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "Expanding-window 90% POT GARCH-EVT is adequate on Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 at 5% on at least 4 of 5 non-CHF ECB euro pairs on origins 1–108. EURCHF locked Round 8 snapshot is a reference, not re-scored. Origin 109 stays frozen.",
+      "holdout": "Five non-CHF pairs, origins 1–108, n=6804 per pair, pooled n=34020. Origin 109 frozen. Unmerged stacked PR #21.",
+      "n": 34020,
+      "nTarget": null,
+      "registrationHash": "sha256:86b1db2b26a61f18928ce34f4af66c3e58a9e319c15e0fa4a99cb8cb6f52c82b",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "garch_evt_other_five_adequate"
+        },
+        {
+          "label": "n",
+          "value": "34,020",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:86b1db2b26a6…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. PASS 4/5. EURUSD/EURGBP/EURJPY/EURAUD pass. EURCAD is a separate FALSIFIED pair row. Origin 109 frozen. Unmerged stacked PR. Evidence advancement denied. Not a trading edge.",
+      "note": "PASS 4/5. EURUSD/EURGBP/EURJPY/EURAUD pass. EURCAD is a separate FALSIFIED pair row. Origin 109 frozen. Unmerged stacked PR."
+    },
+    {
+      "id": "fx-garch-evt-eurcad-overconservative-v1",
+      "title": "EURCAD 90% POT GARCH-EVT over-conservative miss",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/21",
+      "prLabel": "bfi-finance-lab#21",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "FALSIFIED",
+      "hypothesis": "EURCAD expanding-window 90% POT GARCH-EVT is adequate on Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 at 5% on origins 1–108. Origin 109 stays frozen.",
+      "holdout": "EURCAD origins 1–108, n=6804. Origin 109 frozen. Unmerged stacked PR #21.",
+      "n": 6804,
+      "nTarget": null,
+      "registrationHash": "sha256:370216c515588be603f72a7e9f3680f39250268b8be4285e84ebf9469e0027b9",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "false",
+          "detail": "garch_evt_adequate_5pct"
+        },
+        {
+          "label": "n",
+          "value": "6,804",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:370216c51558…"
+        }
+      ],
+      "verdict": "FALSIFIED. FALSIFIED. EURCAD over-conservative: 43 exceptions vs ~68 expected. Kupiec p=0.001067, CC p=0.003598, Z2 p=1.0. Origin 109 frozen. Unmerged stacked PR. Not a trading edge.",
+      "note": "FALSIFIED. EURCAD over-conservative: 43 exceptions vs ~68 expected. Kupiec p=0.001067, CC p=0.003598, Z2 p=1.0. Origin 109 frozen. Unmerged stacked PR."
+    },
+    {
+      "id": "fx-har-shrink-factor-v1",
+      "title": "HAR-shrink common-factor",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/22",
+      "prLabel": "bfi-finance-lab#22",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "FALSIFIED",
+      "hypothesis": "HAR-shrink (own HAR plus a leave-one-out shrink of the other five ECB euro pairs' same-decision-date RV, λ selected on the train window from {0, 0.25, 0.5, 0.75, 1}) is in the pair-count QLIKE MCS on at least 4 of 6 pairs versus naive last RV, EWMA, GARCH(1,1), and HAR-RV, AND beats HAR-RV on pooled QLIKE under a Diebold-Mariano test with Newey-West HAC errors (mean QLIKE_shrink - QLIKE_har_rv < 0 and one-sided p < 0.10). Origins 1–108 only; origin 109 stays frozen.",
+      "holdout": "Six ECB euro pairs, pooled n=40,824; origin 109 frozen. Unmerged stacked PR #22.",
+      "n": 40824,
+      "nTarget": null,
+      "registrationHash": "sha256:0234f3ce49c7c27c556785f5cf16f1b18c1288965ac565ed599e518660b7c3a8",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "false",
+          "detail": "dm_hac_beats_har_rv"
+        },
+        {
+          "label": "n",
+          "value": "40,824",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:0234f3ce49c7…"
+        }
+      ],
+      "verdict": "FALSIFIED. FALSIFIED. MCS 4/6 holds. Pooled QLIKE −9.4934146034 vs HAR-RV −9.5139086404. Diebold-Mariano HAC two-sided p=0.430542; one-sided p=1.0. Combined gate FALSIFIED. Origin 109 frozen. Unmerged stacked PR. Not a trading edge.",
+      "note": "FALSIFIED. MCS 4/6 holds. Pooled QLIKE −9.4934146034 vs HAR-RV −9.5139086404. Diebold-Mariano HAC two-sided p=0.430542; one-sided p=1.0. Combined gate FALSIFIED. Origin 109 frozen. Unmerged stacked PR."
+    },
+    {
+      "id": "fx-rounds-1-10-holm-bh-ledger-v1",
+      "title": "Rounds 1–10 FX Holm/BH ledger",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
+      "prLabel": "bfi-finance-lab#23",
+      "displayStatus": "UNSCORED",
+      "labVerdict": "UNSCORED",
+      "hypothesis": "A locked Holm–Bonferroni and Benjamini–Hochberg ledger over Rounds 1–10 FX/VRP/EVT tests with Discovery m=21 and Calibration m=27 (combined m=48) is published. Romano–Wolf is not computed. This row is the ledger pin, not a new confirmatory holdout.",
+      "holdout": "Locked Rounds 1–10 snapshot p-values. Unmerged stacked PR #23. Not a confirmatory claim.",
+      "n": 48,
+      "nTarget": null,
+      "registrationHash": "sha256:7364fa8c08226f0c7eef099672376b03ae7c8efb438078a958dfdcf10404c06f",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "9.0000",
+          "detail": "discovery_holm5_rejections"
+        },
+        {
+          "label": "n",
+          "value": "48",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:7364fa8c0822…"
+        }
+      ],
+      "verdict": "UNSCORED. No holdout score has been published yet. Not a trading edge.",
+      "note": "UNSCORED published multiplicity ledger. Discovery Holm 5% 9 / BH 5% 12 (m=21). Calibration Holm 5% 4 / BH 5% 6 (m=27). Combined m=48. Romano–Wolf not computed. Not a confirmatory claim. Unmerged stacked PR."
     },
     {
       "id": "kalshi-maker-spread-n556",

@@ -1,0 +1,37 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Transcribed from published bfi-finance-lab#22 PR body. Private lab registry.json is not cloned. DM two-sided p is 0.430542, not 0.431.",
+  "pr": 22,
+  "sha": "cbc70cf528789e32e24245c1a027fe86fe8138ee",
+  "hypotheses": [
+    {
+      "id": "fx-har-shrink-factor-v1",
+      "title": "HAR-shrink common-factor",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 22,
+      "registration": "pre_registered",
+      "hypothesis": "HAR-shrink (own HAR plus a leave-one-out shrink of the other five ECB euro pairs' same-decision-date RV, \u03bb selected on the train window from {0, 0.25, 0.5, 0.75, 1}) is in the pair-count QLIKE MCS on at least 4 of 6 pairs versus naive last RV, EWMA, GARCH(1,1), and HAR-RV, AND beats HAR-RV on pooled QLIKE under a Diebold-Mariano test with Newey-West HAC errors (mean QLIKE_shrink - QLIKE_har_rv < 0 and one-sided p < 0.10). Origins 1\u2013108 only; origin 109 stays frozen.",
+      "holdout": "Six ECB euro pairs, pooled n=40,824; origin 109 frozen. Unmerged stacked PR #22.",
+      "result": {
+        "har_shrink_in_mcs": true,
+        "dm_hac_beats_har_rv": false,
+        "dm_two_sided_p": 0.430542,
+        "dm_one_sided_p": 1.0,
+        "har_shrink_qlike": -9.4934146034,
+        "har_rv_qlike": -9.5139086404,
+        "lambda_mean": 0.219136,
+        "lambda_share_zero": 0.733025,
+        "effect": false,
+        "effect_unit": "dm_hac_beats_har_rv",
+        "n": 40824,
+        "note": "FALSIFIED. MCS 4/6 holds. Pooled QLIKE \u22129.4934146034 vs HAR-RV \u22129.5139086404. Diebold-Mariano HAC two-sided p=0.430542; one-sided p=1.0. Combined gate FALSIFIED. Origin 109 frozen. Unmerged stacked PR.",
+        "verdict": "FALSIFIED"
+      },
+      "spec_hash": "0234f3ce49c7c27c556785f5cf16f1b18c1288965ac565ed599e518660b7c3a8"
+    }
+  ]
+}

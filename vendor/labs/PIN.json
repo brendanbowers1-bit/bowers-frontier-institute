@@ -7,7 +7,7 @@
   "noRealFunds": true,
   "noExchangeApiKeys": true,
   "noTradingSignals": true,
-  "pinnedAt": "2026-12-17T20:00:00Z",
+  "pinnedAt": "2026-12-22T15:00:00Z",
   "sources": [
     {
       "lab": "bfi-arbitrage",
@@ -30,22 +30,30 @@
         {
           "sha": "654518e24ea4f92b0aceefc87f271196599cda0a",
           "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/38",
-          "ids": ["cross-venue-resolution-rule-divergence-v1"]
+          "ids": [
+            "cross-venue-resolution-rule-divergence-v1"
+          ]
         },
         {
           "sha": "70191a444fd5b2cc2467d301fd0cbbe9e7fd5e54",
           "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/36",
-          "ids": ["kalshi-near-res-time-decay-v1"]
+          "ids": [
+            "kalshi-near-res-time-decay-v1"
+          ]
         },
         {
           "sha": "de72d574fd530a1862d336d69c5c0185c917d09a",
           "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/37",
-          "ids": ["pm-btc15m-spot-oracle-late-v1"]
+          "ids": [
+            "pm-btc15m-spot-oracle-late-v1"
+          ]
         },
         {
           "sha": "ac40b343caae766441868b4573c1c839e437f4f4",
           "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/29",
-          "ids": ["kalshi-shock-reversal-volume-v1"]
+          "ids": [
+            "kalshi-shock-reversal-volume-v1"
+          ]
         },
         {
           "sha": "96ff1169f1b233aa1abae3e8fadf9549e583275a",
@@ -64,10 +72,65 @@
         "fx_realized_vol_wf.json",
         "research/falsification/registry.json",
         "research/falsification/schema.json",
-        "pit_capture_versions.json"
+        "pit_capture_versions.json",
+        "round10-vrp-dispersion.json",
+        "round10-phase144-prospective.json",
+        "round10-garch-evt-other-five.json",
+        "round10-har-shrink-factor.json",
+        "round10-holm-bh-ledger.json"
       ],
-      "registrySha": "39b6e3f2f4272a3d61dddcf60958f360b5e1ed82",
-      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/18"
+      "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
+      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
+      "overlays": [
+        {
+          "sha": "4ab871bb3eda0c93d23ee71aaeb8c171ba7ebfb7",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/19",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-vrp-dispersion-proxy",
+            "fx-vrp-dispersion-proxy-v1"
+          ]
+        },
+        {
+          "sha": "a4a4a5af7fc25add81eaafb2f5e7b493f511fdd0",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/20",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-phase144-prospective-lock",
+            "fx-phase144-prospective-har-cf-v1",
+            "fx-phase144-prospective-garch-evt-v1",
+            "fx-phase144-prospective-vrp-v1"
+          ]
+        },
+        {
+          "sha": "1455657c1913074f6b58b0d1f207d46cd44e2fd3",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/21",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-garch-evt-other-five",
+            "fx-garch-evt-other-five-v1",
+            "fx-garch-evt-eurcad-overconservative-v1"
+          ]
+        },
+        {
+          "sha": "cbc70cf528789e32e24245c1a027fe86fe8138ee",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/22",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-har-shrink-factor",
+            "fx-har-shrink-factor-v1"
+          ]
+        },
+        {
+          "sha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-rounds-1-10-holm-bh-ledger",
+            "fx-rounds-1-10-holm-bh-ledger-v1"
+          ]
+        }
+      ]
     },
     {
       "lab": "bowers-frontier-institute",
@@ -88,12 +151,41 @@
         "end-hdg.json",
         "fivefold-123.json",
         "fermat-404.json",
-        "hc-604-weil.json"
+        "hc-604-weil.json",
+        "iter-605-regression.json",
+        "iter-606-nonsplit.json",
+        "iter-607-mt-decomposition.json"
       ],
       "freshness": {
         "headBranchPrefix": "cursor/hodge-",
         "requireMerged": true
-      }
+      },
+      "overlays": [
+        {
+          "sha": "760964255034bbb4778747eeaee896e8f789a700",
+          "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/57",
+          "unmergedStacked": true,
+          "ids": [
+            "hodge-iter-605-product-formula"
+          ]
+        },
+        {
+          "sha": "a2854fa49a8bbe637142318028659a4a743cd25e",
+          "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/58",
+          "unmergedStacked": true,
+          "ids": [
+            "hodge-iter-606-nonsplit-weil"
+          ]
+        },
+        {
+          "sha": "bab63845797f76ed0f6a825597f886f6e867765f",
+          "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/61",
+          "unmergedStacked": true,
+          "ids": [
+            "hodge-iter-607-mt-decomposition"
+          ]
+        }
+      ]
     },
     {
       "lab": "bfi-kalshi-mm",

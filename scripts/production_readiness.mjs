@@ -175,13 +175,13 @@ function scoreBuild() {
   } else {
     notes.push("Missing PWA or bundle-budget publish gate.");
   }
-  if (exists("vercel.json") && exists("netlify.toml")) {
+  if (exists("vercel.json") && exists("netlify.toml") && exists("wrangler.toml") && exists("public/_headers")) {
     earnedPoints += 1;
-    notes.push("Vercel and Netlify publish configs are in-tree and gated by check:pwa.");
+    notes.push("Vercel, Netlify, and Cloudflare Pages publish configs are in-tree and gated by check:pwa / check:headers.");
   } else {
-    notes.push("Missing Vercel or Netlify publish config.");
+    notes.push("Missing Vercel, Netlify, or Cloudflare Pages publish config.");
   }
-  notes.push("Cloudflare Pages remains an optional extra host on PR #11.");
+  notes.push("Cloudflare Pages is an optional extra host; GitHub Pages remains primary.");
   return category("build", "Frontend builds and deploys reproducibly", 15, earnedPoints, notes);
 }
 
