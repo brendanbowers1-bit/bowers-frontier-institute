@@ -6,13 +6,13 @@ Approve this chain in **one step**, then merge **bottom-up, one at a time**. Do 
 
 ## Safe merge order
 
-**#6 → #25 → #28 → #29 → #30 → #31 → #34 → #37 → #38 → #39 → #40 → #43 → #44 → #45 → #46 → #47 → #48 → #49 → #50 → #51 → #52 → #53 → #54 → #55 → #56 → #59 → #60 → #62 → this Round 10 merge-order PR**
+**#6 → #25 → #28 → #29 → #30 → #31 → #34 → #37 → #38 → #39 → #40 → #43 → #44 → #45 → #46 → #47 → #48 → #49 → #50 → #51 → #52 → #53 → #54 → #55 → #56 → #59 → #60 → #62 → #63**
 
-That is every open site-stack PR, including the ones named in this round (**#6, #25, #31, #40, #43–#47, #48–#52**) plus Round 9 **#53–#56** and Round 10 **#59, #60, #62**, then this note. GitHub skipped **#57/#58** and **#61**. Wait for GitHub to restack after each merge. Never merge a child onto `main` while its parent is open.
+That is every open site-stack PR, including the ones named in this round (**#6, #25, #31, #40, #43–#47, #48–#52**) plus Round 9 **#53–#56** and Round 10 **#59–#60, #62–#63**. GitHub skipped **#57/#58** and **#61**. Wait for GitHub to restack after each merge. Never merge a child onto `main` while its parent is open.
 
 ## Approve
 
-- [ ] Chain is still the order above. Head of this note is the Round 10 merge-order PR stacked on **#62**.
+- [ ] Chain is still the order above. Head of this note is **#63**.
 - [ ] Each PR is green (Frontend including freshness on **#49+** and public-registry schema on **#59+**, Playwright/Lighthouse including named axe + mobile visual snapshots, Currency hedge, self-improve).
 - [ ] Counts on **#53+**: research **36**, falsification **43** (FALSIFIED **24** / FAIL-N **8** / UNSCORED **3** / PASS **8**). Hodge Picard still **[10, 13]**. `End_Hdg(T)=Q`, 103 algebraic classes. Fivefold **123**, Fermat×Fermat **404**, HC-604-Weil open / not a counterexample. Hodge stays pinned at **#42** until Iteration 605+.
 - [ ] Public `/registry.json` + JSON Schema on **#59**: every row has a GitHub PR URL, 40-hex commit, taxonomy `PASS` / `FALSIFIED` / `FAIL-N` / `UNSCORED`, and a provenance hash or artifact path. Counts match the UI.
@@ -54,7 +54,7 @@ That is every open site-stack PR, including the ones named in this round (**#6, 
 | **#59** | Public `registry.json` + JSON Schema integrity CI | **Medium.** New static export + CI check. | Needs #53 counts. GitHub skipped #57/#58. |
 | **#60** | Holm/FDR rates + keyboard detail drawer | **Medium.** Falsification UI + i18n. | Needs #59 export and #53 rows. Adjusted PASS stays 0. |
 | **#62** | `CITATION.cff`, JSON-LD, Copy BibTeX | **Low–medium.** Metadata + extra buttons. | GitHub skipped #61. Needs published rows from #53+. |
-| **This note** | Round 10 merge order | **Low.** Docs only. | Last so it can name #59, #60, and #62. |
+| **#63** | This note | **Low.** Docs only. | Last so it can name #59, #60, and #62. |
 
 ## Conflicts (why bottom-up is mandatory)
 
@@ -64,7 +64,7 @@ That is every open site-stack PR, including the ones named in this round (**#6, 
 - **#60 vs #54 vs #50:** all edit `/falsification.html`. Drawer and Holm/FDR sit on the filter + multiple-testing page.
 - **#59 vs #53:** public export is built from the pin. Do not ship registry.json without the 36/43 pin.
 - **#49 vs #44 vs #38:** freshness and sync both talk to GitHub REST. #49 adds the lag check on top of tokenless sync.
-- **This note vs #56 vs #52 vs #47 vs #40:** docs only; later note wins.
+- **#63 vs #56 vs #52 vs #47 vs #40:** docs only; later note wins.
 - **No expected textual conflict** if you merge exactly in the order above. GitHub stacked PRs retarget the next child when the parent lands.
 
 ## Could be closed (do not close them yourself)
