@@ -1,0 +1,16 @@
+{
+  "id": "HC-612-type13-k3-embedding",
+  "title": "Nikulin embedding of a type-(1,3) half-twist even lattice into II_{3,19}",
+  "variety": "A K3 surface whose transcendental lattice would be an even integral model of the van Geemen half-twist of CM type (1,3) for K in {Q(sqrt(-2)), Q(i), Q(sqrt(-5))}",
+  "class": "the rank-8 weight-2 Hodge structure of type (1,6,1), not the Weil plane W_K",
+  "in_divisor_span": false,
+  "cycle_constructed": false,
+  "algebraicity": "open",
+  "counterexample_to_HC": false,
+  "status": "open",
+  "attempt": "Pre-registered after iteration 611 showed that the Weil-type (2,2) half-twist has h^{2,0}=2 and is not K3 type, while type (1,3) is K3 type of rank 8 with End containing K. The even-integral primitive embedding into the K3 lattice is not checked here.",
+  "next_methods": [
+    "Apply Nikulin's discriminant-form criteria for a primitive embedding of an even lattice of signature (2,6) into II_{3,19}",
+    "Keep h^{2,0}=2 of the Weil half-twist and the Hasse mismatch of the square-6 hyperplane with K_2 as negative controls that this test does not settle remaining Weil members"
+  ]
+}

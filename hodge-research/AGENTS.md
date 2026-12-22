@@ -42,13 +42,19 @@ a published theorem.
   \(\mathbb Q(\sqrt{-5})\) disc \(2\) have residue primes \(5,3,5\) and
   no lab cycle. Hermitian disc, Poincaré square-class of \(W_K\), and
   BBF discs \(2\) and \(6\) are distinct invariants.
+- van Geemen half-twist of those remaining Weil members has Hodge
+  numbers \((2,4,2)\), signature \((4,4)\), and is not K3 type. A
+  square-\(6\) hyperplane has the coarse invariants of \(K_2\) but
+  Hasse \(c_2=+1\neq-1\). Type \((1,3)\) is K3 type of rank \(8\) and
+  is not Weil type.
 
 ## Not settled
 
 - For \(K=\mathbb Q(\sqrt{-d})\), \(d=2,3,5\), and for \(\mathbb Q(i)\)
   disc \(3\), \(W_K\) is rank \(2\) of type \((2,2)\) but no lab cycle
   exists (`HC-606-nonsplit`, `HC-609-schoen-qsqrt3`,
-  `HC-610-remaining-weil`, `HC-611-van-geemen-half-twist`). Schoen
+  `HC-610-remaining-weil`, `HC-611-van-geemen-half-twist`,
+  `HC-612-type13-k3-embedding`). Schoen
   applies to \(\mathbb Q(\sqrt{-3})\) by citation only. The general
   Weil fourfold remains open
   (`research/registries/preregistration_604.json`).
@@ -67,6 +73,7 @@ python3 research/scripts/verify_607.py
 python3 research/scripts/verify_608.py
 python3 research/scripts/verify_609.py
 python3 research/scripts/verify_610.py
+python3 research/scripts/verify_611.py
 ```
 
 must exit 0. New claims need a new verifier that fails on a false assertion.

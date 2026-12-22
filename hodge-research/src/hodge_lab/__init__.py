@@ -5,8 +5,9 @@ The unrestricted rational Hodge conjecture is open. Import
 for Weil planes and discriminants, `mt_weil` for the SU(2,2)
 decomposition of H^4, `hk_fourfolds` for K3 Mumford–Tate groups
 and BBF lattices of K3^{[2]} / K_2(A), `schoen_qsqrt3` for the
-Schoen field Q(√(-3)), and `remaining_weil` for the three Weil
-members outside Schoen, Markman, and Hom-cups.
+Schoen field Q(√(-3)), `remaining_weil` for the three Weil members
+outside Schoen, Markman, and Hom-cups, and `van_geemen` for the
+half-twist of those members.
 """
 
 from .product_formula import (

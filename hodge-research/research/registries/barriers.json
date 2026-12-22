@@ -21,6 +21,16 @@
       "still_works_for": "none of these identifications",
       "consequence": "remaining Weil algebraicity is not settled by matching disc integers",
       "counterexample_to_HC": false
+    },
+    {
+      "id": "half-twist-not-k3-type",
+      "iteration": 611,
+      "claimed_analogue": "van Geemen half-twist of a remaining Weil fourfold is a K3 or K3^[2]/K_2 transcendental lattice because some integer discs coincide",
+      "tested_on": "Q(sqrt(-2)) det 5, Q(i) det 3, Q(sqrt(-5)) det 2",
+      "result": "h^{2,0}=2, signature (4,4); square-6 hyperplane has coarse K_2 invariants but c_2=+1 vs K_2 c_2=-1",
+      "still_works_for": "type (1,3) is K3-type of rank 8 and is not Weil type",
+      "consequence": "half-twist is not a correspondence onto a lab K3 or IHS fourfold",
+      "counterexample_to_HC": false
     }
   ]
 }

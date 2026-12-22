@@ -29,6 +29,18 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 611
+
+van Geemen half-twist of the remaining Weil members has Hodge numbers
+\((2,4,2)\) and signature \((4,4)\): not K3 type. The trace form is not
+isometric over \(\mathbb Q\) to \(T(S_3)\), \(T(F)\), \(K3^{[2]}\), or
+\(K_2\). A square-\(6\) hyperplane has the coarse invariants of \(K_2\)
+but \(c_2=+1\neq-1\). Type \((1,3)\) is K3 type of rank \(8\) and is
+not Weil type. Pre-registered next test
+`HC-612-type13-k3-embedding`. Details are in
+`research/proofs/iteration_611_van_geemen.md` and
+`research/notes/iteration_611_van_geemen.md`.
+
 ## Computed in iteration 610
 
 Remaining Weil members \(\mathbb Q(\sqrt{-2})\) disc \(5\),
@@ -37,7 +49,7 @@ residue primes \(5,\ 3,\ 5\) and no lab cycle. Poincaré Gram of
 \(\langle h^2\rangle\oplus W_K\) is \(\mathrm{diag}(24,8d^2,8d)\);
 square-class of \(\det W_K\) is \(d\). Hermitian disc, Poincaré
 square-class, and BBF discs \(2\) and \(6\) are distinct. Naive
-half-twists miss \(W_K\). Pre-registered next test
+half-twists miss \(W_K\). Executed next test
 `HC-611-van-geemen-half-twist`. Details are in
 `research/proofs/iteration_610_remaining_weil.md` and
 `research/notes/iteration_610_remaining_weil.md`.
@@ -182,10 +194,11 @@ geometric Picard number of this reduction is 14. The interval over
    a counterexample. Schoen applies to \(\mathbb Q(\sqrt{-3})\) by citation;
    that cycle is not in this lab.
 2. Construct a cycle for the remaining Weil families
-   (`HC-610-remaining-weil`: \(\mathbb Q(\sqrt{-2})\) disc 5,
-   \(\mathbb Q(i)\) disc 3, \(\mathbb Q(\sqrt{-5})\) disc 2), or keep
-   them open. Encode van Geemen’s half-twist
-   (`HC-611-van-geemen-half-twist`) or keep it open. Schoen’s
+   (`HC-610-remaining-weil`), or keep them open. The van Geemen
+   half-twist of those members is not K3 type
+   (`HC-611-van-geemen-half-twist`). Test a type-\((1,3)\) even
+   embedding into \(\mathrm{II}_{3,19}\)
+   (`HC-612-type13-k3-embedding`) or keep it open. Schoen’s
    \(\mathbb Q(\sqrt{-3})\) cycle is still not in this lab. Do not
    announce a counterexample.
 3. The unrestricted rational Hodge conjecture remains open.
