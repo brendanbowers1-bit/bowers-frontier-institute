@@ -76,6 +76,9 @@ for (const source of pin.sources) {
     if (!matchesLabFilter(pr, source) || Number(pr.number) <= pinnedPr) {
       continue;
     }
+    if (source.freshness?.requireMerged && !pr.merged_at) {
+      continue;
+    }
     const checks = pr.merged_at ? [] : await fetchCheckRuns(source.repo, pr.head.sha, auth, env);
     if (isGreenPull(pr, checks)) {
       green.push(pr);
@@ -128,6 +131,9 @@ function assertPin(pinDoc, syncDoc) {
   const hodge = pinDoc.sources.find((source) => source.lab === "hodge-research");
   if (!hodge?.freshness?.headBranchPrefix) {
     throw new Error("Hodge freshness must filter this repo's site stack via headBranchPrefix.");
+  }
+  if (hodge.freshness.requireMerged !== true) {
+    throw new Error("Hodge freshness must require merged PRs so the unmerged Python stack does not fail the site.");
   }
 }
 
