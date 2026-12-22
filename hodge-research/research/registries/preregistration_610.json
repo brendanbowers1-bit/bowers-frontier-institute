@@ -8,9 +8,9 @@
   "algebraicity": "open",
   "counterexample_to_HC": false,
   "status": "open",
-  "attempt": "Pre-registered after iteration 609 showed that the Q(i) Hom-cup identity does not extend to Q(sqrt(-3)), so Schoen is a genuinely different correspondence not in this lab. The remaining fields are not covered by Schoen or by Markman disc 1.",
+  "attempt": "Iteration 610 locked residue primes 5, 3, 5, the Poincaré Gram diag(24, 8d^2, 8d) with square-class d, and showed that naive half-twists miss W_K. Hermitian disc, Poincaré disc, and BBF discs 2 and 6 are distinct. No lab cycle.",
   "next_methods": [
-    "van Geemen half-twists relating those W_K to Hodge classes on other fourfolds",
-    "Keep residue obstructions (p=5 for det 5 on Q(sqrt(-2)), p=3 for Q(i) disc 3) as negative controls"
+    "van Geemen half-twists relating those W_K to Hodge classes on other fourfolds (HC-611-van-geemen-half-twist)",
+    "Keep residue obstructions (p=5 for det 5 on Q(sqrt(-2)), p=3 for Q(i) disc 3, p=5 for Q(sqrt(-5)) det 2) as negative controls"
   ]
 }

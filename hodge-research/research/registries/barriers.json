@@ -11,6 +11,16 @@
       "still_works_for": "K=Q(i), disc 1",
       "consequence": "Schoen's cycle is not the iteration-605 Hom-cup identity",
       "counterexample_to_HC": false
+    },
+    {
+      "id": "poincare-disc-not-hermitian",
+      "iteration": 610,
+      "claimed_analogue": "Poincaré square-class of W_K, Hermitian disc, and BBF disc of K3^[2] or K_2 are the same invariant and produce a cycle",
+      "tested_on": "Q(sqrt(-2)) det 5, Q(i) det 3, Q(sqrt(-5)) det 2",
+      "result": "the three discs differ; Poincaré(d=2) equals BBF 2 as integers and is not a correspondence",
+      "still_works_for": "none of these identifications",
+      "consequence": "remaining Weil algebraicity is not settled by matching disc integers",
+      "counterexample_to_HC": false
     }
   ]
 }

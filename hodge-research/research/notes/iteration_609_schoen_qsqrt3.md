@@ -49,5 +49,5 @@ on either disc \(1\) or disc \(2\). Status:
 
 ## Next target (pre-registered)
 
-`HC-610-remaining-weil`: the Weil families not covered by Schoen,
-Markman disc 1, or the split \(\mathbb Q(i)\) Hom-cups.
+`HC-610-remaining-weil` is executed in iteration 610. The successor
+target is `HC-611-van-geemen-half-twist`.

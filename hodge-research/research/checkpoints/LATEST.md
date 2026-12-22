@@ -1,3 +1,22 @@
+# Checkpoint 610
+
+Date: 22 December 2026 (America/Denver).
+
+## Remaining Weil members
+
+\(\mathbb Q(\sqrt{-2})\) disc \(5\), \(\mathbb Q(i)\) disc \(3\),
+\(\mathbb Q(\sqrt{-5})\) disc \(2\). Residue primes \(5,\ 3,\ 5\).
+Poincaré Gram \(\mathrm{diag}(24,8d^2,8d)\); square-class of
+\(\det W_K\) is \(d\). Hermitian / Poincaré / BBF discs are distinct.
+Naive half-twists miss \(W_K\). No lab cycle. Locks 103 / 123 / 404 /
+202. Unrestricted Hodge open.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_610.py
+```
+
 # Checkpoint 609
 
 Date: 22 December 2026 (America/Denver).
