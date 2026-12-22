@@ -228,6 +228,22 @@ try {
     throw new Error("Finance PASS row must deny a trading edge.");
   }
 
+  const publicRegistry = JSON.parse(await fetchText(origin, `${basePath}/registry.json`));
+  if (publicRegistry.counts?.research !== hypotheses.hypotheses.length) {
+    throw new Error("Published registry.json research count must match hypotheses.json.");
+  }
+  if (publicRegistry.counts?.falsification !== falsification.hypotheses.length) {
+    throw new Error("Published registry.json falsification count must match the UI book.");
+  }
+  if (
+    publicRegistry.counts.statusCounts.FALSIFIED !== counts.FALSIFIED ||
+    publicRegistry.counts.statusCounts["FAIL-N"] !== counts["FAIL-N"] ||
+    publicRegistry.counts.statusCounts.UNSCORED !== counts.UNSCORED ||
+    publicRegistry.counts.statusCounts.PASS !== counts.PASS
+  ) {
+    throw new Error("Published registry.json statusCounts must match the UI.");
+  }
+
   const health = JSON.parse(await fetchText(origin, `${basePath}/health.json`));
   if (health.registry?.hypothesisCount !== falsification.hypotheses.length || health.errorTrackerDsnConfigured !== false) {
     throw new Error("Published health.json must report registry counts without a DSN.");

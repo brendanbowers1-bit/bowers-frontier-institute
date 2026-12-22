@@ -33,6 +33,7 @@ jobs:
       - run: npm run check:headers
       - run: npm run check:research-registry
       - run: npm run check:falsification-registry
+      - run: npm run check:public-registry
       - run: npm run check:health
       - run: npm run check:registry-sync
       - name: Fail when a pinned lab result lags a newer green lab PR

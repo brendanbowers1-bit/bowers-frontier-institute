@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bowers-frontier-institute.local/schemas/public-registry.schema.json",
+  "title": "Public combined research and falsification registry",
+  "description": "Deterministic paper/research export of pinned research cards and falsification rows. Not a trading signal. No live orders.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "paperResearchOnly",
+    "noTradeExecution",
+    "noLiveOrders",
+    "noRealFunds",
+    "noExchangeApiKeys",
+    "noTradingSignals",
+    "noLiveFetchAtRuntime",
+    "notATradingEdge",
+    "updated",
+    "disclaimer",
+    "counts",
+    "research",
+    "falsification"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "paperResearchOnly": { "type": "boolean", "const": true },
+    "noTradeExecution": { "type": "boolean", "const": true },
+    "noLiveOrders": { "type": "boolean", "const": true },
+    "noRealFunds": { "type": "boolean", "const": true },
+    "noExchangeApiKeys": { "type": "boolean", "const": true },
+    "noTradingSignals": { "type": "boolean", "const": true },
+    "noLiveFetchAtRuntime": { "type": "boolean", "const": true },
+    "notATradingEdge": { "type": "boolean", "const": true },
+    "updated": { "type": "string", "minLength": 8 },
+    "disclaimer": { "type": "string", "minLength": 40 },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["research", "falsification", "statusCounts"],
+      "properties": {
+        "research": { "type": "integer", "minimum": 36 },
+        "falsification": { "type": "integer", "minimum": 43 },
+        "statusCounts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["FALSIFIED", "FAIL-N", "UNSCORED", "PASS"],
+          "properties": {
+            "FALSIFIED": { "type": "integer", "minimum": 0 },
+            "FAIL-N": { "type": "integer", "minimum": 0 },
+            "UNSCORED": { "type": "integer", "minimum": 0 },
+            "PASS": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "research": {
+      "type": "array",
+      "minItems": 36,
+      "items": { "$ref": "#/$defs/row" }
+    },
+    "falsification": {
+      "type": "array",
+      "minItems": 43,
+      "items": { "$ref": "#/$defs/row" }
+    }
+  },
+  "$defs": {
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "lab",
+        "book",
+        "displayStatus",
+        "prUrl",
+        "commitSha",
+        "provenanceHash",
+        "artifactPath",
+        "n",
+        "sealedHoldout"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "lab": { "type": "string", "minLength": 1 },
+        "book": { "type": "string", "enum": ["research", "falsification"] },
+        "displayStatus": {
+          "type": "string",
+          "enum": ["PASS", "FALSIFIED", "FAIL-N", "UNSCORED"]
+        },
+        "prUrl": { "type": "string", "pattern": "^https://github.com/[^/]+/[^/]+/pull/[0-9]+$" },
+        "commitSha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "provenanceHash": { "type": ["string", "null"] },
+        "artifactPath": { "type": ["string", "null"] },
+        "n": { "type": ["number", "null"] },
+        "nTarget": { "type": ["number", "null"] },
+        "ci": {
+          "type": ["array", "null"],
+          "items": { "type": ["number", "null"] },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "sealedHoldout": { "type": "boolean" }
+      }
+    }
+  }
+}
