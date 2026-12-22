@@ -1,0 +1,16 @@
+{
+  "id": "HC-606-nonsplit",
+  "title": "Weil class on a non-split abelian fourfold of Weil type",
+  "variety": "A general polarized abelian fourfold of Weil type for K=Q(sqrt(-d)), d in {2,3,5}, Hermitian discriminant not a norm from K",
+  "class": "the 2-dimensional Q-plane W_K = ∧^4_K H^1, of Hodge type (2,2)",
+  "in_divisor_span": false,
+  "cycle_constructed": false,
+  "algebraicity": "open",
+  "counterexample_to_HC": false,
+  "status": "open",
+  "attempt": "The elliptic-product / Hom-divisor cup that works for Q(i) disc=1 cannot start: the Hermitian determinant is not a Q-norm from K. No other cycle was constructed. Not a counterexample.",
+  "next_methods": [
+    "Markman secant sheaves / hyperkahler correspondence, which is proved for disc=1 and not implemented here for non-split disc",
+    "Schoen for K=Q(sqrt(-3)) at arbitrary discriminant, not reproduced computationally in this lab"
+  ]
+}

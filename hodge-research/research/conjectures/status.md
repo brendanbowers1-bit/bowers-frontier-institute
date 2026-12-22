@@ -29,6 +29,16 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 606
+
+Non-split Weil-type fourfolds for \(\mathbb Q(\sqrt{-2})\), \(\mathbb Q(\sqrt{-3})\),
+\(\mathbb Q(\sqrt{-5})\) have \(W_K\) of rank \(2\) and type \((2,2)\). Those
+Hermitian classes are not norms, so the disc-\(1\) Hom-divisor cup cannot
+start. Sixteen wrong Hodge signatures are rejected. Pre-registered test
+`HC-606-nonsplit` remains open. Details are in
+`research/proofs/iteration_606_nonsplit_weil.md` and
+`research/notes/iteration_606_weil_and_open_cases.md`.
+
 ## Computed in iteration 605
 
 The product formula
@@ -122,5 +132,6 @@ geometric Picard number of this reduction is 14. The interval over
 ## Open, in the order that blocks further claims
 
 1. Construct a cycle for a Weil class on a special abelian fourfold of Weil
-   type, or keep `HC-604-Weil` open. Do not announce a counterexample.
+   type, or keep `HC-604-Weil` and `HC-606-nonsplit` open. Do not announce
+   a counterexample.
 2. The unrestricted rational Hodge conjecture remains open.
