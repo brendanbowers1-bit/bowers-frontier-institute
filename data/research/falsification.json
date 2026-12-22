@@ -109,15 +109,9 @@
           "fermat-404.json",
           "hc-604-weil.json"
         ],
-        "overlays": [
-          {
-            "sha": "a2854fa49a8bbe637142318028659a4a743cd25e",
-            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/58",
-            "note": "Iteration 606. Product formula still 103 / 123 / 404. HC-606-nonsplit open / not a counterexample. No new site cards."
-          }
-        ],
         "freshness": {
-          "headBranchPrefix": "cursor/hodge-"
+          "headBranchPrefix": "cursor/hodge-",
+          "requireMerged": true
         }
       },
       {
