@@ -14,11 +14,11 @@ That is every open site-stack PR, including the ones named in this round (**#6, 
 
 - [ ] Chain is still the order above. Head of this note is **#63**.
 - [ ] Each PR is green (Frontend including freshness on **#49+** and public-registry schema on **#59+**, Playwright/Lighthouse including named axe + mobile visual snapshots, Currency hedge, self-improve).
-- [ ] Counts on **#53+**: research **36**, falsification **43** (FALSIFIED **24** / FAIL-N **8** / UNSCORED **3** / PASS **8**). Hodge Picard still **[10, 13]**. `End_Hdg(T)=Q`, 103 algebraic classes. Fivefold **123**, Fermat×Fermat **404**, HC-604-Weil open / not a counterexample. Hodge stays pinned at **#42** until Iteration 605+.
+- [ ] Counts on **#53+**: research **36**, falsification **43** (FALSIFIED **24** / FAIL-N **8** / UNSCORED **3** / PASS **8**). Hodge Picard still **[10, 13]**. `End_Hdg(T)=Q`, 103 algebraic classes. Fivefold **123**, Fermat×Fermat **404**, HC-604-Weil open / not a counterexample. Hodge cards stay on **#42**; freshness overlay on **#59** pins **#58** (Iteration 606). HC-606-nonsplit remains open / not a counterexample. No new Hodge site rows.
 - [ ] Public `/registry.json` + JSON Schema on **#59**: every row has a GitHub PR URL, 40-hex commit, taxonomy `PASS` / `FALSIFIED` / `FAIL-N` / `UNSCORED`, and a provenance hash or artifact path. Counts match the UI.
 - [ ] Lighthouse on **#51+**: a11y **1.00**, performance **≥0.95** as **3-run medians** on `/`, research, falsification, methods, trades. axe **0**. Named mobile visual set (390×844). Filter bar on **#54**, Holm/FDR + detail drawer on **#60**, and Copy BibTeX on **#62** must keep those budgets.
 - [ ] Multiple-testing panel on `/falsification.html` (**#50**, counts from **#53**, Holm/FDR columns on **#60**): finance 21 tests / 8 PASS / raw **38.1%** / Holm **0.0%** / FDR **0.0%** / 1.05 expected FP at α=0.05; arb 17 / 0 / 0% / 0.85; Kalshi 5 / 0 / 0% / 0.25. Adjusted rates stay 0 because no discovery p-values are published. PASS is not an edge.
-- [ ] Freshness CI (**#49**) fails when a pin lags a newer green lab PR. Pins: finance **#18**, arb overlay **#38**, kalshi **#10**, Hodge **#42** (`cursor/hodge-*`). Private labs skip without `REGISTRY_GITHUB_TOKEN`. See `docs/REGISTRY_GITHUB_TOKEN.md`.
+- [ ] Freshness CI (**#49**) fails when a pin lags a newer green lab PR. Pins: finance **#18**, arb overlay **#38**, kalshi **#10**, Hodge overlay **#58** (`cursor/hodge-*`). Private labs skip without `REGISTRY_GITHUB_TOKEN`. See `docs/REGISTRY_GITHUB_TOKEN.md`.
 - [ ] Provenance panel on **#55**: frozen phase133 SHA-256 `c5e67f427362523541b041d0d2971791e6a65f16fdbf212ced649f006e41d67b`; phase144 overlap bit-identical; verify commands on `/methods.html`. Detail drawer on **#60** copies the same commands.
 - [ ] Citations on **#62**: `CITATION.cff`, JSON-LD ScholarlyArticle + Dataset, Copy BibTeX on methods and every published research/falsification row.
 
@@ -47,11 +47,11 @@ That is every open site-stack PR, including the ones named in this round (**#6, 
 | **#50** | Multiple-testing panel on `/falsification.html` | **Medium.** New UI + i18n. | Needs pin counts; #53 updates the numbers; #60 adds Holm/FDR. |
 | **#51** | Lighthouse 3-run medians; named mobile visual set | **Medium.** Snapshot grouping + LH aggregation. | Must follow the panel so snapshots include it. |
 | **#52** | Prior merge-readiness note | **Low.** Docs. **Superseded as a note by #56 then this note.** Keep open; stack parent of #53. | Named #48–#51. |
-| **#53** | Pin finance #16/#17/#18, Arb #38, Kalshi #10 | **Medium.** Counts become 36 / 43. Rebuilds vendor JSON. | Merge-by-id keeps funding-carry, shock n=200, time-decay n=200, oracle n=22. Hodge stays #42. |
+| **#53** | Pin finance #16/#17/#18, Arb #38, Kalshi #10 | **Medium.** Counts become 36 / 43. Rebuilds vendor JSON. | Merge-by-id keeps funding-carry, shock n=200, time-decay n=200, oracle n=22. Hodge cards stay #42. |
 | **#54** | Filterable falsification explorer | **Medium.** New filter UI + i18n. Keyboard + axe. | Needs #53 rows. FAIL maps to FALSIFIED. |
 | **#55** | Provenance hashes and verify commands | **Low–medium.** Methods + research UI. | Needs the phase133 pin from #53. |
 | **#56** | Round 9 merge-readiness note | **Low.** Docs. **Superseded as a note by this Round 10 note.** Keep open; stack parent of #59. | Named #53–#55. |
-| **#59** | Public `registry.json` + JSON Schema integrity CI | **Medium.** New static export + CI check. | Needs #53 counts. GitHub skipped #57/#58. |
+| **#59** | Public `registry.json` + JSON Schema integrity CI | **Medium.** New static export + CI check. | Needs #53 counts. GitHub skipped #57/#58 for the site stack because Hodge Python took those numbers; #59 overlays Hodge freshness to **#58**. |
 | **#60** | Holm/FDR rates + keyboard detail drawer | **Medium.** Falsification UI + i18n. | Needs #59 export and #53 rows. Adjusted PASS stays 0. |
 | **#62** | `CITATION.cff`, JSON-LD, Copy BibTeX | **Low–medium.** Metadata + extra buttons. | GitHub skipped #61. Needs published rows from #53+. |
 | **#63** | This note | **Low.** Docs only. | Last so it can name #59, #60, and #62. |
@@ -83,7 +83,7 @@ These are **not** in the site stack. They target `main` independently. Closing t
 
 | Stack | PRs | Why |
 | --- | --- | --- |
-| Hodge Python | **#22 → #23 → #27 → #32 → #33 → #35 → #36 → #41 → #42** | Separate stack on `main`. Site **pins** #42 (123 / 404 / HC-604-Weil) and keeps Picard **[10, 13]** and `End_Hdg(T)=Q`. Do not interleave with the site chain. Wait for Iteration 605+. |
+| Hodge Python | **#22 → #23 → #27 → #32 → #33 → #35 → #36 → #41 → #42 → #57 → #58** | Separate stack on `main`. Site cards stay on **#42** (123 / 404 / HC-604-Weil). Freshness overlay **#58** (Iteration 606). Picard **[10, 13]**, `End_Hdg(T)=Q`. Do not interleave with the site chain. HC-606-nonsplit stays open. |
 | Leftover site extras | **#2, #7, #9–#16, #18, #19, #21** | Other landings. Candidates to close later (table above). |
 | Lab repos | finance **#16/#17/#18**, arb **#32/#34/#36/#37/#38**, kalshi **#10** | Stay in those labs. Site vendors read-only JSON. |
 
