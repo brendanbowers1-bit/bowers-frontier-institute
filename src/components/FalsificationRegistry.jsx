@@ -1,6 +1,8 @@
+import { useMemo, useState } from "react";
 import registry from "../../data/research/falsification.json";
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { methodsHref } from "../i18n/messages.js";
+import { filterFalsificationRows, uniqueLabs } from "../lib/filterFalsification.js";
 import { FalsificationStructuredData } from "./FalsificationStructuredData.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
 import "./ResearchResults.css";
@@ -26,8 +28,18 @@ function statusClass(status) {
 export function FalsificationRegistry() {
   const { t, locale } = useLocale();
   const methodsScoringHref = `${methodsHref(import.meta.env.BASE_URL)}?lang=${encodeURIComponent(locale)}#scoring`;
-  const hypotheses = registry.hypotheses ?? [];
+  const hypotheses = registry.hypotheses;
   const counts = registry.statusCounts ?? {};
+  const labs = useMemo(() => uniqueLabs(hypotheses), [hypotheses]);
+  const [lab, setLab] = useState("ALL");
+  const [verdict, setVerdict] = useState("ALL");
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState("registry");
+  const visible = useMemo(
+    () => filterFalsificationRows(hypotheses, { lab, verdict, query, sort }),
+    [hypotheses, lab, verdict, query, sort],
+  );
+  const filtersActive = lab !== "ALL" || verdict !== "ALL" || query.trim() !== "" || sort !== "registry";
 
   return (
     <ResearchChrome current="falsification" structuredData={<FalsificationStructuredData />}>
@@ -88,12 +100,103 @@ export function FalsificationRegistry() {
           </table>
         </section>
 
+        <form
+          className="falsification-filter"
+          data-testid="falsification-filter"
+          onSubmit={(event) => event.preventDefault()}
+        >
+          <fieldset>
+            <legend>{t("falsification.filterLegend", "Filter and sort")}</legend>
+            <div className="falsification-filter-grid">
+              <label htmlFor="falsification-filter-lab">{t("falsification.filterLab", "Lab")}</label>
+              <select
+                id="falsification-filter-lab"
+                data-testid="falsification-filter-lab"
+                value={lab}
+                onChange={(event) => setLab(event.target.value)}
+              >
+                <option value="ALL">{t("falsification.filterAll", "All")}</option>
+                {labs.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+
+              <label htmlFor="falsification-filter-verdict">{t("falsification.filterVerdict", "Verdict")}</label>
+              <select
+                id="falsification-filter-verdict"
+                data-testid="falsification-filter-verdict"
+                value={verdict}
+                onChange={(event) => setVerdict(event.target.value)}
+              >
+                <option value="ALL">{t("falsification.filterAll", "All")}</option>
+                <option value="PASS">{t("falsification.statusPass", "PASS")}</option>
+                <option value="FAIL">{t("falsification.statusFail", "FAIL")}</option>
+                <option value="FAIL-N">{t("falsification.statusFailN", "FAIL-N")}</option>
+                <option value="FALSIFIED">{t("falsification.statusFalsified", "FALSIFIED")}</option>
+              </select>
+
+              <label htmlFor="falsification-filter-query">{t("falsification.filterSearch", "Search id or title")}</label>
+              <input
+                id="falsification-filter-query"
+                data-testid="falsification-filter-query"
+                type="search"
+                autoComplete="off"
+                spellCheck="false"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={t("falsification.filterSearchPlaceholder", "id, title, or PR")}
+              />
+
+              <label htmlFor="falsification-filter-sort">{t("falsification.filterSort", "Sort")}</label>
+              <select
+                id="falsification-filter-sort"
+                data-testid="falsification-filter-sort"
+                value={sort}
+                onChange={(event) => setSort(event.target.value)}
+              >
+                <option value="registry">{t("falsification.sortRegistry", "Registry order")}</option>
+                <option value="lab">{t("falsification.sortLab", "Lab")}</option>
+                <option value="verdict">{t("falsification.sortVerdict", "Verdict")}</option>
+                <option value="id">{t("falsification.sortId", "ID")}</option>
+              </select>
+            </div>
+            <div className="falsification-filter-actions">
+              <p
+                className="falsification-filter-count"
+                data-testid="falsification-filter-count"
+                aria-live="polite"
+              >
+                {t("falsification.filterShowing", "Showing {shown} of {total}")
+                  .replace("{shown}", String(visible.length))
+                  .replace("{total}", String(hypotheses.length))}
+              </p>
+              <button
+                type="button"
+                data-testid="falsification-filter-reset"
+                disabled={!filtersActive}
+                onClick={() => {
+                  setLab("ALL");
+                  setVerdict("ALL");
+                  setQuery("");
+                  setSort("registry");
+                }}
+              >
+                {t("falsification.filterReset", "Reset filters")}
+              </button>
+            </div>
+          </fieldset>
+        </form>
+
         {hypotheses.length === 0 ? (
           <p>{t("falsification.empty", "No falsification rows published.")}</p>
+        ) : visible.length === 0 ? (
+          <p data-testid="falsification-filter-empty">{t("falsification.filterEmpty", "No rows match these filters.")}</p>
         ) : (
           <ol className="research-list">
-            {hypotheses.map((item) => (
-              <li className="research-card" key={item.id}>
+            {visible.map((item) => (
+              <li className="research-card" key={item.id} data-hypothesis-id={item.id}>
                 <div className="research-card-head">
                   <h2>{item.title}</h2>
                   <span className={`research-status ${statusClass(item.displayStatus)}`}>

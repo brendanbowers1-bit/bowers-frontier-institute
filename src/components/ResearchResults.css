@@ -145,6 +145,83 @@
   color: #c9c4b8;
 }
 
+.falsification-filter {
+  margin: 1.75rem 0 0;
+  padding: 1.15rem 1.25rem 1.2rem;
+  background: #141416;
+  border: 1px solid #3a3a3f;
+  border-radius: 1rem;
+}
+
+.falsification-filter fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.falsification-filter legend {
+  padding: 0;
+  color: #f4f4ef;
+  font-weight: 600;
+}
+
+.falsification-filter-grid {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12rem) minmax(10rem, 1fr);
+  gap: 0.65rem 1rem;
+  align-items: center;
+  margin: 0.85rem 0 0;
+}
+
+.falsification-filter label {
+  color: #c9c4b8;
+}
+
+.falsification-filter select,
+.falsification-filter input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.65rem;
+  color: #f4f4ef;
+  background: #050506;
+  border: 1px solid #6f6a60;
+  border-radius: 0.5rem;
+}
+
+.falsification-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.9rem 0 0;
+}
+
+.falsification-filter-count {
+  margin: 0;
+  color: #ddd8cc;
+}
+
+.falsification-filter button {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  color: #050506;
+  background: #f4f4ef;
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+.falsification-filter button:disabled {
+  opacity: 0.55;
+}
+
+.falsification-filter select:focus-visible,
+.falsification-filter input:focus-visible,
+.falsification-filter button:focus-visible {
+  outline: 2px solid #f4f4ef;
+  outline-offset: 3px;
+}
+
 .multiple-testing {
   margin: 1.75rem 0 0;
   padding: 1.15rem 1.25rem 1.3rem;

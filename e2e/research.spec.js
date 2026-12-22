@@ -161,6 +161,7 @@ test("Portuguese locale translates dashboard and research chrome", async ({ page
   await page.goto("/falsification.html?lang=pt-PT", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: /Registo de falsificação/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Testes múltiplos, por laboratório/i })).toBeVisible();
+  await expect(page.getByRole("group", { name: /Filtrar e ordenar/i })).toBeVisible();
   await expect(page.getByText("Não se reivindica vantagem de negociação")).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-PT");
 
@@ -250,6 +251,29 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   );
   await expect(page.getByText("Evidence advancement denied").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "How this was scored" })).toHaveCount(expectedTotal);
+
+  await expect(page.getByTestId("falsification-filter")).toBeVisible();
+  await expect(page.getByTestId("falsification-filter-count")).toHaveText(
+    `Showing ${expectedTotal} of ${expectedTotal}`,
+  );
+  await page.getByTestId("falsification-filter-verdict").selectOption("FAIL-N");
+  await expect(page.locator(".research-card")).toHaveCount(payload.statusCounts["FAIL-N"]);
+  await expect(page.getByTestId("falsification-filter-count")).toHaveText(
+    `Showing ${payload.statusCounts["FAIL-N"]} of ${expectedTotal}`,
+  );
+  await page.getByTestId("falsification-filter-reset").click();
+  await page.getByTestId("falsification-filter-verdict").selectOption("FAIL");
+  await expect(page.locator(".research-card")).toHaveCount(payload.statusCounts.FALSIFIED);
+  await page.getByTestId("falsification-filter-reset").click();
+  await page.getByTestId("falsification-filter-query").fill("cross-venue-resolution-rule");
+  await expect(page.locator(".research-card")).toHaveCount(1);
+  await expect(page.locator('[data-hypothesis-id="cross-venue-resolution-rule-divergence-v1"]')).toBeVisible();
+  await page.getByTestId("falsification-filter-reset").click();
+  await page.getByTestId("falsification-filter-lab").selectOption("bfi-kalshi-mm");
+  const kalshiCount = payload.hypotheses.filter((item) => item.lab === "bfi-kalshi-mm").length;
+  await expect(page.locator(".research-card")).toHaveCount(kalshiCount);
+  await page.getByTestId("falsification-filter-reset").click();
+  await expect(page.locator(".research-card")).toHaveCount(expectedTotal);
 
   const jsonLd = JSON.parse(
     await page.locator('script[type="application/ld+json"]').evaluate((el) => el.textContent),

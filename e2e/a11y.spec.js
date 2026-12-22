@@ -64,6 +64,28 @@ test("keyboard-only skip link moves focus to overview", async ({ page }) => {
   await expect(page.locator("#overview")).toBeFocused();
 });
 
+test("keyboard-only falsification filter is reachable and operable", async ({ page }) => {
+  await page.goto("/falsification.html?lang=en", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: /Falsification registry/i })).toBeVisible();
+
+  let reachedLab = false;
+  for (let i = 0; i < 80; i += 1) {
+    await page.keyboard.press("Tab");
+    const id = await page.evaluate(() => document.activeElement?.id ?? "");
+    if (id === "falsification-filter-lab") {
+      reachedLab = true;
+      break;
+    }
+  }
+  expect(reachedLab).toBeTruthy();
+  await page.keyboard.press("Tab");
+  await expect(page.getByTestId("falsification-filter-verdict")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByTestId("falsification-filter-query")).toBeFocused();
+  await page.keyboard.type("onesided-lag-idle");
+  await expect(page.locator(".research-card")).toHaveCount(1);
+});
+
 test("keyboard-only research page can reach a source PR", async ({ page }) => {
   await page.goto("/research.html?lang=en", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: /Pre-registered hypotheses/i })).toBeVisible();

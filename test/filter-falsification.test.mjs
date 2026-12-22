@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import registry from "../data/research/falsification.json" with { type: "json" };
+import { filterFalsificationRows, matchesVerdict, uniqueLabs } from "../src/lib/filterFalsification.js";
+
+test("FAIL verdict filter maps to FALSIFIED display rows", () => {
+  assert.equal(matchesVerdict("FALSIFIED", "FAIL"), true);
+  assert.equal(matchesVerdict("FAIL-N", "FAIL"), false);
+  assert.equal(matchesVerdict("PASS", "ALL"), true);
+});
+
+test("explorer filters by lab, FAIL-N, search id, and sort", () => {
+  const rows = registry.hypotheses;
+  const labs = uniqueLabs(rows);
+  assert.equal(labs.includes("bfi-finance-lab"), true);
+  assert.equal(labs.includes("bfi-kalshi-mm"), true);
+
+  const failN = filterFalsificationRows(rows, { verdict: "FAIL-N" });
+  assert.equal(failN.length, registry.statusCounts["FAIL-N"]);
+  assert.equal(failN.every((item) => item.displayStatus === "FAIL-N"), true);
+
+  const fail = filterFalsificationRows(rows, { verdict: "FAIL" });
+  assert.equal(fail.length, registry.statusCounts.FALSIFIED);
+  assert.equal(fail.every((item) => item.displayStatus === "FALSIFIED"), true);
+
+  const search = filterFalsificationRows(rows, { query: "cross-venue-resolution-rule" });
+  assert.equal(search.length, 1);
+  assert.equal(search[0].id, "cross-venue-resolution-rule-divergence-v1");
+
+  const byId = filterFalsificationRows(rows, { sort: "id" });
+  const ids = byId.map((item) => item.id);
+  assert.deepEqual(ids, [...ids].sort());
+});
