@@ -39,6 +39,10 @@
     "title": "Macro command for currency, risk, and capital decisions.",
     "copy": "A luxury-grade finance cockpit for market oversight, credit-collar discovery, rates, volatility, drawdown, and hedge posture. Fast, intentional, and calm."
   },
+  "citation": {
+    "copyBibtex": "Copy BibTeX",
+    "copyBibtexDone": "Copied"
+  },
   "disclosure": {
     "noExecution": "No execution surface · research only",
     "mockData": "Mock data · no live feeds",

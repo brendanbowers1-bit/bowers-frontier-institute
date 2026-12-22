@@ -244,6 +244,11 @@ try {
     throw new Error("Published registry.json statusCounts must match the UI.");
   }
 
+  const citation = await fetchText(origin, `${basePath}/CITATION.cff`);
+  if (!citation.includes("cff-version: 1.2.0") || !/not a trading edge/i.test(citation)) {
+    throw new Error("Published CITATION.cff must stay paper-only with a trading-edge denial.");
+  }
+
   const health = JSON.parse(await fetchText(origin, `${basePath}/health.json`));
   if (health.registry?.hypothesisCount !== falsification.hypotheses.length || health.errorTrackerDsnConfigured !== false) {
     throw new Error("Published health.json must report registry counts without a DSN.");

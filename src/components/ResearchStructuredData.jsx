@@ -1,32 +1,46 @@
 import hypothesesDoc from "../../data/research/hypotheses.json";
+import { CITATION_AUTHOR, REGISTRY_URL, REPO_URL, RESEARCH_URL, SITE_ORIGIN } from "../lib/citations.js";
 
-const PAGE_URL = "https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html";
-const IMAGE = "https://brendanbowers1-bit.github.io/bowers-frontier-institute/social-card.png";
+const IMAGE = `${SITE_ORIGIN}/social-card.png`;
 
 export function ResearchStructuredData() {
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "ScholarlyArticle",
+        "@id": `${RESEARCH_URL}#article`,
+        name: "Pre-registered hypotheses and verdicts",
+        headline: "Pinned lab holdouts, including negative results",
+        description: hypothesesDoc.disclaimer,
+        url: RESEARCH_URL,
+        image: IMAGE,
+        isAccessibleForFree: true,
+        keywords: "paper research only, no trading signals, falsified hypotheses",
+        author: { "@type": "Organization", name: CITATION_AUTHOR },
+        publisher: { "@type": "Organization", name: CITATION_AUTHOR, url: SITE_ORIGIN },
+      },
+      {
         "@type": "ResearchProject",
-        "@id": `${PAGE_URL}#project`,
+        "@id": `${RESEARCH_URL}#project`,
         name: "Bowers Frontier Institute lab holdouts",
         description: hypothesesDoc.disclaimer,
-        url: PAGE_URL,
+        url: RESEARCH_URL,
         image: IMAGE,
         keywords: "paper research only, no trading signals, falsified hypotheses",
       },
       {
         "@type": "Dataset",
-        "@id": `${PAGE_URL}#dataset`,
+        "@id": `${RESEARCH_URL}#dataset`,
         name: "Pinned lab hypothesis registry",
         description: "Vendored, schema-validated holdout verdicts. No live fetch at runtime.",
-        url: PAGE_URL,
+        url: RESEARCH_URL,
         image: IMAGE,
-        license: "https://github.com/brendanbowers1-bit/bowers-frontier-institute",
+        license: REPO_URL,
         isAccessibleForFree: true,
+        sameAs: REGISTRY_URL,
         variableMeasured: (hypothesesDoc.hypotheses ?? []).map((item) => item.title),
-        creator: { "@type": "Organization", name: "Bowers Frontier Institute" },
+        creator: { "@type": "Organization", name: CITATION_AUTHOR },
       },
     ],
   };

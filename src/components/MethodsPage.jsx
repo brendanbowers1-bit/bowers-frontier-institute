@@ -1,5 +1,7 @@
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { methodsHref, researchHref, falsificationHref } from "../i18n/messages.js";
+import { datasetBibtex, methodsBibtex } from "../lib/citations.js";
+import { CopyBibtex } from "./CopyBibtex.jsx";
 import { MethodsStructuredData } from "./MethodsStructuredData.jsx";
 import { ProvenancePanel } from "./ProvenancePanel.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
@@ -19,6 +21,10 @@ export function MethodsPage() {
         <p className="research-flags">
           {t("disclosure.noExecution", "No execution surface · research only")} ·{" "}
           {t("falsification.noEdge", "No trading edge is claimed")}
+        </p>
+        <p className="research-card-actions">
+          <CopyBibtex testId="copy-bibtex-methods" text={methodsBibtex()} />
+          <CopyBibtex testId="copy-bibtex-dataset" text={datasetBibtex()} />
         </p>
 
         <article className="methods-article">

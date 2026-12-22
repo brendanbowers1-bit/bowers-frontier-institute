@@ -1,5 +1,13 @@
-const PAGE_URL = "https://brendanbowers1-bit.github.io/bowers-frontier-institute/methods.html";
-const IMAGE = "https://brendanbowers1-bit.github.io/bowers-frontier-institute/social-card.png";
+import {
+  CITATION_AUTHOR,
+  METHODS_URL,
+  REGISTRY_URL,
+  REPO_URL,
+  SCHEMA_URL,
+  SITE_ORIGIN,
+} from "../lib/citations.js";
+
+const IMAGE = `${SITE_ORIGIN}/social-card.png`;
 
 export function MethodsStructuredData() {
   const graph = {
@@ -7,27 +15,45 @@ export function MethodsStructuredData() {
     "@graph": [
       {
         "@type": "ScholarlyArticle",
-        "@id": `${PAGE_URL}#article`,
+        "@id": `${METHODS_URL}#article`,
         name: "How Bowers Frontier Institute scores lab holdouts",
         headline: "Pre-registration, sealed holdouts, and falsification scoring",
         description:
           "Public methods for pre-registered paper hypotheses. PASS is a statistical gate, not a trading edge. No live orders or funds.",
-        url: PAGE_URL,
+        url: METHODS_URL,
         image: IMAGE,
         isAccessibleForFree: true,
         keywords: "pre-registration, sealed holdout, falsification, paper research only",
-        author: { "@type": "Organization", name: "Bowers Frontier Institute" },
+        author: { "@type": "Organization", name: CITATION_AUTHOR },
+        publisher: { "@type": "Organization", name: CITATION_AUTHOR, url: SITE_ORIGIN },
+        citation: REPO_URL,
+        encoding: { "@type": "MediaObject", contentUrl: `${SITE_ORIGIN}/CITATION.cff` },
+      },
+      {
+        "@type": "Dataset",
+        "@id": `${REGISTRY_URL}#dataset`,
+        name: "Bowers Frontier Institute public research and falsification registry",
+        description:
+          "Vendored, schema-validated holdout verdicts (36 research, 43 falsification). PASS is not a trading edge.",
+        url: REGISTRY_URL,
+        license: REPO_URL,
+        isAccessibleForFree: true,
+        creator: { "@type": "Organization", name: CITATION_AUTHOR },
+        distribution: [
+          { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: REGISTRY_URL },
+          { "@type": "DataDownload", encodingFormat: "application/schema+json", contentUrl: SCHEMA_URL },
+        ],
       },
       {
         "@type": "HowTo",
-        "@id": `${PAGE_URL}#howto`,
+        "@id": `${METHODS_URL}#howto`,
         name: "Falsification scoring",
-        url: `${PAGE_URL}#scoring`,
+        url: `${METHODS_URL}#scoring`,
         image: IMAGE,
         step: [
-          { "@type": "HowToStep", name: "Pre-register", url: `${PAGE_URL}#pre-registration` },
-          { "@type": "HowToStep", name: "Seal holdouts", url: `${PAGE_URL}#sealed-holdouts` },
-          { "@type": "HowToStep", name: "Score FALSIFIED, FAIL-N, UNSCORED, or PASS", url: `${PAGE_URL}#scoring` },
+          { "@type": "HowToStep", name: "Pre-register", url: `${METHODS_URL}#pre-registration` },
+          { "@type": "HowToStep", name: "Seal holdouts", url: `${METHODS_URL}#sealed-holdouts` },
+          { "@type": "HowToStep", name: "Score FALSIFIED, FAIL-N, UNSCORED, or PASS", url: `${METHODS_URL}#scoring` },
         ],
       },
     ],

@@ -39,6 +39,10 @@
     "title": "Comando macro para decisões de divisas, risco e capital.",
     "copy": "Um cockpit financeiro para supervisão de mercado, descoberta de collars de crédito, taxas, volatilidade, drawdown e postura de cobertura. Rápido, intencional e calmo."
   },
+  "citation": {
+    "copyBibtex": "Copiar BibTeX",
+    "copyBibtexDone": "Copiado"
+  },
   "disclosure": {
     "noExecution": "Sem superfície de execução · só investigação",
     "mockData": "Dados simulados · sem feeds em tempo real",

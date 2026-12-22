@@ -29,6 +29,7 @@ export default defineConfig({
           path.resolve(__dirname, "data/research/falsification.json"),
           path.join(destDir, "falsification.json"),
         );
+        copyFileSync(path.resolve(__dirname, "CITATION.cff"), path.resolve(__dirname, "dist/CITATION.cff"));
       },
     },
   ],
