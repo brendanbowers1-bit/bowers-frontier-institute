@@ -101,8 +101,6 @@
   background: #141416;
   border: 1px solid #3a3a3f;
   border-radius: 1rem;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 28rem;
 }
 
 .research-card-head {
@@ -298,6 +296,7 @@
 .copy-bibtex button,
 .falsification-drawer button {
   min-height: 2.5rem;
+  min-width: 2.5rem;
   padding: 0.4rem 0.9rem;
   color: #050506;
   background: #f4f4ef;
@@ -583,12 +582,83 @@
   padding: 0 1.25rem 3rem;
 }
 
+.research-lineage,
+.research-lineage-chains {
+  margin: 1.25rem 0 0.35rem;
+  padding: 1rem 1.1rem;
+  background: #141416;
+  border: 1px solid #3a3a3f;
+  border-radius: 0.85rem;
+}
+
+.research-lineage h3,
+.research-lineage-chains h2,
+.research-lineage-chain-block h3 {
+  margin: 0 0 0.55rem;
+  color: #f4f4ef;
+}
+
+.research-lineage-chains p,
+.research-lineage-exports {
+  margin: 0 0 0.85rem;
+  color: #ddd8cc;
+}
+
+.research-lineage-dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.research-lineage-dl dt {
+  color: #c9c4b8;
+  font-size: 0.85rem;
+}
+
+.research-lineage-dl dd {
+  margin: 0.2rem 0 0;
+  color: #f4f4ef;
+}
+
+.research-lineage-dl a,
+.research-lineage-chain a,
+.research-lineage-exports a {
+  color: #f4f4ef;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.research-lineage pre,
+.research-lineage-chain code {
+  display: block;
+  margin: 0.35rem 0 0;
+  padding: 0.55rem 0.65rem;
+  overflow-x: auto;
+  color: #f4f4ef;
+  background: #050506;
+  border: 1px solid #3a3a3f;
+  border-radius: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.research-lineage-chain {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+  color: #ddd8cc;
+}
+
+.research-lineage-chain li + li {
+  margin-top: 0.55rem;
+}
+
 .research-nav a:focus-visible,
 .research-brand:focus-visible,
 .research-meta a:focus-visible,
 .research-footer a:focus-visible,
 .research-methods-link a:focus-visible,
-.methods-registry-links a:focus-visible {
+.methods-registry-links a:focus-visible,
+.research-lineage a:focus-visible,
+.research-lineage-exports a:focus-visible {
   outline: 2px solid #f4f4ef;
   outline-offset: 3px;
 }

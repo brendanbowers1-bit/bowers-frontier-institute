@@ -53,7 +53,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|research\\.html|falsification\\.html|methods\\.html|trades\\.html|health\\.json|registry\\.json|registry\\.schema\\.json|sitemap\\.xml|robots\\.txt).*)",
+      "source": "/((?!api/|research\\.html|falsification\\.html|methods\\.html|trades\\.html|health\\.json|registry\\.json|registry\\.schema\\.json|registry\\.csv|feed\\.xml|sitemap\\.xml|robots\\.txt).*)",
       "destination": "/index.html"
     }
   ]

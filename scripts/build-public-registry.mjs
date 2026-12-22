@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outPath = join(root, "public/registry.json");
+const csvPath = join(root, "public/registry.csv");
+const atomPath = join(root, "public/feed.xml");
 const schemaPath = join(root, "schemas/public-registry.schema.json");
 const publicSchemaPath = join(root, "public/registry.schema.json");
 const check = process.argv.includes("--check");
@@ -23,6 +25,9 @@ const ARTIFACTS = {
   "hodge-iter-605-product-formula": "vendor/labs/hodge-research/iter-605-regression.json",
   "hodge-iter-606-nonsplit-weil": "vendor/labs/hodge-research/iter-606-nonsplit.json",
   "hodge-iter-607-mt-decomposition": "vendor/labs/hodge-research/iter-607-mt-decomposition.json",
+  "fx-garch-evt-xi-bound": "vendor/labs/bfi-finance-lab/round11-garch-evt-xi-bound.json",
+  "fx-vrp-robust-placebo": "vendor/labs/bfi-finance-lab/round11-vrp-robust-placebo.json",
+  "hodge-iter-608-k3-mt-kummer": "vendor/labs/hodge-research/iter-608-k3-mt-kummer.json",
 };
 
 const FALSIFICATION_ARTIFACTS = {
@@ -34,6 +39,8 @@ const FALSIFICATION_ARTIFACTS = {
   "fx-garch-evt-eurcad-overconservative-v1": "vendor/labs/bfi-finance-lab/round10-garch-evt-other-five.json",
   "fx-har-shrink-factor-v1": "vendor/labs/bfi-finance-lab/round10-har-shrink-factor.json",
   "fx-rounds-1-10-holm-bh-ledger-v1": "vendor/labs/bfi-finance-lab/round10-holm-bh-ledger.json",
+  "fx-garch-evt-xi-bound-v1": "vendor/labs/bfi-finance-lab/round11-garch-evt-xi-bound.json",
+  "fx-vrp-robust-placebo-v1": "vendor/labs/bfi-finance-lab/round11-vrp-robust-placebo.json",
 };
 
 const hypotheses = JSON.parse(await readFile(join(root, "data/research/hypotheses.json"), "utf8"));
@@ -54,6 +61,9 @@ const research = hypotheses.hypotheses.map((item) =>
     artifactPath: ARTIFACTS[item.id] ?? null,
     holdout: item.holdout,
     verdict: item.verdict,
+    predecessorId: item.predecessorId ?? null,
+    verifyCommand: item.verifyCommand ?? null,
+    unmergedStacked: item.unmergedStacked === true,
   }),
 );
 const falsificationRows = falsification.hypotheses.map((item) =>
@@ -71,6 +81,9 @@ const falsificationRows = falsification.hypotheses.map((item) =>
     holdout: item.holdout,
     verdict: item.verdict,
     metrics: item.metrics,
+    predecessorId: item.predecessorId ?? null,
+    verifyCommand: item.verifyCommand ?? null,
+    unmergedStacked: item.unmergedStacked === true,
   }),
 );
 
@@ -103,22 +116,34 @@ validatePublicRegistry(registry, schema, hypotheses, falsification);
 
 const serialized = `${JSON.stringify(registry, null, 2)}\n`;
 const schemaSerialized = `${JSON.stringify(schema, null, 2)}\n`;
+const csvSerialized = toCsv(registry);
+const atomSerialized = toAtom(registry);
 if (check) {
   const existing = await readFile(outPath, "utf8");
   const existingSchema = await readFile(publicSchemaPath, "utf8");
+  const existingCsv = await readFile(csvPath, "utf8");
+  const existingAtom = await readFile(atomPath, "utf8");
   if (existing !== serialized) {
     throw new Error("public/registry.json is out of date. Run: node scripts/build-public-registry.mjs");
   }
   if (existingSchema !== schemaSerialized) {
     throw new Error("public/registry.schema.json is out of date. Run: node scripts/build-public-registry.mjs");
   }
+  if (existingCsv !== csvSerialized) {
+    throw new Error("public/registry.csv is out of date. Run: node scripts/build-public-registry.mjs");
+  }
+  if (existingAtom !== atomSerialized) {
+    throw new Error("public/feed.xml is out of date. Run: node scripts/build-public-registry.mjs");
+  }
   console.log(
-    `Public registry check passed (research ${registry.counts.research}, falsification ${registry.counts.falsification}).`,
+    `Public registry check passed (research ${registry.counts.research}, falsification ${registry.counts.falsification}; CSV/Atom parity).`,
   );
 } else {
   await writeFile(outPath, serialized);
   await writeFile(publicSchemaPath, schemaSerialized);
-  console.log(`Wrote ${outPath} and ${publicSchemaPath}.`);
+  await writeFile(csvPath, csvSerialized);
+  await writeFile(atomPath, atomSerialized);
+  console.log(`Wrote ${outPath}, ${csvPath}, ${atomPath}, and ${publicSchemaPath}.`);
 }
 
 function researchStatus(item) {
@@ -160,6 +185,9 @@ function row(fields) {
     nTarget: fields.nTarget ?? null,
     ci,
     sealedHoldout: isSealed(fields.holdout, fields.verdict),
+    predecessorId: fields.predecessorId ?? null,
+    verifyCommand: fields.verifyCommand ?? null,
+    unmergedStacked: fields.unmergedStacked === true,
   };
 }
 
@@ -187,6 +215,81 @@ function ciFromMetrics(metrics) {
 function isSealed(holdout, verdict) {
   const text = `${holdout ?? ""} ${verdict ?? ""}`;
   return /sealed|origin 109|untouched|frozen/i.test(text);
+}
+
+function csvCell(value) {
+  const text = value == null ? "" : String(value);
+  return `"${text.replaceAll('"', '""')}"`;
+}
+
+function toCsv(doc) {
+  const columns = [
+    "id",
+    "book",
+    "lab",
+    "title",
+    "displayStatus",
+    "n",
+    "prUrl",
+    "commitSha",
+    "provenanceHash",
+    "artifactPath",
+    "predecessorId",
+    "verifyCommand",
+    "unmergedStacked",
+    "sealedHoldout",
+  ];
+  const rows = [...doc.research, ...doc.falsification];
+  const lines = [columns.join(",")];
+  for (const item of rows) {
+    lines.push(columns.map((column) => csvCell(item[column])).join(","));
+  }
+  return `${lines.join("\n")}\n`;
+}
+
+function xmlEscape(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
+}
+
+function toAtom(doc) {
+  const site = "https://brendanbowers1-bit.github.io/bowers-frontier-institute";
+  const updated = `${doc.updated}T00:00:00Z`;
+  const entries = [...doc.research, ...doc.falsification]
+    .map((item) => {
+      const page = item.book === "falsification" ? "falsification.html" : "research.html";
+      const summary = [
+        `Paper/research only. Not a trading edge. No live orders.`,
+        `Status ${item.displayStatus}. Lab ${item.lab}.`,
+        item.predecessorId ? `Predecessor ${item.predecessorId}.` : "No published predecessor.",
+        item.verifyCommand ? `Verify: ${item.verifyCommand}` : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `  <entry>
+    <id>${xmlEscape(`${site}/${page}#${item.id}`)}</id>
+    <title>${xmlEscape(`${item.displayStatus}: ${item.title}`)}</title>
+    <updated>${updated}</updated>
+    <link href="${xmlEscape(`${site}/${page}#${item.id}`)}" />
+    <summary>${xmlEscape(summary)}</summary>
+  </entry>`;
+    })
+    .join("\n");
+  return `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Bowers Frontier Institute research registry</title>
+  <subtitle>Paper/research only. Machine-readable export of pinned hypotheses. Not a trading feed. No live orders.</subtitle>
+  <id>${site}/feed.xml</id>
+  <updated>${updated}</updated>
+  <link href="${site}/feed.xml" rel="self" />
+  <link href="${site}/registry.json" />
+${entries}
+</feed>
+`;
 }
 
 function validatePublicRegistry(doc, schemaDoc, hypothesesDoc, falsificationDoc) {

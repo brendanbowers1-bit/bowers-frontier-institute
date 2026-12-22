@@ -18,7 +18,7 @@ test("research JSON is paper-only with no live trading surface", () => {
 
 test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(hypotheses.noLiveFetchAtRuntime, true);
-  assert.equal(hypotheses.hypotheses.length >= 44, true);
+  assert.equal(hypotheses.hypotheses.length >= 47, true);
   const byId = Object.fromEntries(hypotheses.hypotheses.map((item) => [item.id, item]));
 
   const hodge = byId["hodge-picard-bound"];
@@ -194,4 +194,26 @@ test("falsified holdout verdicts stay published with source PRs", () => {
   const hodge607 = byId["hodge-iter-607-mt-decomposition"];
   assert.equal(hodge607.n, 70);
   assert.match(hodge607.metrics[0].value, /70 \/ 36/);
+
+  const xiBound = byId["fx-garch-evt-xi-bound"];
+  assert.equal(xiBound.status, "falsified");
+  assert.equal(xiBound.n, 40824);
+  assert.equal(xiBound.metrics[0].value, "4/6 pairs");
+  assert.equal(xiBound.metrics[1].value, "0");
+  assert.equal(xiBound.metrics[2].value, "92");
+  assert.equal(xiBound.unmergedStacked, true);
+  assert.equal(xiBound.predecessorId, "fx-garch-evt-other-five");
+
+  const vrpPlacebo = byId["fx-vrp-robust-placebo"];
+  assert.equal(vrpPlacebo.n, 40824);
+  assert.match(vrpPlacebo.metrics[1].value, /0\.097152/);
+  assert.equal(vrpPlacebo.unmergedStacked, true);
+  assert.equal(vrpPlacebo.predecessorId, "fx-vrp-dispersion-proxy");
+
+  const hodge608 = byId["hodge-iter-608-k3-mt-kummer"];
+  assert.equal(hodge608.n, 202);
+  assert.equal(hodge608.metrics[0].value, "202");
+  assert.equal(hodge608.metrics[1].value, "2 & 6");
+  assert.equal(hodge608.unmergedStacked, true);
+  assert.equal(hodge608.predecessorId, "hodge-iter-607-mt-decomposition");
 });

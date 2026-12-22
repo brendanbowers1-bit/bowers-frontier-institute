@@ -222,6 +222,21 @@
         },
         "sealedHoldout": {
           "type": "boolean"
+        },
+        "predecessorId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verifyCommand": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unmergedStacked": {
+          "type": "boolean"
         }
       }
     }

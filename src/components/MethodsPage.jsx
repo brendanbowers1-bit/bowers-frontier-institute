@@ -1,7 +1,10 @@
+import hypothesesDoc from "../../data/research/hypotheses.json";
+import falsificationDoc from "../../data/research/falsification.json";
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { methodsHref, researchHref, falsificationHref } from "../i18n/messages.js";
 import { datasetBibtex, methodsBibtex } from "../lib/citations.js";
 import { CopyBibtex } from "./CopyBibtex.jsx";
+import { LineageChains } from "./HypothesisLineage.jsx";
 import { MethodsStructuredData } from "./MethodsStructuredData.jsx";
 import { ProvenancePanel } from "./ProvenancePanel.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
@@ -67,6 +70,12 @@ export function MethodsPage() {
             <p>{t("methods.paperBody")}</p>
           </section>
           <ProvenancePanel t={t} variant="full" />
+          <LineageChains
+            research={hypothesesDoc.hypotheses}
+            falsification={falsificationDoc.hypotheses}
+            t={t}
+            locale={locale}
+          />
         </article>
 
         <p className="methods-registry-links">
@@ -77,6 +86,8 @@ export function MethodsPage() {
           <a href={`${methodsHref(base)}${lang}#scoring`}>{t("methods.scoreTitle", "Falsification scoring")}</a>
           <span aria-hidden="true"> · </span>
           <a href={`${methodsHref(base)}${lang}#provenance`}>{t("methods.provenanceTitle", "Provenance and reproducibility")}</a>
+          <span aria-hidden="true"> · </span>
+          <a href={`${methodsHref(base)}${lang}#lineage`}>{t("methods.lineageTitle", "Falsification chains")}</a>
         </p>
       </main>
     </ResearchChrome>

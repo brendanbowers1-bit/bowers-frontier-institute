@@ -1,0 +1,46 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-lab#25 registry.json and phase146 snapshot. Counts match the PR body exactly.",
+  "pr": 25,
+  "sha": "647b7c8a080e1b9c9e8e0501af699681d74a986b",
+  "hypotheses": [
+    {
+      "id": "fx-vrp-robust-placebo-v1",
+      "title": "VRP regime/subperiod/horizon robustness plus placebo",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 25,
+      "registration": "pre_registered",
+      "spec_path": "research/falsification/hypotheses/fx-vrp-robust-placebo-v1.json",
+      "snapshot_path": "reports/modeling/phase146_fx_vrp_robust_placebo.json",
+      "hypothesis": "The locked VRP proxy (lagged leave-one-out mean RV of the other five ECB euro pairs minus own RV predicting ΔRV) remains HAC-positive at one-sided 10% on at least 4 of 6 pairs in (i) the high-vol tercile of lagged own RV, (ii) the post-2020-01-01 subsample, (iii) 5-day forward mean RV, and (iv) 22-day forward mean RV. A negative-control placebo that permutes the proxy against ΔRV with a frozen RNG (199 draws, seed 20261222) has empirical one-sided 10% rejection rate in [0.05, 0.16]. Origins 1-108; origin 109 stays frozen. Locked 6/6 VRP and Holm 5% discovery survivors are not restated.",
+      "holdout": "Six ECB euro pairs, origins 1–108, pooled n=40824. Placebo 199 draws, seed 20261222. Origin 109 frozen. Unmerged stacked PR #25.",
+      "predecessorId": "fx-vrp-dispersion-proxy-v1",
+      "verifyCommand": "python3 scripts/validate_fx_vrp_robust_placebo.py",
+      "result": {
+        "pairs_pass": 6,
+        "pairs_total": 6,
+        "pairs_high_vol_hac_10pct": 6,
+        "pairs_post2020_hac_10pct": 6,
+        "pairs_h5_hac_10pct": 6,
+        "pairs_h22_hac_10pct": 6,
+        "placebo_rejections": 116,
+        "placebo_draws": 1194,
+        "placebo_rejection_rate_10pct": 0.097152,
+        "placebo_ok": true,
+        "effect": true,
+        "effect_unit": "vrp_robust_placebo_pass",
+        "vrp_robust_placebo_pass": true,
+        "holdout_touched": false,
+        "n": 40824,
+        "n_per_pair": 6804,
+        "note": "PASS 6/6. Placebo 116/1194 = 0.097152 ∈ [0.05, 0.16]. Pooled n=40824. Origin 109 frozen. Unmerged stacked PR.",
+        "verdict": "PASS"
+      },
+      "spec_hash": "dcbe3e867a57701e5164672202b3a0195c742757664d2ee07e2a5bc39c1cc937"
+    }
+  ]
+}

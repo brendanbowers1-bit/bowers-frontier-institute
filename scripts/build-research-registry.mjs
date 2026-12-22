@@ -1,6 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { attachLineage } from "../src/lib/lineage.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const vendorRoot = join(root, "vendor/labs");
@@ -38,9 +39,12 @@ const prospective144 = await readJson("bfi-finance-lab/round10-phase144-prospect
 const otherFiveEvt = await readJson("bfi-finance-lab/round10-garch-evt-other-five.json");
 const harShrink = await readJson("bfi-finance-lab/round10-har-shrink-factor.json");
 const holmBhLedger = await readJson("bfi-finance-lab/round10-holm-bh-ledger.json");
+const xiBoundDoc = await readJson("bfi-finance-lab/round11-garch-evt-xi-bound.json");
+const vrpPlaceboDoc = await readJson("bfi-finance-lab/round11-vrp-robust-placebo.json");
 const hodge605 = await readJson("hodge-research/iter-605-regression.json");
 const hodge606 = await readJson("hodge-research/iter-606-nonsplit.json");
 const hodge607 = await readJson("hodge-research/iter-607-mt-decomposition.json");
+const hodge608 = await readJson("hodge-research/iter-608-k3-mt-kummer.json");
 const vrpRow = vrpDispersion.hypotheses.find((item) => item.id === "fx-vrp-dispersion-proxy-v1");
 const prospectiveHarCf = prospective144.hypotheses.find((item) => item.id === "fx-phase144-prospective-har-cf-v1");
 const prospectiveEvt = prospective144.hypotheses.find((item) => item.id === "fx-phase144-prospective-garch-evt-v1");
@@ -49,6 +53,8 @@ const otherFiveRow = otherFiveEvt.hypotheses.find((item) => item.id === "fx-garc
 const eurcadRow = otherFiveEvt.hypotheses.find((item) => item.id === "fx-garch-evt-eurcad-overconservative-v1");
 const harShrinkRow = harShrink.hypotheses.find((item) => item.id === "fx-har-shrink-factor-v1");
 const holmBhRow = holmBhLedger.hypotheses.find((item) => item.id === "fx-rounds-1-10-holm-bh-ledger-v1");
+const xiBoundRow = xiBoundDoc.hypotheses.find((item) => item.id === "fx-garch-evt-xi-bound-v1");
+const vrpPlaceboRow = vrpPlaceboDoc.hypotheses.find((item) => item.id === "fx-vrp-robust-placebo-v1");
 const heavyTail = financeRegistry.hypotheses.find((item) => item.id === "fx-heavy-tail-var-99-v1");
 const harX = financeRegistry.hypotheses.find((item) => item.id === "fx-har-x-usd-spillover-v1");
 const regimeVar = financeRegistry.hypotheses.find((item) => item.id === "fx-regime-conditional-var-99-v1");
@@ -268,6 +274,41 @@ if (
 if (!hodge607 || hodge607.b4 !== 70 || hodge607.h22 !== 36 || hodge607.unrestricted_HC !== "open" || hodge607.pr !== 61) {
   throw new Error("Hodge #61 iteration 607 must pin b4=70 / h22=36 with unrestricted Hodge open.");
 }
+if (
+  !xiBoundRow ||
+  xiBoundRow.result?.verdict !== "FALSIFIED" ||
+  xiBoundRow.result.pairs_pass !== 4 ||
+  xiBoundRow.result.pairs_total !== 6 ||
+  xiBoundRow.result.cad_xi_raw !== 0 ||
+  xiBoundRow.result.eurchf_exceptions !== 92 ||
+  xiBoundRow.result.eurchf_kupiec_p !== 0.005594 ||
+  xiBoundRow.result.n !== 40824
+) {
+  throw new Error("Finance #24 ξ-bound must pin FALSIFIED 4/6, CAD ξ=0, EURCHF 92 exceptions, Kupiec 0.005594.");
+}
+if (
+  !vrpPlaceboRow ||
+  vrpPlaceboRow.result?.verdict !== "PASS" ||
+  vrpPlaceboRow.result.pairs_pass !== 6 ||
+  vrpPlaceboRow.result.placebo_rejections !== 116 ||
+  vrpPlaceboRow.result.placebo_draws !== 1194 ||
+  vrpPlaceboRow.result.placebo_rejection_rate_10pct !== 0.097152 ||
+  vrpPlaceboRow.result.n !== 40824
+) {
+  throw new Error("Finance #25 VRP placebo must pin PASS 6/6, n=40824, placebo 116/1194 = 0.097152.");
+}
+if (
+  !hodge608 ||
+  hodge608.s3xf !== 202 ||
+  hodge608.k3hilb2_disc !== 2 ||
+  hodge608.kummer2_disc !== 6 ||
+  hodge608.S3xS3 !== 103 ||
+  hodge608.S3xS3xP1 !== 123 ||
+  hodge608.FxF !== 404 ||
+  hodge608.pr !== 64
+) {
+  throw new Error("Hodge #64 iteration 608 must pin S₃×F=202, BBF discs 2 & 6, and 103/123/404.");
+}
 
 for (const doc of [makerSpec, makerSnap, calibSpec, calibSnap, leadSpec, leadSnap]) {
   assertPaper(doc);
@@ -451,6 +492,25 @@ const registry = {
         { label: "Unrestricted Hodge conjecture", value: "open", detail: "non-split algebraicity open" },
       ],
       verdict: hodge607.verdict,
+    }),
+    hypothesis({
+      id: "hodge-iter-608-k3-mt-kummer",
+      title: hodge608.title,
+      lab: "hodge-research",
+      prUrl: hodge608.prUrl,
+      prLabel: hodge608.prLabel,
+      status: "open",
+      hypothesis: hodge608.hypothesis,
+      holdout: hodge608.holdout,
+      n: hodge608.n,
+      registrationHash: `sha256:${hodge608.sha}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "S₃×F dim H^{2,2}", value: "202", detail: "Hom=0; all algebraic" },
+        { label: "BBF discs", value: "2 & 6", detail: "K3^[2] disc 2; K₂(A) disc 6" },
+        { label: "Prior locks", value: "103 / 123 / 404", detail: "unrestricted Hodge remains open" },
+      ],
+      verdict: hodge608.verdict,
     }),
     hypothesis({
       id: "fx-har-rs-v2",
@@ -731,6 +791,46 @@ const registry = {
       ],
       verdict:
         "OPEN as a published multiplicity ledger pin, not a confirmatory holdout. Discovery Holm 5% 9 / BH 5% 12. Calibration Holm 5% 4 / BH 5% 6. Unmerged stacked PR #23. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-garch-evt-xi-bound",
+      title: xiBoundRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/24",
+      prLabel: "bfi-finance-lab#24",
+      status: "falsified",
+      hypothesis: xiBoundRow.hypothesis,
+      holdout: xiBoundRow.holdout,
+      n: xiBoundRow.result.n,
+      registrationHash: `sha256:${xiBoundRow.spec_hash}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "Pairs adequate", value: "4/6 pairs", detail: "gate ≥5/6; USD/GBP/JPY/AUD pass" },
+        { label: "CAD unclipped ξ", value: "0", detail: "identically 0; share_hit_hi_clip 0; still 43 exceptions" },
+        { label: "EURCHF exceptions", value: "92", detail: "Kupiec 0.005594 / CC 0.020968 / Z2 0.023815" },
+      ],
+      verdict:
+        "FALSIFIED 4/6. CAD ξ is identically 0 and is not a clip artifact. EURCHF 92 exceptions (locked clip was 66). Unmerged stacked PR #24. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-vrp-robust-placebo",
+      title: vrpPlaceboRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/25",
+      prLabel: "bfi-finance-lab#25",
+      status: "open",
+      hypothesis: vrpPlaceboRow.hypothesis,
+      holdout: vrpPlaceboRow.holdout,
+      n: vrpPlaceboRow.result.n,
+      registrationHash: `sha256:${vrpPlaceboRow.spec_hash}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "Primary gates", value: "6/6 pairs", detail: "high-vol / post-2020 / 5d / 22d" },
+        { label: "Placebo 10%", value: "116/1,194 = 0.097152", detail: "199 draws, seed 20261222; band [0.05, 0.16]" },
+        { label: "Pooled n", value: "40,824", detail: "origin 109 frozen; unmerged stacked PR" },
+      ],
+      verdict:
+        "OPEN as a statistical PASS of VRP robustness plus placebo 6/6. Placebo 116/1,194 = 0.097152. Unmerged stacked PR #25. Not a trading edge.",
     }),
     hypothesis({
       id: "kalshi-inventory-quoting",
@@ -1219,7 +1319,7 @@ async function readJson(relativePath) {
 }
 
 function hypothesis(fields) {
-  return fields;
+  return attachLineage(fields);
 }
 
 function assertPin(doc) {
@@ -1360,5 +1460,12 @@ function validateRegistry(doc, schemaDoc) {
     !ids.has("hodge-iter-607-mt-decomposition")
   ) {
     throw new Error("Canonical registry is missing finance #19–#23 or Hodge #57/#58/#61.");
+  }
+  if (
+    !ids.has("fx-garch-evt-xi-bound") ||
+    !ids.has("fx-vrp-robust-placebo") ||
+    !ids.has("hodge-iter-608-k3-mt-kummer")
+  ) {
+    throw new Error("Canonical registry is missing finance #24/#25 or Hodge #64.");
   }
 }

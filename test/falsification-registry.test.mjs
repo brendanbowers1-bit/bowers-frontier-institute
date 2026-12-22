@@ -14,11 +14,11 @@ test("falsification JSON is paper-only and not a trading edge", () => {
 });
 
 test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
-  assert.equal(registry.hypotheses.length >= 51, true);
-  assert.equal(registry.statusCounts.FALSIFIED >= 26, true);
+  assert.equal(registry.hypotheses.length >= 53, true);
+  assert.equal(registry.statusCounts.FALSIFIED >= 27, true);
   assert.equal(registry.statusCounts["FAIL-N"] >= 8, true);
   assert.equal(registry.statusCounts.UNSCORED >= 4, true);
-  assert.equal(registry.statusCounts.PASS >= 13, true);
+  assert.equal(registry.statusCounts.PASS >= 14, true);
   assert.equal(
     registry.hypotheses.length,
     registry.statusCounts.FALSIFIED +
@@ -156,6 +156,20 @@ test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
   assert.equal(ledger.displayStatus, "UNSCORED");
   assert.equal(ledger.n, 48);
 
+  const xiBound = byId["fx-garch-evt-xi-bound-v1"];
+  assert.equal(xiBound.displayStatus, "FALSIFIED");
+  assert.equal(xiBound.n, 40824);
+  assert.equal(xiBound.unmergedStacked, true);
+  assert.equal(xiBound.predecessorId, "fx-garch-evt-eurcad-overconservative-v1");
+  assert.match(xiBound.note, /92/);
+
+  const vrpPlacebo = byId["fx-vrp-robust-placebo-v1"];
+  assert.equal(vrpPlacebo.displayStatus, "PASS");
+  assert.equal(vrpPlacebo.n, 40824);
+  assert.equal(vrpPlacebo.unmergedStacked, true);
+  assert.match(vrpPlacebo.note, /116\/1194/);
+  assert.match(vrpPlacebo.note, /0\.097152/);
+
   const settledLock = byId["cross-venue-kalshi-pm-settled-lock-v1"];
   assert.equal(settledLock.displayStatus, "FAIL-N");
   assert.equal(settledLock.n, 0);
@@ -177,8 +191,9 @@ test("multiple-testing panel reports tests, PASS count, and expected false posit
   assert.match(panel.note, /not a trading edge/i);
   const byLab = Object.fromEntries(panel.labs.map((lab) => [lab.lab, lab]));
   const finance = byLab["bfi-finance-lab"];
-  assert.equal(finance.testsRun >= 28, true);
-  assert.equal(finance.passCount >= 13, true);
+  assert.equal(finance.testsRun >= 31, true);
+  assert.equal(finance.passCount >= 14, true);
+  assert.equal(finance.expectedFalsePositives, 1.55);
   assert.equal(finance.holmPassCount, 0);
   assert.equal(finance.bhFdrPassCount, 0);
   const published = panel.publishedLedgers.find((item) => item.lab === "bfi-finance-lab");

@@ -102,6 +102,14 @@ test("research page counts match pinned hypotheses.json", async ({ page, request
     "href",
     "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
   );
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#24" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/24",
+  );
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#25" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/25",
+  );
   await expect(page.getByRole("link", { name: "bowers-frontier-institute#57" }).first()).toHaveAttribute(
     "href",
     "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/57",
@@ -110,8 +118,19 @@ test("research page counts match pinned hypotheses.json", async ({ page, request
     "href",
     "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/61",
   );
+  await expect(page.getByRole("link", { name: "bowers-frontier-institute#64" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/64",
+  );
   await expect(page.getByTestId("unmerged-fx-vrp-dispersion-proxy")).toBeVisible();
   await expect(page.getByTestId("unmerged-fx-har-shrink-factor")).toBeVisible();
+  await expect(page.getByTestId("unmerged-fx-garch-evt-xi-bound")).toBeVisible();
+  await expect(page.getByTestId("unmerged-fx-vrp-robust-placebo")).toBeVisible();
+  await expect(page.getByTestId("lineage-cmd-fx-garch-evt-xi-bound")).toContainText(
+    "python3 scripts/validate_fx_garch_evt_xi_bound.py",
+  );
+  await expect(page.getByText("0.097152").first()).toBeVisible();
+  await expect(page.getByText("2 & 6", { exact: true })).toBeVisible();
   await expect(page.getByText("0.430542", { exact: true })).toBeVisible();
   await expect(page.getByText("6/6 pairs").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "bfi-kalshi-mm#10" }).first()).toHaveAttribute(
@@ -291,6 +310,8 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   );
   await expect(page.getByTestId("unmerged-fx-vrp-dispersion-proxy-v1")).toBeVisible();
   await expect(page.getByTestId("unmerged-fx-har-shrink-factor-v1")).toBeVisible();
+  await expect(page.getByTestId("unmerged-fx-garch-evt-xi-bound-v1")).toBeVisible();
+  await expect(page.getByTestId("unmerged-fx-vrp-robust-placebo-v1")).toBeVisible();
   await expect(page.getByText(/not a trading edge/i).first()).toBeVisible();
   await expect(page.locator(".research-card")).toHaveCount(expectedTotal);
   await expect(page.getByText("FAIL-N", { exact: true }).first()).toBeVisible();
@@ -358,6 +379,12 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByTestId("provenance-cmd-bfi-finance-lab")).toHaveText(
     "python3 scripts/validate_pit_capture_replay_identity.py",
   );
+  await expect(page.getByRole("heading", { name: /Falsification chains/i })).toBeVisible();
+  await expect(page.getByTestId("lineage-chain-fx-garch-evt-xi-bound")).toBeVisible();
+  await expect(page.getByTestId("lineage-chain-fx-vrp-robust-placebo")).toBeVisible();
+  await expect(page.getByTestId("lineage-chain-hodge-iter-608-k3-mt-kummer")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Machine-readable CSV/i })).toHaveAttribute("href", /registry\.csv$/);
+  await expect(page.getByRole("link", { name: /Atom feed/i })).toHaveAttribute("href", /feed\.xml$/);
   await expect(page.getByTestId("provenance-cmd-bfi-arbitrage")).toContainText("run_pm_rule.py");
   await expect(page.getByText("PASS is a pre-registered statistical gate only").first()).toBeVisible();
   await expect(page.getByText("No trading edge is claimed")).toBeVisible();

@@ -1,0 +1,60 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import hypotheses from "../data/research/hypotheses.json" with { type: "json" };
+import falsification from "../data/research/falsification.json" with { type: "json" };
+import {
+  FEATURED_LINEAGE_TIPS,
+  attachLineage,
+  lineageChain,
+  predecessorIdFor,
+  verifyCommandForLineage,
+} from "../src/lib/lineage.js";
+
+test("Round 12 pins name published predecessors and lab verify commands", () => {
+  const research = Object.fromEntries(hypotheses.hypotheses.map((item) => [item.id, item]));
+  const falsif = Object.fromEntries(falsification.hypotheses.map((item) => [item.id, item]));
+
+  assert.equal(research["fx-garch-evt-xi-bound"].predecessorId, "fx-garch-evt-other-five");
+  assert.equal(research["fx-garch-evt-xi-bound"].verifyCommand, "python3 scripts/validate_fx_garch_evt_xi_bound.py");
+  assert.equal(falsif["fx-garch-evt-xi-bound-v1"].predecessorId, "fx-garch-evt-eurcad-overconservative-v1");
+  assert.equal(falsif["fx-garch-evt-xi-bound-v1"].verifyCommand, "python3 scripts/validate_fx_garch_evt_xi_bound.py");
+
+  assert.equal(research["fx-vrp-robust-placebo"].predecessorId, "fx-vrp-dispersion-proxy");
+  assert.equal(research["fx-vrp-robust-placebo"].verifyCommand, "python3 scripts/validate_fx_vrp_robust_placebo.py");
+  assert.equal(falsif["fx-vrp-robust-placebo-v1"].predecessorId, "fx-vrp-dispersion-proxy-v1");
+
+  assert.equal(research["hodge-iter-608-k3-mt-kummer"].predecessorId, "hodge-iter-607-mt-decomposition");
+  assert.equal(research["hodge-iter-608-k3-mt-kummer"].verifyCommand, "python3 research/scripts/verify_608.py");
+});
+
+test("lineage chains walk published predecessors without inventing unpublished links", () => {
+  const byId = Object.fromEntries(hypotheses.hypotheses.map((item) => [item.id, item]));
+  const chain = lineageChain("fx-garch-evt-xi-bound", byId).map((item) => item.id);
+  assert.deepEqual(chain, ["fx-garch-evt-xi-bound", "fx-garch-evt-other-five", "fx-eurchf-garch-evt"]);
+  const hodge = lineageChain("hodge-iter-608-k3-mt-kummer", byId).map((item) => item.id);
+  assert.equal(hodge[0], "hodge-iter-608-k3-mt-kummer");
+  assert.equal(hodge.includes("hodge-iter-607-mt-decomposition"), true);
+  assert.equal(hodge.includes("hodge-picard-bound"), true);
+  for (const item of hypotheses.hypotheses) {
+    assert.equal(typeof item.verifyCommand, "string");
+    assert.notEqual(item.verifyCommand, "");
+    const predecessor = predecessorIdFor(item);
+    if (predecessor) {
+      assert.equal(Boolean(byId[predecessor]), true, `${item.id} predecessor ${predecessor} is unpublished`);
+    }
+  }
+});
+
+test("featured lineage tips exist in the pinned books", () => {
+  const researchIds = new Set(hypotheses.hypotheses.map((item) => item.id));
+  const falsificationIds = new Set(falsification.hypotheses.map((item) => item.id));
+  for (const id of FEATURED_LINEAGE_TIPS) {
+    assert.equal(researchIds.has(id) || falsificationIds.has(id), true, id);
+  }
+});
+
+test("attachLineage fills missing predecessor and verify fields from the published map", () => {
+  const filled = attachLineage({ id: "fx-har-rs-v2", lab: "bfi-finance-lab" });
+  assert.equal(filled.predecessorId, "fx-har-rs");
+  assert.match(verifyCommandForLineage(filled), /python3/);
+});

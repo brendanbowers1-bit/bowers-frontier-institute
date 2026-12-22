@@ -88,7 +88,9 @@
           "round10-phase144-prospective.json",
           "round10-garch-evt-other-five.json",
           "round10-har-shrink-factor.json",
-          "round10-holm-bh-ledger.json"
+          "round10-holm-bh-ledger.json",
+          "round11-garch-evt-xi-bound.json",
+          "round11-vrp-robust-placebo.json"
         ],
         "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -140,6 +142,24 @@
               "fx-rounds-1-10-holm-bh-ledger",
               "fx-rounds-1-10-holm-bh-ledger-v1"
             ]
+          },
+          {
+            "sha": "6e1b0a10d89a30ba770ba6f63cef61112dbc73b8",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/24",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-garch-evt-xi-bound",
+              "fx-garch-evt-xi-bound-v1"
+            ]
+          },
+          {
+            "sha": "647b7c8a080e1b9c9e8e0501af699681d74a986b",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/25",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-vrp-robust-placebo",
+              "fx-vrp-robust-placebo-v1"
+            ]
           }
         ]
       },
@@ -165,7 +185,8 @@
           "hc-604-weil.json",
           "iter-605-regression.json",
           "iter-606-nonsplit.json",
-          "iter-607-mt-decomposition.json"
+          "iter-607-mt-decomposition.json",
+          "iter-608-k3-mt-kummer.json"
         ],
         "freshness": {
           "headBranchPrefix": "cursor/hodge-",
@@ -195,6 +216,14 @@
             "ids": [
               "hodge-iter-607-mt-decomposition"
             ]
+          },
+          {
+            "sha": "417833b18a2525875cc78154ae89a23bf59291be",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/64",
+            "unmergedStacked": true,
+            "ids": [
+              "hodge-iter-608-k3-mt-kummer"
+            ]
           }
         ]
       },
@@ -217,10 +246,10 @@
   },
   "disclaimer": "Pinned falsification book from Arb registry.v1.json, the finance lab registry, and the Kalshi confirmatory tape. Statuses are FALSIFIED, FAIL-N (n below the frozen n_target), UNSCORED, or PASS. PASS is a pre-registered statistical gate only. Not a trading edge. Nothing here is a live order, fund transfer, or advice.",
   "statusCounts": {
-    "FALSIFIED": 26,
+    "FALSIFIED": 27,
     "FAIL-N": 8,
     "UNSCORED": 4,
-    "PASS": 13
+    "PASS": 14
   },
   "multipleTesting": {
     "alpha": 0.05,
@@ -242,17 +271,17 @@
       },
       {
         "lab": "bfi-finance-lab",
-        "testsRun": 29,
-        "passCount": 13,
+        "testsRun": 31,
+        "passCount": 14,
         "alpha": 0.05,
-        "expectedFalsePositives": 1.45,
-        "scoredTests": 28,
-        "rawPassRate": 0.4483,
+        "expectedFalsePositives": 1.55,
+        "scoredTests": 30,
+        "rawPassRate": 0.4516,
         "holmPassCount": 0,
         "holmPassRate": 0,
         "bhFdrPassCount": 0,
         "bhFdrPassRate": 0,
-        "holmAlpha": 0.001786
+        "holmAlpha": 0.001667
       },
       {
         "lab": "bfi-kalshi-mm",
@@ -333,7 +362,9 @@
         }
       ],
       "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect −$7.06 / 100 contracts. Not a trading edge.",
-      "note": ""
+      "note": "",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "pm-spot-leadlag-btc15m-v1",
@@ -366,7 +397,9 @@
         }
       ],
       "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect −20.01 bps. Not a trading edge.",
-      "note": ""
+      "note": "",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "kalshi-maker-spread-queue-as-v1",
@@ -399,7 +432,9 @@
         }
       ],
       "verdict": "FAIL-N. n=327 missed the frozen n_target=400. Lab verdict FALSIFIED is not promoted. Not a trading edge.",
-      "note": "primary holdout; second holdout 2026-11-10 to 2026-11-24 stayed sealed"
+      "note": "primary holdout; second holdout 2026-11-10 to 2026-11-24 stayed sealed",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "kalshi-buy-favorite-v1",
@@ -432,7 +467,9 @@
         }
       ],
       "verdict": "UNSCORED. No holdout score has been published yet. Not a trading edge.",
-      "note": ""
+      "note": "",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "kalshi-resolution-delay-premium-v1",
@@ -465,7 +502,9 @@
         }
       ],
       "verdict": "UNSCORED. No holdout score has been published yet. Not a trading edge.",
-      "note": ""
+      "note": "",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "pm-arb-taker-taker-retrospective-v1",
@@ -498,7 +537,9 @@
         }
       ],
       "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect −164.03 bps. Not a trading edge.",
-      "note": "retrospective two-snapshot public-book lock scored 2026-11-05; not a pre-registered window"
+      "note": "retrospective two-snapshot public-book lock scored 2026-11-05; not a pre-registered window",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "hl-funding-carry-after-fee-v1",
@@ -531,7 +572,9 @@
         }
       ],
       "verdict": "FAIL-N. n=16 missed the frozen n_target=200. Lab verdict FALSIFIED is not promoted. Not a trading edge.",
-      "note": "Primary n=16 missed frozen n_target=200. Paper-only public fundingHistory. Second holdout stayed sealed. Not a rerun of AVAX/LINK."
+      "note": "Primary n=16 missed frozen n_target=200. Paper-only public fundingHistory. Second holdout stayed sealed. Not a rerun of AVAX/LINK.",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "kalshi-shock-reversal-volume-v1",
@@ -564,7 +607,9 @@
         }
       ],
       "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect $2.07 / 100 contracts. Not a trading edge.",
-      "note": "primary holdout; second holdout stayed sealed"
+      "note": "primary holdout; second holdout stayed sealed",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "kalshi-momentum-category-v1",
@@ -597,7 +642,9 @@
         }
       ],
       "verdict": "FAIL-N. n=6 missed the frozen n_target=200. Lab verdict FAIL-N is not promoted. Not a trading edge.",
-      "note": "primary holdout; second holdout stayed sealed"
+      "note": "primary holdout; second holdout stayed sealed",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "pm-btc15m-overreaction-volregime-v1",
@@ -630,7 +677,9 @@
         }
       ],
       "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect $4.51 / 100 contracts. Not a trading edge.",
-      "note": "primary holdout; second holdout unsealed after CI entirely positive"
+      "note": "primary holdout; second holdout unsealed after CI entirely positive",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "kalshi-flb-category-ttr-v1",
@@ -663,7 +712,9 @@
         }
       ],
       "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect $7.85 / 100 contracts. Not a trading edge.",
-      "note": "primary holdout; second holdout 2026-11-10 to 2026-11-24 was unsealed because primary n met and CI lo > 0; it did not replicate"
+      "note": "primary holdout; second holdout 2026-11-10 to 2026-11-24 was unsealed because primary n met and CI lo > 0; it did not replicate",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "cross-venue-kalshi-pm-settled-lock-v1",
@@ -696,7 +747,9 @@
         }
       ],
       "verdict": "FAIL-N. n=0 missed the frozen n_target=80. Lab verdict FAIL-N is not promoted. Not a trading edge.",
-      "note": "primary holdout; second holdout stayed sealed"
+      "note": "primary holdout; second holdout stayed sealed",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "kalshi-near-res-time-decay-v1",
@@ -729,7 +782,9 @@
         }
       ],
       "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect $2.75 / 100 contracts. Not a trading edge.",
-      "note": "primary holdout replayed to n=200 in the frozen window; second holdout stayed sealed"
+      "note": "primary holdout replayed to n=200 in the frozen window; second holdout stayed sealed",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "pm-btc15m-spot-oracle-late-v1",
@@ -762,7 +817,9 @@
         }
       ],
       "verdict": "FAIL-N. n=22 missed the frozen n_target=200. Lab verdict FAIL-N is not promoted. Not a trading edge.",
-      "note": "primary holdout expanded via historical replay; second stayed sealed"
+      "note": "primary holdout expanded via historical replay; second stayed sealed",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "kalshi-term-structure-inversion-v1",
@@ -795,7 +852,9 @@
         }
       ],
       "verdict": "FAIL-N. n=0 missed the frozen n_target=80. Lab verdict FAIL-N is not promoted. Not a trading edge.",
-      "note": "primary holdout; second holdout stayed sealed"
+      "note": "primary holdout; second holdout stayed sealed",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "cross-market-nested-consistency-v1",
@@ -828,7 +887,9 @@
         }
       ],
       "verdict": "FAIL-N. n=0 missed the frozen n_target=80. Lab verdict FAIL-N is not promoted. Not a trading edge.",
-      "note": "primary holdout; second holdout stayed sealed"
+      "note": "primary holdout; second holdout stayed sealed",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "cross-venue-resolution-rule-divergence-v1",
@@ -861,7 +922,9 @@
         }
       ],
       "verdict": "FAIL-N. n=0 missed the frozen n_target=80. Lab verdict FAIL-N is not promoted. Not a trading edge.",
-      "note": "primary holdout; second holdout stayed sealed"
+      "note": "primary holdout; second holdout stayed sealed",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
     {
       "id": "major-pair-nested-logistic-v1",
@@ -894,7 +957,9 @@
         }
       ],
       "verdict": "FALSIFIED. Not a trading edge.",
-      "note": ""
+      "note": "",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "leakage-safe-ml-screen-v1",
@@ -927,7 +992,9 @@
         }
       ],
       "verdict": "FALSIFIED. Not a trading edge.",
-      "note": ""
+      "note": "",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "carry-momentum-regime-v1",
@@ -960,7 +1027,9 @@
         }
       ],
       "verdict": "FALSIFIED. Not a trading edge.",
-      "note": ""
+      "note": "",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-reversal-calendar-v1",
@@ -993,7 +1062,9 @@
         }
       ],
       "verdict": "FALSIFIED. Not a trading edge.",
-      "note": ""
+      "note": "",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-realized-vol-1d-v1",
@@ -1026,7 +1097,9 @@
         }
       ],
       "verdict": "FALSIFIED. HAR-RV has the best pooled QLIKE but is not in the pair-count MCS (2/6). EWMA alone is in the MCS. EURCHF is a composition effect. Robust finding unsupported. Not a trading edge.",
-      "note": "HAR-RV has the best pooled QLIKE but is not in the pair-count MCS (2/6). EWMA alone is in the MCS. EURCHF is a composition effect. Robust finding unsupported."
+      "note": "HAR-RV has the best pooled QLIKE but is not in the pair-count MCS (2/6). EWMA alone is in the MCS. EURCHF is a composition effect. Robust finding unsupported.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "direction-density-crps-v1",
@@ -1059,7 +1132,9 @@
         }
       ],
       "verdict": "FALSIFIED. Not a trading edge.",
-      "note": ""
+      "note": "",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-var-es-1d-v1",
@@ -1092,7 +1167,9 @@
         }
       ],
       "verdict": "FALSIFIED. EWMA 0/6 pairs at both levels. GARCH 1/6 at 99% and 2/6 at 97.5%. HAR-RV 4/6 at 99% and 2/6 at 97.5%. No model is adequate on all pairs at both levels. Not a trading edge.",
-      "note": "EWMA 0/6 pairs at both levels. GARCH 1/6 at 99% and 2/6 at 97.5%. HAR-RV 4/6 at 99% and 2/6 at 97.5%. No model is adequate on all pairs at both levels."
+      "note": "EWMA 0/6 pairs at both levels. GARCH 1/6 at 99% and 2/6 at 97.5%. HAR-RV 4/6 at 99% and 2/6 at 97.5%. No model is adequate on all pairs at both levels.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-rv-horizon-5-22-v1",
@@ -1125,7 +1202,9 @@
         }
       ],
       "verdict": "PASS of a pre-registered statistical gate only. Pre-registered MCS-inclusion gates pass. Exclusive 1-day MCS (EWMA only) does not hold at 22 days because HAR joins. Pooled QLIKE remains a EURCHF composition effect. Evidence advancement denied. Evidence advancement denied. Not a trading edge.",
-      "note": "Pre-registered MCS-inclusion gates pass. Exclusive 1-day MCS (EWMA only) does not hold at 22 days because HAR joins. Pooled QLIKE remains a EURCHF composition effect. Evidence advancement denied."
+      "note": "Pre-registered MCS-inclusion gates pass. Exclusive 1-day MCS (EWMA only) does not hold at 22 days because HAR joins. Pooled QLIKE remains a EURCHF composition effect. Evidence advancement denied.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-heavy-tail-var-99-v1",
@@ -1158,7 +1237,9 @@
         }
       ],
       "verdict": "FALSIFIED. Student-t EWMA is adequate on 3/6 pairs; FHS on 1/6; Gaussian on 0/6. Neither candidate reaches ≥4/6. Not a trading edge.",
-      "note": "Student-t EWMA is adequate on 3/6 pairs; FHS on 1/6; Gaussian on 0/6. Neither candidate reaches ≥4/6."
+      "note": "Student-t EWMA is adequate on 3/6 pairs; FHS on 1/6; Gaussian on 0/6. Neither candidate reaches ≥4/6.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-har-x-usd-spillover-v1",
@@ -1191,7 +1272,9 @@
         }
       ],
       "verdict": "PASS of a pre-registered statistical gate only. Pre-registered MCS-inclusion gate passes (HAR-X in 4/5 pair MCS sets). HAR-X pooled QLIKE is worse than own HAR (-9.4309766616 vs -9.5358602245). MCS is wide (EWMA, GARCH, HAR, HAR-X). Evidence advancement denied. Evidence advancement denied. Not a trading edge.",
-      "note": "Pre-registered MCS-inclusion gate passes (HAR-X in 4/5 pair MCS sets). HAR-X pooled QLIKE is worse than own HAR (-9.4309766616 vs -9.5358602245). MCS is wide (EWMA, GARCH, HAR, HAR-X). Evidence advancement denied."
+      "note": "Pre-registered MCS-inclusion gate passes (HAR-X in 4/5 pair MCS sets). HAR-X pooled QLIKE is worse than own HAR (-9.4309766616 vs -9.5358602245). MCS is wide (EWMA, GARCH, HAR, HAR-X). Evidence advancement denied.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-regime-conditional-var-99-v1",
@@ -1224,7 +1307,9 @@
         }
       ],
       "verdict": "PASS of a pre-registered statistical gate only. Student-t EWMA 99% VaR/ES on high-vol days is adequate on 4/6 pairs (EURUSD, EURJPY, EURCHF, EURCAD). EURGBP and EURAUD fail Kupiec (too few exceptions). Actual n per pair is 595-1857, not the MDE sketch of 1361, because origin-local p80 of training EWMA is not a 20% test-day slice. Exception band 8-21 holds only for EURCHF (21). Origin 109 untouched. Evidence advancement denied. Not a trading edge.",
-      "note": "Student-t EWMA 99% VaR/ES on high-vol days is adequate on 4/6 pairs (EURUSD, EURJPY, EURCHF, EURCAD). EURGBP and EURAUD fail Kupiec (too few exceptions). Actual n per pair is 595-1857, not the MDE sketch of 1361, because origin-local p80 of training EWMA is not a 20% test-day slice. Exception band 8-21 holds only for EURCHF (21). Origin 109 untouched."
+      "note": "Student-t EWMA 99% VaR/ES on high-vol days is adequate on 4/6 pairs (EURUSD, EURJPY, EURCHF, EURCAD). EURGBP and EURAUD fail Kupiec (too few exceptions). Actual n per pair is 595-1857, not the MDE sketch of 1361, because origin-local p80 of training EWMA is not a 20% test-day slice. Exception band 8-21 holds only for EURCHF (21). Origin 109 untouched.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-eurchf-snb-dummy-garch-var-99-v1",
@@ -1257,7 +1342,9 @@
         }
       ],
       "verdict": "FALSIFIED. Window-local NLL chose delta=0 on both dummies (mean δ=0). The calendar overlay therefore collapsed to plain GARCH Student-t and still over-rejects: 122 exceptions vs 68 expected, Kupiec p=0, CC p=0, Z2 p=0.000918. Falsified. Origin 109 untouched. Not a trading edge.",
-      "note": "Window-local NLL chose delta=0 on both dummies (mean δ=0). The calendar overlay therefore collapsed to plain GARCH Student-t and still over-rejects: 122 exceptions vs 68 expected, Kupiec p=0, CC p=0, Z2 p=0.000918. Falsified. Origin 109 untouched."
+      "note": "Window-local NLL chose delta=0 on both dummies (mean δ=0). The calendar overlay therefore collapsed to plain GARCH Student-t and still over-rejects: 122 exceptions vs 68 expected, Kupiec p=0, CC p=0, Z2 p=0.000918. Falsified. Origin 109 untouched.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-har-rs-semivariance-v1",
@@ -1290,7 +1377,9 @@
         }
       ],
       "verdict": "PASS of a pre-registered statistical gate only. Pre-registered MCS-inclusion gate passes (HAR-RS in 4/6 pair MCS sets). HAR-RS pooled QLIKE is far worse than own HAR (71.2620398429 vs -9.5139086404), driven by an EURCHF blow-up (QLIKE 470). DM vs HAR-RV is insignificant on every pair (p≈0.26-0.32). IV-HAR not tested. Evidence advancement denied. Evidence advancement denied. Not a trading edge.",
-      "note": "Pre-registered MCS-inclusion gate passes (HAR-RS in 4/6 pair MCS sets). HAR-RS pooled QLIKE is far worse than own HAR (71.2620398429 vs -9.5139086404), driven by an EURCHF blow-up (QLIKE 470). DM vs HAR-RV is insignificant on every pair (p≈0.26-0.32). IV-HAR not tested. Evidence advancement denied."
+      "note": "Pre-registered MCS-inclusion gate passes (HAR-RS in 4/6 pair MCS sets). HAR-RS pooled QLIKE is far worse than own HAR (71.2620398429 vs -9.5139086404), driven by an EURCHF blow-up (QLIKE 470). DM vs HAR-RV is insignificant on every pair (p≈0.26-0.32). IV-HAR not tested. Evidence advancement denied.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-har-rs-semivariance-v2",
@@ -1323,7 +1412,9 @@
         }
       ],
       "verdict": "FALSIFIED. v1 QLIKE 71.26 was a floor bug. v2 pooled QLIKE is -9.4716264444 vs HAR-RV -9.5139086404 (same order, HAR-RV still lower). HAR-RS is in 2/6 pair MCS sets, so the pre-registered MCS-inclusion gate fails. Origin 109 untouched. Not a trading edge.",
-      "note": "v1 QLIKE 71.26 was a floor bug. v2 pooled QLIKE is -9.4716264444 vs HAR-RV -9.5139086404 (same order, HAR-RV still lower). HAR-RS is in 2/6 pair MCS sets, so the pre-registered MCS-inclusion gate fails. Origin 109 untouched."
+      "note": "v1 QLIKE 71.26 was a floor bug. v2 pooled QLIKE is -9.4716264444 vs HAR-RV -9.5139086404 (same order, HAR-RV still lower). HAR-RS is in 2/6 pair MCS sets, so the pre-registered MCS-inclusion gate fails. Origin 109 untouched.",
+      "predecessorId": "fx-har-rs-semivariance-v1",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-regime-var-nu-floor-12-v1",
@@ -1356,7 +1447,9 @@
         }
       ],
       "verdict": "PASS of a pre-registered statistical gate only. ν≥12 raises EURGBP exceptions 5→8 and EURAUD 3→5; both now pass Kupiec. 5/6 pairs adequate (EURCHF fails Z2 p=0.037661 with 26 exceptions). Origins 97-108 high-vol confirmation is underpowered (EURGBP/EURAUD n=0). Origin 109 untouched. Evidence advancement denied. Not a trading edge.",
-      "note": "ν≥12 raises EURGBP exceptions 5→8 and EURAUD 3→5; both now pass Kupiec. 5/6 pairs adequate (EURCHF fails Z2 p=0.037661 with 26 exceptions). Origins 97-108 high-vol confirmation is underpowered (EURGBP/EURAUD n=0). Origin 109 untouched."
+      "note": "ν≥12 raises EURGBP exceptions 5→8 and EURAUD 3→5; both now pass Kupiec. 5/6 pairs adequate (EURCHF fails Z2 p=0.037661 with 26 exceptions). Origins 97-108 high-vol confirmation is underpowered (EURGBP/EURAUD n=0). Origin 109 untouched.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-eurchf-evt-pot-var-99-v1",
@@ -1389,7 +1482,9 @@
         }
       ],
       "verdict": "FALSIFIED. 55 exceptions sit in the 53-84 Kupiec band (p=0.100264) and Z2 does not reject (p=0.260938), but Christoffersen CC rejects (p=0.009613, 3 consecutive exception pairs). Better than SNB-dummy GARCH (122 exceptions) and still not adequate. Origin 109 untouched. Not a trading edge.",
-      "note": "55 exceptions sit in the 53-84 Kupiec band (p=0.100264) and Z2 does not reject (p=0.260938), but Christoffersen CC rejects (p=0.009613, 3 consecutive exception pairs). Better than SNB-dummy GARCH (122 exceptions) and still not adequate. Origin 109 untouched."
+      "note": "55 exceptions sit in the 53-84 Kupiec band (p=0.100264) and Z2 does not reject (p=0.260938), but Christoffersen CC rejects (p=0.009613, 3 consecutive exception pairs). Better than SNB-dummy GARCH (122 exceptions) and still not adequate. Origin 109 untouched.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-eurchf-garch-evt-pot-var-99-v1",
@@ -1422,7 +1517,9 @@
         }
       ],
       "verdict": "PASS of a pre-registered statistical gate only. GARCH filtering repaired EWMA EVT clustering: n11 3→1, CC p 0.009613→0.887533. 66 exceptions sit in the 53-84 Kupiec band. Confirmation origins 97-108 also pass (n=756, 9 exceptions). Origin 109 untouched. Evidence advancement denied. Not a trading edge.",
-      "note": "GARCH filtering repaired EWMA EVT clustering: n11 3→1, CC p 0.009613→0.887533. 66 exceptions sit in the 53-84 Kupiec band. Confirmation origins 97-108 also pass (n=756, 9 exceptions). Origin 109 untouched."
+      "note": "GARCH filtering repaired EWMA EVT clustering: n11 3→1, CC p 0.009613→0.887533. 66 exceptions sit in the 53-84 Kupiec band. Confirmation origins 97-108 also pass (n=756, 9 exceptions). Origin 109 untouched.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-har-weekend-gap-v1",
@@ -1455,7 +1552,9 @@
         }
       ],
       "verdict": "FALSIFIED. Friday-decision RV is a calendar proxy, not a realized kernel. HAR-GAP is in 2/6 pair MCS sets (EURJPY, EURCHF). Origin 109 untouched. Not a trading edge.",
-      "note": "Friday-decision RV is a calendar proxy, not a realized kernel. HAR-GAP is in 2/6 pair MCS sets (EURJPY, EURCHF). Origin 109 untouched."
+      "note": "Friday-decision RV is a calendar proxy, not a realized kernel. HAR-GAP is in 2/6 pair MCS sets (EURJPY, EURCHF). Origin 109 untouched.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-har-common-factor-v1",
@@ -1488,7 +1587,9 @@
         }
       ],
       "verdict": "PASS of a pre-registered statistical gate only. Leave-one-out equal-weighted RV of the other five pairs. DXY is out of the public-source contract. HAR-CF is in 4/6 pair MCS sets and has slightly lower pooled QLIKE than HAR-RV. Origin 109 untouched. Evidence advancement denied. Not a trading edge.",
-      "note": "Leave-one-out equal-weighted RV of the other five pairs. DXY is out of the public-source contract. HAR-CF is in 4/6 pair MCS sets and has slightly lower pooled QLIKE than HAR-RV. Origin 109 untouched."
+      "note": "Leave-one-out equal-weighted RV of the other five pairs. DXY is out of the public-source contract. HAR-CF is in 4/6 pair MCS sets and has slightly lower pooled QLIKE than HAR-RV. Origin 109 untouched.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-eurchf-garch-evt-robustness-v1",
@@ -1521,7 +1622,9 @@
         }
       ],
       "verdict": "PASS of a pre-registered statistical gate only. 8/15 configs pass Kupiec+CC+Z2. POT 90% is robust across 252/504/1008. 252-day windows fail at 95/97.5. Student-t fails all three windows. Fernandez-Steel skew-t passes only 504. Round 8 expanding 90% snapshot is unchanged. Origin 109 frozen. Evidence advancement denied. Not a trading edge.",
-      "note": "8/15 configs pass Kupiec+CC+Z2. POT 90% is robust across 252/504/1008. 252-day windows fail at 95/97.5. Student-t fails all three windows. Fernandez-Steel skew-t passes only 504. Round 8 expanding 90% snapshot is unchanged. Origin 109 frozen."
+      "note": "8/15 configs pass Kupiec+CC+Z2. POT 90% is robust across 252/504/1008. 252-day windows fail at 95/97.5. Student-t fails all three windows. Fernandez-Steel skew-t passes only 504. Round 8 expanding 90% snapshot is unchanged. Origin 109 frozen.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-har-pca-factor-v1",
@@ -1554,7 +1657,9 @@
         }
       ],
       "verdict": "FALSIFIED. MCS 4/6 holds, so PCA is not statistically worse than the best set. Pooled QLIKE is worse than HAR-RV (-9.5021797589 vs -9.5139086404); Diebold-Mariano HAC one-sided 10% fails (two-sided p=0.688977). Combined gate FALSIFIED. Equal-weight HAR-CF remains the passing common-factor spec. Origin 109 frozen. Not a trading edge.",
-      "note": "MCS 4/6 holds, so PCA is not statistically worse than the best set. Pooled QLIKE is worse than HAR-RV (-9.5021797589 vs -9.5139086404); Diebold-Mariano HAC one-sided 10% fails (two-sided p=0.688977). Combined gate FALSIFIED. Equal-weight HAR-CF remains the passing common-factor spec. Origin 109 frozen."
+      "note": "MCS 4/6 holds, so PCA is not statistically worse than the best set. Pooled QLIKE is worse than HAR-RV (-9.5021797589 vs -9.5139086404); Diebold-Mariano HAC one-sided 10% fails (two-sided p=0.688977). Combined gate FALSIFIED. Equal-weight HAR-CF remains the passing common-factor spec. Origin 109 frozen.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-vrp-dispersion-proxy-v1",
@@ -1588,7 +1693,9 @@
         }
       ],
       "verdict": "PASS of a pre-registered statistical gate only. PASS 6/6. Pooled n=40824 (6804×6). One-sided HAC p: EURUSD 0.001687, EURGBP 0.016992, EURJPY 0.0, EURCHF 0.0, EURCAD 0.006207, EURAUD 0.0. T88 remains 9. Origin 109 untouched. Unmerged stacked PR. Evidence advancement denied. Not a trading edge.",
-      "note": "PASS 6/6. Pooled n=40824 (6804×6). One-sided HAC p: EURUSD 0.001687, EURGBP 0.016992, EURJPY 0.0, EURCHF 0.0, EURCAD 0.006207, EURAUD 0.0. T88 remains 9. Origin 109 untouched. Unmerged stacked PR."
+      "note": "PASS 6/6. Pooled n=40824 (6804×6). One-sided HAC p: EURUSD 0.001687, EURGBP 0.016992, EURJPY 0.0, EURCHF 0.0, EURCAD 0.006207, EURAUD 0.0. T88 remains 9. Origin 109 untouched. Unmerged stacked PR.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_fx_vrp_dispersion_proxy.py"
     },
     {
       "id": "fx-phase144-prospective-har-cf-v1",
@@ -1622,7 +1729,9 @@
         }
       ],
       "verdict": "PASS of a pre-registered statistical gate only. PASS MCS 5/6 (EURGBP out). Pooled n=180. HAR-CF QLIKE −10.3576596495 vs HAR-RV −10.35439527. DM-HAC two-sided p=0.718908 does not beat HAR-RV. Origin 109 frozen. Unmerged stacked PR. Evidence advancement denied. Not a trading edge.",
-      "note": "PASS MCS 5/6 (EURGBP out). Pooled n=180. HAR-CF QLIKE −10.3576596495 vs HAR-RV −10.35439527. DM-HAC two-sided p=0.718908 does not beat HAR-RV. Origin 109 frozen. Unmerged stacked PR."
+      "note": "PASS MCS 5/6 (EURGBP out). Pooled n=180. HAR-CF QLIKE −10.3576596495 vs HAR-RV −10.35439527. DM-HAC two-sided p=0.718908 does not beat HAR-RV. Origin 109 frozen. Unmerged stacked PR.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-phase144-prospective-garch-evt-v1",
@@ -1656,7 +1765,9 @@
         }
       ],
       "verdict": "PASS of a pre-registered statistical gate only. PASS underpowered VaR. Exceptions 1, Kupiec p=0.311436, CC p=0.578099, Z2 p=0.258452. E[exceptions]=0.30 < 5. Origin 109 frozen. Unmerged stacked PR. Evidence advancement denied. Not a trading edge.",
-      "note": "PASS underpowered VaR. Exceptions 1, Kupiec p=0.311436, CC p=0.578099, Z2 p=0.258452. E[exceptions]=0.30 < 5. Origin 109 frozen. Unmerged stacked PR."
+      "note": "PASS underpowered VaR. Exceptions 1, Kupiec p=0.311436, CC p=0.578099, Z2 p=0.258452. E[exceptions]=0.30 < 5. Origin 109 frozen. Unmerged stacked PR.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-phase144-prospective-vrp-v1",
@@ -1690,7 +1801,9 @@
         }
       ],
       "verdict": "PASS of a pre-registered statistical gate only. PASS 5/6 (gate ≥4/6). EURGBP fail one-sided p=0.115281. Other pairs pass. Origin 109 frozen. Unmerged stacked PR. Evidence advancement denied. Not a trading edge.",
-      "note": "PASS 5/6 (gate ≥4/6). EURGBP fail one-sided p=0.115281. Other pairs pass. Origin 109 frozen. Unmerged stacked PR."
+      "note": "PASS 5/6 (gate ≥4/6). EURGBP fail one-sided p=0.115281. Other pairs pass. Origin 109 frozen. Unmerged stacked PR.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-garch-evt-other-five-v1",
@@ -1724,7 +1837,9 @@
         }
       ],
       "verdict": "PASS of a pre-registered statistical gate only. PASS 4/5. EURUSD/EURGBP/EURJPY/EURAUD pass. EURCAD is a separate FALSIFIED pair row. Origin 109 frozen. Unmerged stacked PR. Evidence advancement denied. Not a trading edge.",
-      "note": "PASS 4/5. EURUSD/EURGBP/EURJPY/EURAUD pass. EURCAD is a separate FALSIFIED pair row. Origin 109 frozen. Unmerged stacked PR."
+      "note": "PASS 4/5. EURUSD/EURGBP/EURJPY/EURAUD pass. EURCAD is a separate FALSIFIED pair row. Origin 109 frozen. Unmerged stacked PR.",
+      "predecessorId": "fx-eurchf-garch-evt-pot-var-99-v1",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-garch-evt-eurcad-overconservative-v1",
@@ -1758,7 +1873,9 @@
         }
       ],
       "verdict": "FALSIFIED. FALSIFIED. EURCAD over-conservative: 43 exceptions vs ~68 expected. Kupiec p=0.001067, CC p=0.003598, Z2 p=1.0. Origin 109 frozen. Unmerged stacked PR. Not a trading edge.",
-      "note": "FALSIFIED. EURCAD over-conservative: 43 exceptions vs ~68 expected. Kupiec p=0.001067, CC p=0.003598, Z2 p=1.0. Origin 109 frozen. Unmerged stacked PR."
+      "note": "FALSIFIED. EURCAD over-conservative: 43 exceptions vs ~68 expected. Kupiec p=0.001067, CC p=0.003598, Z2 p=1.0. Origin 109 frozen. Unmerged stacked PR.",
+      "predecessorId": "fx-eurchf-garch-evt-pot-var-99-v1",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-har-shrink-factor-v1",
@@ -1792,7 +1909,9 @@
         }
       ],
       "verdict": "FALSIFIED. FALSIFIED. MCS 4/6 holds. Pooled QLIKE −9.4934146034 vs HAR-RV −9.5139086404. Diebold-Mariano HAC two-sided p=0.430542; one-sided p=1.0. Combined gate FALSIFIED. Origin 109 frozen. Unmerged stacked PR. Not a trading edge.",
-      "note": "FALSIFIED. MCS 4/6 holds. Pooled QLIKE −9.4934146034 vs HAR-RV −9.5139086404. Diebold-Mariano HAC two-sided p=0.430542; one-sided p=1.0. Combined gate FALSIFIED. Origin 109 frozen. Unmerged stacked PR."
+      "note": "FALSIFIED. MCS 4/6 holds. Pooled QLIKE −9.4934146034 vs HAR-RV −9.5139086404. Diebold-Mariano HAC two-sided p=0.430542; one-sided p=1.0. Combined gate FALSIFIED. Origin 109 frozen. Unmerged stacked PR.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
     {
       "id": "fx-rounds-1-10-holm-bh-ledger-v1",
@@ -1826,7 +1945,81 @@
         }
       ],
       "verdict": "UNSCORED. No holdout score has been published yet. Not a trading edge.",
-      "note": "UNSCORED published multiplicity ledger. Discovery Holm 5% 9 / BH 5% 12 (m=21). Calibration Holm 5% 4 / BH 5% 6 (m=27). Combined m=48. Romano–Wolf not computed. Not a confirmatory claim. Unmerged stacked PR."
+      "note": "UNSCORED published multiplicity ledger. Discovery Holm 5% 9 / BH 5% 12 (m=21). Calibration Holm 5% 4 / BH 5% 6 (m=27). Combined m=48. Romano–Wolf not computed. Not a confirmatory claim. Unmerged stacked PR.",
+      "predecessorId": null,
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
+    },
+    {
+      "id": "fx-garch-evt-xi-bound-v1",
+      "title": "Bounded GPD shape GARCH-EVT on six pairs",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/24",
+      "prLabel": "bfi-finance-lab#24",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "FALSIFIED",
+      "hypothesis": "EURCAD's 90% POT GARCH-EVT over-conservatism (43 exceptions, Kupiec p=0.001067 on the locked ξ∈[-0.45,0.45] spec) is a GPD shape-clip artifact. A single frozen cross-pair specification — the same GARCH(1,1) one-step-ahead residual filter and 90% POT GPD MOM, with ξ clipped to [-0.15, 0.15] instead of [-0.45, 0.45] — is statistically adequate on at least 5 of 6 ECB major pairs under Kupiec UC, Christoffersen CC, Acerbi-Szekely Z2 (all p≥0.05) and mean ES ≥ mean VaR. Diagnosis of rolling ξ_raw, residual excess kurtosis, and GARCH scale is reported but is not a gate. Origins 1-108; origin 109 stays frozen. The locked ξ∈[-0.45,0.45] EURCHF and other-five verdicts are not restated.",
+      "holdout": "Six ECB euro pairs, origins 1–108, n=6804 per pair, pooled n=40824. Origin 109 frozen. Unmerged stacked PR #24.",
+      "n": 40824,
+      "nTarget": null,
+      "registrationHash": "sha256:ef268d6cc679d497c4ab4509d547b90f1d5018eec5a7504a75a039de6b7175dd",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "4.0000",
+          "detail": "pairs_xi_bound_adequate"
+        },
+        {
+          "label": "n",
+          "value": "40,824",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:ef268d6cc679…"
+        }
+      ],
+      "verdict": "FALSIFIED. FALSIFIED 4/6. CAD unclipped ξ is identically 0 and never hits the 0.45 clip. EURCHF exceptions 92, Kupiec p=0.005594, CC p=0.020968, Z2 p=0.023815. Origin 109 frozen. Unmerged stacked PR. Not a trading edge.",
+      "note": "FALSIFIED 4/6. CAD unclipped ξ is identically 0 and never hits the 0.45 clip. EURCHF exceptions 92, Kupiec p=0.005594, CC p=0.020968, Z2 p=0.023815. Origin 109 frozen. Unmerged stacked PR.",
+      "predecessorId": "fx-garch-evt-eurcad-overconservative-v1",
+      "verifyCommand": "python3 scripts/validate_fx_garch_evt_xi_bound.py"
+    },
+    {
+      "id": "fx-vrp-robust-placebo-v1",
+      "title": "VRP regime/subperiod/horizon robustness plus placebo",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/25",
+      "prLabel": "bfi-finance-lab#25",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "The locked VRP proxy (lagged leave-one-out mean RV of the other five ECB euro pairs minus own RV predicting ΔRV) remains HAC-positive at one-sided 10% on at least 4 of 6 pairs in (i) the high-vol tercile of lagged own RV, (ii) the post-2020-01-01 subsample, (iii) 5-day forward mean RV, and (iv) 22-day forward mean RV. A negative-control placebo that permutes the proxy against ΔRV with a frozen RNG (199 draws, seed 20261222) has empirical one-sided 10% rejection rate in [0.05, 0.16]. Origins 1-108; origin 109 stays frozen. Locked 6/6 VRP and Holm 5% discovery survivors are not restated.",
+      "holdout": "Six ECB euro pairs, origins 1–108, pooled n=40824. Placebo 199 draws, seed 20261222. Origin 109 frozen. Unmerged stacked PR #25.",
+      "n": 40824,
+      "nTarget": null,
+      "registrationHash": "sha256:dcbe3e867a57701e5164672202b3a0195c742757664d2ee07e2a5bc39c1cc937",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "vrp_robust_placebo_pass"
+        },
+        {
+          "label": "n",
+          "value": "40,824",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:dcbe3e867a57…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. PASS 6/6. Placebo 116/1194 = 0.097152 ∈ [0.05, 0.16]. Pooled n=40824. Origin 109 frozen. Unmerged stacked PR. Evidence advancement denied. Not a trading edge.",
+      "note": "PASS 6/6. Placebo 116/1194 = 0.097152 ∈ [0.05, 0.16]. Pooled n=40824. Origin 109 frozen. Unmerged stacked PR.",
+      "predecessorId": "fx-vrp-dispersion-proxy-v1",
+      "verifyCommand": "python3 scripts/validate_fx_vrp_robust_placebo.py"
     },
     {
       "id": "kalshi-maker-spread-n556",
@@ -1859,7 +2052,9 @@
         }
       ],
       "verdict": "UNSCORED. n=556 confirmatory tape; after-fee 95% CI [−$2.04 / 100 contracts, −$0.94 / 100 contracts] / $100. Second holdout sealed. Not a confirmatory claim. Not a trading edge.",
-      "note": "Primary n_holdout=328 plus next-open 228. Second holdout Nov 10–24 UTC sealed. After-fee CI entirely below zero."
+      "note": "Primary n_holdout=328 plus next-open 228. Second holdout Nov 10–24 UTC sealed. After-fee CI entirely below zero.",
+      "predecessorId": null,
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\""
     },
     {
       "id": "kalshi-inventory-as-quoting-v1",
@@ -1892,7 +2087,9 @@
         }
       ],
       "verdict": "FALSIFIED. Lab verdict FAIL. After-fee 95% CI [−$1.39 / 100 contracts, −$0.25 / 100 contracts]. Not a trading edge.",
-      "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Distinct from maker-spread-n556 UNSCORED. Second holdout sealed."
+      "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Distinct from maker-spread-n556 UNSCORED. Second holdout sealed.",
+      "predecessorId": null,
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\""
     },
     {
       "id": "kalshi-quoting-toxicity-filter-v1",
@@ -1925,7 +2122,9 @@
         }
       ],
       "verdict": "FALSIFIED. Lab verdict FAIL. After-fee 95% CI [−$0.89 / 100 contracts, −$0.36 / 100 contracts]. Not a trading edge.",
-      "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Distinct from maker-spread-n556 UNSCORED and inventory FAIL. Second holdout sealed."
+      "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Distinct from maker-spread-n556 UNSCORED and inventory FAIL. Second holdout sealed.",
+      "predecessorId": null,
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\""
     },
     {
       "id": "kalshi-quoting-lowvol-regime-v1",
@@ -1958,7 +2157,9 @@
         }
       ],
       "verdict": "FALSIFIED. Lab verdict FAIL. After-fee 95% CI [−$1.28 / 100 contracts, −$0.60 / 100 contracts]. Not a trading edge.",
-      "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Quotes only when reconstructed book spread ≤ 2 ticks. Distinct from maker-spread-n556 UNSCORED and inventory FAIL. Second holdout sealed."
+      "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Quotes only when reconstructed book spread ≤ 2 ticks. Distinct from maker-spread-n556 UNSCORED and inventory FAIL. Second holdout sealed.",
+      "predecessorId": null,
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\""
     },
     {
       "id": "kalshi-quoting-onesided-lag-idle-v1",
@@ -1991,7 +2192,9 @@
         }
       ],
       "verdict": "FALSIFIED. Lab verdict FAIL. After-fee 95% CI [−$1.59 / 100 contracts, −$0.62 / 100 contracts]. Not a trading edge.",
-      "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Idle after lagged one-sided fill_kind. Distinct from toxicity and low-vol FAILs. Second holdout sealed."
+      "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Idle after lagged one-sided fill_kind. Distinct from toxicity and low-vol FAILs. Second holdout sealed.",
+      "predecessorId": null,
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\""
     }
   ]
 }

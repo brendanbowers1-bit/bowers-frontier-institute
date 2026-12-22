@@ -41,6 +41,15 @@ test("public registry.json matches UI research and falsification counts", async 
   expect(registry.falsification).toHaveLength(falsification.hypotheses.length);
   expect(registry.counts.statusCounts).toEqual(falsification.statusCounts);
   expect(schema.$id).toContain("public-registry.schema.json");
+  const [csvRes, atomRes] = await Promise.all([request.get("/registry.csv"), request.get("/feed.xml")]);
+  expect(csvRes.ok()).toBeTruthy();
+  expect(atomRes.ok()).toBeTruthy();
+  const csv = await csvRes.text();
+  const atom = await atomRes.text();
+  expect(csv.split("\n")[0]).toContain("predecessorId");
+  expect(csv).toContain("fx-garch-evt-xi-bound");
+  expect(atom).toContain("http://www.w3.org/2005/Atom");
+  expect(atom).toContain("Not a trading feed");
   for (const row of [...registry.research, ...registry.falsification]) {
     expect(row.prUrl).toMatch(/^https:\/\/github.com\/.+\/pull\/\d+$/);
     expect(row.commitSha).toMatch(/^[0-9a-f]{40}$/);

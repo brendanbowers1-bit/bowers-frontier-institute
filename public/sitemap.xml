@@ -18,4 +18,10 @@
   <url>
     <loc>https://brendanbowers1-bit.github.io/bowers-frontier-institute/registry.json</loc>
   </url>
+  <url>
+    <loc>https://brendanbowers1-bit.github.io/bowers-frontier-institute/registry.csv</loc>
+  </url>
+  <url>
+    <loc>https://brendanbowers1-bit.github.io/bowers-frontier-institute/feed.xml</loc>
+  </url>
 </urlset>

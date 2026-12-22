@@ -70,7 +70,11 @@
     "back": "Voltar ao painel",
     "empty": "Não há hipóteses publicadas.",
     "methodsLink": "Como isto foi pontuado",
-    "unmergedStacked": "PR empilhado por fundir"
+    "unmergedStacked": "PR empilhado por fundir",
+    "lineageTitle": "Linha de hipóteses",
+    "predecessor": "Predecessor",
+    "noPredecessor": "Sem predecessor publicado",
+    "verifyCommand": "Comando de verificação"
   },
   "methods": {
     "kicker": "Papel / só investigação",
@@ -98,7 +102,12 @@
     "provenanceSealed": "Holdouts selados",
     "provenanceSealedBody": "A origem 109 no trabalho FX do BCE permanece congelada. Os segundos holdouts de Arb e Kalshi permanecem selados até o n_target primário ser atingido e o IC 95% após taxas ficar inteiramente acima de zero.",
     "provenanceVerifyTitle": "Comandos de verificação",
-    "provenanceVerifyLede": "Correr no checkout de laboratório nomeado no cartão. Estes comandos não colocam ordens nem chamam APIs de bolsa."
+    "provenanceVerifyLede": "Correr no checkout de laboratório nomeado no cartão. Estes comandos não colocam ordens nem chamam APIs de bolsa.",
+    "lineageTitle": "Cadeias de falsificação",
+    "lineageLede": "Cada hipótese publicada nomeia o predecessor e o comando de laboratório que reproduz o pin. As cadeias abaixo são transcritas de PRs publicados. São só papel/investigação e não um sinal de negociação.",
+    "lineageCsv": "CSV legível por máquina",
+    "lineageAtom": "Feed Atom",
+    "lineagePredecessorOf": "predecessor da linha anterior"
   },
   "falsification": {
     "kicker": "Papel / só investigação",

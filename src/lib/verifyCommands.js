@@ -6,7 +6,7 @@ export const VERIFY_COMMANDS = {
 };
 
 export function verifyCommandFor(item) {
-  const labCommand = VERIFY_COMMANDS[item.lab] ?? "cat PIN.json";
+  const labCommand = item.verifyCommand ?? VERIFY_COMMANDS[item.lab] ?? "cat PIN.json";
   const hash = item.registrationHash ? `# ${item.registrationHash}\n` : "";
   return `# ${item.id}\n${hash}${labCommand}`;
 }

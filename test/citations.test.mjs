@@ -28,8 +28,8 @@ test("BibTeX exports cover methods, the public dataset, and every published row"
 
   const research = hypothesesDoc.hypotheses ?? [];
   const falsification = falsificationDoc.hypotheses ?? [];
-  assert.equal(research.length >= 44, true);
-  assert.equal(falsification.length >= 51, true);
+  assert.equal(research.length >= 47, true);
+  assert.equal(falsification.length >= 53, true);
 
   const keys = new Set();
   for (const item of research) {

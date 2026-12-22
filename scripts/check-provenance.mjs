@@ -22,6 +22,11 @@ const regression605 = JSON.parse(
 const mt607 = JSON.parse(
   await readFile("vendor/labs/hodge-research/certificates/iteration_607_mt_decomposition.json", "utf8"),
 );
+const mt608 = JSON.parse(
+  await readFile("vendor/labs/hodge-research/certificates/iteration_608_k3_mt_kummer.json", "utf8"),
+);
+const xiBound = JSON.parse(await readFile("vendor/labs/bfi-finance-lab/round11-garch-evt-xi-bound.json", "utf8"));
+const vrpPlacebo = JSON.parse(await readFile("vendor/labs/bfi-finance-lab/round11-vrp-robust-placebo.json", "utf8"));
 
 if (JSON.stringify(hypotheses.pin) !== JSON.stringify(pin)) {
   fail("hypotheses.json pin must match vendor/labs/PIN.json exactly.");
@@ -32,11 +37,11 @@ if (JSON.stringify(falsification.pin) !== JSON.stringify(pin)) {
 
 const researchCount = hypotheses.hypotheses.length;
 const falsificationCount = falsification.hypotheses.length;
-if (researchCount < 44) {
-  fail(`research count ${researchCount} is below the Round 11 pin of 44.`);
+if (researchCount < 47) {
+  fail(`research count ${researchCount} is below the Round 12 pin of 47.`);
 }
-if (falsificationCount < 51) {
-  fail(`falsification count ${falsificationCount} is below the Round 11 pin of 51.`);
+if (falsificationCount < 53) {
+  fail(`falsification count ${falsificationCount} is below the Round 12 pin of 53.`);
 }
 if (registry.counts.research !== researchCount || registry.research.length !== researchCount) {
   fail("public registry research count drifted from hypotheses.json.");
@@ -131,6 +136,25 @@ assertPin("hodge-iter-607-mt-decomposition", byResearch["hodge-iter-607-mt-decom
   pr: "/pull/61",
   unmerged: true,
 });
+assertPin("fx-garch-evt-xi-bound", byResearch["fx-garch-evt-xi-bound"], {
+  n: 40824,
+  metric: "92",
+  pr: "/pull/24",
+  unmerged: true,
+  status: "falsified",
+});
+assertPin("fx-vrp-robust-placebo", byResearch["fx-vrp-robust-placebo"], {
+  n: 40824,
+  metric: "0.097152",
+  pr: "/pull/25",
+  unmerged: true,
+});
+assertPin("hodge-iter-608-k3-mt-kummer", byResearch["hodge-iter-608-k3-mt-kummer"], {
+  n: 202,
+  metric: "202",
+  pr: "/pull/64",
+  unmerged: true,
+});
 
 if (byFalsification["fx-vrp-dispersion-proxy-v1"]?.displayStatus !== "PASS") {
   fail("VRP overlay must be a PASS badge.");
@@ -143,6 +167,15 @@ if (byFalsification["fx-garch-evt-eurcad-overconservative-v1"]?.displayStatus !=
 }
 if (byFalsification["fx-rounds-1-10-holm-bh-ledger-v1"]?.displayStatus !== "UNSCORED") {
   fail("Holm/BH ledger overlay must stay UNSCORED.");
+}
+if (byFalsification["fx-garch-evt-xi-bound-v1"]?.displayStatus !== "FALSIFIED") {
+  fail("ξ-bound overlay must be a FALSIFIED badge.");
+}
+if (byFalsification["fx-vrp-robust-placebo-v1"]?.displayStatus !== "PASS") {
+  fail("VRP placebo overlay must be a PASS badge.");
+}
+if (!byFalsification["fx-vrp-robust-placebo-v1"]?.note?.includes("116/1194")) {
+  fail("VRP placebo overlay must pin 116/1194.");
 }
 
 const ledger = falsification.multipleTesting?.publishedLedgers?.[0];
@@ -163,6 +196,28 @@ if (regression605.S3xS3 !== 103 || regression605.S3xS3xP1 !== 123 || regression6
 if (mt607.b4 !== 70 || mt607.h22 !== 36 || mt607.unrestricted_HC !== "open") {
   fail("Hodge iteration 607 certificate drifted from b4=70 / h22=36 / unrestricted open.");
 }
+if (mt608.s3xf !== 202 || mt608.k3hilb2_disc !== 2 || mt608.kummer2_disc !== 6) {
+  fail("Hodge iteration 608 certificate drifted from S₃×F=202 and BBF discs 2 & 6.");
+}
+const xiResult = xiBound.hypotheses?.[0]?.result;
+if (
+  xiResult?.pairs_pass !== 4 ||
+  xiResult?.cad_xi_raw !== 0 ||
+  xiResult?.eurchf_exceptions !== 92 ||
+  xiResult?.eurchf_kupiec_p !== 0.005594
+) {
+  fail("Finance #24 overlay drifted from FALSIFIED 4/6, CAD ξ=0, EURCHF 92, Kupiec 0.005594.");
+}
+const vrpResult = vrpPlacebo.hypotheses?.[0]?.result;
+if (
+  vrpResult?.pairs_pass !== 6 ||
+  vrpResult?.n !== 40824 ||
+  vrpResult?.placebo_rejections !== 116 ||
+  vrpResult?.placebo_draws !== 1194 ||
+  vrpResult?.placebo_rejection_rate_10pct !== 0.097152
+) {
+  fail("Finance #25 overlay drifted from PASS 6/6, n=40824, placebo 116/1194 = 0.097152.");
+}
 
 const finance = pin.sources.find((source) => source.lab === "bfi-finance-lab");
 const hodge = pin.sources.find((source) => source.lab === "hodge-research");
@@ -177,6 +232,15 @@ if (hodge?.freshness?.requireMerged !== true) {
 }
 if (!hodge?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/61"))) {
   fail("Hodge pin must overlay unmerged PR #61.");
+}
+if (!hodge?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/64"))) {
+  fail("Hodge pin must overlay unmerged PR #64.");
+}
+if (!finance?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/24") && overlay.sha === "6e1b0a10d89a30ba770ba6f63cef61112dbc73b8")) {
+  fail("Finance pin must overlay unmerged PR #24 at SHA 6e1b0a10.");
+}
+if (!finance?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/25") && overlay.sha === "647b7c8a080e1b9c9e8e0501af699681d74a986b")) {
+  fail("Finance pin must overlay unmerged PR #25 at SHA 647b7c8a.");
 }
 
 for (const source of pin.sources) {
@@ -212,6 +276,32 @@ for (const row of [...registry.research, ...registry.falsification]) {
   if (!row.provenanceHash && !row.artifactPath) {
     fail(`public ${row.id} is missing provenance.`);
   }
+  if (!row.verifyCommand) {
+    fail(`public ${row.id} is missing a verification command.`);
+  }
+}
+
+try {
+  const csv = await readFile("public/registry.csv", "utf8");
+  const atom = await readFile("public/feed.xml", "utf8");
+  const csvRows = csv.trim().split("\n");
+  if (csvRows[0] !== "id,book,lab,title,displayStatus,n,prUrl,commitSha,provenanceHash,artifactPath,predecessorId,verifyCommand,unmergedStacked,sealedHoldout") {
+    fail("registry.csv header drifted from the public export schema.");
+  }
+  if (csvRows.length !== 1 + researchCount + falsificationCount) {
+    fail(`registry.csv row count ${csvRows.length - 1} drifted from the public registry.`);
+  }
+  if (!csv.includes("fx-garch-evt-xi-bound") || !csv.includes("fx-vrp-robust-placebo") || !csv.includes("hodge-iter-608-k3-mt-kummer")) {
+    fail("registry.csv is missing Round 12 pin ids.");
+  }
+  if (!atom.includes("http://www.w3.org/2005/Atom") || !atom.includes("Not a trading feed")) {
+    fail("feed.xml must be a paper-only Atom feed.");
+  }
+  if (!atom.includes("fx-garch-evt-xi-bound") || !atom.includes("fx-vrp-robust-placebo-v1")) {
+    fail("feed.xml is missing Round 12 pin ids.");
+  }
+} catch (error) {
+  fail(`CSV/Atom export is missing or unreadable: ${error.message}`);
 }
 
 const htmlFiles = ["index.html", "research.html", "falsification.html", "methods.html"];
@@ -236,7 +326,7 @@ if (!robots.includes("Sitemap:")) {
 }
 try {
   const sitemap = await readFile("public/sitemap.xml", "utf8");
-  for (const path of ["research.html", "falsification.html", "methods.html", "registry.json"]) {
+  for (const path of ["research.html", "falsification.html", "methods.html", "registry.json", "registry.csv", "feed.xml"]) {
     if (!sitemap.includes(path)) {
       fail(`sitemap.xml is missing ${path}.`);
     }
