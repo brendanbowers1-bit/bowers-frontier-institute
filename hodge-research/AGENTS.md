@@ -29,18 +29,19 @@ a published theorem.
   \(\langle h^2\rangle\oplus W_K\) (dimensions \(1+2=3\)). Split Hom-cups
   miss \(W_K\) on \(\mathbb Q(\sqrt{-2})\), \(\mathbb Q(\sqrt{-3})\),
   \(\mathbb Q(\sqrt{-5})\).
+- Mumford–Tate of \(S_3\) is \(\mathrm{SO}(T)\); of Fermat, a \(U(1)\)
+  torus. \(\dim H^{2,2}(S_3\times F)=202\), all algebraic. BBF lattices:
+  \(K3^{[2]}\) disc \(2\), \(K_2(A)\) disc \(6\). \(K_2(E\times E)\) is
+  not a cycle on a non-split Weil fourfold.
 
 ## Not settled
 
 - For \(K=\mathbb Q(\sqrt{-d})\), \(d=2,3,5\), and for \(\mathbb Q(i)\)
   disc \(3\), \(W_K\) is rank \(2\) of type \((2,2)\) but the \(E^4\) cup
   cannot start (`HC-606-nonsplit` is open). Schoen applies to
-  \(\mathbb Q(\sqrt{-3})\) by citation; the cycle is not in this lab.
-  The general Weil fourfold remains open
+  \(\mathbb Q(\sqrt{-3})\) by citation; the cycle is not in this lab
+  (`HC-609-schoen-qsqrt3`). The general Weil fourfold remains open
   (`research/registries/preregistration_604.json`).
-- Mumford–Tate groups of the laboratory K3 surfaces and Hodge classes
-  on \(K_2(E\times E)\) are pre-registered as `HC-608-k3-mt-and-kummer`,
-  not computed.
 - The unrestricted rational Hodge conjecture is open. Do not announce a proof
   without a complete argument that an independent verifier can check.
 
@@ -53,6 +54,7 @@ python3 research/scripts/verify_595.py
 python3 research/scripts/verify_605.py
 python3 research/scripts/verify_606.py
 python3 research/scripts/verify_607.py
+python3 research/scripts/verify_608.py
 ```
 
 must exit 0. New claims need a new verifier that fails on a false assertion.

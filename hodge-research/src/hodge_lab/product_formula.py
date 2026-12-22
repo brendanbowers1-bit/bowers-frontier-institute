@@ -42,6 +42,7 @@ HDG_S3XS3 = 103
 HDG_S3XS3XP1 = 123
 HDG_FALSE_RM_FIVEFOLD = 126
 HDG_FXF = 404
+HDG_S3XF = 202  # 2 + 10*20 + 0; Hom_Hdg(T(S_3), T(F)) = 0
 ERROR_3 = 3
 
 
@@ -177,6 +178,7 @@ def regression_table() -> dict:
         "FxF": fxf,
         "error_3": false_five - five,
         "S3xF_hom0": S3.hdg_product(FERMAT, isomorphic=False),
+        "S3xF": S3.hdg_product(FERMAT, isomorphic=False),
     }
 
 
@@ -190,6 +192,7 @@ def check_regression() -> dict:
         "FxF": HDG_FXF,
         "error_3": ERROR_3,
         "S3xF_hom0": 2 + S3_RHO * FERMAT_RHO,
+        "S3xF": HDG_S3XF,
     }
     for key, value in expected.items():
         if table[key] != value:

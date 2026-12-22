@@ -29,6 +29,16 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 608
+
+Mumford–Tate of \(S_3\) is \(\mathrm{SO}(T)\); of Fermat, \(U(1)\).
+\(\dim H^{2,2}(S_3\times F)=202\), all algebraic. BBF lattices of
+\(K3^{[2]}\) and \(K_2(A)\) have discs \(2\) and \(6\). Non-split Weil
+classes do not lift through those hyperkähler correspondences in this
+lab. Pre-registered next test `HC-609-schoen-qsqrt3`. Details are in
+`research/proofs/iteration_608_k3_mt_and_kummer.md` and
+`research/notes/iteration_608_k3_mt_kummer.md`.
+
 ## Computed in iteration 607
 
 The generic SU\((2,2)\)-invariant Hodge classes on a Weil fourfold split
@@ -147,6 +157,6 @@ geometric Picard number of this reduction is 14. The interval over
    type, or keep `HC-604-Weil` and `HC-606-nonsplit` open. Do not announce
    a counterexample. Schoen applies to \(\mathbb Q(\sqrt{-3})\) by citation;
    that cycle is not in this lab.
-2. Mumford–Tate groups of \(S_3\) and Fermat, and Hodge classes on
-   \(K_2(E\times E)\), pre-registered as `HC-608-k3-mt-and-kummer`.
+2. Encode Schoen's correspondence for \(\mathbb Q(\sqrt{-3})\), or keep
+   `HC-609-schoen-qsqrt3` open. Do not announce a counterexample.
 3. The unrestricted rational Hodge conjecture remains open.

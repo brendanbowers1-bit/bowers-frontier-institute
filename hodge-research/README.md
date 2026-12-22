@@ -35,6 +35,7 @@ python3 research/scripts/verify_604.py
 python3 research/scripts/verify_605.py
 python3 research/scripts/verify_606.py
 python3 research/scripts/verify_607.py
+python3 research/scripts/verify_608.py
 ```
 
 `verify_595_stdlib.py` uses only the Python standard library.
