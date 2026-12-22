@@ -56,6 +56,5 @@ O'Grady sixfolds and Markman's sheaf moduli are not constructed here.
 
 ## Next target (pre-registered)
 
-`HC-609-schoen-qsqrt3`: encode Schoen's correspondence for
-\(\mathbb Q(\sqrt{-3})\) as an exact 4-vector identity, or record why it
-does not yet sit in this laboratory. Not a counterexample.
+`HC-609-schoen-qsqrt3` is executed in iteration 609. The successor
+target is `HC-610-remaining-weil`.

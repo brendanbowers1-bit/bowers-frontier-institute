@@ -1,3 +1,20 @@
+# Checkpoint 609
+
+Date: 22 December 2026 (America/Denver).
+
+## Schoen field \(\mathbb Q(\sqrt{-3})\)
+
+Not \(\mathbb Q(\sqrt{3})\). Hom-cups that work for \(\mathbb Q(i)\) miss
+\(W_K\) here, even split. Poincaré Gram \(\mathrm{diag}(24,72,24)\).
+\(\mu_3\) preserves \(W_K\). Schoen is a citation; no lab cycle. Locks
+103 / 123 / 404 / 202. Unrestricted Hodge open.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_609.py
+```
+
 # Checkpoint 608
 
 Date: 21 December 2026 (America/Denver).
