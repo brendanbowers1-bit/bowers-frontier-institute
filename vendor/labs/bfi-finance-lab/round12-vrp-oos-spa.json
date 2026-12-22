@@ -1,0 +1,49 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-lab#27 registry.json and phase146 snapshot. Counts match the PR body exactly.",
+  "pr": 27,
+  "sha": "596bb9ea570c69af08b33901ac13f9e10a69f64d",
+  "hypotheses": [
+    {
+      "id": "fx-vrp-oos-spa-v1",
+      "title": "VRP OOS expanding/rolling Clark-West, bootstrap CI, placebos, SPA",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 27,
+      "registration": "pre_registered",
+      "spec_path": "research/falsification/hypotheses/fx-vrp-oos-spa-v1.json",
+      "snapshot_path": "reports/modeling/phase146_fx_vrp_oos_spa.json",
+      "hypothesis": "On confirmation origins 73-108 (origin 109 frozen), the locked VRP proxy has Clark-West one-sided 10% skill on at least 4 of 6 pairs under both expanding-window and 12-origin rolling-window predictive regressions; stationary-bootstrap 90% slope CIs have lower bound > 0 on at least 4 of 6 pairs; high-vol tercile HAC on the confirmation window is positive at 10% on at least 4 of 6 pairs; Hansen SPA p-value on the six expanding Clark-West series is < 0.10; time-shift (min lag 22, 199 draws) and cross-asset pair-shuffle (199 draws) placebo 10% rejection rates both lie in [0.05, 0.16]. Seed 20261222. Locked 6/6 VRP, Round 11 robustness 6/6, and Holm 5% discovery survivors are not restated.",
+      "holdout": "Confirmation origins 73–108, n=2268/pair, pooled n=13608. Origin 109 frozen. Unmerged stacked PR #27.",
+      "predecessorId": "fx-vrp-robust-placebo-v1",
+      "verifyCommand": "python3 scripts/validate_fx_vrp_oos_spa.py",
+      "result": {
+        "pairs_expanding_cw_10pct": 6,
+        "pairs_rolling_cw_10pct": 6,
+        "pairs_boot_ci_lo_positive": 6,
+        "pairs_high_vol_oos_10pct": 6,
+        "spa_p_value": 0.0,
+        "time_shift_rejection_rate_10pct": 0.100503,
+        "time_shift_rejections": 120,
+        "time_shift_draws": 1194,
+        "cross_asset_rejection_rate_10pct": 0.19933,
+        "cross_asset_rejections": 238,
+        "cross_asset_draws": 1194,
+        "holm_rejections_0p05": 12,
+        "bh_rejections_0p05": 12,
+        "effect": false,
+        "effect_unit": "vrp_oos_spa_pass",
+        "vrp_oos_spa_pass": false,
+        "holdout_touched": false,
+        "n": 13608,
+        "n_per_pair": 2268,
+        "note": "FALSIFIED on the cross-asset placebo. Expanding/rolling/CI/high-vol 6/6, SPA p=0.0, time-shift 120/1194 = 0.100503, cross-asset 238/1194 = 0.19933 outside [0.05, 0.16]. Origin 109 frozen. Unmerged stacked PR.",
+        "verdict": "FALSIFIED"
+      },
+      "spec_hash": "1f1932f4bf5a4242c8191f6cdf7037bf509103eafe6319bc6dace5873be18781"
+    }
+  ]
+}

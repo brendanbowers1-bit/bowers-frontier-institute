@@ -6,19 +6,23 @@ Approve this chain in **one step**, then merge **bottom-up, one at a time**. Do 
 
 ## Safe merge order
 
-**#6 → #25 → #28 → #29 → #30 → #31 → #34 → #37 → #38 → #39 → #40 → #43 → #44 → #45 → #46 → #47 → #48 → #49 → #50 → #51 → #52 → #53 → #54 → #55 → #56 → #59 → #60 → #62 → #63 → #65 → #68 (Round 12 pin + CSV/Atom + lineage, stacked on #65)**
+**Site stack (bowers-frontier-institute):** **#6 → #25 → #28 → #29 → #30 → #31 → #34 → #37 → #38 → #39 → #40 → #43 → #44 → #45 → #46 → #47 → #48 → #49 → #50 → #51 → #52 → #53 → #54 → #55 → #56 → #59 → #60 → #62 → #63 → #65 → #68 → #70 (Round 13 pin + Romano–Wolf panel + Weil obstruction map, stacked on #68)**
 
-That is every open site-stack PR, including Round 11 **#65** and this Round 12 pin. GitHub skipped **#57/#58**, **#61**, and **#64** (Hodge Python). Wait for GitHub to restack after each merge. Never merge a child onto `main` while its parent is open.
+**Finance lab stack (bfi-finance-lab), machine-verified from GitHub base refs:** **#4 → #5 → #6 → #8 → #9 → #10 → #11 → #12 → #13 → #14 → #15 → #16 → #17 → #18 → #19 → #20 → #21 → #22 → #23 → #24 → #25**, then a fork: **#25 → #27 → #28 → #29** (VRP OOS / idiosyncratic residual / Romano–Wolf ledger) and **#25 → #30** (Phase 147 academic suite, stacked on Round 11 not on #29).
+
+**Hodge Python stack (do not interleave with the site chain):** **#22 → #23 → #27 → #32 → #33 → #35 → #36 → #41 → #42 → #57 → #58 → #61 → #64 → #66 → #67**. Site cards pin those unmerged iterations as labeled overlays. `requireMerged` stays **true**.
+
+That is every open site-stack PR, including Round 12 **#68** and this Round 13 pin. GitHub skipped Hodge Python numbers for the site stack. Wait for GitHub to restack after each merge. Never merge a child onto `main` while its parent is open. Do not merge #30 onto #29; it is a parallel child of #25.
 
 ## Approve
 
-- [ ] Chain is still the order above. Head of this note is **#68** on **#65**.
+- [ ] Chain is still the order above. Head of this note is **#70** on **#68**.
 - [ ] Each PR is green (Frontend including freshness on **#49+**, public-registry schema on **#59+**, provenance integrity on #65+, Playwright/Lighthouse including named axe + mobile visual snapshots, Currency hedge, self-improve).
-- [ ] Counts on **#68**: research **47**, falsification **53** (FALSIFIED **27** / FAIL-N **8** / UNSCORED **4** / PASS **14**). Hodge Picard still **[10, 13]**. `End_Hdg(T)=Q`, 103 algebraic classes. Fivefold **123**, Fermat×Fermat **404**, HC-604-Weil open / not a counterexample. Unmerged Hodge site cards pin **#57/#58/#61/#64** (103/123/404 preserved; S₃×F=**202**; BBF discs **2** and **6**; `requireMerged` still on). Unmerged finance overlays **#19–#25** (`fx-garch-evt-xi-bound-v1` FALSIFIED **4/6**, CAD ξ=**0**, EURCHF **92** exceptions; `fx-vrp-robust-placebo-v1` PASS **6/6**, pooled n=**40,824**, placebo **116/1,194 = 0.097152**).
+- [ ] Counts on **#70**: research **53**, falsification **64** (FALSIFIED **29** / FAIL-N **8** / UNSCORED **4** / PASS **23**). Hodge Picard still **[10, 13]**. `End_Hdg(T)=Q`, 103 algebraic classes. Fivefold **123**, Fermat×Fermat **404**, HC-604-Weil open / not a counterexample. Unmerged Hodge site cards pin **#57/#58/#61/#64/#66/#67** (103/123/404/202 preserved; Hom-cups hit Q(i) and miss Q(√(−3)); remaining Weil members discs **5/3/2**; unrestricted Hodge still open; `requireMerged` still on). Unmerged finance overlays **#19–#25** plus **#27–#30** (`fx-vrp-oos-spa-v1` FALSIFIED cross-asset **0.19933**; `fx-vrp-idiosyncratic-resid-v1` FALSIFIED mean **0.175879** / PC1 **0.252094**; Romano–Wolf Discovery **16/44** and Kupiec **1/15**; academic suite **55** papers / **6** challenges / over-hedging exact n=**3,633**).
 - [ ] Public `/registry.json` + `/registry.csv` + Atom `/feed.xml` + JSON Schema: every row has a GitHub PR URL, 40-hex commit, taxonomy `PASS` / `FALSIFIED` / `FAIL-N` / `UNSCORED`, a provenance hash or artifact path, and a verification command. Counts match the UI. `check:provenance` re-checks pin hashes, counts, badges, CSV/Atom parity, and internal links.
 - [ ] Lighthouse on **#51+**: a11y **1.00**, performance **≥0.95** as **3-run medians** on `/`, research, falsification, methods, trades. axe **0**. Named mobile visual set (390×844). Lineage view and published Holm/BH ledger table must keep those budgets.
-- [ ] Multiple-testing panel on `/falsification.html`: conservative Holm/FDR stay **0.0%** (unadjusted PASS treated as p=α). Finance site family is **31 tests / 14 PASS / 1.55 expected FP**. Published Finance **#23** ledger (unmerged, not recomputed): Discovery m=21 Holm 5% **9** / BH 5% **12**; Calibration m=27 Holm 5% **4** / BH 5% **6**; combined m=**48**; Romano–Wolf not computed. Arb 17 / 0 / 0.85; Kalshi 5 / 0 / 0.25. PASS is not an edge.
-- [ ] Freshness CI (**#49**): Pins: finance **#25** (overlays **#19–#25**; vendored registry tip still **#23**), arb overlay **#38**, kalshi **#10**, Hodge overlay **#64** (`cursor/hodge-*`, merged PRs only). Private labs skip without `REGISTRY_GITHUB_TOKEN`. See `docs/REGISTRY_GITHUB_TOKEN.md`.
+- [ ] Multiple-testing panel on `/falsification.html`: conservative Holm/FDR stay **0.0%** (unadjusted PASS treated as p=α). Finance site family is **42 tests / 23 PASS / 2.10 expected FP**. Published Finance **#23** ledger (unmerged, not recomputed): Discovery m=21 Holm 5% **9** / BH 5% **12**; Calibration m=27 Holm 5% **4** / BH 5% **6**; combined m=**48**; Romano–Wolf not computed on #23. Published **#29** ledger: Discovery RW 5% **16/44**, Calibration Kupiec RW 5% **1/15**. Academic **#30** Family A Holm **0/6**, Family B Holm **1/16**, Romano–Wolf not computed. Arb 17 / 0 / 0.85; Kalshi 5 / 0 / 0.25. PASS is not an edge.
+- [ ] Freshness CI (**#49**): Pins: finance **#30** (overlays **#19–#30**; vendored registry tip still **#23**), arb overlay **#38**, kalshi **#10**, Hodge overlay **#67** (`cursor/hodge-*`, merged PRs only). Private labs skip without `REGISTRY_GITHUB_TOKEN`. See `docs/REGISTRY_GITHUB_TOKEN.md`.
 - [ ] Provenance panel on **#55**: frozen phase133 SHA-256 `c5e67f427362523541b041d0d2971791e6a65f16fdbf212ced649f006e41d67b`; phase144 sha256 `d5153a654a4c0c9409594a87a338f48f8508e35903e3cc50497cb0c672c48a53`; overlap bit-identical. Verify commands and falsification chains on `/methods.html`.
 - [ ] Citations on **#62**: `CITATION.cff`, JSON-LD ScholarlyArticle + Dataset, Copy BibTeX on methods and every published research/falsification row.
 - [ ] Host configs: GitHub Pages primary. Vercel rewrites keep `falsification.html` / `methods.html` / `registry.json` / `registry.csv` / `feed.xml`. Cloudflare Pages `wrangler.toml` + `public/_headers` match the header contract. Optional extra host; do not deploy from this agent.
@@ -57,7 +61,8 @@ That is every open site-stack PR, including Round 11 **#65** and this Round 12 p
 | **#62** | `CITATION.cff`, JSON-LD, Copy BibTeX | **Low–medium.** Metadata + extra buttons. | GitHub skipped #61. |
 | **#63** | Round 10 merge-readiness note | **Low.** Docs. **Superseded.** Keep open; stack parent of #65. | Named #59, #60, and #62. |
 | **#65** | Pin finance #19–#23 + Hodge #57/#58/#61; provenance CI; Cloudflare Pages config; SEO sitemap | **Medium.** Rebuilds vendor JSON, registries, visual snapshots. **Pin superseded by #68.** Keep open; stack parent. | Named #63 and the published Holm/BH ledger. |
-| **#68** | Pin finance #24/#25 + Hodge #64; CSV/Atom exports; lineage view | **Medium.** Rebuilds vendor JSON, registries, visual snapshots. | Last so it can name #65 and the published #24/#25/#64 numbers. |
+| **#68** | Pin finance #24/#25 + Hodge #64; CSV/Atom exports; lineage view | **Medium.** Rebuilds vendor JSON, registries, visual snapshots. **Pin superseded by #70.** Keep open; stack parent. | Named #65 and the published #24/#25/#64 numbers. |
+| **#70** | Pin finance #27–#30 + Hodge #66/#67; Romano–Wolf vs Holm/BH panel; Weil obstruction map | **Medium.** Rebuilds vendor JSON, registries, visual snapshots. | Last so it can name #68 and the published #27–#30/#66/#67 numbers. |
 
 ## Conflicts (why bottom-up is mandatory)
 
@@ -65,8 +70,8 @@ That is every open site-stack PR, including Round 11 **#65** and this Round 12 p
 - **This PR vs #53 vs #48 vs #43 vs #37:** each rewrites the pin. This PR is the superset. Do not merge an older pin onto `main` after a newer one.
 - **#51 vs #46 vs #30/#39:** visual PNGs and LH config. Keep order so GitHub does not ask you to resolve binary snapshots by hand.
 - **#60 vs #54 vs #50 vs #65:** all edit `/falsification.html`. The published ledger sits on the Holm/FDR + filter page.
-- **#59 vs #65 vs #68:** public export is built from the pin. Do not ship registry.json without the 47/53 pin.
-- **#49 vs #68:** freshness pin numbers move to finance overlay **#25** and Hodge overlay **#64**. `requireMerged` stays on.
+- **#59 vs #65 vs #68 vs #70:** public export is built from the pin. Do not ship registry.json without the 53/64 pin.
+- **#49 vs #70:** freshness pin numbers move to finance overlay **#30** and Hodge overlay **#67**. `requireMerged` stays on.
 - **No expected textual conflict** if you merge exactly in the order above. GitHub stacked PRs retarget the next child when the parent lands.
 
 ## Could be closed (do not close them yourself)
@@ -85,17 +90,17 @@ These are **not** in the site stack. They target `main` independently. Closing t
 
 | Stack | PRs | Why |
 | --- | --- | --- |
-| Hodge Python | **#22 → #23 → #27 → #32 → #33 → #35 → #36 → #41 → #42 → #57 → #58 → #61 → #64** | Separate stack on `main`. Site cards now pin those unmerged iterations as labeled overlays. Do not interleave the Python stack with the site chain. Picard **[10, 13]**, `End_Hdg(T)=Q`. |
+| Hodge Python | **#22 → #23 → #27 → #32 → #33 → #35 → #36 → #41 → #42 → #57 → #58 → #61 → #64 → #66 → #67** | Separate stack on `main`. Site cards now pin those unmerged iterations as labeled overlays. Do not interleave the Python stack with the site chain. Picard **[10, 13]**, `End_Hdg(T)=Q`. Unrestricted Hodge remains open. |
 | Leftover site extras | **#2, #7, #9–#16, #18, #19, #21** | Other landings. Candidates to close later (table above). |
-| Lab repos | finance **#19–#25** (unmerged), arb **#32/#34/#36/#37/#38**, kalshi **#10** | Stay in those labs. Site vendors read-only JSON copied from published lab artifacts. |
+| Lab repos | finance **#19–#25** and **#27–#30** (unmerged; #30 forks from #25), arb **#32/#34/#36/#37/#38**, kalshi **#10** | Stay in those labs. Site vendors read-only JSON copied from published lab artifacts. |
 
 ## After the last merge
 
-Rebuild Pages from `main`. Confirm `/research.html` shows 47 cards plus the provenance strip, lineage, and Copy BibTeX, `/falsification.html` shows 53 rows (27 / 8 / 4 / 14) plus conservative Holm/FDR 0.0% and the published Finance #23 ledger (9/12 and 4/6), `/methods.html` shows frozen phase133 SHA-256, verify commands, falsification chains, and Copy BibTeX, `/registry.json` / `/registry.csv` / `/feed.xml` match those counts, `check:provenance` is in Frontend, Lighthouse medians stay ≥0.95, axe stays 0, and `health.json` stays DSN-free. Still no live orders.
+Rebuild Pages from `main`. Confirm `/research.html` shows 53 cards plus the provenance strip, Weil obstruction map, lineage, and Copy BibTeX, `/falsification.html` shows 64 rows (29 / 8 / 4 / 23) plus conservative Holm/FDR 0.0%, the published Finance #23 ledger (9/12 and 4/6), the #29 Romano–Wolf 16/44 and 1/15 comparison, `/methods.html` shows frozen phase133 SHA-256, verify commands, Romano–Wolf vs Holm/BH, Weil obstruction map, falsification chains, and Copy BibTeX, `/registry.json` / `/registry.csv` / `/feed.xml` match those counts, `check:provenance` is in Frontend, Lighthouse medians stay ≥0.95, axe stays 0, and `health.json` stays DSN-free. Still no live orders.
 
-## Remaining readiness (not #68)
+## Remaining readiness (not #70)
 
 - Deploy Cloudflare Pages from a human-owned account (config only is in-tree).
-- Merge Hodge Python **#57/#58/#61/#64** before flipping `requireMerged` off.
-- Merge finance lab **#24/#25** (and **#19–#23**) before treating those overlays as merged.
-- Romano–Wolf only if a lab ledger publishes it. Do not invent unpublished results.
+- Merge Hodge Python **#57/#58/#61/#64/#66/#67** before flipping `requireMerged` off.
+- Merge finance lab **#27–#30** (and **#19–#25**) before treating those overlays as merged. Merge #30 only after #25; do not require #29 first.
+- Do not invent unpublished results. Pin published ledgers only.

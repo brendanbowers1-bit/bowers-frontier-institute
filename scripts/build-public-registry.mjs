@@ -28,6 +28,12 @@ const ARTIFACTS = {
   "fx-garch-evt-xi-bound": "vendor/labs/bfi-finance-lab/round11-garch-evt-xi-bound.json",
   "fx-vrp-robust-placebo": "vendor/labs/bfi-finance-lab/round11-vrp-robust-placebo.json",
   "hodge-iter-608-k3-mt-kummer": "vendor/labs/hodge-research/iter-608-k3-mt-kummer.json",
+  "fx-vrp-oos-spa": "vendor/labs/bfi-finance-lab/round12-vrp-oos-spa.json",
+  "fx-vrp-idiosyncratic-resid": "vendor/labs/bfi-finance-lab/round12-vrp-idio-resid.json",
+  "fx-romano-wolf-ledger": "vendor/labs/bfi-finance-lab/round12-romano-wolf-ledger.json",
+  "fx-phase147-academic-suite": "vendor/labs/bfi-finance-lab/round12-phase147-academic.json",
+  "hodge-iter-609-schoen-qsqrt3": "vendor/labs/hodge-research/iter-609-schoen-qsqrt3.json",
+  "hodge-iter-610-remaining-weil": "vendor/labs/hodge-research/iter-610-remaining-weil.json",
 };
 
 const FALSIFICATION_ARTIFACTS = {
@@ -41,6 +47,17 @@ const FALSIFICATION_ARTIFACTS = {
   "fx-rounds-1-10-holm-bh-ledger-v1": "vendor/labs/bfi-finance-lab/round10-holm-bh-ledger.json",
   "fx-garch-evt-xi-bound-v1": "vendor/labs/bfi-finance-lab/round11-garch-evt-xi-bound.json",
   "fx-vrp-robust-placebo-v1": "vendor/labs/bfi-finance-lab/round11-vrp-robust-placebo.json",
+  "fx-vrp-oos-spa-v1": "vendor/labs/bfi-finance-lab/round12-vrp-oos-spa.json",
+  "fx-vrp-idiosyncratic-resid-v1": "vendor/labs/bfi-finance-lab/round12-vrp-idio-resid.json",
+  "fx-romano-wolf-ledger-v1": "vendor/labs/bfi-finance-lab/round12-romano-wolf-ledger.json",
+  "fx-overhedge-replication-v1": "vendor/labs/bfi-finance-lab/round12-phase147-academic.json",
+  "fx-challenge-perold-schulman-v1": "vendor/labs/bfi-finance-lab/round12-phase147-academic.json",
+  "fx-challenge-fama-lrv-carry-v1": "vendor/labs/bfi-finance-lab/round12-phase147-academic.json",
+  "fx-challenge-campbell-safehaven-v1": "vendor/labs/bfi-finance-lab/round12-phase147-academic.json",
+  "fx-challenge-dynamic-vs-structural-v1": "vendor/labs/bfi-finance-lab/round12-phase147-academic.json",
+  "fx-challenge-siloed-vs-netted-v1": "vendor/labs/bfi-finance-lab/round12-phase147-academic.json",
+  "fx-challenge-meese-rogoff-ml-v1": "vendor/labs/bfi-finance-lab/round12-phase147-academic.json",
+  "fx-phase147-academic-ledger-v1": "vendor/labs/bfi-finance-lab/round12-phase147-academic.json",
 };
 
 const hypotheses = JSON.parse(await readFile(join(root, "data/research/hypotheses.json"), "utf8"));

@@ -79,7 +79,11 @@
         "round10-har-shrink-factor.json",
         "round10-holm-bh-ledger.json",
         "round11-garch-evt-xi-bound.json",
-        "round11-vrp-robust-placebo.json"
+        "round11-vrp-robust-placebo.json",
+        "round12-vrp-oos-spa.json",
+        "round12-vrp-idio-resid.json",
+        "round12-romano-wolf-ledger.json",
+        "round12-phase147-academic.json"
       ],
       "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -149,6 +153,49 @@
             "fx-vrp-robust-placebo",
             "fx-vrp-robust-placebo-v1"
           ]
+        },
+        {
+          "sha": "596bb9ea570c69af08b33901ac13f9e10a69f64d",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/27",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-vrp-oos-spa",
+            "fx-vrp-oos-spa-v1"
+          ]
+        },
+        {
+          "sha": "13ba97f0a58e31af21b4d9a2d8f3b90de949efe4",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/28",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-vrp-idiosyncratic-resid",
+            "fx-vrp-idiosyncratic-resid-v1"
+          ]
+        },
+        {
+          "sha": "45e982224355815638bbe6d919fcd31698d74dc0",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/29",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-romano-wolf-ledger",
+            "fx-romano-wolf-ledger-v1"
+          ]
+        },
+        {
+          "sha": "3efd3ed0923f9a633ae0039eb30390f3beb09ec8",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-phase147-academic-suite",
+            "fx-overhedge-replication-v1",
+            "fx-challenge-perold-schulman-v1",
+            "fx-challenge-fama-lrv-carry-v1",
+            "fx-challenge-campbell-safehaven-v1",
+            "fx-challenge-dynamic-vs-structural-v1",
+            "fx-challenge-siloed-vs-netted-v1",
+            "fx-challenge-meese-rogoff-ml-v1",
+            "fx-phase147-academic-ledger-v1"
+          ]
         }
       ]
     },
@@ -175,7 +222,9 @@
         "iter-605-regression.json",
         "iter-606-nonsplit.json",
         "iter-607-mt-decomposition.json",
-        "iter-608-k3-mt-kummer.json"
+        "iter-608-k3-mt-kummer.json",
+        "iter-609-schoen-qsqrt3.json",
+        "iter-610-remaining-weil.json"
       ],
       "freshness": {
         "headBranchPrefix": "cursor/hodge-",
@@ -212,6 +261,22 @@
           "unmergedStacked": true,
           "ids": [
             "hodge-iter-608-k3-mt-kummer"
+          ]
+        },
+        {
+          "sha": "46a3287b57792771dfee584fedcc91ef4d9be720",
+          "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/66",
+          "unmergedStacked": true,
+          "ids": [
+            "hodge-iter-609-schoen-qsqrt3"
+          ]
+        },
+        {
+          "sha": "35c3f0565b1c4e16f7af7806be152060e606796b",
+          "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/67",
+          "unmergedStacked": true,
+          "ids": [
+            "hodge-iter-610-remaining-weil"
           ]
         }
       ]

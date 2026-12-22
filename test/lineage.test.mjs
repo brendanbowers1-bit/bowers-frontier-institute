@@ -25,6 +25,15 @@ test("Round 12 pins name published predecessors and lab verify commands", () => 
 
   assert.equal(research["hodge-iter-608-k3-mt-kummer"].predecessorId, "hodge-iter-607-mt-decomposition");
   assert.equal(research["hodge-iter-608-k3-mt-kummer"].verifyCommand, "python3 research/scripts/verify_608.py");
+
+  assert.equal(research["fx-vrp-oos-spa"].predecessorId, "fx-vrp-robust-placebo");
+  assert.equal(research["fx-vrp-oos-spa"].verifyCommand, "python3 scripts/validate_fx_vrp_oos_spa.py");
+  assert.equal(falsif["fx-vrp-oos-spa-v1"].predecessorId, "fx-vrp-robust-placebo-v1");
+  assert.equal(research["fx-vrp-idiosyncratic-resid"].predecessorId, "fx-vrp-oos-spa");
+  assert.equal(research["fx-romano-wolf-ledger"].predecessorId, "fx-rounds-1-10-holm-bh-ledger");
+  assert.equal(research["hodge-iter-609-schoen-qsqrt3"].predecessorId, "hodge-iter-608-k3-mt-kummer");
+  assert.equal(research["hodge-iter-610-remaining-weil"].predecessorId, "hodge-iter-609-schoen-qsqrt3");
+  assert.equal(research["hodge-iter-610-remaining-weil"].verifyCommand, "python3 research/scripts/verify_610.py");
 });
 
 test("lineage chains walk published predecessors without inventing unpublished links", () => {

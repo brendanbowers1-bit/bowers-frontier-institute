@@ -1,0 +1,233 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-lab#30 registry.json, phase147 academic ledger, and library_index.json (55 papers). Counts match the PR body exactly. Romano-Wolf is not_computed on this academic ledger.",
+  "pr": 30,
+  "sha": "3efd3ed0923f9a633ae0039eb30390f3beb09ec8",
+  "publishedLedger": {
+    "lab": "bfi-finance-lab",
+    "sourcePr": 30,
+    "sourcePrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+    "sourceSha": "3efd3ed0923f9a633ae0039eb30390f3beb09ec8",
+    "unmergedStacked": true,
+    "romanoWolfComputed": false,
+    "m": 22,
+    "nPapers": 55,
+    "nChallenges": 6,
+    "families": [
+      {
+        "name": "Academic Family A (over-hedging OOS)",
+        "m": 6,
+        "holm5": 0,
+        "bh5": 0,
+        "holm10": 0,
+        "bh10": 0,
+        "rw5": null,
+        "note": "raw 1/6. Romano-Wolf not computed."
+      },
+      {
+        "name": "Academic Family B (literature challenges)",
+        "m": 16,
+        "holm5": 1,
+        "bh5": 1,
+        "holm10": 1,
+        "bh10": 4,
+        "rw5": null,
+        "note": "Only c4_ewma_dynamic_g10_5bp survives Holm/BH 5% (-182.9 bps/yr, raw p=0.0010). Romano-Wolf not computed."
+      }
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "fx-overhedge-replication-v1",
+      "title": "BFI-QR-2026-03 over-hedging exact replication",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 30,
+      "registration": "pre_registered",
+      "hypothesis": "Offline replication of BFI-QR-2026-03 against locked expected_results.json is exact (max_abs_diff=0). Family A OOS tests stay Holm 0/6 and BH 0/6 at 5%. Paper only.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "predecessorId": "fx-vrp-robust-placebo-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
+      "result": {
+        "effect": 0.0,
+        "effect_unit": "max_abs_diff",
+        "holdout_touched": false,
+        "n": 3633,
+        "note": "Exact offline replication of BFI-QR-2026-03 against locked expected_results.json (3,633 numeric fields, max_abs_diff=0). Family A OOS tests: 1/6 raw p<0.05, 0/6 Holm<0.05, 0/6 BH<0.05. Origin 109 frozen. Unmerged stacked PR.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0
+      },
+      "spec_hash": "94e00004c0fbd7e9cfa94c65ce3f2c1025095e0df4df41f82830086614b12373"
+    },
+    {
+      "id": "fx-challenge-perold-schulman-v1",
+      "title": "Perold-Schulman 1988 free-lunch challenge",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 30,
+      "registration": "pre_registered",
+      "hypothesis": "Challenge 1 (Perold-Schulman 1988) replicates exactly. Equal-weight CE gains vs 100% hedging at 5bp do not survive Holm or BH in Family B.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "predecessorId": "fx-overhedge-replication-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
+      "result": {
+        "effect": 0.0,
+        "effect_unit": "max_abs_diff",
+        "holdout_touched": false,
+        "n": 1753,
+        "note": "Exact replication of Challenge 1. Equal-weight CE gains vs 100% hedging at 5bp do not survive Holm or BH in Family B. Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0
+      },
+      "spec_hash": "6523aecbdadf39e4a67ac9969755d3005db966cd383c00f4aa633398cdbb9311"
+    },
+    {
+      "id": "fx-challenge-fama-lrv-carry-v1",
+      "title": "Fama 1984 UIP and LRV 2011 carry challenge",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 30,
+      "registration": "pre_registered",
+      "hypothesis": "Challenge 2 (Fama 1984 / Lustig-Roussanov-Verdelhan 2011) replicates exactly. Family B Holm 5% survivors stay 0 for this challenge.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "predecessorId": "fx-overhedge-replication-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
+      "result": {
+        "effect": 0.0,
+        "effect_unit": "max_abs_diff",
+        "holdout_touched": false,
+        "n": 1753,
+        "note": "Exact replication of Challenge 2. Family B: pooled Fama all/EM vs UIP and gross HML_FX survive BH<0.10; none survive Holm<0.05. Net 5bp carry does not survive BH<0.10. Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0
+      },
+      "spec_hash": "9469b802250c91f6dfa25f27e1a2862adc2dce9bf2d0ebf497b35db8d90e8ff1"
+    },
+    {
+      "id": "fx-challenge-campbell-safehaven-v1",
+      "title": "Campbell 2010 safe-haven regime challenge",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 30,
+      "registration": "pre_registered",
+      "hypothesis": "Challenge 3 (Campbell 2010) replicates exactly. No Family B p-value is claimed for the JPY breakdown metric.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "predecessorId": "fx-overhedge-replication-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
+      "result": {
+        "effect": 0.0,
+        "effect_unit": "max_abs_diff",
+        "holdout_touched": false,
+        "n": 1753,
+        "note": "Exact replication of Challenge 3 descriptive JPY/CHF regime-stability diagnostics. No Family B p-value is claimed for the JPY breakdown metric. Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0
+      },
+      "spec_hash": "a5183ae81c07d43aeb8b1ed933d0473cd646ef31dddb1af061b859797a8a5eb7"
+    },
+    {
+      "id": "fx-challenge-dynamic-vs-structural-v1",
+      "title": "Ederington/Kroner-Sultan dynamic hedging challenge",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 30,
+      "registration": "pre_registered",
+      "hypothesis": "Challenge 4 replicates exactly. c4_ewma_dynamic_g10_5bp is the only Family B test surviving Holm 5% and BH 5%.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "predecessorId": "fx-overhedge-replication-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
+      "result": {
+        "effect": 0.0,
+        "effect_unit": "max_abs_diff",
+        "holdout_touched": false,
+        "n": 1753,
+        "note": "Exact replication of Challenge 4. c4_ewma_dynamic_g10_5bp (-182.9 bps/yr, raw p=0.0010) is the only Family B test surviving Holm<0.05 and BH<0.05: EWMA vol-timed hedging underperforms static 100% on G10. Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0
+      },
+      "spec_hash": "48aa4d5b39d5052b7c32195091cd59edf5814ebf160d64f3a574ee77cd155aa2"
+    },
+    {
+      "id": "fx-challenge-siloed-vs-netted-v1",
+      "title": "Siloed versus netted corporate hedging challenge",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 30,
+      "registration": "pre_registered",
+      "hypothesis": "Challenge 5 replicates exactly. Two-way 10-ccy netting does not survive Holm 5% or BH 5%.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "predecessorId": "fx-overhedge-replication-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
+      "result": {
+        "effect": 0.0,
+        "effect_unit": "max_abs_diff",
+        "holdout_touched": false,
+        "n": 1753,
+        "note": "Exact replication of Challenge 5. Two-way 10-ccy netting +105.5 bps/yr has raw p=0.0360 but Holm p=0.4320 and BH q=0.1152, so it does not survive strict 5% family-wise control. Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0
+      },
+      "spec_hash": "a56127901530e163f95baffc0b79dd9498152e357d81a372dc00fd1a70daf55d"
+    },
+    {
+      "id": "fx-challenge-meese-rogoff-ml-v1",
+      "title": "Meese-Rogoff 1983 versus causal Ridge ML challenge",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 30,
+      "registration": "pre_registered",
+      "hypothesis": "Challenge 6 replicates exactly. Causal expanding-window Ridge OOS R^2 is negative at 1M and 3M after Holm/BH.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "predecessorId": "fx-overhedge-replication-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
+      "result": {
+        "effect": 0.0,
+        "effect_unit": "max_abs_diff",
+        "holdout_touched": false,
+        "n": 1753,
+        "note": "Exact replication of Challenge 6. Causal expanding-window Ridge OOS R^2 is negative at 1M and 3M; two-sided Clark-West p-values do not reject the random walk after Holm/BH. Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0
+      },
+      "spec_hash": "e8066f9591f258724cfc85d601ff5bfc6e5f17e7c566e6d759f45f0b30eca3ba"
+    },
+    {
+      "id": "fx-phase147-academic-ledger-v1",
+      "title": "Phase 147 FX academic Holm/BH ledger",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 30,
+      "registration": "pre_registered",
+      "hypothesis": "A locked Holm/BH ledger over Family A (m=6) and Family B (m=16) is published. Romano-Wolf is not computed on this academic ledger.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "predecessorId": "fx-overhedge-replication-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
+      "result": {
+        "effect": 2,
+        "effect_unit": "families_scored",
+        "holdout_touched": false,
+        "n": 22,
+        "note": "Family A m=6: raw<0.05 1/6, Holm<0.05 0/6, BH<0.05 0/6, BH<0.10 0/6. Family B m=16: raw<0.05 5/16, Holm<0.05 1/16, BH<0.05 1/16, BH<0.10 4/16. Romano-Wolf not computed. Origin 109 frozen.",
+        "verdict": "PASS",
+        "family_A_holm5": 0,
+        "family_A_bh5": 0,
+        "family_B_holm5": 1,
+        "family_B_bh5": 1,
+        "n_papers": 55,
+        "n_challenges": 6,
+        "romano_wolf_computed": false
+      },
+      "spec_hash": "3da14ac0eef977d971cd3b359de12e9bd3af848a1de957829129ba2ad24c98d2"
+    }
+  ]
+}

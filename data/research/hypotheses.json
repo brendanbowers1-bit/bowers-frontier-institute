@@ -89,7 +89,11 @@
           "round10-har-shrink-factor.json",
           "round10-holm-bh-ledger.json",
           "round11-garch-evt-xi-bound.json",
-          "round11-vrp-robust-placebo.json"
+          "round11-vrp-robust-placebo.json",
+          "round12-vrp-oos-spa.json",
+          "round12-vrp-idio-resid.json",
+          "round12-romano-wolf-ledger.json",
+          "round12-phase147-academic.json"
         ],
         "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -159,6 +163,49 @@
               "fx-vrp-robust-placebo",
               "fx-vrp-robust-placebo-v1"
             ]
+          },
+          {
+            "sha": "596bb9ea570c69af08b33901ac13f9e10a69f64d",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/27",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-vrp-oos-spa",
+              "fx-vrp-oos-spa-v1"
+            ]
+          },
+          {
+            "sha": "13ba97f0a58e31af21b4d9a2d8f3b90de949efe4",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/28",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-vrp-idiosyncratic-resid",
+              "fx-vrp-idiosyncratic-resid-v1"
+            ]
+          },
+          {
+            "sha": "45e982224355815638bbe6d919fcd31698d74dc0",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/29",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-romano-wolf-ledger",
+              "fx-romano-wolf-ledger-v1"
+            ]
+          },
+          {
+            "sha": "3efd3ed0923f9a633ae0039eb30390f3beb09ec8",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-phase147-academic-suite",
+              "fx-overhedge-replication-v1",
+              "fx-challenge-perold-schulman-v1",
+              "fx-challenge-fama-lrv-carry-v1",
+              "fx-challenge-campbell-safehaven-v1",
+              "fx-challenge-dynamic-vs-structural-v1",
+              "fx-challenge-siloed-vs-netted-v1",
+              "fx-challenge-meese-rogoff-ml-v1",
+              "fx-phase147-academic-ledger-v1"
+            ]
           }
         ]
       },
@@ -185,7 +232,9 @@
           "iter-605-regression.json",
           "iter-606-nonsplit.json",
           "iter-607-mt-decomposition.json",
-          "iter-608-k3-mt-kummer.json"
+          "iter-608-k3-mt-kummer.json",
+          "iter-609-schoen-qsqrt3.json",
+          "iter-610-remaining-weil.json"
         ],
         "freshness": {
           "headBranchPrefix": "cursor/hodge-",
@@ -222,6 +271,22 @@
             "unmergedStacked": true,
             "ids": [
               "hodge-iter-608-k3-mt-kummer"
+            ]
+          },
+          {
+            "sha": "46a3287b57792771dfee584fedcc91ef4d9be720",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/66",
+            "unmergedStacked": true,
+            "ids": [
+              "hodge-iter-609-schoen-qsqrt3"
+            ]
+          },
+          {
+            "sha": "35c3f0565b1c4e16f7af7806be152060e606796b",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/67",
+            "unmergedStacked": true,
+            "ids": [
+              "hodge-iter-610-remaining-weil"
             ]
           }
         ]
@@ -536,6 +601,72 @@
       "verdict": "OPEN. dim H^{2,2}(S₃×F)=202, Hom=0, all algebraic. BBF discs 2 and 6. 103/123/404 preserved. Non-split algebraicity and the unrestricted rational Hodge conjecture remain open. Unmerged stacked PR. Paper only; not a proof.",
       "predecessorId": "hodge-iter-607-mt-decomposition",
       "verifyCommand": "python3 research/scripts/verify_608.py"
+    },
+    {
+      "id": "hodge-iter-609-schoen-qsqrt3",
+      "title": "Iteration 609 Schoen-type cohomology for Q(sqrt(-3))",
+      "lab": "hodge-research",
+      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/66",
+      "prLabel": "bowers-frontier-institute#66",
+      "status": "open",
+      "hypothesis": "The Schoen-type field is Q(sqrt(-3)), not Q(sqrt(3)). Hom-cups succeed on Q(i) (disc 1) and miss on Q(sqrt(-3)). Gram(d=1)=diag(24,8,8); Gram(d=3)=diag(24,72,24). No lab 4-cycle is constructed. Algebraicity of the non-split member and the unrestricted Hodge conjecture remain open.",
+      "holdout": "SageMath iteration 609; unmerged stacked PR #66. verify_609.py. Prior locks 103/123/404/202 preserved. Unrestricted Hodge remains open.",
+      "n": 3,
+      "registrationHash": "sha256:46a3287b57792771dfee584fedcc91ef4d9be720",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Field",
+          "value": "Q(sqrt(-3))",
+          "detail": "not Q(sqrt(3)); Gram(d=1)=diag(24,8,8)"
+        },
+        {
+          "label": "Hom-cups",
+          "value": "hit Q(i) / miss Schoen field",
+          "detail": "no lab 4-cycle"
+        },
+        {
+          "label": "Unrestricted Hodge",
+          "value": "open",
+          "detail": "algebraicity of the non-split member stays open"
+        }
+      ],
+      "verdict": "OPEN. Hom-cups hit Q(i) and miss Q(sqrt(-3)). No lab cycle. Algebraicity and unrestricted Hodge remain open. Unmerged stacked PR. Paper only; not a proof.",
+      "predecessorId": "hodge-iter-608-k3-mt-kummer",
+      "verifyCommand": "python3 research/scripts/verify_609.py"
+    },
+    {
+      "id": "hodge-iter-610-remaining-weil",
+      "title": "Iteration 610 remaining Weil members outside Schoen/Markman/Hom-cups",
+      "lab": "hodge-research",
+      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/67",
+      "prLabel": "bowers-frontier-institute#67",
+      "status": "open",
+      "hypothesis": "The remaining Weil members after Schoen/Markman/Hom-cups are Q(sqrt(-2)), Q(i) with hermitian det 3, and Q(sqrt(-5)), with hermitian discs 5, 3, 2. Half-twists miss. No lab cycle is constructed. A numerical Poincaré d=2 match with BBF disc 2 is not a cycle. Algebraicity and unrestricted Hodge remain open.",
+      "holdout": "SageMath iteration 610; unmerged stacked PR #67. verify_610.py. Prior locks 103/123/404/202 preserved. Unrestricted Hodge remains open.",
+      "n": 3,
+      "registrationHash": "sha256:35c3f0565b1c4e16f7af7806be152060e606796b",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Remaining members",
+          "value": "3",
+          "detail": "Q(sqrt(-2)), Q(i) disc 3, Q(sqrt(-5))"
+        },
+        {
+          "label": "Hermitian discs",
+          "value": "5 / 3 / 2",
+          "detail": "outside Schoen/Markman/Hom-cups"
+        },
+        {
+          "label": "Unrestricted Hodge",
+          "value": "open",
+          "detail": "numerical Poincaré d=2 = BBF 2 is not a cycle"
+        }
+      ],
+      "verdict": "OPEN. Remaining members Q(sqrt(-2))/Q(i)/Q(sqrt(-5)) with discs 5/3/2. No Schoen, Markman, or Hom-cups cycle. Numerical Poincaré d=2 equals BBF 2 is not a cycle. Unrestricted Hodge remains open. Unmerged stacked PR. Paper only; not a proof.",
+      "predecessorId": "hodge-iter-609-schoen-qsqrt3",
+      "verifyCommand": "python3 research/scripts/verify_610.py"
     },
     {
       "id": "fx-har-rs-v2",
@@ -1055,6 +1186,138 @@
       "verdict": "OPEN as a statistical PASS of VRP robustness plus placebo 6/6. Placebo 116/1,194 = 0.097152. Unmerged stacked PR #25. Not a trading edge.",
       "predecessorId": "fx-vrp-dispersion-proxy",
       "verifyCommand": "python3 scripts/validate_fx_vrp_robust_placebo.py"
+    },
+    {
+      "id": "fx-vrp-oos-spa",
+      "title": "VRP OOS expanding/rolling Clark-West, bootstrap CI, placebos, SPA",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/27",
+      "prLabel": "bfi-finance-lab#27",
+      "status": "falsified",
+      "hypothesis": "On confirmation origins 73-108 (origin 109 frozen), the locked VRP proxy has Clark-West one-sided 10% skill on at least 4 of 6 pairs under both expanding-window and 12-origin rolling-window predictive regressions; stationary-bootstrap 90% slope CIs have lower bound > 0 on at least 4 of 6 pairs; high-vol tercile HAC on the confirmation window is positive at 10% on at least 4 of 6 pairs; Hansen SPA p-value on the six expanding Clark-West series is < 0.10; time-shift (min lag 22, 199 draws) and cross-asset pair-shuffle (199 draws) placebo 10% rejection rates both lie in [0.05, 0.16]. Seed 20261222. Locked 6/6 VRP, Round 11 robustness 6/6, and Holm 5% discovery survivors are not restated.",
+      "holdout": "Confirmation origins 73–108, n=2268/pair, pooled n=13608. Origin 109 frozen. Unmerged stacked PR #27.",
+      "n": 13608,
+      "registrationHash": "sha256:1f1932f4bf5a4242c8191f6cdf7037bf509103eafe6319bc6dace5873be18781",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Expanding / rolling / CI / high-vol",
+          "value": "6/6",
+          "detail": "SPA p=0.0"
+        },
+        {
+          "label": "Time-shift 10%",
+          "value": "120/1,194 = 0.100503",
+          "detail": "in band [0.05, 0.16]"
+        },
+        {
+          "label": "Cross-asset 10%",
+          "value": "238/1,194 = 0.19933",
+          "detail": "outside [0.05, 0.16]"
+        }
+      ],
+      "verdict": "FALSIFIED on the cross-asset placebo. Expanding/rolling/CI/high-vol 6/6, SPA p=0.0, time-shift 0.100503, cross-asset 0.19933. Unmerged stacked PR #27. Not a trading edge.",
+      "predecessorId": "fx-vrp-robust-placebo",
+      "verifyCommand": "python3 scripts/validate_fx_vrp_oos_spa.py"
+    },
+    {
+      "id": "fx-vrp-idiosyncratic-resid",
+      "title": "Idiosyncratic VRP residual after CS-mean and PC1 residualization",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/28",
+      "prLabel": "bfi-finance-lab#28",
+      "status": "falsified",
+      "hypothesis": "Residualize the LOO VRP proxy on (i) the contemporaneous cross-sectional mean of the six proxies and (ii) train-only PC1 of the six-proxy panel. Residualizer and PC1 loadings are fit on prior origins only at each expanding and 12-origin rolling step. Confirmation origins 73-108. Same gates as #27. Both residualizers must pass. Seed 20261222.",
+      "holdout": "Confirmation origins 73–108, n=2268/pair, pooled n=13608. Origin 109 frozen. Unmerged stacked PR #28.",
+      "n": 13608,
+      "registrationHash": "sha256:2bd7d9b9dec84ae6bec4bee0eff1f2930ec06095f59ad0b46bc8f09cf5aa662b",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "CS-mean expanding",
+          "value": "5/6 pairs",
+          "detail": "EURCHF p=0.10878; cross-asset 0.175879"
+        },
+        {
+          "label": "PC1 expanding",
+          "value": "6/6 pairs",
+          "detail": "cross-asset 301/1,194 = 0.252094"
+        },
+        {
+          "label": "Holm 5%",
+          "value": "23/24",
+          "detail": "both residualizers miss the placebo band"
+        }
+      ],
+      "verdict": "FALSIFIED. CS-mean expanding 5/6, cross-asset 0.175879. PC1 6/6, cross-asset 0.252094. Holm 5% 23/24. Unmerged stacked PR #28. Not a trading edge.",
+      "predecessorId": "fx-vrp-oos-spa",
+      "verifyCommand": "python3 scripts/validate_fx_vrp_idiosyncratic_resid.py"
+    },
+    {
+      "id": "fx-romano-wolf-ledger",
+      "title": "Rounds 1-12 Romano-Wolf multiple-testing ledger",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/29",
+      "prLabel": "bfi-finance-lab#29",
+      "status": "open",
+      "hypothesis": "A studentized Romano-Wolf stepdown ledger on reconstructed score series (VRP HAC influence, expanding Clark-West f_t, HAR QLIKE Diebold-Mariano diffs) plus parametric binomial Westfall-Young Kupiec stepdown is published for Rounds 1-12 without mutating the Rounds 1-10 Holm/BH snapshot.",
+      "holdout": "Confirmation origins 73–108. Origin 109 frozen. Unmerged stacked PR #29. Ledger pin, not a new confirmatory holdout.",
+      "n": 90,
+      "registrationHash": "sha256:58bc05d6cf7dee42026190597a5ee1ee86be71a387141929093b4217a1f9eceb",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Discovery RW 5%",
+          "value": "16/44",
+          "detail": "Holm 17 / BH 29; m=45 scored 44"
+        },
+        {
+          "label": "Calibration Kupiec RW 5%",
+          "value": "1/15",
+          "detail": "Holm 5 / BH 9; m=45 scored 15"
+        },
+        {
+          "label": "Combined families",
+          "value": "90",
+          "detail": "Rounds 1–10 Holm/BH snapshot unmutated"
+        }
+      ],
+      "verdict": "OPEN as a published Romano–Wolf multiplicity ledger pin, not a confirmatory holdout. Discovery RW 5% 16/44. Calibration Kupiec RW 5% 1/15. Unmerged stacked PR #29. Not a trading edge.",
+      "predecessorId": "fx-rounds-1-10-holm-bh-ledger",
+      "verifyCommand": "python3 scripts/validate_fx_romano_wolf_ledger.py"
+    },
+    {
+      "id": "fx-phase147-academic-suite",
+      "title": "Phase 147 FX academic library, 6 challenges, and over-hedging replication",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+      "prLabel": "bfi-finance-lab#30",
+      "status": "open",
+      "hypothesis": "A 55-paper FX academic library, six literature challenges, and an exact offline replication of BFI-QR-2026-03 are published. Family A Holm 5% 0/6. Family B Holm 5% 1/16 (c4_ewma_dynamic_g10_5bp). Romano–Wolf is not computed on this academic ledger.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "n": 55,
+      "registrationHash": "sha256:3da14ac0eef977d971cd3b359de12e9bd3af848a1de957829129ba2ad24c98d2",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Papers / challenges",
+          "value": "55 / 6",
+          "detail": "over-hedging exact, max_abs_diff=0, n=3,633"
+        },
+        {
+          "label": "Family A Holm / BH 5%",
+          "value": "0 / 0",
+          "detail": "m=6; raw 1/6"
+        },
+        {
+          "label": "Family B Holm / BH 5%",
+          "value": "1 / 1",
+          "detail": "m=16; only EWMA G10 −182.9 bps/yr"
+        }
+      ],
+      "verdict": "OPEN as an exact-replication academic suite pin. 55 papers, 6 challenges, over-hedging max_abs_diff=0. Family A Holm 0/6. Family B Holm 1/16. Romano–Wolf not computed. Unmerged stacked PR #30. Not a trading edge.",
+      "predecessorId": "fx-vrp-robust-placebo",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py"
     },
     {
       "id": "kalshi-inventory-quoting",

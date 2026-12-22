@@ -196,6 +196,22 @@ try {
   if (hodge608?.n !== 202 || hodge608.metrics?.[1]?.value !== "2 & 6" || hodge608.unmergedStacked !== true) {
     throw new Error("Published hypotheses.json is missing Hodge #64 S₃×F=202 and BBF discs 2 & 6.");
   }
+  const oos = hypotheses.hypotheses.find((item) => item.id === "fx-vrp-oos-spa");
+  if (oos?.status !== "falsified" || !oos.metrics?.[2]?.value?.includes("0.19933")) {
+    throw new Error("Published hypotheses.json is missing Finance #27 VRP OOS SPA FALSIFIED 0.19933.");
+  }
+  const rw = hypotheses.hypotheses.find((item) => item.id === "fx-romano-wolf-ledger");
+  if (rw?.metrics?.[0]?.value !== "16/44" || rw.metrics?.[1]?.value !== "1/15") {
+    throw new Error("Published hypotheses.json is missing Finance #29 Romano–Wolf 16/44 and 1/15.");
+  }
+  const academic = hypotheses.hypotheses.find((item) => item.id === "fx-phase147-academic-suite");
+  if (academic?.n !== 55 || academic.metrics?.[0]?.value !== "55 / 6") {
+    throw new Error("Published hypotheses.json is missing Finance #30 55-paper / 6-challenge suite.");
+  }
+  const hodge610 = hypotheses.hypotheses.find((item) => item.id === "hodge-iter-610-remaining-weil");
+  if (hodge610?.metrics?.[1]?.value !== "5 / 3 / 2" || hodge610.unmergedStacked !== true) {
+    throw new Error("Published hypotheses.json is missing Hodge #67 remaining discs 5 / 3 / 2.");
+  }
   const kalshiTape = hypotheses.hypotheses.find((item) => item.id === "kalshi-maker-spread-n556");
   if (kalshiTape?.n !== 556 || !kalshiTape.metrics?.[2]?.value?.includes("−$2.04")) {
     throw new Error("Published hypotheses.json is missing Kalshi #7 n=556 CI [−$2.04, −$0.94].");

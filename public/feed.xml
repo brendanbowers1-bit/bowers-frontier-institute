@@ -126,6 +126,13 @@
     <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. No published predecessor. Verify: python3 scripts/validate_pit_capture_replay_identity.py</summary>
   </entry>
   <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-phase147-academic-suite</id>
+    <title>UNSCORED: Phase 147 FX academic library, 6 challenges, and over-hedging replication</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-phase147-academic-suite" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status UNSCORED. Lab bfi-finance-lab. Predecessor fx-vrp-robust-placebo. Verify: python3 scripts/validate_phase147_academic_suite.py</summary>
+  </entry>
+  <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-pit-phase144</id>
     <title>UNSCORED: Versioned phase144 PIT capture refresh</title>
     <updated>2026-12-22T00:00:00Z</updated>
@@ -161,6 +168,13 @@
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. No published predecessor. Verify: python3 scripts/validate_pit_capture_replay_identity.py</summary>
   </entry>
   <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-romano-wolf-ledger</id>
+    <title>UNSCORED: Rounds 1-12 Romano-Wolf multiple-testing ledger</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-romano-wolf-ledger" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status UNSCORED. Lab bfi-finance-lab. Predecessor fx-rounds-1-10-holm-bh-ledger. Verify: python3 scripts/validate_fx_romano_wolf_ledger.py</summary>
+  </entry>
+  <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-rounds-1-10-holm-bh-ledger</id>
     <title>UNSCORED: Rounds 1–10 FX Holm/BH ledger</title>
     <updated>2026-12-22T00:00:00Z</updated>
@@ -173,6 +187,20 @@
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-vrp-dispersion-proxy" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. No published predecessor. Verify: python3 scripts/validate_fx_vrp_dispersion_proxy.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-vrp-idiosyncratic-resid</id>
+    <title>FALSIFIED: Idiosyncratic VRP residual after CS-mean and PC1 residualization</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-vrp-idiosyncratic-resid" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. Predecessor fx-vrp-oos-spa. Verify: python3 scripts/validate_fx_vrp_idiosyncratic_resid.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-vrp-oos-spa</id>
+    <title>FALSIFIED: VRP OOS expanding/rolling Clark-West, bootstrap CI, placebos, SPA</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-vrp-oos-spa" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. Predecessor fx-vrp-robust-placebo. Verify: python3 scripts/validate_fx_vrp_oos_spa.py</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-vrp-robust-placebo</id>
@@ -243,6 +271,20 @@
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#hodge-iter-608-k3-mt-kummer" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status UNSCORED. Lab hodge-research. Predecessor hodge-iter-607-mt-decomposition. Verify: python3 research/scripts/verify_608.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#hodge-iter-609-schoen-qsqrt3</id>
+    <title>UNSCORED: Iteration 609 Schoen-type cohomology for Q(sqrt(-3))</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#hodge-iter-609-schoen-qsqrt3" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status UNSCORED. Lab hodge-research. Predecessor hodge-iter-608-k3-mt-kummer. Verify: python3 research/scripts/verify_609.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#hodge-iter-610-remaining-weil</id>
+    <title>UNSCORED: Iteration 610 remaining Weil members outside Schoen/Markman/Hom-cups</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#hodge-iter-610-remaining-weil" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status UNSCORED. Lab hodge-research. Predecessor hodge-iter-609-schoen-qsqrt3. Verify: python3 research/scripts/verify_610.py</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#hodge-picard-bound</id>
@@ -371,6 +413,48 @@
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. No published predecessor. Verify: python3 scripts/validate_pit_capture_replay_identity.py</summary>
   </entry>
   <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-challenge-campbell-safehaven-v1</id>
+    <title>PASS: Campbell 2010 safe-haven regime challenge</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-challenge-campbell-safehaven-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-overhedge-replication-v1. Verify: python3 scripts/validate_phase147_academic_suite.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-challenge-dynamic-vs-structural-v1</id>
+    <title>PASS: Ederington/Kroner-Sultan dynamic hedging challenge</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-challenge-dynamic-vs-structural-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-overhedge-replication-v1. Verify: python3 scripts/validate_phase147_academic_suite.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-challenge-fama-lrv-carry-v1</id>
+    <title>PASS: Fama 1984 UIP and LRV 2011 carry challenge</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-challenge-fama-lrv-carry-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-overhedge-replication-v1. Verify: python3 scripts/validate_phase147_academic_suite.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-challenge-meese-rogoff-ml-v1</id>
+    <title>PASS: Meese-Rogoff 1983 versus causal Ridge ML challenge</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-challenge-meese-rogoff-ml-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-overhedge-replication-v1. Verify: python3 scripts/validate_phase147_academic_suite.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-challenge-perold-schulman-v1</id>
+    <title>PASS: Perold-Schulman 1988 free-lunch challenge</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-challenge-perold-schulman-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-overhedge-replication-v1. Verify: python3 scripts/validate_phase147_academic_suite.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-challenge-siloed-vs-netted-v1</id>
+    <title>PASS: Siloed versus netted corporate hedging challenge</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-challenge-siloed-vs-netted-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-overhedge-replication-v1. Verify: python3 scripts/validate_phase147_academic_suite.py</summary>
+  </entry>
+  <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-eurchf-evt-pot-var-99-v1</id>
     <title>FALSIFIED: EURCHF EVT peaks-over-threshold 99% VaR</title>
     <updated>2026-12-22T00:00:00Z</updated>
@@ -476,6 +560,13 @@
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. No published predecessor. Verify: python3 scripts/validate_pit_capture_replay_identity.py</summary>
   </entry>
   <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-overhedge-replication-v1</id>
+    <title>PASS: BFI-QR-2026-03 over-hedging exact replication</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-overhedge-replication-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-vrp-robust-placebo-v1. Verify: python3 scripts/validate_phase147_academic_suite.py</summary>
+  </entry>
+  <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-phase144-prospective-garch-evt-v1</id>
     <title>PASS: Prospective phase144 EURCHF GARCH-EVT 90% POT</title>
     <updated>2026-12-22T00:00:00Z</updated>
@@ -495,6 +586,13 @@
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-phase144-prospective-vrp-v1" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. No published predecessor. Verify: python3 scripts/validate_pit_capture_replay_identity.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-phase147-academic-ledger-v1</id>
+    <title>PASS: Phase 147 FX academic Holm/BH ledger</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-phase147-academic-ledger-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-overhedge-replication-v1. Verify: python3 scripts/validate_phase147_academic_suite.py</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-realized-vol-1d-v1</id>
@@ -525,6 +623,13 @@
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. No published predecessor. Verify: python3 scripts/validate_pit_capture_replay_identity.py</summary>
   </entry>
   <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-romano-wolf-ledger-v1</id>
+    <title>PASS: Rounds 1-12 Romano-Wolf multiple-testing ledger</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-romano-wolf-ledger-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-rounds-1-10-holm-bh-ledger-v1. Verify: python3 scripts/validate_fx_romano_wolf_ledger.py</summary>
+  </entry>
+  <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-rounds-1-10-holm-bh-ledger-v1</id>
     <title>UNSCORED: Rounds 1–10 FX Holm/BH ledger</title>
     <updated>2026-12-22T00:00:00Z</updated>
@@ -551,6 +656,20 @@
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-vrp-dispersion-proxy-v1" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. No published predecessor. Verify: python3 scripts/validate_fx_vrp_dispersion_proxy.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-vrp-idiosyncratic-resid-v1</id>
+    <title>FALSIFIED: Idiosyncratic VRP residual after CS-mean and PC1 residualization</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-vrp-idiosyncratic-resid-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. Predecessor fx-vrp-oos-spa-v1. Verify: python3 scripts/validate_fx_vrp_idiosyncratic_resid.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-vrp-oos-spa-v1</id>
+    <title>FALSIFIED: VRP OOS expanding/rolling Clark-West, bootstrap CI, placebos, SPA</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-vrp-oos-spa-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. Predecessor fx-vrp-robust-placebo-v1. Verify: python3 scripts/validate_fx_vrp_oos_spa.py</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-vrp-robust-placebo-v1</id>

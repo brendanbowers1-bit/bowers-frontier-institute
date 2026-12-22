@@ -1,0 +1,41 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-lab#28 registry.json and phase147 snapshot. Counts match the PR body exactly.",
+  "pr": 28,
+  "sha": "13ba97f0a58e31af21b4d9a2d8f3b90de949efe4",
+  "hypotheses": [
+    {
+      "id": "fx-vrp-idiosyncratic-resid-v1",
+      "title": "Idiosyncratic VRP residual after CS-mean and PC1 residualization",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 28,
+      "registration": "pre_registered",
+      "spec_path": "research/falsification/hypotheses/fx-vrp-idiosyncratic-resid-v1.json",
+      "snapshot_path": "reports/modeling/phase147_fx_vrp_idiosyncratic_resid.json",
+      "hypothesis": "Residualize the LOO VRP proxy on (i) the contemporaneous cross-sectional mean of the six proxies and (ii) train-only PC1 of the six-proxy panel. Residualizer and PC1 loadings are fit on prior origins only at each expanding and 12-origin rolling step. Confirmation origins 73-108. Same gates as #27. Both residualizers must pass. Seed 20261222.",
+      "holdout": "Confirmation origins 73–108, n=2268/pair, pooled n=13608. Origin 109 frozen. Unmerged stacked PR #28.",
+      "predecessorId": "fx-vrp-oos-spa-v1",
+      "verifyCommand": "python3 scripts/validate_fx_vrp_idiosyncratic_resid.py",
+      "result": {
+        "mean_pairs_expanding_cw_10pct": 5,
+        "mean_cross_asset_rejection_rate_10pct": 0.175879,
+        "pc1_pairs_expanding_cw_10pct": 6,
+        "pc1_cross_asset_rejection_rate_10pct": 0.252094,
+        "holm_rejections_0p05": 23,
+        "effect": false,
+        "effect_unit": "vrp_idiosyncratic_resid_pass",
+        "vrp_idiosyncratic_resid_pass": false,
+        "holdout_touched": false,
+        "n": 13608,
+        "n_per_pair": 2268,
+        "note": "FALSIFIED. CS-mean expanding 5/6 (EURCHF p=0.10878), cross-asset 210/1194 = 0.175879 outside band. PC1 6/6 expanding, cross-asset 301/1194 = 0.252094 outside band. Holm 5% 23/24. Origin 109 frozen. Unmerged stacked PR.",
+        "verdict": "FALSIFIED"
+      },
+      "spec_hash": "2bd7d9b9dec84ae6bec4bee0eff1f2930ec06095f59ad0b46bc8f09cf5aa662b"
+    }
+  ]
+}

@@ -14,11 +14,11 @@ test("falsification JSON is paper-only and not a trading edge", () => {
 });
 
 test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
-  assert.equal(registry.hypotheses.length >= 53, true);
-  assert.equal(registry.statusCounts.FALSIFIED >= 27, true);
+  assert.equal(registry.hypotheses.length >= 64, true);
+  assert.equal(registry.statusCounts.FALSIFIED >= 29, true);
   assert.equal(registry.statusCounts["FAIL-N"] >= 8, true);
   assert.equal(registry.statusCounts.UNSCORED >= 4, true);
-  assert.equal(registry.statusCounts.PASS >= 14, true);
+  assert.equal(registry.statusCounts.PASS >= 23, true);
   assert.equal(
     registry.hypotheses.length,
     registry.statusCounts.FALSIFIED +
@@ -170,6 +170,33 @@ test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
   assert.match(vrpPlacebo.note, /116\/1194/);
   assert.match(vrpPlacebo.note, /0\.097152/);
 
+  const oos = byId["fx-vrp-oos-spa-v1"];
+  assert.equal(oos.displayStatus, "FALSIFIED");
+  assert.equal(oos.n, 13608);
+  assert.match(oos.note, /0\.19933/);
+
+  const idio = byId["fx-vrp-idiosyncratic-resid-v1"];
+  assert.equal(idio.displayStatus, "FALSIFIED");
+  assert.match(idio.note, /0\.175879/);
+  assert.match(idio.note, /0\.252094/);
+
+  const rw = byId["fx-romano-wolf-ledger-v1"];
+  assert.equal(rw.displayStatus, "PASS");
+  assert.equal(rw.n, 90);
+  assert.match(rw.note, /16\/44/);
+  assert.match(rw.note, /1\/15/);
+
+  const overhedge = byId["fx-overhedge-replication-v1"];
+  assert.equal(overhedge.displayStatus, "PASS");
+  assert.equal(overhedge.n, 3633);
+  assert.match(overhedge.note, /max_abs_diff=0/);
+
+  const academic = byId["fx-phase147-academic-ledger-v1"];
+  assert.equal(academic.displayStatus, "PASS");
+  assert.equal(academic.n, 22);
+  assert.match(academic.note, /Holm<0\.05 0\/6/);
+  assert.match(academic.note, /Holm<0\.05 1\/16/);
+
   const settledLock = byId["cross-venue-kalshi-pm-settled-lock-v1"];
   assert.equal(settledLock.displayStatus, "FAIL-N");
   assert.equal(settledLock.n, 0);
@@ -191,18 +218,29 @@ test("multiple-testing panel reports tests, PASS count, and expected false posit
   assert.match(panel.note, /not a trading edge/i);
   const byLab = Object.fromEntries(panel.labs.map((lab) => [lab.lab, lab]));
   const finance = byLab["bfi-finance-lab"];
-  assert.equal(finance.testsRun >= 31, true);
-  assert.equal(finance.passCount >= 14, true);
-  assert.equal(finance.expectedFalsePositives, 1.55);
+  assert.equal(finance.testsRun >= 42, true);
+  assert.equal(finance.passCount >= 23, true);
+  assert.equal(finance.expectedFalsePositives, 2.1);
   assert.equal(finance.holmPassCount, 0);
   assert.equal(finance.bhFdrPassCount, 0);
-  const published = panel.publishedLedgers.find((item) => item.lab === "bfi-finance-lab");
+  const published = panel.publishedLedgers.find((item) => item.sourcePr === 23);
   assert.equal(published.m, 48);
   assert.equal(published.families[0].holm5, 9);
   assert.equal(published.families[0].bh5, 12);
   assert.equal(published.families[1].holm5, 4);
   assert.equal(published.families[1].bh5, 6);
   assert.equal(published.romanoWolfComputed, false);
+  const rwLedger = panel.publishedLedgers.find((item) => item.sourcePr === 29);
+  assert.equal(rwLedger.families[0].rw5, 16);
+  assert.equal(rwLedger.families[0].rwScored, 44);
+  assert.equal(rwLedger.families[1].rw5, 1);
+  assert.equal(rwLedger.families[1].rwScored, 15);
+  assert.equal(rwLedger.romanoWolfComputed, true);
+  const academicLedger = panel.publishedLedgers.find((item) => item.sourcePr === 30);
+  assert.equal(academicLedger.nPapers, 55);
+  assert.equal(academicLedger.nChallenges, 6);
+  assert.equal(academicLedger.families[0].holm5, 0);
+  assert.equal(academicLedger.families[1].holm5, 1);
   const arb = byLab["bfi-arbitrage"];
   assert.equal(arb.testsRun, 17);
   assert.equal(arb.passCount, 0);

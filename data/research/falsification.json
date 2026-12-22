@@ -90,7 +90,11 @@
           "round10-har-shrink-factor.json",
           "round10-holm-bh-ledger.json",
           "round11-garch-evt-xi-bound.json",
-          "round11-vrp-robust-placebo.json"
+          "round11-vrp-robust-placebo.json",
+          "round12-vrp-oos-spa.json",
+          "round12-vrp-idio-resid.json",
+          "round12-romano-wolf-ledger.json",
+          "round12-phase147-academic.json"
         ],
         "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -160,6 +164,49 @@
               "fx-vrp-robust-placebo",
               "fx-vrp-robust-placebo-v1"
             ]
+          },
+          {
+            "sha": "596bb9ea570c69af08b33901ac13f9e10a69f64d",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/27",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-vrp-oos-spa",
+              "fx-vrp-oos-spa-v1"
+            ]
+          },
+          {
+            "sha": "13ba97f0a58e31af21b4d9a2d8f3b90de949efe4",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/28",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-vrp-idiosyncratic-resid",
+              "fx-vrp-idiosyncratic-resid-v1"
+            ]
+          },
+          {
+            "sha": "45e982224355815638bbe6d919fcd31698d74dc0",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/29",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-romano-wolf-ledger",
+              "fx-romano-wolf-ledger-v1"
+            ]
+          },
+          {
+            "sha": "3efd3ed0923f9a633ae0039eb30390f3beb09ec8",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-phase147-academic-suite",
+              "fx-overhedge-replication-v1",
+              "fx-challenge-perold-schulman-v1",
+              "fx-challenge-fama-lrv-carry-v1",
+              "fx-challenge-campbell-safehaven-v1",
+              "fx-challenge-dynamic-vs-structural-v1",
+              "fx-challenge-siloed-vs-netted-v1",
+              "fx-challenge-meese-rogoff-ml-v1",
+              "fx-phase147-academic-ledger-v1"
+            ]
           }
         ]
       },
@@ -186,7 +233,9 @@
           "iter-605-regression.json",
           "iter-606-nonsplit.json",
           "iter-607-mt-decomposition.json",
-          "iter-608-k3-mt-kummer.json"
+          "iter-608-k3-mt-kummer.json",
+          "iter-609-schoen-qsqrt3.json",
+          "iter-610-remaining-weil.json"
         ],
         "freshness": {
           "headBranchPrefix": "cursor/hodge-",
@@ -224,6 +273,22 @@
             "ids": [
               "hodge-iter-608-k3-mt-kummer"
             ]
+          },
+          {
+            "sha": "46a3287b57792771dfee584fedcc91ef4d9be720",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/66",
+            "unmergedStacked": true,
+            "ids": [
+              "hodge-iter-609-schoen-qsqrt3"
+            ]
+          },
+          {
+            "sha": "35c3f0565b1c4e16f7af7806be152060e606796b",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/67",
+            "unmergedStacked": true,
+            "ids": [
+              "hodge-iter-610-remaining-weil"
+            ]
           }
         ]
       },
@@ -246,10 +311,10 @@
   },
   "disclaimer": "Pinned falsification book from Arb registry.v1.json, the finance lab registry, and the Kalshi confirmatory tape. Statuses are FALSIFIED, FAIL-N (n below the frozen n_target), UNSCORED, or PASS. PASS is a pre-registered statistical gate only. Not a trading edge. Nothing here is a live order, fund transfer, or advice.",
   "statusCounts": {
-    "FALSIFIED": 27,
+    "FALSIFIED": 29,
     "FAIL-N": 8,
     "UNSCORED": 4,
-    "PASS": 14
+    "PASS": 23
   },
   "multipleTesting": {
     "alpha": 0.05,
@@ -271,17 +336,17 @@
       },
       {
         "lab": "bfi-finance-lab",
-        "testsRun": 31,
-        "passCount": 14,
+        "testsRun": 42,
+        "passCount": 23,
         "alpha": 0.05,
-        "expectedFalsePositives": 1.55,
-        "scoredTests": 30,
-        "rawPassRate": 0.4516,
+        "expectedFalsePositives": 2.1,
+        "scoredTests": 41,
+        "rawPassRate": 0.5476,
         "holmPassCount": 0,
         "holmPassRate": 0,
         "bhFdrPassCount": 0,
         "bhFdrPassRate": 0,
-        "holmAlpha": 0.001667
+        "holmAlpha": 0.00122
       },
       {
         "lab": "bfi-kalshi-mm",
@@ -325,6 +390,68 @@
             "holm10": 5,
             "bh10": 6,
             "note": "Holm 5% rejects SNB (already FALSIFIED) plus EURCAD Kupiec (other-five miss)."
+          }
+        ]
+      },
+      {
+        "lab": "bfi-finance-lab",
+        "sourcePr": 29,
+        "sourcePrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/29",
+        "sourceSha": "45e982224355815638bbe6d919fcd31698d74dc0",
+        "unmergedStacked": true,
+        "romanoWolfComputed": true,
+        "m": 90,
+        "families": [
+          {
+            "name": "Expanded discovery",
+            "m": 45,
+            "holm5": 17,
+            "bh5": 29,
+            "rw5": 16,
+            "rwScored": 44,
+            "note": "RW 5% 16/44 scored. Prospective HAR-CF pooled has no stored score series."
+          },
+          {
+            "name": "Expanded calibration",
+            "m": 45,
+            "holm5": 5,
+            "bh5": 9,
+            "rw5": 1,
+            "rwScored": 15,
+            "note": "Kupiec parametric RW 5% 1/15 (EURCHF SNB, already FALSIFIED)."
+          }
+        ]
+      },
+      {
+        "lab": "bfi-finance-lab",
+        "sourcePr": 30,
+        "sourcePrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+        "sourceSha": "3efd3ed0923f9a633ae0039eb30390f3beb09ec8",
+        "unmergedStacked": true,
+        "romanoWolfComputed": false,
+        "m": 22,
+        "nPapers": 55,
+        "nChallenges": 6,
+        "families": [
+          {
+            "name": "Academic Family A (over-hedging OOS)",
+            "m": 6,
+            "holm5": 0,
+            "bh5": 0,
+            "holm10": 0,
+            "bh10": 0,
+            "rw5": null,
+            "note": "raw 1/6. Romano-Wolf not computed."
+          },
+          {
+            "name": "Academic Family B (literature challenges)",
+            "m": 16,
+            "holm5": 1,
+            "bh5": 1,
+            "holm10": 1,
+            "bh10": 4,
+            "rw5": null,
+            "note": "Only c4_ewma_dynamic_g10_5bp survives Holm/BH 5% (-182.9 bps/yr, raw p=0.0010). Romano-Wolf not computed."
           }
         ]
       }
@@ -2020,6 +2147,402 @@
       "note": "PASS 6/6. Placebo 116/1194 = 0.097152 ∈ [0.05, 0.16]. Pooled n=40824. Origin 109 frozen. Unmerged stacked PR.",
       "predecessorId": "fx-vrp-dispersion-proxy-v1",
       "verifyCommand": "python3 scripts/validate_fx_vrp_robust_placebo.py"
+    },
+    {
+      "id": "fx-vrp-oos-spa-v1",
+      "title": "VRP OOS expanding/rolling Clark-West, bootstrap CI, placebos, SPA",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/27",
+      "prLabel": "bfi-finance-lab#27",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "FALSIFIED",
+      "hypothesis": "On confirmation origins 73-108 (origin 109 frozen), the locked VRP proxy has Clark-West one-sided 10% skill on at least 4 of 6 pairs under both expanding-window and 12-origin rolling-window predictive regressions; stationary-bootstrap 90% slope CIs have lower bound > 0 on at least 4 of 6 pairs; high-vol tercile HAC on the confirmation window is positive at 10% on at least 4 of 6 pairs; Hansen SPA p-value on the six expanding Clark-West series is < 0.10; time-shift (min lag 22, 199 draws) and cross-asset pair-shuffle (199 draws) placebo 10% rejection rates both lie in [0.05, 0.16]. Seed 20261222. Locked 6/6 VRP, Round 11 robustness 6/6, and Holm 5% discovery survivors are not restated.",
+      "holdout": "Confirmation origins 73–108, n=2268/pair, pooled n=13608. Origin 109 frozen. Unmerged stacked PR #27.",
+      "n": 13608,
+      "nTarget": null,
+      "registrationHash": "sha256:1f1932f4bf5a4242c8191f6cdf7037bf509103eafe6319bc6dace5873be18781",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "false",
+          "detail": "vrp_oos_spa_pass"
+        },
+        {
+          "label": "n",
+          "value": "13,608",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:1f1932f4bf5a…"
+        }
+      ],
+      "verdict": "FALSIFIED. FALSIFIED on the cross-asset placebo. Expanding/rolling/CI/high-vol 6/6, SPA p=0.0, time-shift 120/1194 = 0.100503, cross-asset 238/1194 = 0.19933 outside [0.05, 0.16]. Origin 109 frozen. Unmerged stacked PR. Not a trading edge.",
+      "note": "FALSIFIED on the cross-asset placebo. Expanding/rolling/CI/high-vol 6/6, SPA p=0.0, time-shift 120/1194 = 0.100503, cross-asset 238/1194 = 0.19933 outside [0.05, 0.16]. Origin 109 frozen. Unmerged stacked PR.",
+      "predecessorId": "fx-vrp-robust-placebo-v1",
+      "verifyCommand": "python3 scripts/validate_fx_vrp_oos_spa.py"
+    },
+    {
+      "id": "fx-vrp-idiosyncratic-resid-v1",
+      "title": "Idiosyncratic VRP residual after CS-mean and PC1 residualization",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/28",
+      "prLabel": "bfi-finance-lab#28",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "FALSIFIED",
+      "hypothesis": "Residualize the LOO VRP proxy on (i) the contemporaneous cross-sectional mean of the six proxies and (ii) train-only PC1 of the six-proxy panel. Residualizer and PC1 loadings are fit on prior origins only at each expanding and 12-origin rolling step. Confirmation origins 73-108. Same gates as #27. Both residualizers must pass. Seed 20261222.",
+      "holdout": "Confirmation origins 73–108, n=2268/pair, pooled n=13608. Origin 109 frozen. Unmerged stacked PR #28.",
+      "n": 13608,
+      "nTarget": null,
+      "registrationHash": "sha256:2bd7d9b9dec84ae6bec4bee0eff1f2930ec06095f59ad0b46bc8f09cf5aa662b",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "false",
+          "detail": "vrp_idiosyncratic_resid_pass"
+        },
+        {
+          "label": "n",
+          "value": "13,608",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:2bd7d9b9dec8…"
+        }
+      ],
+      "verdict": "FALSIFIED. FALSIFIED. CS-mean expanding 5/6 (EURCHF p=0.10878), cross-asset 210/1194 = 0.175879 outside band. PC1 6/6 expanding, cross-asset 301/1194 = 0.252094 outside band. Holm 5% 23/24. Origin 109 frozen. Unmerged stacked PR. Not a trading edge.",
+      "note": "FALSIFIED. CS-mean expanding 5/6 (EURCHF p=0.10878), cross-asset 210/1194 = 0.175879 outside band. PC1 6/6 expanding, cross-asset 301/1194 = 0.252094 outside band. Holm 5% 23/24. Origin 109 frozen. Unmerged stacked PR.",
+      "predecessorId": "fx-vrp-oos-spa-v1",
+      "verifyCommand": "python3 scripts/validate_fx_vrp_idiosyncratic_resid.py"
+    },
+    {
+      "id": "fx-romano-wolf-ledger-v1",
+      "title": "Rounds 1-12 Romano-Wolf multiple-testing ledger",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/29",
+      "prLabel": "bfi-finance-lab#29",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "A studentized Romano-Wolf stepdown ledger on reconstructed score series (VRP HAC influence, expanding Clark-West f_t, HAR QLIKE Diebold-Mariano diffs) plus parametric binomial Westfall-Young Kupiec stepdown is published for Rounds 1-12 without mutating the Rounds 1-10 Holm/BH snapshot.",
+      "holdout": "Confirmation origins 73–108. Origin 109 frozen. Unmerged stacked PR #29. Ledger pin, not a new confirmatory holdout.",
+      "n": 90,
+      "nTarget": null,
+      "registrationHash": "sha256:58bc05d6cf7dee42026190597a5ee1ee86be71a387141929093b4217a1f9eceb",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "2.0000",
+          "detail": "families_scored"
+        },
+        {
+          "label": "n",
+          "value": "90",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:58bc05d6cf7d…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. PASS as a scored multiplicity ledger. Discovery RW 5% 16/44. Calibration Kupiec RW 5% 1/15. Not a confirmatory holdout. Unmerged stacked PR. Evidence advancement denied. Not a trading edge.",
+      "note": "PASS as a scored multiplicity ledger. Discovery RW 5% 16/44. Calibration Kupiec RW 5% 1/15. Not a confirmatory holdout. Unmerged stacked PR.",
+      "predecessorId": "fx-rounds-1-10-holm-bh-ledger-v1",
+      "verifyCommand": "python3 scripts/validate_fx_romano_wolf_ledger.py"
+    },
+    {
+      "id": "fx-overhedge-replication-v1",
+      "title": "BFI-QR-2026-03 over-hedging exact replication",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+      "prLabel": "bfi-finance-lab#30",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "Offline replication of BFI-QR-2026-03 against locked expected_results.json is exact (max_abs_diff=0). Family A OOS tests stay Holm 0/6 and BH 0/6 at 5%. Paper only.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "n": 3633,
+      "nTarget": null,
+      "registrationHash": "sha256:94e00004c0fbd7e9cfa94c65ce3f2c1025095e0df4df41f82830086614b12373",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "0.00000000",
+          "detail": "max_abs_diff"
+        },
+        {
+          "label": "n",
+          "value": "3,633",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:94e00004c0fb…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Exact offline replication of BFI-QR-2026-03 against locked expected_results.json (3,633 numeric fields, max_abs_diff=0). Family A OOS tests: 1/6 raw p<0.05, 0/6 Holm<0.05, 0/6 BH<0.05. Origin 109 frozen. Unmerged stacked PR. Evidence advancement denied. Not a trading edge.",
+      "note": "Exact offline replication of BFI-QR-2026-03 against locked expected_results.json (3,633 numeric fields, max_abs_diff=0). Family A OOS tests: 1/6 raw p<0.05, 0/6 Holm<0.05, 0/6 BH<0.05. Origin 109 frozen. Unmerged stacked PR.",
+      "predecessorId": "fx-vrp-robust-placebo-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py"
+    },
+    {
+      "id": "fx-challenge-perold-schulman-v1",
+      "title": "Perold-Schulman 1988 free-lunch challenge",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+      "prLabel": "bfi-finance-lab#30",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "Challenge 1 (Perold-Schulman 1988) replicates exactly. Equal-weight CE gains vs 100% hedging at 5bp do not survive Holm or BH in Family B.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "n": 1753,
+      "nTarget": null,
+      "registrationHash": "sha256:6523aecbdadf39e4a67ac9969755d3005db966cd383c00f4aa633398cdbb9311",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "0.00000000",
+          "detail": "max_abs_diff"
+        },
+        {
+          "label": "n",
+          "value": "1,753",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:6523aecbdadf…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Exact replication of Challenge 1. Equal-weight CE gains vs 100% hedging at 5bp do not survive Holm or BH in Family B. Origin 109 frozen. Evidence advancement denied. Not a trading edge.",
+      "note": "Exact replication of Challenge 1. Equal-weight CE gains vs 100% hedging at 5bp do not survive Holm or BH in Family B. Origin 109 frozen.",
+      "predecessorId": "fx-overhedge-replication-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py"
+    },
+    {
+      "id": "fx-challenge-fama-lrv-carry-v1",
+      "title": "Fama 1984 UIP and LRV 2011 carry challenge",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+      "prLabel": "bfi-finance-lab#30",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "Challenge 2 (Fama 1984 / Lustig-Roussanov-Verdelhan 2011) replicates exactly. Family B Holm 5% survivors stay 0 for this challenge.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "n": 1753,
+      "nTarget": null,
+      "registrationHash": "sha256:9469b802250c91f6dfa25f27e1a2862adc2dce9bf2d0ebf497b35db8d90e8ff1",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "0.00000000",
+          "detail": "max_abs_diff"
+        },
+        {
+          "label": "n",
+          "value": "1,753",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:9469b802250c…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Exact replication of Challenge 2. Family B: pooled Fama all/EM vs UIP and gross HML_FX survive BH<0.10; none survive Holm<0.05. Net 5bp carry does not survive BH<0.10. Origin 109 frozen. Evidence advancement denied. Not a trading edge.",
+      "note": "Exact replication of Challenge 2. Family B: pooled Fama all/EM vs UIP and gross HML_FX survive BH<0.10; none survive Holm<0.05. Net 5bp carry does not survive BH<0.10. Origin 109 frozen.",
+      "predecessorId": "fx-overhedge-replication-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py"
+    },
+    {
+      "id": "fx-challenge-campbell-safehaven-v1",
+      "title": "Campbell 2010 safe-haven regime challenge",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+      "prLabel": "bfi-finance-lab#30",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "Challenge 3 (Campbell 2010) replicates exactly. No Family B p-value is claimed for the JPY breakdown metric.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "n": 1753,
+      "nTarget": null,
+      "registrationHash": "sha256:a5183ae81c07d43aeb8b1ed933d0473cd646ef31dddb1af061b859797a8a5eb7",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "0.00000000",
+          "detail": "max_abs_diff"
+        },
+        {
+          "label": "n",
+          "value": "1,753",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:a5183ae81c07…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Exact replication of Challenge 3 descriptive JPY/CHF regime-stability diagnostics. No Family B p-value is claimed for the JPY breakdown metric. Origin 109 frozen. Evidence advancement denied. Not a trading edge.",
+      "note": "Exact replication of Challenge 3 descriptive JPY/CHF regime-stability diagnostics. No Family B p-value is claimed for the JPY breakdown metric. Origin 109 frozen.",
+      "predecessorId": "fx-overhedge-replication-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py"
+    },
+    {
+      "id": "fx-challenge-dynamic-vs-structural-v1",
+      "title": "Ederington/Kroner-Sultan dynamic hedging challenge",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+      "prLabel": "bfi-finance-lab#30",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "Challenge 4 replicates exactly. c4_ewma_dynamic_g10_5bp is the only Family B test surviving Holm 5% and BH 5%.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "n": 1753,
+      "nTarget": null,
+      "registrationHash": "sha256:48aa4d5b39d5052b7c32195091cd59edf5814ebf160d64f3a574ee77cd155aa2",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "0.00000000",
+          "detail": "max_abs_diff"
+        },
+        {
+          "label": "n",
+          "value": "1,753",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:48aa4d5b39d5…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Exact replication of Challenge 4. c4_ewma_dynamic_g10_5bp (-182.9 bps/yr, raw p=0.0010) is the only Family B test surviving Holm<0.05 and BH<0.05: EWMA vol-timed hedging underperforms static 100% on G10. Origin 109 frozen. Evidence advancement denied. Not a trading edge.",
+      "note": "Exact replication of Challenge 4. c4_ewma_dynamic_g10_5bp (-182.9 bps/yr, raw p=0.0010) is the only Family B test surviving Holm<0.05 and BH<0.05: EWMA vol-timed hedging underperforms static 100% on G10. Origin 109 frozen.",
+      "predecessorId": "fx-overhedge-replication-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py"
+    },
+    {
+      "id": "fx-challenge-siloed-vs-netted-v1",
+      "title": "Siloed versus netted corporate hedging challenge",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+      "prLabel": "bfi-finance-lab#30",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "Challenge 5 replicates exactly. Two-way 10-ccy netting does not survive Holm 5% or BH 5%.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "n": 1753,
+      "nTarget": null,
+      "registrationHash": "sha256:a56127901530e163f95baffc0b79dd9498152e357d81a372dc00fd1a70daf55d",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "0.00000000",
+          "detail": "max_abs_diff"
+        },
+        {
+          "label": "n",
+          "value": "1,753",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:a56127901530…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Exact replication of Challenge 5. Two-way 10-ccy netting +105.5 bps/yr has raw p=0.0360 but Holm p=0.4320 and BH q=0.1152, so it does not survive strict 5% family-wise control. Origin 109 frozen. Evidence advancement denied. Not a trading edge.",
+      "note": "Exact replication of Challenge 5. Two-way 10-ccy netting +105.5 bps/yr has raw p=0.0360 but Holm p=0.4320 and BH q=0.1152, so it does not survive strict 5% family-wise control. Origin 109 frozen.",
+      "predecessorId": "fx-overhedge-replication-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py"
+    },
+    {
+      "id": "fx-challenge-meese-rogoff-ml-v1",
+      "title": "Meese-Rogoff 1983 versus causal Ridge ML challenge",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+      "prLabel": "bfi-finance-lab#30",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "Challenge 6 replicates exactly. Causal expanding-window Ridge OOS R^2 is negative at 1M and 3M after Holm/BH.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "n": 1753,
+      "nTarget": null,
+      "registrationHash": "sha256:e8066f9591f258724cfc85d601ff5bfc6e5f17e7c566e6d759f45f0b30eca3ba",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "0.00000000",
+          "detail": "max_abs_diff"
+        },
+        {
+          "label": "n",
+          "value": "1,753",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:e8066f9591f2…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Exact replication of Challenge 6. Causal expanding-window Ridge OOS R^2 is negative at 1M and 3M; two-sided Clark-West p-values do not reject the random walk after Holm/BH. Origin 109 frozen. Evidence advancement denied. Not a trading edge.",
+      "note": "Exact replication of Challenge 6. Causal expanding-window Ridge OOS R^2 is negative at 1M and 3M; two-sided Clark-West p-values do not reject the random walk after Holm/BH. Origin 109 frozen.",
+      "predecessorId": "fx-overhedge-replication-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py"
+    },
+    {
+      "id": "fx-phase147-academic-ledger-v1",
+      "title": "Phase 147 FX academic Holm/BH ledger",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+      "prLabel": "bfi-finance-lab#30",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "A locked Holm/BH ledger over Family A (m=6) and Family B (m=16) is published. Romano-Wolf is not computed on this academic ledger.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      "n": 22,
+      "nTarget": null,
+      "registrationHash": "sha256:3da14ac0eef977d971cd3b359de12e9bd3af848a1de957829129ba2ad24c98d2",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "2.0000",
+          "detail": "families_scored"
+        },
+        {
+          "label": "n",
+          "value": "22",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:3da14ac0eef9…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Family A m=6: raw<0.05 1/6, Holm<0.05 0/6, BH<0.05 0/6, BH<0.10 0/6. Family B m=16: raw<0.05 5/16, Holm<0.05 1/16, BH<0.05 1/16, BH<0.10 4/16. Romano-Wolf not computed. Origin 109 frozen. Evidence advancement denied. Not a trading edge.",
+      "note": "Family A m=6: raw<0.05 1/6, Holm<0.05 0/6, BH<0.05 0/6, BH<0.10 0/6. Family B m=16: raw<0.05 5/16, Holm<0.05 1/16, BH<0.05 1/16, BH<0.10 4/16. Romano-Wolf not computed. Origin 109 frozen.",
+      "predecessorId": "fx-overhedge-replication-v1",
+      "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py"
     },
     {
       "id": "kalshi-maker-spread-n556",

@@ -25,8 +25,18 @@ const mt607 = JSON.parse(
 const mt608 = JSON.parse(
   await readFile("vendor/labs/hodge-research/certificates/iteration_608_k3_mt_kummer.json", "utf8"),
 );
+const schoen609 = JSON.parse(
+  await readFile("vendor/labs/hodge-research/certificates/iteration_609_schoen_qsqrt3.json", "utf8"),
+);
+const remaining610 = JSON.parse(
+  await readFile("vendor/labs/hodge-research/certificates/iteration_610_remaining_weil.json", "utf8"),
+);
 const xiBound = JSON.parse(await readFile("vendor/labs/bfi-finance-lab/round11-garch-evt-xi-bound.json", "utf8"));
 const vrpPlacebo = JSON.parse(await readFile("vendor/labs/bfi-finance-lab/round11-vrp-robust-placebo.json", "utf8"));
+const vrpOos = JSON.parse(await readFile("vendor/labs/bfi-finance-lab/round12-vrp-oos-spa.json", "utf8"));
+const vrpIdio = JSON.parse(await readFile("vendor/labs/bfi-finance-lab/round12-vrp-idio-resid.json", "utf8"));
+const romanoWolf = JSON.parse(await readFile("vendor/labs/bfi-finance-lab/round12-romano-wolf-ledger.json", "utf8"));
+const academic = JSON.parse(await readFile("vendor/labs/bfi-finance-lab/round12-phase147-academic.json", "utf8"));
 
 if (JSON.stringify(hypotheses.pin) !== JSON.stringify(pin)) {
   fail("hypotheses.json pin must match vendor/labs/PIN.json exactly.");
@@ -37,11 +47,11 @@ if (JSON.stringify(falsification.pin) !== JSON.stringify(pin)) {
 
 const researchCount = hypotheses.hypotheses.length;
 const falsificationCount = falsification.hypotheses.length;
-if (researchCount < 47) {
-  fail(`research count ${researchCount} is below the Round 12 pin of 47.`);
+if (researchCount < 53) {
+  fail(`research count ${researchCount} is below the Round 13 pin of 53.`);
 }
-if (falsificationCount < 53) {
-  fail(`falsification count ${falsificationCount} is below the Round 12 pin of 53.`);
+if (falsificationCount < 64) {
+  fail(`falsification count ${falsificationCount} is below the Round 13 pin of 64.`);
 }
 if (registry.counts.research !== researchCount || registry.research.length !== researchCount) {
   fail("public registry research count drifted from hypotheses.json.");
@@ -155,6 +165,44 @@ assertPin("hodge-iter-608-k3-mt-kummer", byResearch["hodge-iter-608-k3-mt-kummer
   pr: "/pull/64",
   unmerged: true,
 });
+assertPin("fx-vrp-oos-spa", byResearch["fx-vrp-oos-spa"], {
+  n: 13608,
+  metric: "0.19933",
+  pr: "/pull/27",
+  unmerged: true,
+  status: "falsified",
+});
+assertPin("fx-vrp-idiosyncratic-resid", byResearch["fx-vrp-idiosyncratic-resid"], {
+  n: 13608,
+  metric: "0.175879",
+  pr: "/pull/28",
+  unmerged: true,
+  status: "falsified",
+});
+assertPin("fx-romano-wolf-ledger", byResearch["fx-romano-wolf-ledger"], {
+  n: 90,
+  metric: "16/44",
+  pr: "/pull/29",
+  unmerged: true,
+});
+assertPin("fx-phase147-academic-suite", byResearch["fx-phase147-academic-suite"], {
+  n: 55,
+  metric: "55 / 6",
+  pr: "/pull/30",
+  unmerged: true,
+});
+assertPin("hodge-iter-609-schoen-qsqrt3", byResearch["hodge-iter-609-schoen-qsqrt3"], {
+  n: 3,
+  metric: "Q(sqrt(-3))",
+  pr: "/pull/66",
+  unmerged: true,
+});
+assertPin("hodge-iter-610-remaining-weil", byResearch["hodge-iter-610-remaining-weil"], {
+  n: 3,
+  metric: "5 / 3 / 2",
+  pr: "/pull/67",
+  unmerged: true,
+});
 
 if (byFalsification["fx-vrp-dispersion-proxy-v1"]?.displayStatus !== "PASS") {
   fail("VRP overlay must be a PASS badge.");
@@ -177,6 +225,21 @@ if (byFalsification["fx-vrp-robust-placebo-v1"]?.displayStatus !== "PASS") {
 if (!byFalsification["fx-vrp-robust-placebo-v1"]?.note?.includes("116/1194")) {
   fail("VRP placebo overlay must pin 116/1194.");
 }
+if (byFalsification["fx-vrp-oos-spa-v1"]?.displayStatus !== "FALSIFIED") {
+  fail("VRP OOS SPA overlay must be a FALSIFIED badge.");
+}
+if (byFalsification["fx-vrp-idiosyncratic-resid-v1"]?.displayStatus !== "FALSIFIED") {
+  fail("Idiosyncratic VRP overlay must be a FALSIFIED badge.");
+}
+if (byFalsification["fx-romano-wolf-ledger-v1"]?.displayStatus !== "PASS") {
+  fail("Romano–Wolf ledger overlay must pin the published PASS badge.");
+}
+if (byFalsification["fx-overhedge-replication-v1"]?.displayStatus !== "PASS") {
+  fail("Over-hedging replication overlay must be a PASS badge.");
+}
+if (byFalsification["fx-phase147-academic-ledger-v1"]?.displayStatus !== "PASS") {
+  fail("Academic ledger overlay must be a PASS badge.");
+}
 
 const ledger = falsification.multipleTesting?.publishedLedgers?.[0];
 if (
@@ -198,6 +261,59 @@ if (mt607.b4 !== 70 || mt607.h22 !== 36 || mt607.unrestricted_HC !== "open") {
 }
 if (mt608.s3xf !== 202 || mt608.k3hilb2_disc !== 2 || mt608.kummer2_disc !== 6) {
   fail("Hodge iteration 608 certificate drifted from S₃×F=202 and BBF discs 2 & 6.");
+}
+if (
+  schoen609.field !== "Q(sqrt(-3))" ||
+  schoen609.hom_cups_succeed_on_Q_i !== true ||
+  schoen609.hom_cups_fail_on_schoen_field !== true ||
+  schoen609.lab_cycle !== false ||
+  schoen609.unrestricted_HC !== "open"
+) {
+  fail("Hodge iteration 609 certificate drifted from Q(sqrt(-3)) Hom-cups miss / unrestricted open.");
+}
+if (
+  remaining610.remaining_fields?.length !== 3 ||
+  remaining610.hermitian_dets?.[0] !== 5 ||
+  remaining610.lab_cycle !== false ||
+  remaining610.negative?.that_numerical_match_is_a_cycle !== false ||
+  remaining610.unrestricted_HC !== "open"
+) {
+  fail("Hodge iteration 610 certificate drifted from remaining discs 5/3/2 with no lab cycle.");
+}
+const oosResult = vrpOos.hypotheses?.[0]?.result;
+if (
+  oosResult?.verdict !== "FALSIFIED" ||
+  oosResult?.n !== 13608 ||
+  oosResult?.cross_asset_rejection_rate_10pct !== 0.19933 ||
+  oosResult?.spa_p_value !== 0.0
+) {
+  fail("Finance #27 overlay drifted from FALSIFIED n=13608, SPA p=0.0, cross-asset 0.19933.");
+}
+const idioResult = vrpIdio.hypotheses?.[0]?.result;
+if (
+  idioResult?.verdict !== "FALSIFIED" ||
+  idioResult?.mean_cross_asset_rejection_rate_10pct !== 0.175879 ||
+  idioResult?.pc1_cross_asset_rejection_rate_10pct !== 0.252094 ||
+  idioResult?.holm_rejections_0p05 !== 23
+) {
+  fail("Finance #28 overlay drifted from mean cross-asset 0.175879, PC1 0.252094, Holm 23.");
+}
+if (
+  romanoWolf.publishedLedger?.families?.[0]?.rw5 !== 16 ||
+  romanoWolf.publishedLedger?.families?.[0]?.rwScored !== 44 ||
+  romanoWolf.publishedLedger?.families?.[1]?.rw5 !== 1 ||
+  romanoWolf.publishedLedger?.families?.[1]?.rwScored !== 15
+) {
+  fail("Finance #29 overlay drifted from Discovery RW 16/44 and Calibration Kupiec RW 1/15.");
+}
+if (
+  academic.publishedLedger?.nPapers !== 55 ||
+  academic.publishedLedger?.nChallenges !== 6 ||
+  academic.publishedLedger?.families?.[0]?.holm5 !== 0 ||
+  academic.publishedLedger?.families?.[1]?.holm5 !== 1 ||
+  academic.hypotheses?.find((item) => item.id === "fx-overhedge-replication-v1")?.result?.max_abs_diff !== 0.0
+) {
+  fail("Finance #30 overlay drifted from 55 papers, 6 challenges, Family A Holm 0, Family B Holm 1, exact overhedge.");
 }
 const xiResult = xiBound.hypotheses?.[0]?.result;
 if (
@@ -236,11 +352,29 @@ if (!hodge?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/61"))) {
 if (!hodge?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/64"))) {
   fail("Hodge pin must overlay unmerged PR #64.");
 }
+if (!hodge?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/66") && overlay.sha === "46a3287b57792771dfee584fedcc91ef4d9be720")) {
+  fail("Hodge pin must overlay unmerged PR #66 at SHA 46a3287b.");
+}
+if (!hodge?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/67") && overlay.sha === "35c3f0565b1c4e16f7af7806be152060e606796b")) {
+  fail("Hodge pin must overlay unmerged PR #67 at SHA 35c3f056.");
+}
 if (!finance?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/24") && overlay.sha === "6e1b0a10d89a30ba770ba6f63cef61112dbc73b8")) {
   fail("Finance pin must overlay unmerged PR #24 at SHA 6e1b0a10.");
 }
 if (!finance?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/25") && overlay.sha === "647b7c8a080e1b9c9e8e0501af699681d74a986b")) {
   fail("Finance pin must overlay unmerged PR #25 at SHA 647b7c8a.");
+}
+if (!finance?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/27") && overlay.sha === "596bb9ea570c69af08b33901ac13f9e10a69f64d")) {
+  fail("Finance pin must overlay unmerged PR #27 at SHA 596bb9ea.");
+}
+if (!finance?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/28") && overlay.sha === "13ba97f0a58e31af21b4d9a2d8f3b90de949efe4")) {
+  fail("Finance pin must overlay unmerged PR #28 at SHA 13ba97f0.");
+}
+if (!finance?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/29") && overlay.sha === "45e982224355815638bbe6d919fcd31698d74dc0")) {
+  fail("Finance pin must overlay unmerged PR #29 at SHA 45e98222.");
+}
+if (!finance?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/30") && overlay.sha === "3efd3ed0923f9a633ae0039eb30390f3beb09ec8")) {
+  fail("Finance pin must overlay unmerged PR #30 at SHA 3efd3ed0.");
 }
 
 for (const source of pin.sources) {
@@ -291,14 +425,19 @@ try {
   if (csvRows.length !== 1 + researchCount + falsificationCount) {
     fail(`registry.csv row count ${csvRows.length - 1} drifted from the public registry.`);
   }
-  if (!csv.includes("fx-garch-evt-xi-bound") || !csv.includes("fx-vrp-robust-placebo") || !csv.includes("hodge-iter-608-k3-mt-kummer")) {
-    fail("registry.csv is missing Round 12 pin ids.");
+  if (
+    !csv.includes("fx-vrp-oos-spa") ||
+    !csv.includes("fx-romano-wolf-ledger") ||
+    !csv.includes("hodge-iter-610-remaining-weil") ||
+    !csv.includes("fx-overhedge-replication-v1")
+  ) {
+    fail("registry.csv is missing Round 13 pin ids.");
   }
   if (!atom.includes("http://www.w3.org/2005/Atom") || !atom.includes("Not a trading feed")) {
     fail("feed.xml must be a paper-only Atom feed.");
   }
-  if (!atom.includes("fx-garch-evt-xi-bound") || !atom.includes("fx-vrp-robust-placebo-v1")) {
-    fail("feed.xml is missing Round 12 pin ids.");
+  if (!atom.includes("fx-vrp-oos-spa-v1") || !atom.includes("fx-romano-wolf-ledger-v1") || !atom.includes("hodge-iter-609-schoen-qsqrt3")) {
+    fail("feed.xml is missing Round 13 pin ids.");
   }
 } catch (error) {
   fail(`CSV/Atom export is missing or unreadable: ${error.message}`);

@@ -41,10 +41,16 @@ const harShrink = await readJson("bfi-finance-lab/round10-har-shrink-factor.json
 const holmBhLedger = await readJson("bfi-finance-lab/round10-holm-bh-ledger.json");
 const xiBoundDoc = await readJson("bfi-finance-lab/round11-garch-evt-xi-bound.json");
 const vrpPlaceboDoc = await readJson("bfi-finance-lab/round11-vrp-robust-placebo.json");
+const vrpOosDoc = await readJson("bfi-finance-lab/round12-vrp-oos-spa.json");
+const vrpIdioDoc = await readJson("bfi-finance-lab/round12-vrp-idio-resid.json");
+const romanoWolfDoc = await readJson("bfi-finance-lab/round12-romano-wolf-ledger.json");
+const academicDoc = await readJson("bfi-finance-lab/round12-phase147-academic.json");
 const hodge605 = await readJson("hodge-research/iter-605-regression.json");
 const hodge606 = await readJson("hodge-research/iter-606-nonsplit.json");
 const hodge607 = await readJson("hodge-research/iter-607-mt-decomposition.json");
 const hodge608 = await readJson("hodge-research/iter-608-k3-mt-kummer.json");
+const hodge609 = await readJson("hodge-research/iter-609-schoen-qsqrt3.json");
+const hodge610 = await readJson("hodge-research/iter-610-remaining-weil.json");
 const vrpRow = vrpDispersion.hypotheses.find((item) => item.id === "fx-vrp-dispersion-proxy-v1");
 const prospectiveHarCf = prospective144.hypotheses.find((item) => item.id === "fx-phase144-prospective-har-cf-v1");
 const prospectiveEvt = prospective144.hypotheses.find((item) => item.id === "fx-phase144-prospective-garch-evt-v1");
@@ -55,6 +61,11 @@ const harShrinkRow = harShrink.hypotheses.find((item) => item.id === "fx-har-shr
 const holmBhRow = holmBhLedger.hypotheses.find((item) => item.id === "fx-rounds-1-10-holm-bh-ledger-v1");
 const xiBoundRow = xiBoundDoc.hypotheses.find((item) => item.id === "fx-garch-evt-xi-bound-v1");
 const vrpPlaceboRow = vrpPlaceboDoc.hypotheses.find((item) => item.id === "fx-vrp-robust-placebo-v1");
+const vrpOosRow = vrpOosDoc.hypotheses.find((item) => item.id === "fx-vrp-oos-spa-v1");
+const vrpIdioRow = vrpIdioDoc.hypotheses.find((item) => item.id === "fx-vrp-idiosyncratic-resid-v1");
+const romanoWolfRow = romanoWolfDoc.hypotheses.find((item) => item.id === "fx-romano-wolf-ledger-v1");
+const academicLedgerRow = academicDoc.hypotheses.find((item) => item.id === "fx-phase147-academic-ledger-v1");
+const overhedgeRow = academicDoc.hypotheses.find((item) => item.id === "fx-overhedge-replication-v1");
 const heavyTail = financeRegistry.hypotheses.find((item) => item.id === "fx-heavy-tail-var-99-v1");
 const harX = financeRegistry.hypotheses.find((item) => item.id === "fx-har-x-usd-spillover-v1");
 const regimeVar = financeRegistry.hypotheses.find((item) => item.id === "fx-regime-conditional-var-99-v1");
@@ -309,6 +320,74 @@ if (
 ) {
   throw new Error("Hodge #64 iteration 608 must pin S₃×F=202, BBF discs 2 & 6, and 103/123/404.");
 }
+if (
+  !vrpOosRow ||
+  vrpOosRow.result?.verdict !== "FALSIFIED" ||
+  vrpOosRow.result.n !== 13608 ||
+  vrpOosRow.result.pairs_expanding_cw_10pct !== 6 ||
+  vrpOosRow.result.cross_asset_rejection_rate_10pct !== 0.19933 ||
+  vrpOosRow.result.time_shift_rejection_rate_10pct !== 0.100503 ||
+  vrpOosRow.result.spa_p_value !== 0.0
+) {
+  throw new Error("Finance #27 VRP OOS SPA must pin FALSIFIED n=13608, expanding 6/6, SPA p=0.0, time-shift 0.100503, cross-asset 0.19933.");
+}
+if (
+  !vrpIdioRow ||
+  vrpIdioRow.result?.verdict !== "FALSIFIED" ||
+  vrpIdioRow.result.n !== 13608 ||
+  vrpIdioRow.result.mean_pairs_expanding_cw_10pct !== 5 ||
+  vrpIdioRow.result.mean_cross_asset_rejection_rate_10pct !== 0.175879 ||
+  vrpIdioRow.result.pc1_pairs_expanding_cw_10pct !== 6 ||
+  vrpIdioRow.result.pc1_cross_asset_rejection_rate_10pct !== 0.252094 ||
+  vrpIdioRow.result.holm_rejections_0p05 !== 23
+) {
+  throw new Error("Finance #28 idiosyncratic VRP must pin FALSIFIED mean 5/6, mean cross-asset 0.175879, PC1 6/6, PC1 cross-asset 0.252094, Holm 23.");
+}
+if (
+  !romanoWolfRow ||
+  romanoWolfDoc.publishedLedger?.families?.[0]?.rw5 !== 16 ||
+  romanoWolfDoc.publishedLedger?.families?.[0]?.rwScored !== 44 ||
+  romanoWolfDoc.publishedLedger?.families?.[1]?.rw5 !== 1 ||
+  romanoWolfDoc.publishedLedger?.families?.[1]?.rwScored !== 15 ||
+  romanoWolfDoc.publishedLedger?.romanoWolfComputed !== true
+) {
+  throw new Error("Finance #29 Romano-Wolf ledger must pin Discovery RW 16/44 and Calibration Kupiec RW 1/15.");
+}
+if (
+  !academicLedgerRow ||
+  academicLedgerRow.result?.n !== 22 ||
+  academicLedgerRow.result.family_A_holm5 !== 0 ||
+  academicLedgerRow.result.family_B_holm5 !== 1 ||
+  academicDoc.publishedLedger?.nPapers !== 55 ||
+  academicDoc.publishedLedger?.nChallenges !== 6 ||
+  overhedgeRow?.result?.n !== 3633 ||
+  overhedgeRow?.result?.max_abs_diff !== 0.0 ||
+  academicDoc.hypotheses.length !== 8
+) {
+  throw new Error("Finance #30 academic suite must pin 55 papers, 6 challenges, overhedge n=3633 exact, Family A Holm 0/6, Family B Holm 1/16.");
+}
+if (
+  !hodge609 ||
+  hodge609.field !== "Q(sqrt(-3))" ||
+  hodge609.hom_cups_succeed_on_Q_i !== true ||
+  hodge609.hom_cups_fail_on_schoen_field !== true ||
+  hodge609.lab_cycle !== false ||
+  hodge609.unrestricted_HC !== "open" ||
+  hodge609.pr !== 66
+) {
+  throw new Error("Hodge #66 iteration 609 must pin Q(sqrt(-3)) Hom-cups miss, no lab cycle, unrestricted Hodge open.");
+}
+if (
+  !hodge610 ||
+  hodge610.remaining_fields?.length !== 3 ||
+  hodge610.hermitian_dets?.[0] !== 5 ||
+  hodge610.lab_cycle !== false ||
+  hodge610.that_numerical_match_is_a_cycle !== false ||
+  hodge610.unrestricted_HC !== "open" ||
+  hodge610.pr !== 67
+) {
+  throw new Error("Hodge #67 iteration 610 must pin remaining discs 5/3/2 with no lab cycle and unrestricted Hodge open.");
+}
 
 for (const doc of [makerSpec, makerSnap, calibSpec, calibSnap, leadSpec, leadSnap]) {
   assertPaper(doc);
@@ -511,6 +590,44 @@ const registry = {
         { label: "Prior locks", value: "103 / 123 / 404", detail: "unrestricted Hodge remains open" },
       ],
       verdict: hodge608.verdict,
+    }),
+    hypothesis({
+      id: "hodge-iter-609-schoen-qsqrt3",
+      title: hodge609.title,
+      lab: "hodge-research",
+      prUrl: hodge609.prUrl,
+      prLabel: hodge609.prLabel,
+      status: "open",
+      hypothesis: hodge609.hypothesis,
+      holdout: hodge609.holdout,
+      n: hodge609.n,
+      registrationHash: `sha256:${hodge609.sha}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "Field", value: "Q(sqrt(-3))", detail: "not Q(sqrt(3)); Gram(d=1)=diag(24,8,8)" },
+        { label: "Hom-cups", value: "hit Q(i) / miss Schoen field", detail: "no lab 4-cycle" },
+        { label: "Unrestricted Hodge", value: "open", detail: "algebraicity of the non-split member stays open" },
+      ],
+      verdict: hodge609.verdict,
+    }),
+    hypothesis({
+      id: "hodge-iter-610-remaining-weil",
+      title: hodge610.title,
+      lab: "hodge-research",
+      prUrl: hodge610.prUrl,
+      prLabel: hodge610.prLabel,
+      status: "open",
+      hypothesis: hodge610.hypothesis,
+      holdout: hodge610.holdout,
+      n: hodge610.n,
+      registrationHash: `sha256:${hodge610.sha}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "Remaining members", value: "3", detail: "Q(sqrt(-2)), Q(i) disc 3, Q(sqrt(-5))" },
+        { label: "Hermitian discs", value: "5 / 3 / 2", detail: "outside Schoen/Markman/Hom-cups" },
+        { label: "Unrestricted Hodge", value: "open", detail: "numerical Poincaré d=2 = BBF 2 is not a cycle" },
+      ],
+      verdict: hodge610.verdict,
     }),
     hypothesis({
       id: "fx-har-rs-v2",
@@ -831,6 +948,87 @@ const registry = {
       ],
       verdict:
         "OPEN as a statistical PASS of VRP robustness plus placebo 6/6. Placebo 116/1,194 = 0.097152. Unmerged stacked PR #25. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-vrp-oos-spa",
+      title: vrpOosRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/27",
+      prLabel: "bfi-finance-lab#27",
+      status: "falsified",
+      hypothesis: vrpOosRow.hypothesis,
+      holdout: vrpOosRow.holdout,
+      n: vrpOosRow.result.n,
+      registrationHash: `sha256:${vrpOosRow.spec_hash}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "Expanding / rolling / CI / high-vol", value: "6/6", detail: "SPA p=0.0" },
+        { label: "Time-shift 10%", value: "120/1,194 = 0.100503", detail: "in band [0.05, 0.16]" },
+        { label: "Cross-asset 10%", value: "238/1,194 = 0.19933", detail: "outside [0.05, 0.16]" },
+      ],
+      verdict:
+        "FALSIFIED on the cross-asset placebo. Expanding/rolling/CI/high-vol 6/6, SPA p=0.0, time-shift 0.100503, cross-asset 0.19933. Unmerged stacked PR #27. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-vrp-idiosyncratic-resid",
+      title: vrpIdioRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/28",
+      prLabel: "bfi-finance-lab#28",
+      status: "falsified",
+      hypothesis: vrpIdioRow.hypothesis,
+      holdout: vrpIdioRow.holdout,
+      n: vrpIdioRow.result.n,
+      registrationHash: `sha256:${vrpIdioRow.spec_hash}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "CS-mean expanding", value: "5/6 pairs", detail: "EURCHF p=0.10878; cross-asset 0.175879" },
+        { label: "PC1 expanding", value: "6/6 pairs", detail: "cross-asset 301/1,194 = 0.252094" },
+        { label: "Holm 5%", value: "23/24", detail: "both residualizers miss the placebo band" },
+      ],
+      verdict:
+        "FALSIFIED. CS-mean expanding 5/6, cross-asset 0.175879. PC1 6/6, cross-asset 0.252094. Holm 5% 23/24. Unmerged stacked PR #28. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-romano-wolf-ledger",
+      title: romanoWolfRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/29",
+      prLabel: "bfi-finance-lab#29",
+      status: "open",
+      hypothesis: romanoWolfRow.hypothesis,
+      holdout: romanoWolfRow.holdout,
+      n: romanoWolfRow.result.n,
+      registrationHash: `sha256:${romanoWolfRow.spec_hash}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "Discovery RW 5%", value: "16/44", detail: "Holm 17 / BH 29; m=45 scored 44" },
+        { label: "Calibration Kupiec RW 5%", value: "1/15", detail: "Holm 5 / BH 9; m=45 scored 15" },
+        { label: "Combined families", value: "90", detail: "Rounds 1–10 Holm/BH snapshot unmutated" },
+      ],
+      verdict:
+        "OPEN as a published Romano–Wolf multiplicity ledger pin, not a confirmatory holdout. Discovery RW 5% 16/44. Calibration Kupiec RW 5% 1/15. Unmerged stacked PR #29. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-phase147-academic-suite",
+      title: "Phase 147 FX academic library, 6 challenges, and over-hedging replication",
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
+      prLabel: "bfi-finance-lab#30",
+      status: "open",
+      hypothesis:
+        "A 55-paper FX academic library, six literature challenges, and an exact offline replication of BFI-QR-2026-03 are published. Family A Holm 5% 0/6. Family B Holm 5% 1/16 (c4_ewma_dynamic_g10_5bp). Romano–Wolf is not computed on this academic ledger.",
+      holdout: "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR #30. Exact replication of locked expected_results.json.",
+      n: 55,
+      registrationHash: `sha256:${academicLedgerRow.spec_hash}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "Papers / challenges", value: "55 / 6", detail: "over-hedging exact, max_abs_diff=0, n=3,633" },
+        { label: "Family A Holm / BH 5%", value: "0 / 0", detail: "m=6; raw 1/6" },
+        { label: "Family B Holm / BH 5%", value: "1 / 1", detail: "m=16; only EWMA G10 −182.9 bps/yr" },
+      ],
+      verdict:
+        "OPEN as an exact-replication academic suite pin. 55 papers, 6 challenges, over-hedging max_abs_diff=0. Family A Holm 0/6. Family B Holm 1/16. Romano–Wolf not computed. Unmerged stacked PR #30. Not a trading edge.",
     }),
     hypothesis({
       id: "kalshi-inventory-quoting",
@@ -1467,5 +1665,15 @@ function validateRegistry(doc, schemaDoc) {
     !ids.has("hodge-iter-608-k3-mt-kummer")
   ) {
     throw new Error("Canonical registry is missing finance #24/#25 or Hodge #64.");
+  }
+  if (
+    !ids.has("fx-vrp-oos-spa") ||
+    !ids.has("fx-vrp-idiosyncratic-resid") ||
+    !ids.has("fx-romano-wolf-ledger") ||
+    !ids.has("fx-phase147-academic-suite") ||
+    !ids.has("hodge-iter-609-schoen-qsqrt3") ||
+    !ids.has("hodge-iter-610-remaining-weil")
+  ) {
+    throw new Error("Canonical registry is missing finance #27–#30 or Hodge #66/#67.");
   }
 }

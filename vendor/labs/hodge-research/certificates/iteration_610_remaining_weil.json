@@ -1,0 +1,21 @@
+{
+  "iteration": 610,
+  "remaining_fields": ["Q(sqrt(-2))", "Q(i)", "Q(sqrt(-5))"],
+  "hermitian_dets": [5, 3, 2],
+  "residue_primes": [5, 3, 5],
+  "poincare_square_class": {"1": 1, "2": 2, "3": 3, "5": 5},
+  "gram_w_formula": "diag(8d^2, 8d)",
+  "gram_h2_w_formula": "diag(24, 8d^2, 8d)",
+  "half_twists_miss": true,
+  "lab_cycle": false,
+  "schoen_applies": false,
+  "markman_applies": false,
+  "algebraicity": "open",
+  "unrestricted_HC": "open",
+  "negative": {
+    "poincare_equals_hermitian": false,
+    "numerical_poincare_d2_equals_bbf2": true,
+    "that_numerical_match_is_a_cycle": false,
+    "any_remaining_is_norm": false
+  }
+}
