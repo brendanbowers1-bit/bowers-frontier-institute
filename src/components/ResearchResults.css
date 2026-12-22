@@ -389,6 +389,75 @@
   color: #f4f4ef;
 }
 
+.provenance-panel {
+  margin: 1.75rem 0 0;
+  padding: 1.15rem 1.25rem 1.3rem;
+  background: #141416;
+  border: 1px solid #3a3a3f;
+  border-radius: 1rem;
+}
+
+.provenance-panel h2,
+.provenance-panel h3 {
+  margin: 0 0 0.55rem;
+  color: #f4f4ef;
+}
+
+.provenance-panel p {
+  margin: 0 0 0.9rem;
+  color: #ddd8cc;
+}
+
+.provenance-dl {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.provenance-dl dt {
+  color: #c9c4b8;
+}
+
+.provenance-dl dd {
+  margin: 0.25rem 0 0;
+  color: #f4f4ef;
+}
+
+.provenance-dl code,
+.provenance-commands code {
+  display: block;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  color: #f4f4ef;
+  font-family: var(--font-mono, ui-monospace), monospace;
+  font-size: 0.85rem;
+}
+
+.provenance-commands {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.provenance-commands span {
+  color: #c9c4b8;
+}
+
+.provenance-commands pre {
+  margin: 0.35rem 0 0;
+  padding: 0.65rem 0.75rem;
+  overflow-x: auto;
+  background: #050506;
+  border: 1px solid #3a3a3f;
+  border-radius: 0.5rem;
+}
+
+.provenance-panel.is-compact {
+  margin-top: 1.5rem;
+}
+
 .research-footer {
   max-width: 72rem;
   margin: 0 auto;

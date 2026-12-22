@@ -49,6 +49,10 @@ test("research page counts match pinned hypotheses.json", async ({ page, request
 
   await page.goto("/research.html?lang=en", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: /Pre-registered hypotheses/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Provenance and reproducibility/i })).toBeVisible();
+  await expect(page.getByTestId("provenance-phase133")).toHaveText(
+    "c5e67f427362523541b041d0d2971791e6a65f16fdbf212ced649f006e41d67b",
+  );
   await expect(page.locator(".research-card")).toHaveCount(payload.hypotheses.length);
   await expect(page.getByTestId("research-count-total")).toHaveText(String(payload.hypotheses.length));
   await expect(page.getByTestId("research-count-falsified")).toHaveText(String(expectedFalsified));
@@ -168,6 +172,7 @@ test("Portuguese locale translates dashboard and research chrome", async ({ page
   await page.goto("/methods.html?lang=pt-PT", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: /Como os resultados são pontuados/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Pré-registo/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Proveniência e reprodutibilidade/i })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-PT");
 });
 
@@ -288,6 +293,14 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByRole("heading", { name: /Pre-registration/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Sealed holdouts/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Falsification scoring/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Provenance and reproducibility/i })).toBeVisible();
+  await expect(page.getByTestId("provenance-phase133")).toHaveText(
+    "c5e67f427362523541b041d0d2971791e6a65f16fdbf212ced649f006e41d67b",
+  );
+  await expect(page.getByTestId("provenance-cmd-bfi-finance-lab")).toHaveText(
+    "python3 scripts/validate_pit_capture_replay_identity.py",
+  );
+  await expect(page.getByTestId("provenance-cmd-bfi-arbitrage")).toContainText("run_pm_rule.py");
   await expect(page.getByText("PASS is a pre-registered statistical gate only").first()).toBeVisible();
   await expect(page.getByText("No trading edge is claimed")).toBeVisible();
   const methodsLd = JSON.parse(

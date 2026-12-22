@@ -1,6 +1,7 @@
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { methodsHref, researchHref, falsificationHref } from "../i18n/messages.js";
 import { MethodsStructuredData } from "./MethodsStructuredData.jsx";
+import { ProvenancePanel } from "./ProvenancePanel.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
 import "./ResearchResults.css";
 
@@ -59,6 +60,7 @@ export function MethodsPage() {
             <h2>{t("methods.paperTitle", "Paper / research only")}</h2>
             <p>{t("methods.paperBody")}</p>
           </section>
+          <ProvenancePanel t={t} variant="full" />
         </article>
 
         <p className="methods-registry-links">
@@ -67,6 +69,8 @@ export function MethodsPage() {
           <a href={`${falsificationHref(base)}${lang}`}>{t("nav.falsification", "Falsification")}</a>
           <span aria-hidden="true"> · </span>
           <a href={`${methodsHref(base)}${lang}#scoring`}>{t("methods.scoreTitle", "Falsification scoring")}</a>
+          <span aria-hidden="true"> · </span>
+          <a href={`${methodsHref(base)}${lang}#provenance`}>{t("methods.provenanceTitle", "Provenance and reproducibility")}</a>
         </p>
       </main>
     </ResearchChrome>
