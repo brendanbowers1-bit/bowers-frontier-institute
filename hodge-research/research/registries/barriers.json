@@ -1,0 +1,16 @@
+{
+  "title": "Barriers recorded in the Hodge lab",
+  "unrestricted_HC": "open",
+  "entries": [
+    {
+      "id": "hom-cups-fail-qomega",
+      "iteration": 609,
+      "claimed_analogue": "NS cup NS of E^4 Hom-graphs equals W_K for every split Weil fourfold",
+      "tested_on": "K=Q(sqrt(-3)), split disc 1 and non-split disc 2",
+      "result": "W_K is not in that span",
+      "still_works_for": "K=Q(i), disc 1",
+      "consequence": "Schoen's cycle is not the iteration-605 Hom-cup identity",
+      "counterexample_to_HC": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "HC-610-remaining-weil",
+  "title": "Weil classes outside Schoen, Markman, and the split Q(i) Hom-cups",
+  "variety": "Polarized abelian fourfolds of Weil type for K=Q(sqrt(-2)) at Hermitian disc 5, and for K=Q(i) at disc 3 (also Q(sqrt(-5)) disc 2)",
+  "class": "the 2-dimensional Q-plane W_K of type (2,2)",
+  "in_divisor_span": false,
+  "cycle_constructed": false,
+  "algebraicity": "open",
+  "counterexample_to_HC": false,
+  "status": "open",
+  "attempt": "Pre-registered after iteration 609 showed that the Q(i) Hom-cup identity does not extend to Q(sqrt(-3)), so Schoen is a genuinely different correspondence not in this lab. The remaining fields are not covered by Schoen or by Markman disc 1.",
+  "next_methods": [
+    "van Geemen half-twists relating those W_K to Hodge classes on other fourfolds",
+    "Keep residue obstructions (p=5 for det 5 on Q(sqrt(-2)), p=3 for Q(i) disc 3) as negative controls"
+  ]
+}

@@ -29,6 +29,17 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 609
+
+The Schoen field is \(\mathbb Q(\sqrt{-3})\), not \(\mathbb Q(\sqrt{3})\).
+Hom-divisor cups realize \(W_K\) for \(\mathbb Q(i)\) and miss for
+\(\mathbb Q(\sqrt{-3})\) even on the split member. Poincaré pairing Gram
+\(\mathrm{diag}(24,8,8)\) and \(\mathrm{diag}(24,72,24)\). \(\mu_3\)
+preserves \(W_K\). Schoen’s theorem remains a citation. Pre-registered
+next test `HC-610-remaining-weil`. Details are in
+`research/proofs/iteration_609_schoen_qsqrt3.md` and
+`research/notes/iteration_609_schoen_qsqrt3.md`.
+
 ## Computed in iteration 608
 
 Mumford–Tate of \(S_3\) is \(\mathrm{SO}(T)\); of Fermat, \(U(1)\).
@@ -157,6 +168,9 @@ geometric Picard number of this reduction is 14. The interval over
    type, or keep `HC-604-Weil` and `HC-606-nonsplit` open. Do not announce
    a counterexample. Schoen applies to \(\mathbb Q(\sqrt{-3})\) by citation;
    that cycle is not in this lab.
-2. Encode Schoen's correspondence for \(\mathbb Q(\sqrt{-3})\), or keep
-   `HC-609-schoen-qsqrt3` open. Do not announce a counterexample.
+2. Construct a cycle for the remaining Weil families
+   (`HC-610-remaining-weil`: \(\mathbb Q(\sqrt{-2})\) disc 5,
+   \(\mathbb Q(i)\) disc 3, \(\mathbb Q(\sqrt{-5})\) disc 2), or keep
+   them open. Schoen’s \(\mathbb Q(\sqrt{-3})\) cycle is still not in
+   this lab. Do not announce a counterexample.
 3. The unrestricted rational Hodge conjecture remains open.
