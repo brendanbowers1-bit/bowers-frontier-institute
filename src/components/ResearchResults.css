@@ -250,10 +250,26 @@
 }
 
 .research-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
   margin: 0 0 0.85rem;
 }
 
+.copy-bibtex {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+}
+
+.copy-bibtex span {
+  color: #c9c4b8;
+}
+
 .research-card-actions button,
+.copy-bibtex button,
 .falsification-drawer button {
   min-height: 2.5rem;
   padding: 0.4rem 0.9rem;
@@ -264,6 +280,7 @@
 }
 
 .research-card-actions button:focus-visible,
+.copy-bibtex button:focus-visible,
 .falsification-drawer button:focus-visible {
   outline: 2px solid #f4f4ef;
   outline-offset: 3px;

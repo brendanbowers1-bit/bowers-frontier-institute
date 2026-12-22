@@ -141,8 +141,11 @@ test("research results page publishes falsified holdouts with source PRs", async
     await page.locator('script[type="application/ld+json"]').evaluate((el) => el.textContent),
   );
   const types = (jsonLd["@graph"] ?? []).map((node) => node["@type"]);
+  expect(types).toContain("ScholarlyArticle");
   expect(types).toContain("ResearchProject");
   expect(types).toContain("Dataset");
+  await page.getByTestId("copy-bibtex-ecb-usd-major-walk-forward").click();
+  await expect(page.getByTestId("copy-bibtex-ecb-usd-major-walk-forward-status")).toHaveText("Copied");
 });
 
 test("Portuguese locale translates dashboard and research chrome", async ({ page }) => {
@@ -295,6 +298,7 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
     await page.locator('script[type="application/ld+json"]').evaluate((el) => el.textContent),
   );
   const types = (jsonLd["@graph"] ?? []).map((node) => node["@type"]);
+  expect(types).toContain("ScholarlyArticle");
   expect(types).toContain("ResearchProject");
   expect(types).toContain("Dataset");
 
@@ -319,5 +323,8 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   );
   const methodsTypes = (methodsLd["@graph"] ?? []).map((node) => node["@type"]);
   expect(methodsTypes).toContain("ScholarlyArticle");
+  expect(methodsTypes).toContain("Dataset");
   expect(methodsTypes).toContain("HowTo");
+  await page.getByTestId("copy-bibtex-methods").click();
+  await expect(page.getByTestId("copy-bibtex-methods-status")).toHaveText("Copied");
 });

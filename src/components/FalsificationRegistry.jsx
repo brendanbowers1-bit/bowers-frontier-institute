@@ -3,7 +3,9 @@ import registry from "../../data/research/falsification.json";
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { methodsHref } from "../i18n/messages.js";
 import { filterFalsificationRows, uniqueLabs } from "../lib/filterFalsification.js";
+import { falsificationEntryBibtex } from "../lib/citations.js";
 import { ciValue, isSealedHoldout, verifyCommandFor } from "../lib/verifyCommands.js";
+import { CopyBibtex } from "./CopyBibtex.jsx";
 import { FalsificationStructuredData } from "./FalsificationStructuredData.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
 import "./ResearchResults.css";
@@ -225,7 +227,7 @@ export function FalsificationRegistry() {
         ) : (
           <ol className="research-list">
             {visible.map((item) => (
-              <li className="research-card" key={item.id} data-hypothesis-id={item.id}>
+              <li className="research-card" key={item.id} data-hypothesis-id={item.id} id={item.id}>
                 <div className="research-card-head">
                   <h2>{item.title}</h2>
                   <span className={`research-status ${statusClass(item.displayStatus)}`}>
@@ -243,6 +245,7 @@ export function FalsificationRegistry() {
                   >
                     {t("falsification.openDetails", "Open details")}
                   </button>
+                  <CopyBibtex testId={`copy-bibtex-${item.id}`} text={falsificationEntryBibtex(item)} />
                 </p>
                 <dl className="research-meta">
                   <div>

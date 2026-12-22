@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: If you use this public registry or methods note, please cite it using the metadata below.
+title: "Bowers Frontier Institute public research and falsification registry"
+type: dataset
+authors:
+  - name: "Bowers Frontier Institute"
+abstract: >-
+  Machine-readable export of pinned paper-only lab holdouts. Statuses are PASS,
+  FALSIFIED, FAIL-N, or UNSCORED. PASS is a pre-registered statistical gate, not
+  a trading edge. No live orders, real funds, or exchange API keys.
+keywords:
+  - falsification
+  - pre-registration
+  - sealed holdout
+  - paper research only
+url: "https://brendanbowers1-bit.github.io/bowers-frontier-institute/registry.json"
+repository-code: "https://github.com/brendanbowers1-bit/bowers-frontier-institute"
+repository-artifact: "https://brendanbowers1-bit.github.io/bowers-frontier-institute/registry.json"
+version: "1.0.0"
+date-released: "2026-12-22"
+preferred-citation:
+  type: article
+  authors:
+    - name: "Bowers Frontier Institute"
+  title: "How Bowers Frontier Institute scores lab holdouts"
+  year: 2026
+  url: "https://brendanbowers1-bit.github.io/bowers-frontier-institute/methods.html"
+  notes: "Paper / research only. PASS is a pre-registered statistical gate, not a trading edge."

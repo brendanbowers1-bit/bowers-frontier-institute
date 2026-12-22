@@ -1,6 +1,8 @@
 import hypothesesDoc from "../../data/research/hypotheses.json";
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { methodsHref } from "../i18n/messages.js";
+import { researchEntryBibtex } from "../lib/citations.js";
+import { CopyBibtex } from "./CopyBibtex.jsx";
 import { ProvenancePanel } from "./ProvenancePanel.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
 import { ResearchStructuredData } from "./ResearchStructuredData.jsx";
@@ -93,11 +95,20 @@ export function ResearchResults() {
         ) : (
           <ol className="research-list">
             {hypotheses.map((item) => (
-              <li className="research-card" data-latest={LATEST_IDS.has(item.id) ? "true" : "false"} key={item.id}>
+              <li
+                className="research-card"
+                data-latest={LATEST_IDS.has(item.id) ? "true" : "false"}
+                data-hypothesis-id={item.id}
+                id={item.id}
+                key={item.id}
+              >
                 <div className="research-card-head">
                   <h2>{item.title}</h2>
                   <span className={`research-status ${statusClass(item)}`}>{statusLabel(item, t)}</span>
                 </div>
+                <p className="research-card-actions">
+                  <CopyBibtex testId={`copy-bibtex-${item.id}`} text={researchEntryBibtex(item)} />
+                </p>
                 <dl className="research-meta">
                   <div>
                     <dt>{t("research.lab", "Lab")}</dt>
