@@ -132,6 +132,9 @@ function assertPin(pinDoc, syncDoc) {
   if (!hodge?.freshness?.headBranchPrefix) {
     throw new Error("Hodge freshness must filter this repo's site stack via headBranchPrefix.");
   }
+  if (hodge.freshness.requireMerged !== true) {
+    throw new Error("Hodge freshness must require merged PRs so the unmerged Python stack does not fail the site.");
+  }
 }
 
 async function fetchPulls(source, auth, processEnv) {
