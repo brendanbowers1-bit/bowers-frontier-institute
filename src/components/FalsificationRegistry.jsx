@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import registry from "../../data/research/falsification.json";
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { methodsHref } from "../i18n/messages.js";
 import { filterFalsificationRows, uniqueLabs } from "../lib/filterFalsification.js";
+import { ciValue, isSealedHoldout, verifyCommandFor } from "../lib/verifyCommands.js";
 import { FalsificationStructuredData } from "./FalsificationStructuredData.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
 import "./ResearchResults.css";
@@ -40,6 +41,26 @@ export function FalsificationRegistry() {
     [hypotheses, lab, verdict, query, sort],
   );
   const filtersActive = lab !== "ALL" || verdict !== "ALL" || query.trim() !== "" || sort !== "registry";
+  const [selected, setSelected] = useState(null);
+  const [copied, setCopied] = useState(false);
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const node = dialogRef.current;
+    if (!node) {
+      return undefined;
+    }
+    if (selected) {
+      if (!node.open) {
+        node.showModal();
+      }
+    } else if (node.open) {
+      node.close();
+    }
+    const onClose = () => setSelected(null);
+    node.addEventListener("close", onClose);
+    return () => node.removeEventListener("close", onClose);
+  }, [selected]);
 
   return (
     <ResearchChrome current="falsification" structuredData={<FalsificationStructuredData />}>
@@ -72,9 +93,10 @@ export function FalsificationRegistry() {
           <p className="multiple-testing-lede">
             {t(
               "falsification.multipleTestingLede",
-              "Expected false positives = tests run × α under a naive independent-tests model. A PASS is still a pre-registered statistical gate, not a trading edge.",
+              "Raw pass rate is PASS / tests run. Holm–Bonferroni and BH FDR treat an unadjusted PASS as p=α because no discovery p-value is published. A PASS is still a pre-registered statistical gate, not a trading edge.",
             )}
           </p>
+          <div className="multiple-testing-scroll">
           <table className="multiple-testing-table">
             <caption>{t("falsification.multipleTestingTitle", "Multiple testing, per lab")}</caption>
             <thead>
@@ -82,22 +104,29 @@ export function FalsificationRegistry() {
                 <th scope="col">{t("research.lab", "Lab")}</th>
                 <th scope="col">{t("falsification.multipleTestingTests", "Tests run")}</th>
                 <th scope="col">{t("falsification.multipleTestingPass", "PASS count")}</th>
+                <th scope="col">{t("falsification.multipleTestingRawRate", "Raw pass rate")}</th>
+                <th scope="col">{t("falsification.multipleTestingHolm", "Holm pass rate")}</th>
+                <th scope="col">{t("falsification.multipleTestingFdr", "FDR pass rate")}</th>
                 <th scope="col">{t("falsification.multipleTestingExpected", "Expected false positives")}</th>
                 <th scope="col">{t("falsification.multipleTestingAlpha", "α")}</th>
               </tr>
             </thead>
             <tbody>
-              {(registry.multipleTesting?.labs ?? []).map((lab) => (
-                <tr key={lab.lab} data-testid={`multiple-testing-${lab.lab}`}>
-                  <th scope="row">{lab.lab}</th>
-                  <td data-testid={`multiple-testing-tests-${lab.lab}`}>{lab.testsRun}</td>
-                  <td data-testid={`multiple-testing-pass-${lab.lab}`}>{lab.passCount}</td>
-                  <td data-testid={`multiple-testing-fp-${lab.lab}`}>{lab.expectedFalsePositives.toFixed(2)}</td>
-                  <td>{lab.alpha}</td>
+              {(registry.multipleTesting?.labs ?? []).map((row) => (
+                <tr key={row.lab} data-testid={`multiple-testing-${row.lab}`}>
+                  <th scope="row">{row.lab}</th>
+                  <td data-testid={`multiple-testing-tests-${row.lab}`}>{row.testsRun}</td>
+                  <td data-testid={`multiple-testing-pass-${row.lab}`}>{row.passCount}</td>
+                  <td data-testid={`multiple-testing-raw-${row.lab}`}>{formatRate(row.rawPassRate)}</td>
+                  <td data-testid={`multiple-testing-holm-${row.lab}`}>{formatRate(row.holmPassRate)}</td>
+                  <td data-testid={`multiple-testing-fdr-${row.lab}`}>{formatRate(row.bhFdrPassRate)}</td>
+                  <td data-testid={`multiple-testing-fp-${row.lab}`}>{row.expectedFalsePositives.toFixed(2)}</td>
+                  <td>{row.alpha}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          </div>
         </section>
 
         <form
@@ -203,6 +232,18 @@ export function FalsificationRegistry() {
                     {t(STATUS_KEYS[item.displayStatus], STATUS_FALLBACKS[item.displayStatus])}
                   </span>
                 </div>
+                <p className="research-card-actions">
+                  <button
+                    type="button"
+                    data-testid={`falsification-open-${item.id}`}
+                    onClick={() => {
+                      setCopied(false);
+                      setSelected(item);
+                    }}
+                  >
+                    {t("falsification.openDetails", "Open details")}
+                  </button>
+                </p>
                 <dl className="research-meta">
                   <div>
                     <dt>{t("research.lab", "Lab")}</dt>
@@ -253,7 +294,86 @@ export function FalsificationRegistry() {
             ))}
           </ol>
         )}
+
+        <dialog
+          ref={dialogRef}
+          className="falsification-drawer"
+          data-testid="falsification-drawer"
+          aria-labelledby="falsification-drawer-title"
+        >
+          {selected ? (
+            <>
+              <div className="falsification-drawer-head">
+                <h2 id="falsification-drawer-title">{selected.title}</h2>
+                <button type="button" data-testid="falsification-drawer-close" onClick={() => setSelected(null)}>
+                  {t("falsification.closeDetails", "Close")}
+                </button>
+              </div>
+              <dl className="research-meta">
+                <div>
+                  <dt>{t("research.sample", "n")}</dt>
+                  <dd data-testid="falsification-drawer-n">
+                    {selected.n == null ? "—" : Number(selected.n).toLocaleString("en-US")}
+                    {selected.nTarget != null ? ` / ${Number(selected.nTarget).toLocaleString("en-US")}` : ""}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t("falsification.drawerCi", "95% CI")}</dt>
+                  <dd data-testid="falsification-drawer-ci">{ciValue(selected)}</dd>
+                </div>
+                <div>
+                  <dt>{t("falsification.drawerSealed", "Sealed holdout")}</dt>
+                  <dd data-testid="falsification-drawer-sealed">
+                    {isSealedHoldout(selected)
+                      ? t("falsification.drawerSealedYes", "Sealed")
+                      : t("falsification.drawerSealedNo", "Not marked sealed")}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t("research.verdict", "Verdict")}</dt>
+                  <dd>{t(STATUS_KEYS[selected.displayStatus], STATUS_FALLBACKS[selected.displayStatus])}</dd>
+                </div>
+              </dl>
+              <h3>{t("methods.provenanceVerifyTitle", "Verification commands")}</h3>
+              <pre>
+                <code data-testid="falsification-drawer-command">{verifyCommandFor(selected)}</code>
+              </pre>
+              <div className="falsification-drawer-actions">
+                <button
+                  type="button"
+                  data-testid="falsification-copy-verify"
+                  onClick={async () => {
+                    const text = verifyCommandFor(selected);
+                    try {
+                      await navigator.clipboard.writeText(text);
+                    } catch {
+                      const area = document.createElement("textarea");
+                      area.value = text;
+                      document.body.append(area);
+                      area.select();
+                      document.execCommand("copy");
+                      area.remove();
+                    }
+                    setCopied(true);
+                  }}
+                >
+                  {t("falsification.copyVerify", "Copy verify command")}
+                </button>
+                <p aria-live="polite" data-testid="falsification-copy-status">
+                  {copied ? t("falsification.copyVerifyDone", "Copied") : ""}
+                </p>
+              </div>
+            </>
+          ) : null}
+        </dialog>
       </main>
     </ResearchChrome>
   );
+}
+
+function formatRate(value) {
+  if (value == null || Number.isNaN(value)) {
+    return "—";
+  }
+  return `${(value * 100).toFixed(1)}%`;
 }

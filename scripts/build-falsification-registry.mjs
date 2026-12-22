@@ -1,6 +1,13 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  ADJUSTMENT_NOTE,
+  bhRejectCount,
+  conservativeTests,
+  holmRejectCount,
+  rate,
+} from "../src/lib/multipleTesting.js";
 
 const DISPLAY_STATUSES = ["FALSIFIED", "FAIL-N", "UNSCORED", "PASS"];
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -68,7 +75,7 @@ for (const item of hypotheses) {
 const ALPHA = 0.05;
 const multipleTesting = {
   alpha: ALPHA,
-  note: "Expected false positives = tests_run × α under a naive independent-tests model. PASS remains a pre-registered statistical gate only, not a trading edge.",
+  note: ADJUSTMENT_NOTE,
   labs: buildMultipleTesting(hypotheses, ALPHA),
 };
 
@@ -391,11 +398,24 @@ function buildMultipleTesting(items, alpha) {
     }
     byLab.set(item.lab, current);
   }
-  return [...byLab.values()].map((lab) => ({
-    ...lab,
-    alpha,
-    expectedFalsePositives: Number((lab.testsRun * alpha).toFixed(2)),
-  }));
+  return [...byLab.values()].map((lab) => {
+    const family = items.filter((item) => item.lab === lab.lab && item.displayStatus !== "UNSCORED");
+    const tests = conservativeTests(family, alpha);
+    const holmPassCount = holmRejectCount(tests, alpha);
+    const bhFdrPassCount = bhRejectCount(tests, alpha);
+    return {
+      ...lab,
+      alpha,
+      expectedFalsePositives: Number((lab.testsRun * alpha).toFixed(2)),
+      scoredTests: family.length,
+      rawPassRate: rate(lab.passCount, lab.testsRun),
+      holmPassCount,
+      holmPassRate: rate(holmPassCount, lab.testsRun),
+      bhFdrPassCount,
+      bhFdrPassRate: rate(bhFdrPassCount, lab.testsRun),
+      holmAlpha: family.length ? Number((alpha / family.length).toFixed(6)) : alpha,
+    };
+  });
 }
 
 function formatCounts(counts) {
@@ -469,6 +489,9 @@ function validateRegistry(doc, schemaDoc) {
     const expected = Number((lab.testsRun * doc.multipleTesting.alpha).toFixed(2));
     if (lab.expectedFalsePositives !== expected) {
       throw new Error(`${lab.lab} expectedFalsePositives must equal testsRun × α.`);
+    }
+    if (lab.holmPassCount == null || lab.bhFdrPassCount == null || lab.rawPassRate == null) {
+      throw new Error(`${lab.lab} must publish Holm and BH FDR pass rates.`);
     }
   }
 }

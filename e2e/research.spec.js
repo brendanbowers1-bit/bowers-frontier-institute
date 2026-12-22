@@ -243,6 +243,8 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByTestId("multiple-testing-tests-bfi-finance-lab")).toHaveText("21");
   await expect(page.getByTestId("multiple-testing-pass-bfi-finance-lab")).toHaveText("8");
   await expect(page.getByTestId("multiple-testing-fp-bfi-finance-lab")).toHaveText("1.05");
+  await expect(page.getByTestId("multiple-testing-holm-bfi-finance-lab")).toHaveText("0.0%");
+  await expect(page.getByTestId("multiple-testing-fdr-bfi-finance-lab")).toHaveText("0.0%");
   await expect(page.getByText(/not a trading edge/i).first()).toBeVisible();
   await expect(page.locator(".research-card")).toHaveCount(expectedTotal);
   await expect(page.getByText("FAIL-N", { exact: true }).first()).toBeVisible();
@@ -256,6 +258,15 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   );
   await expect(page.getByText("Evidence advancement denied").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "How this was scored" })).toHaveCount(expectedTotal);
+  await page.getByTestId("falsification-open-kalshi-quoting-onesided-lag-idle-v1").click();
+  await expect(page.getByTestId("falsification-drawer")).toBeVisible();
+  await expect(page.getByTestId("falsification-drawer-n")).toContainText("556");
+  await expect(page.getByTestId("falsification-drawer-ci")).not.toHaveText("—");
+  await expect(page.getByTestId("falsification-drawer-sealed")).toHaveText("Sealed");
+  await page.getByTestId("falsification-copy-verify").click();
+  await expect(page.getByTestId("falsification-copy-status")).toHaveText("Copied");
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("falsification-drawer")).toBeHidden();
 
   await expect(page.getByTestId("falsification-filter")).toBeVisible();
   await expect(page.getByTestId("falsification-filter-count")).toHaveText(

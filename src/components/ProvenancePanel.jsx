@@ -1,4 +1,5 @@
 import pit from "../../vendor/labs/bfi-finance-lab/pit_capture_versions.json";
+import { VERIFY_COMMANDS } from "../lib/verifyCommands.js";
 
 const PHASE133 =
   pit.snapshots.find((item) => item.id === "phase133") ?? {
@@ -9,21 +10,6 @@ const PHASE133 =
 const PHASE144 = pit.snapshots.find((item) => item.id === "phase144");
 
 const PHASE133_SHA256 = PHASE133.sha256;
-const VERIFY_COMMANDS = [
-  {
-    lab: "bfi-finance-lab",
-    command: "python3 scripts/validate_pit_capture_replay_identity.py",
-  },
-  {
-    lab: "bfi-arbitrage",
-    command: "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
-  },
-  {
-    lab: "bfi-kalshi-mm",
-    command:
-      "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\"",
-  },
-];
 
 export function ProvenancePanel({ t, variant = "full" }) {
   const compact = variant === "compact";
@@ -63,11 +49,13 @@ export function ProvenancePanel({ t, variant = "full" }) {
           <h3>{t("methods.provenanceVerifyTitle", "Verification commands")}</h3>
           <p>{t("methods.provenanceVerifyLede")}</p>
           <ol className="provenance-commands">
-            {VERIFY_COMMANDS.map((item) => (
-              <li key={item.lab}>
-                <span>{item.lab}</span>
+            {Object.entries(VERIFY_COMMANDS)
+              .filter(([lab]) => lab === "bfi-finance-lab" || lab === "bfi-arbitrage" || lab === "bfi-kalshi-mm")
+              .map(([lab, command]) => (
+              <li key={lab}>
+                <span>{lab}</span>
                 <pre>
-                  <code data-testid={`provenance-cmd-${item.lab}`}>{item.command}</code>
+                  <code data-testid={`provenance-cmd-${lab}`}>{command}</code>
                 </pre>
               </li>
             ))}

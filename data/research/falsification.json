@@ -139,28 +139,49 @@
   },
   "multipleTesting": {
     "alpha": 0.05,
-    "note": "Expected false positives = tests_run × α under a naive independent-tests model. PASS remains a pre-registered statistical gate only, not a trading edge.",
+    "note": "PASS rows have no published discovery p-value. Holm–Bonferroni and BH FDR treat an unadjusted PASS as p=α (conservative) and non-PASS as p=1. Adjusted PASS count is 0 unless a p-value below the family threshold is published. Not a trading edge.",
     "labs": [
       {
         "lab": "bfi-arbitrage",
         "testsRun": 17,
         "passCount": 0,
         "alpha": 0.05,
-        "expectedFalsePositives": 0.85
+        "expectedFalsePositives": 0.85,
+        "scoredTests": 15,
+        "rawPassRate": 0,
+        "holmPassCount": 0,
+        "holmPassRate": 0,
+        "bhFdrPassCount": 0,
+        "bhFdrPassRate": 0,
+        "holmAlpha": 0.003333
       },
       {
         "lab": "bfi-finance-lab",
         "testsRun": 21,
         "passCount": 8,
         "alpha": 0.05,
-        "expectedFalsePositives": 1.05
+        "expectedFalsePositives": 1.05,
+        "scoredTests": 21,
+        "rawPassRate": 0.381,
+        "holmPassCount": 0,
+        "holmPassRate": 0,
+        "bhFdrPassCount": 0,
+        "bhFdrPassRate": 0,
+        "holmAlpha": 0.002381
       },
       {
         "lab": "bfi-kalshi-mm",
         "testsRun": 5,
         "passCount": 0,
         "alpha": 0.05,
-        "expectedFalsePositives": 0.25
+        "expectedFalsePositives": 0.25,
+        "scoredTests": 4,
+        "rawPassRate": 0,
+        "holmPassCount": 0,
+        "holmPassRate": 0,
+        "bhFdrPassCount": 0,
+        "bhFdrPassRate": 0,
+        "holmAlpha": 0.0125
       }
     ]
   },

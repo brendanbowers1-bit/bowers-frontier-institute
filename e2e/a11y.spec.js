@@ -84,6 +84,12 @@ test("keyboard-only falsification filter is reachable and operable", async ({ pa
   await expect(page.getByTestId("falsification-filter-query")).toBeFocused();
   await page.keyboard.type("onesided-lag-idle");
   await expect(page.locator(".research-card")).toHaveCount(1);
+  await page.getByTestId("falsification-open-kalshi-quoting-onesided-lag-idle-v1").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("falsification-drawer")).toBeVisible();
+  await expect(page.getByTestId("falsification-copy-verify")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("falsification-drawer")).toBeHidden();
 });
 
 test("keyboard-only research page can reach a source PR", async ({ page }) => {
