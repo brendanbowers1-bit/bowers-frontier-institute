@@ -18,7 +18,7 @@
     "noRealFunds": true,
     "noExchangeApiKeys": true,
     "noTradingSignals": true,
-    "pinnedAt": "2026-12-17T18:00:00Z",
+    "pinnedAt": "2026-12-17T20:00:00Z",
     "sources": [
       {
         "lab": "bfi-arbitrage",
@@ -35,9 +35,23 @@
           "research/falsification/registry.v1.json",
           "research/falsification/registry.v1.schema.json"
         ],
-        "registrySha": "144469824457f486f5fb750586cea49c04550729",
-        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/31",
+        "registrySha": "7a347f4e15829fc5135f2e9a0bf7b030748bdd31",
+        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
         "overlays": [
+          {
+            "sha": "70191a444fd5b2cc2467d301fd0cbbe9e7fd5e54",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/36",
+            "ids": [
+              "kalshi-near-res-time-decay-v1"
+            ]
+          },
+          {
+            "sha": "de72d574fd530a1862d336d69c5c0185c917d09a",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/37",
+            "ids": [
+              "pm-btc15m-spot-oracle-late-v1"
+            ]
+          },
           {
             "sha": "ac40b343caae766441868b4573c1c839e437f4f4",
             "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/29",
@@ -48,7 +62,7 @@
           {
             "sha": "96ff1169f1b233aa1abae3e8fadf9549e583275a",
             "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/27",
-            "note": "Shared cost model; confirmed_after_fee_edge empty. Could-clear is a cost-bar check, not a pass."
+            "note": "Shared cost model; confirmed_after_fee_edge empty. Could-clear is a cost-bar check, not a pass. Arb #34 is a monitoring dashboard only."
           }
         ]
       },
@@ -63,8 +77,8 @@
           "research/falsification/registry.json",
           "research/falsification/schema.json"
         ],
-        "registrySha": "40edf8426f27986b5a2b8c332263cf2a028240e6",
-        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/14"
+        "registrySha": "c9da6c1089fca41d90a5e6142c92baa25ad4dbae",
+        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/15"
       },
       {
         "lab": "bowers-frontier-institute",
@@ -78,33 +92,38 @@
       {
         "lab": "hodge-research",
         "repo": "brendanbowers1-bit/bowers-frontier-institute",
-        "sha": "74a6c416949fe869a8311fd94626d76fcc043738",
-        "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/41",
+        "sha": "cf117b0974db64148d41e4f899cbd5e0a314bafb",
+        "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/42",
         "files": [
           "picard-bound.json",
-          "end-hdg.json"
+          "end-hdg.json",
+          "fivefold-123.json",
+          "fermat-404.json",
+          "hc-604-weil.json"
         ]
       },
       {
         "lab": "bfi-kalshi-mm",
         "repo": "brendanbowers1-bit/bfi-kalshi-mm",
-        "sha": "bda3a84a5f8fe2709a76eb7669a5347f849493d7",
-        "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/8",
+        "sha": "492bd756b53a12bc5c4b823208afa952b6604364",
+        "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/9",
         "files": [
           "maker-spread-n556.json",
-          "inventory-quoting-n556.json"
+          "inventory-quoting-n556.json",
+          "quoting-toxicity-n556.json",
+          "quoting-lowvol-n556.json"
         ],
-        "registrySha": "bda3a84a5f8fe2709a76eb7669a5347f849493d7",
-        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/8"
+        "registrySha": "492bd756b53a12bc5c4b823208afa952b6604364",
+        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/9"
       }
     ]
   },
   "disclaimer": "Pinned falsification book from Arb registry.v1.json, the finance lab registry, and the Kalshi confirmatory tape. Statuses are FALSIFIED, FAIL-N (n below the frozen n_target), UNSCORED, or PASS. PASS is a pre-registered statistical gate only. Not a trading edge. Nothing here is a live order, fund transfer, or advice.",
   "statusCounts": {
-    "FALSIFIED": 18,
-    "FAIL-N": 6,
+    "FALSIFIED": 22,
+    "FAIL-N": 7,
     "UNSCORED": 3,
-    "PASS": 5
+    "PASS": 7
   },
   "hypotheses": [
     {
@@ -507,66 +526,132 @@
       "id": "kalshi-near-res-time-decay-v1",
       "title": "Kalshi near-resolution time decay of residual longshot mass",
       "lab": "bfi-arbitrage",
-      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/31",
-      "prLabel": "bfi-arbitrage#31",
-      "displayStatus": "FAIL-N",
-      "labVerdict": "FAIL-N",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/36",
+      "prLabel": "bfi-arbitrage#36",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "FALSIFIED",
       "hypothesis": "Kalshi near-resolution time decay of residual longshot mass",
-      "holdout": "2026-11-24T00:00:00Z → 2026-12-10T00:00:00Z (UTC); primary holdout; second holdout stayed sealed",
-      "n": 3,
+      "holdout": "2026-11-24T00:00:00Z → 2026-12-10T00:00:00Z (UTC); primary holdout replayed to n=200 in the frozen window; second holdout stayed sealed",
+      "n": 200,
       "nTarget": 200,
       "registrationHash": "sha256:03c96842ec6361b02c1ba2b2a1cca75721059eb229d0778f9d6b99b50edf0915",
       "metrics": [
         {
           "label": "Effect",
-          "value": "$7.98 / 100 contracts",
+          "value": "$2.75 / 100 contracts",
           "detail": "usd_per_100_contracts"
         },
         {
           "label": "n / n_target",
-          "value": "3 / 200",
-          "detail": "below frozen n_target"
+          "value": "200 / 200",
+          "detail": "frozen sample gate"
         },
         {
           "label": "95% CI",
-          "value": "[$6.54 / 100 contracts, $9.37 / 100 contracts]",
-          "detail": "MDE 2.2901"
+          "value": "[−$1.09 / 100 contracts, $6.17 / 100 contracts]",
+          "detail": "MDE 5.3255"
         }
       ],
-      "verdict": "FAIL-N. n=3 missed the frozen n_target=200. Lab verdict FAIL-N is not promoted. Not a trading edge.",
-      "note": "primary holdout; second holdout stayed sealed"
+      "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect $2.75 / 100 contracts. Not a trading edge.",
+      "note": "primary holdout replayed to n=200 in the frozen window; second holdout stayed sealed"
     },
     {
       "id": "pm-btc15m-spot-oracle-late-v1",
       "title": "Polymarket BTC 15m late-window spot oracle",
       "lab": "bfi-arbitrage",
-      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/31",
-      "prLabel": "bfi-arbitrage#31",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/37",
+      "prLabel": "bfi-arbitrage#37",
       "displayStatus": "FAIL-N",
       "labVerdict": "FAIL-N",
       "hypothesis": "Polymarket BTC 15m late-window spot oracle",
-      "holdout": "2026-11-24T00:00:00Z → 2026-12-10T00:00:00Z (UTC); primary holdout; second holdout stayed sealed",
-      "n": 11,
+      "holdout": "2026-11-24T00:00:00Z → 2026-12-10T00:00:00Z (UTC); primary holdout expanded via historical replay; second stayed sealed",
+      "n": 22,
       "nTarget": 200,
       "registrationHash": "sha256:3d7dcc921bf3c9f990fb78e977390d8ca3bf864c2bf6cb14e4c07668577b8146",
       "metrics": [
         {
           "label": "Effect",
-          "value": "$22.25 / 100 contracts",
+          "value": "$13.43 / 100 contracts",
           "detail": "usd_per_100_contracts"
         },
         {
           "label": "n / n_target",
-          "value": "11 / 200",
+          "value": "22 / 200",
           "detail": "below frozen n_target"
         },
         {
           "label": "95% CI",
-          "value": "[−$0.23 / 100 contracts, $42.20 / 100 contracts]",
-          "detail": "MDE 31.7976"
+          "value": "[−$8.70 / 100 contracts, $33.67 / 100 contracts]",
+          "detail": "MDE 30.8715"
         }
       ],
-      "verdict": "FAIL-N. n=11 missed the frozen n_target=200. Lab verdict FAIL-N is not promoted. Not a trading edge.",
+      "verdict": "FAIL-N. n=22 missed the frozen n_target=200. Lab verdict FAIL-N is not promoted. Not a trading edge.",
+      "note": "primary holdout expanded via historical replay; second stayed sealed"
+    },
+    {
+      "id": "kalshi-term-structure-inversion-v1",
+      "title": "Kalshi calendar/term-structure date-ladder inversion after all-in costs",
+      "lab": "bfi-arbitrage",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
+      "prLabel": "bfi-arbitrage#32",
+      "displayStatus": "FAIL-N",
+      "labVerdict": "FAIL-N",
+      "hypothesis": "Kalshi calendar/term-structure date-ladder inversion after all-in costs",
+      "holdout": "2026-11-24T00:00:00Z → 2026-12-10T00:00:00Z (UTC); primary holdout; second holdout stayed sealed",
+      "n": 0,
+      "nTarget": 80,
+      "registrationHash": "sha256:625c3bfdc9fa75e7829de977c2e3763e02c052404da85e5a1159a2d1b9d4dbb0",
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "$0.00 / 100 contracts",
+          "detail": "usd_per_100_contracts"
+        },
+        {
+          "label": "n / n_target",
+          "value": "0 / 80",
+          "detail": "below frozen n_target"
+        },
+        {
+          "label": "95% CI",
+          "value": "—",
+          "detail": "MDE 0.00000000"
+        }
+      ],
+      "verdict": "FAIL-N. n=0 missed the frozen n_target=80. Lab verdict FAIL-N is not promoted. Not a trading edge.",
+      "note": "primary holdout; second holdout stayed sealed"
+    },
+    {
+      "id": "cross-market-nested-consistency-v1",
+      "title": "Nested consistency on correlated Kalshi/Polymarket contracts after all-in costs",
+      "lab": "bfi-arbitrage",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
+      "prLabel": "bfi-arbitrage#32",
+      "displayStatus": "FAIL-N",
+      "labVerdict": "FAIL-N",
+      "hypothesis": "Nested consistency on correlated Kalshi/Polymarket contracts after all-in costs",
+      "holdout": "2026-11-24T00:00:00Z → 2026-12-10T00:00:00Z (UTC); primary holdout; second holdout stayed sealed",
+      "n": 0,
+      "nTarget": 80,
+      "registrationHash": "sha256:8812b00a20b92490e5553811220e344f922254882ebec5129952baabd2bdfb47",
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "$0.00 / 100 contracts",
+          "detail": "usd_per_100_contracts"
+        },
+        {
+          "label": "n / n_target",
+          "value": "0 / 80",
+          "detail": "below frozen n_target"
+        },
+        {
+          "label": "95% CI",
+          "value": "—",
+          "detail": "MDE 0.00000000"
+        }
+      ],
+      "verdict": "FAIL-N. n=0 missed the frozen n_target=80. Lab verdict FAIL-N is not promoted. Not a trading edge.",
       "note": "primary holdout; second holdout stayed sealed"
     },
     {
@@ -1002,8 +1087,8 @@
       "id": "fx-har-rs-semivariance-v2",
       "title": "HAR-RS v2 numerical floor correction vs own HAR",
       "lab": "bfi-finance-lab",
-      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/14",
-      "prLabel": "bfi-finance-lab#14",
+      "prUrl": null,
+      "prLabel": null,
       "displayStatus": "FALSIFIED",
       "labVerdict": "FALSIFIED",
       "hypothesis": "After correcting the v1 QLIKE defect (negative Patton-Sheppard OLS forecasts clipped to MIN_VAR then to a near-zero p5 floor on pegged CHF), ridge-free HAR-RS with forecast floor max(train p5, 0.25 * train-mean RV) is in the pair-count QLIKE MCS on at least 4 of 6 ECB euro pairs versus naive last RV, EWMA, GARCH(1,1), and HAR-RV. Origins 1-108 only; origin 109 stays frozen.",
@@ -1035,8 +1120,8 @@
       "id": "fx-regime-var-nu-floor-12-v1",
       "title": "High-vol Student-t 99% VaR with ν floor 12",
       "lab": "bfi-finance-lab",
-      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/14",
-      "prLabel": "bfi-finance-lab#14",
+      "prUrl": null,
+      "prLabel": null,
       "displayStatus": "PASS",
       "labVerdict": "PASS",
       "hypothesis": "Student-t EWMA 1-day 99% VaR/ES on high-vol days (lagged EWMA ≥ origin-local train p80) with ν clipped to [12, 30] is statistically adequate on at least 4 of 6 pairs including EURGBP and EURAUD. The ν floor is the pre-registered calibration for Round 6's too-conservative tails (EURGBP 5 exceptions, EURAUD 3). Tests: Kupiec, Christoffersen CC, Z2 at 5%. Primary sample: origins 1-108. Confirmation slice: origins 97-108. Origin 109 stays frozen.",
@@ -1068,8 +1153,8 @@
       "id": "fx-eurchf-evt-pot-var-99-v1",
       "title": "EURCHF EVT peaks-over-threshold 99% VaR",
       "lab": "bfi-finance-lab",
-      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/14",
-      "prLabel": "bfi-finance-lab#14",
+      "prUrl": null,
+      "prLabel": null,
       "displayStatus": "FALSIFIED",
       "labVerdict": "FALSIFIED",
       "hypothesis": "Peaks-over-threshold GPD on EWMA-standardized residuals (loss threshold = train 90th percentile of -z, GPD method-of-moments, ξ clipped to [-0.45, 0.45]) produces statistically adequate 1-day 99% VaR/ES on EURCHF under Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 at 5%. Origins 1-108 only; origin 109 stays frozen. This replaces the Round 6 SNB-dummy GARCH, whose window-local NLL collapsed to δ=0.",
@@ -1096,6 +1181,105 @@
       ],
       "verdict": "FALSIFIED. 55 exceptions sit in the 53-84 Kupiec band (p=0.100264) and Z2 does not reject (p=0.260938), but Christoffersen CC rejects (p=0.009613, 3 consecutive exception pairs). Better than SNB-dummy GARCH (122 exceptions) and still not adequate. Origin 109 untouched. Not a trading edge.",
       "note": "55 exceptions sit in the 53-84 Kupiec band (p=0.100264) and Z2 does not reject (p=0.260938), but Christoffersen CC rejects (p=0.009613, 3 consecutive exception pairs). Better than SNB-dummy GARCH (122 exceptions) and still not adequate. Origin 109 untouched."
+    },
+    {
+      "id": "fx-eurchf-garch-evt-pot-var-99-v1",
+      "title": "EURCHF GARCH-filtered EVT-POT 99% VaR",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/15",
+      "prLabel": "bfi-finance-lab#15",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "GARCH(1,1)-filtered peaks-over-threshold GPD (train 90th percentile of -z, method-of-moments, ξ clipped to [-0.45, 0.45]) produces statistically adequate 1-day 99% VaR/ES on EURCHF under Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 at 5%. Origins 1-108; confirmation origins 97-108; origin 109 stays frozen. Chosen after EWMA EVT-POT failed CC (p=0.009613, n11=3) and ν≥12 Student-t failed Z2 on high-vol EURCHF (p=0.037661, 26 exceptions).",
+      "holdout": "Development origins 1–108; origin 109 frozen. Source: ECB statistics.",
+      "n": 6804,
+      "nTarget": null,
+      "registrationHash": "sha256:09ab6a0e1671fb527f0e173bd1f33672bc75151736c513c1d4fe7ddad2f3830f",
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "garch_evt_pot_99_adequate"
+        },
+        {
+          "label": "n",
+          "value": "6,804",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:09ab6a0e1671…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. GARCH filtering repaired EWMA EVT clustering: n11 3→1, CC p 0.009613→0.887533. 66 exceptions sit in the 53-84 Kupiec band. Confirmation origins 97-108 also pass (n=756, 9 exceptions). Origin 109 untouched. Evidence advancement denied. Not a trading edge.",
+      "note": "GARCH filtering repaired EWMA EVT clustering: n11 3→1, CC p 0.009613→0.887533. 66 exceptions sit in the 53-84 Kupiec band. Confirmation origins 97-108 also pass (n=756, 9 exceptions). Origin 109 untouched."
+    },
+    {
+      "id": "fx-har-weekend-gap-v1",
+      "title": "Weekend-gap HAR",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/15",
+      "prLabel": "bfi-finance-lab#15",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "FALSIFIED",
+      "hypothesis": "Weekend-gap HAR (own HAR plus Friday-decision RV, a calendar proxy for the Friday-to-Monday close-to-close gap) is in the pair-count QLIKE MCS on at least 4 of 6 ECB euro pairs versus naive last RV, EWMA, GARCH(1,1), and HAR-RV. Origins 1-108 only; origin 109 stays frozen. ECB daily reference rates have no overnight session or realized-kernel split, so this is not a realized-kernel HAR.",
+      "holdout": "Development origins 1–108; origin 109 frozen. Source: ECB statistics.",
+      "n": 40824,
+      "nTarget": null,
+      "registrationHash": "sha256:7ec5454575b68ce39388fdd53cd516bc177da5c52ffdbc5a7963355757b7a766",
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "false",
+          "detail": "har_gap_in_pair_count_qlike_mcs"
+        },
+        {
+          "label": "n",
+          "value": "40,824",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:7ec5454575b6…"
+        }
+      ],
+      "verdict": "FALSIFIED. Friday-decision RV is a calendar proxy, not a realized kernel. HAR-GAP is in 2/6 pair MCS sets (EURJPY, EURCHF). Origin 109 untouched. Not a trading edge.",
+      "note": "Friday-decision RV is a calendar proxy, not a realized kernel. HAR-GAP is in 2/6 pair MCS sets (EURJPY, EURCHF). Origin 109 untouched."
+    },
+    {
+      "id": "fx-har-common-factor-v1",
+      "title": "Common-factor HAR",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/15",
+      "prLabel": "bfi-finance-lab#15",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "HAR-CF (own HAR plus same-decision-date leave-one-out equal-weighted mean RV of the other five ECB euro pairs) is in the pair-count QLIKE MCS on at least 4 of 6 pairs versus naive last RV, EWMA, GARCH(1,1), and HAR-RV. Origins 1-108 only; origin 109 stays frozen. DXY/DTWEXBGS is not in the public-source contract; this common factor is the in-sample substitute. USD-leg HAR-X is a separate scored hypothesis.",
+      "holdout": "Development origins 1–108; origin 109 frozen. Source: ECB statistics.",
+      "n": 40824,
+      "nTarget": null,
+      "registrationHash": "sha256:7a97b11e12cbe393e6bda38b3fbb451d45ce8da5360c7496cdf8696803e66841",
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "har_cf_in_pair_count_qlike_mcs"
+        },
+        {
+          "label": "n",
+          "value": "40,824",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:7a97b11e12cb…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Leave-one-out equal-weighted RV of the other five pairs. DXY is out of the public-source contract. HAR-CF is in 4/6 pair MCS sets and has slightly lower pooled QLIKE than HAR-RV. Origin 109 untouched. Evidence advancement denied. Not a trading edge.",
+      "note": "Leave-one-out equal-weighted RV of the other five pairs. DXY is out of the public-source contract. HAR-CF is in 4/6 pair MCS sets and has slightly lower pooled QLIKE than HAR-RV. Origin 109 untouched."
     },
     {
       "id": "kalshi-maker-spread-n556",
@@ -1162,6 +1346,72 @@
       ],
       "verdict": "FALSIFIED. Lab verdict FAIL. After-fee 95% CI [−$1.39 / 100 contracts, −$0.25 / 100 contracts]. Not a trading edge.",
       "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Distinct from maker-spread-n556 UNSCORED. Second holdout sealed."
+    },
+    {
+      "id": "kalshi-quoting-toxicity-filter-v1",
+      "title": "Kalshi toxicity-filtered join-the-touch quoting",
+      "lab": "bfi-kalshi-mm",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/9",
+      "prLabel": "bfi-kalshi-mm#9",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "FAIL",
+      "hypothesis": "Toxicity-filtered join-the-touch quoting (idle when lagged |mark_yes − mid| ≥ 2 ticks) on the frozen Kalshi paper tape reaches n≥400 with a strictly positive after-fee mean EV and a 95% CI entirely above zero.",
+      "holdout": "2026-10-01T00:00:00Z → 2027-03-01T00:00:00Z (UTC); Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Distinct from maker-spread-n556 UNSCORED and inventory FAIL. Second holdout sealed.",
+      "n": 556,
+      "nTarget": 400,
+      "registrationHash": "sha256:192a288ad30a95205efdf610068db740f299f528fe2d515c2cfa040e867a18fd",
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "−$0.60 / 100 contracts",
+          "detail": "usd_per_100_contracts"
+        },
+        {
+          "label": "n / n_target",
+          "value": "556 / 400",
+          "detail": "confirmatory tape; second holdout sealed"
+        },
+        {
+          "label": "95% CI",
+          "value": "[−$0.89 / 100 contracts, −$0.36 / 100 contracts]",
+          "detail": "after fees per $100 notional"
+        }
+      ],
+      "verdict": "FALSIFIED. Lab verdict FAIL. After-fee 95% CI [−$0.89 / 100 contracts, −$0.36 / 100 contracts]. Not a trading edge.",
+      "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Distinct from maker-spread-n556 UNSCORED and inventory FAIL. Second holdout sealed."
+    },
+    {
+      "id": "kalshi-quoting-lowvol-regime-v1",
+      "title": "Kalshi low-vol-regime join-the-touch quoting",
+      "lab": "bfi-kalshi-mm",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/9",
+      "prLabel": "bfi-kalshi-mm#9",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "FAIL",
+      "hypothesis": "Low-vol-regime join-the-touch quoting (idle when reconstructed book spread > 2 ticks) on the frozen Kalshi paper tape reaches n≥400 with a strictly positive after-fee mean EV and a 95% CI entirely above zero.",
+      "holdout": "2026-10-01T00:00:00Z → 2027-03-01T00:00:00Z (UTC); Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Quotes only when reconstructed book spread ≤ 2 ticks. Distinct from maker-spread-n556 UNSCORED and inventory FAIL. Second holdout sealed.",
+      "n": 556,
+      "nTarget": 400,
+      "registrationHash": "sha256:6e6d007383e9eb84ebff38e59bb20af2ad07fc5d3ad9bcc542e3683349294d70",
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "−$0.92 / 100 contracts",
+          "detail": "usd_per_100_contracts"
+        },
+        {
+          "label": "n / n_target",
+          "value": "556 / 400",
+          "detail": "confirmatory tape; second holdout sealed"
+        },
+        {
+          "label": "95% CI",
+          "value": "[−$1.28 / 100 contracts, −$0.60 / 100 contracts]",
+          "detail": "after fees per $100 notional"
+        }
+      ],
+      "verdict": "FALSIFIED. Lab verdict FAIL. After-fee 95% CI [−$1.28 / 100 contracts, −$0.60 / 100 contracts]. Not a trading edge.",
+      "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Quotes only when reconstructed book spread ≤ 2 ticks. Distinct from maker-spread-n556 UNSCORED and inventory FAIL. Second holdout sealed."
     }
   ]
 }

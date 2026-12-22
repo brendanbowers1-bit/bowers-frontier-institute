@@ -14,11 +14,11 @@ test("falsification JSON is paper-only and not a trading edge", () => {
 });
 
 test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
-  assert.equal(registry.hypotheses.length >= 32, true);
-  assert.equal(registry.statusCounts.FALSIFIED >= 18, true);
-  assert.equal(registry.statusCounts["FAIL-N"] >= 6, true);
+  assert.equal(registry.hypotheses.length >= 39, true);
+  assert.equal(registry.statusCounts.FALSIFIED >= 22, true);
+  assert.equal(registry.statusCounts["FAIL-N"] >= 7, true);
   assert.equal(registry.statusCounts.UNSCORED >= 3, true);
-  assert.equal(registry.statusCounts.PASS >= 5, true);
+  assert.equal(registry.statusCounts.PASS >= 7, true);
   assert.equal(
     registry.hypotheses.length,
     registry.statusCounts.FALSIFIED +
@@ -95,12 +95,31 @@ test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
   assert.match(inventory.verdict, /−\$1\.39/);
 
   const timeDecay = byId["kalshi-near-res-time-decay-v1"];
-  assert.equal(timeDecay.displayStatus, "FAIL-N");
-  assert.equal(timeDecay.n, 3);
+  assert.equal(timeDecay.displayStatus, "FALSIFIED");
+  assert.equal(timeDecay.n, 200);
 
   const oracleLate = byId["pm-btc15m-spot-oracle-late-v1"];
   assert.equal(oracleLate.displayStatus, "FAIL-N");
-  assert.equal(oracleLate.n, 11);
+  assert.equal(oracleLate.n, 22);
+
+  const garchEvt = byId["fx-eurchf-garch-evt-pot-var-99-v1"];
+  assert.equal(garchEvt.displayStatus, "PASS");
+  assert.equal(garchEvt.n, 6804);
+
+  const weekendGap = byId["fx-har-weekend-gap-v1"];
+  assert.equal(weekendGap.displayStatus, "FALSIFIED");
+
+  const harCf = byId["fx-har-common-factor-v1"];
+  assert.equal(harCf.displayStatus, "PASS");
+
+  const toxicity = byId["kalshi-quoting-toxicity-filter-v1"];
+  assert.equal(toxicity.displayStatus, "FALSIFIED");
+  assert.equal(toxicity.labVerdict, "FAIL");
+  assert.equal(toxicity.n, 556);
+
+  const lowvol = byId["kalshi-quoting-lowvol-regime-v1"];
+  assert.equal(lowvol.displayStatus, "FALSIFIED");
+  assert.equal(lowvol.n, 556);
 
   const settledLock = byId["cross-venue-kalshi-pm-settled-lock-v1"];
   assert.equal(settledLock.displayStatus, "FAIL-N");

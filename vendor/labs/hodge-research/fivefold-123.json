@@ -1,0 +1,23 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "id": "hodge-fivefold-123",
+  "title": "Fivefold Hodge-class count 126→123",
+  "status": "open",
+  "archivedClaim": 126,
+  "corrected": 123,
+  "n": 123,
+  "error": 3,
+  "cause": "false_degree_4_RM",
+  "reconstructedAs": "S₃×S₃×P¹",
+  "formulaArchived": "2 + 10² + 4 + 2·10 = 126",
+  "formulaCorrected": "2 + 10² + 1 + 2·10 = 123",
+  "hypothesis": "The archived dim Hdg⁴=126 for a synthetic fivefold assumed End_Hdg(T)=Q(μ) of degree 4. With End_Hdg(T)=Q the same product S₃×S₃×P¹ has 123 rational Hodge classes of type (2,2).",
+  "holdout": "SageMath iteration 604; pin cf117b09. Picard rank bound [10, 13] from PR #35 is unchanged. End_Hdg(T)=Q from PR #41 is unchanged.",
+  "verdict": "OPEN. Archived fivefold count 126 is a false degree-4 RM reconstruction. Corrected count is 123. The unrestricted rational Hodge conjecture remains open. Paper only; not a proof.",
+  "pr": 42,
+  "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/42",
+  "prLabel": "bowers-frontier-institute#42",
+  "sha": "cf117b0974db64148d41e4f899cbd5e0a314bafb",
+  "iteration": 604
+}

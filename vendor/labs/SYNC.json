@@ -17,7 +17,7 @@
       "remotePath": "research/falsification/registry.v1.json",
       "localPath": "vendor/labs/bfi-arbitrage/research/falsification/registry.v1.json",
       "mergeById": true,
-      "pinnedSha": "144469824457f486f5fb750586cea49c04550729"
+      "pinnedSha": "7a347f4e15829fc5135f2e9a0bf7b030748bdd31"
     },
     {
       "lab": "bfi-finance-lab",
@@ -26,7 +26,7 @@
       "remotePath": "research/falsification/registry.json",
       "localPath": "vendor/labs/bfi-finance-lab/research/falsification/registry.json",
       "mergeById": false,
-      "pinnedSha": "40edf8426f27986b5a2b8c332263cf2a028240e6"
+      "pinnedSha": "c9da6c1089fca41d90a5e6142c92baa25ad4dbae"
     },
     {
       "lab": "bfi-kalshi-mm",
@@ -35,7 +35,7 @@
       "remotePath": "research/maker_spread/frozen_spec.json",
       "localPath": "vendor/labs/bfi-kalshi-mm/frozen_spec.json",
       "mergeById": false,
-      "pinnedSha": "bda3a84a5f8fe2709a76eb7669a5347f849493d7"
+      "pinnedSha": "492bd756b53a12bc5c4b823208afa952b6604364"
     },
     {
       "lab": "hodge-research",
@@ -44,7 +44,7 @@
       "remotePath": "vendor/labs/hodge-research/picard-bound.json",
       "localPath": "vendor/labs/hodge-research/picard-bound.json",
       "mergeById": false,
-      "pinnedSha": "ca34dc5046b11aa965c11bdeae98ca5a88cd7436"
+      "pinnedSha": "cf117b0974db64148d41e4f899cbd5e0a314bafb"
     }
   ]
 }

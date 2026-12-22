@@ -2,7 +2,7 @@
   "version": "v1",
   "paper_only": true,
   "live_orders": false,
-  "updated_at": "2026-12-17T17:27:08Z",
+  "updated_at": "2026-12-17T20:00:00Z",
   "source": "research/falsification/registry.json",
   "schema": "research/falsification/registry.v1.schema.json",
   "not_a_trading_signal": true,
@@ -925,23 +925,23 @@
           "threshold": 0
         }
       ],
-      "n": 3,
+      "n": 200,
       "n_target": 200,
-      "effect": 7.983333333333334,
+      "effect": 2.7453500000000015,
       "ci": [
-        6.540000000000006,
-        9.370000000000005
+        -1.0925999999999991,
+        6.172200000000001
       ],
-      "mde": 2.290132888778919,
-      "verdict": "FAIL-N",
+      "mde": 5.325468321117705,
+      "verdict": "FALSIFIED",
       "holdout": {
         "start": "2026-11-24T00:00:00Z",
         "end": "2026-12-10T00:00:00Z",
         "timezone": "UTC",
-        "note": "primary holdout; second holdout stayed sealed"
+        "note": "primary holdout replayed to n=200 in the frozen window; second holdout stayed sealed"
       },
-      "pr": 31,
-      "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/31",
+      "pr": 36,
+      "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/36",
       "effect_unit": "usd_per_100_contracts",
       "n_second": 0,
       "effect_second": 0.0,
@@ -954,7 +954,7 @@
         "end": "2026-12-17T00:00:00Z",
         "timezone": "UTC",
         "sealed": true,
-        "note": "sealed: primary n not met or after-fee 95% CI not entirely positive"
+        "note": "sealed: n met; after-fee 95% CI not entirely positive"
       }
     },
     {
@@ -1011,23 +1011,23 @@
           "threshold": 0
         }
       ],
-      "n": 11,
+      "n": 22,
       "n_target": 200,
-      "effect": 22.250369023636363,
+      "effect": 13.430007786363634,
       "ci": [
-        -0.22630370363636487,
-        42.19831447818182
+        -8.697295865909092,
+        33.67433324227272
       ],
-      "mde": 31.797603812850692,
+      "mde": 30.871462587325546,
       "verdict": "FAIL-N",
       "holdout": {
         "start": "2026-11-24T00:00:00Z",
         "end": "2026-12-10T00:00:00Z",
         "timezone": "UTC",
-        "note": "primary holdout; second holdout stayed sealed"
+        "note": "primary holdout expanded via historical replay; second stayed sealed"
       },
-      "pr": 31,
-      "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/31",
+      "pr": 37,
+      "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/37",
       "effect_unit": "usd_per_100_contracts",
       "n_second": 0,
       "effect_second": 0.0,
@@ -1041,6 +1041,178 @@
         "timezone": "UTC",
         "sealed": true,
         "note": "sealed: primary n not met or after-fee 95% CI not entirely positive"
+      }
+    },
+    {
+      "id": "kalshi-term-structure-inversion-v1",
+      "name": "Kalshi calendar/term-structure date-ladder inversion after all-in costs",
+      "freeze_hash": "625c3bfdc9fa75e7829de977c2e3763e02c052404da85e5a1159a2d1b9d4dbb0",
+      "criteria": [
+        {
+          "id": "n_holdout",
+          "metric": "n_holdout",
+          "op": ">=",
+          "threshold": 80
+        },
+        {
+          "id": "mean_ev",
+          "metric": "holdout_mean_net_usd",
+          "op": ">",
+          "threshold": 0.0
+        },
+        {
+          "id": "ci_lo",
+          "metric": "holdout_mean_net_usd_ci_low",
+          "op": ">",
+          "threshold": 0.0
+        },
+        {
+          "id": "wf_early",
+          "metric": "holdout_early_mean_net_usd",
+          "op": ">",
+          "threshold": 0.0
+        },
+        {
+          "id": "wf_late",
+          "metric": "holdout_late_mean_net_usd",
+          "op": ">",
+          "threshold": 0.0
+        },
+        {
+          "id": "lookahead",
+          "metric": "lookahead_violations",
+          "op": "==",
+          "threshold": 0
+        },
+        {
+          "id": "live_orders",
+          "metric": "live_orders",
+          "op": "==",
+          "threshold": 0
+        },
+        {
+          "id": "second_untouched",
+          "metric": "second_holdout_scored_without_primary_ci",
+          "op": "==",
+          "threshold": 0
+        }
+      ],
+      "n": 0,
+      "n_target": 80,
+      "effect": 0.0,
+      "ci": [
+        null,
+        null
+      ],
+      "mde": 0.0,
+      "verdict": "FAIL-N",
+      "holdout": {
+        "start": "2026-11-24T00:00:00Z",
+        "end": "2026-12-10T00:00:00Z",
+        "timezone": "UTC",
+        "note": "primary holdout; second holdout stayed sealed"
+      },
+      "pr": 32,
+      "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
+      "effect_unit": "usd_per_100_contracts",
+      "n_second": 0,
+      "effect_second": 0.0,
+      "ci_second": [
+        null,
+        null
+      ],
+      "second_holdout": {
+        "start": "2026-12-10T00:00:00Z",
+        "end": "2026-12-17T00:00:00Z",
+        "timezone": "UTC",
+        "sealed": true,
+        "note": "sealed: primary n not met or after-all-in 95% CI not entirely positive"
+      }
+    },
+    {
+      "id": "cross-market-nested-consistency-v1",
+      "name": "Nested consistency on correlated Kalshi/Polymarket contracts after all-in costs",
+      "freeze_hash": "8812b00a20b92490e5553811220e344f922254882ebec5129952baabd2bdfb47",
+      "criteria": [
+        {
+          "id": "n_holdout",
+          "metric": "n_holdout",
+          "op": ">=",
+          "threshold": 80
+        },
+        {
+          "id": "mean_ev",
+          "metric": "holdout_mean_net_usd",
+          "op": ">",
+          "threshold": 0.0
+        },
+        {
+          "id": "ci_lo",
+          "metric": "holdout_mean_net_usd_ci_low",
+          "op": ">",
+          "threshold": 0.0
+        },
+        {
+          "id": "wf_early",
+          "metric": "holdout_early_mean_net_usd",
+          "op": ">",
+          "threshold": 0.0
+        },
+        {
+          "id": "wf_late",
+          "metric": "holdout_late_mean_net_usd",
+          "op": ">",
+          "threshold": 0.0
+        },
+        {
+          "id": "lookahead",
+          "metric": "lookahead_violations",
+          "op": "==",
+          "threshold": 0
+        },
+        {
+          "id": "live_orders",
+          "metric": "live_orders",
+          "op": "==",
+          "threshold": 0
+        },
+        {
+          "id": "second_untouched",
+          "metric": "second_holdout_scored_without_primary_ci",
+          "op": "==",
+          "threshold": 0
+        }
+      ],
+      "n": 0,
+      "n_target": 80,
+      "effect": 0.0,
+      "ci": [
+        null,
+        null
+      ],
+      "mde": 0.0,
+      "verdict": "FAIL-N",
+      "holdout": {
+        "start": "2026-11-24T00:00:00Z",
+        "end": "2026-12-10T00:00:00Z",
+        "timezone": "UTC",
+        "note": "primary holdout; second holdout stayed sealed"
+      },
+      "pr": 32,
+      "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
+      "effect_unit": "usd_per_100_contracts",
+      "n_second": 0,
+      "effect_second": 0.0,
+      "ci_second": [
+        null,
+        null
+      ],
+      "second_holdout": {
+        "start": "2026-12-10T00:00:00Z",
+        "end": "2026-12-17T00:00:00Z",
+        "timezone": "UTC",
+        "sealed": true,
+        "note": "sealed: primary n not met or after-all-in 95% CI not entirely positive"
       }
     }
   ]

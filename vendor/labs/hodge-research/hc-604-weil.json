@@ -1,0 +1,21 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "id": "hodge-hc-604-weil",
+  "title": "HC-604-Weil: Weil class on a general abelian fourfold",
+  "status": "open",
+  "registrationId": "HC-604-Weil",
+  "n": 1,
+  "inDivisorSpan": false,
+  "cycleConstructed": false,
+  "counterexampleToHC": false,
+  "algebraicity": "open",
+  "hypothesis": "The Weil class w_K on a general abelian fourfold of Weil type for K=Q(i) is a Hodge class of type (2,2) outside NS∪NS. No algebraic cycle representing it is constructed here.",
+  "holdout": "Pre-registered in iteration 604 as HC-604-Weil; pin cf117b09. Contrast: on F×F the analogous extra classes are algebraic.",
+  "verdict": "OPEN. Registered test, not a counterexample. The class is certified not to lie in NS∪NS. No cycle was found. The unrestricted Hodge conjecture remains open. Paper only.",
+  "pr": 42,
+  "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/42",
+  "prLabel": "bowers-frontier-institute#42",
+  "sha": "cf117b0974db64148d41e4f899cbd5e0a314bafb",
+  "iteration": 604
+}

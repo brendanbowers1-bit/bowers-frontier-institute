@@ -18,7 +18,7 @@ test("research JSON is paper-only with no live trading surface", () => {
 
 test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(hypotheses.noLiveFetchAtRuntime, true);
-  assert.equal(hypotheses.hypotheses.length >= 24, true);
+  assert.equal(hypotheses.hypotheses.length >= 32, true);
   const byId = Object.fromEntries(hypotheses.hypotheses.map((item) => [item.id, item]));
 
   const hodge = byId["hodge-picard-bound"];
@@ -33,6 +33,19 @@ test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(endHdg.metrics[0].value, "Q");
   assert.equal(endHdg.metrics[1].value, "103");
   assert.match(endHdg.verdict, /End_Hdg\(T\)=Q/);
+
+  const fivefold = byId["hodge-fivefold-123"];
+  assert.equal(fivefold.status, "open");
+  assert.equal(fivefold.n, 123);
+  assert.equal(fivefold.metrics[1].value, "123");
+
+  const fermat = byId["hodge-fermat-404"];
+  assert.equal(fermat.n, 404);
+  assert.equal(fermat.metrics[0].value, "Q(i)");
+
+  const weil = byId["hodge-hc-604-weil"];
+  assert.equal(weil.n, 1);
+  assert.match(weil.verdict, /not a counterexample/i);
 
   const harRsV2 = byId["fx-har-rs-v2"];
   assert.equal(harRsV2.status, "falsified");
