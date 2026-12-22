@@ -35,6 +35,11 @@ jobs:
       - run: npm run check:falsification-registry
       - run: npm run check:health
       - run: npm run check:registry-sync
+      - name: Fail when a pinned lab result lags a newer green lab PR
+        env:
+          REGISTRY_GITHUB_TOKEN: ${{ secrets.REGISTRY_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run check:registry-freshness
       - run: npm run quality:dashboard
       - run: npm run build
       - run: npm run build:pages
