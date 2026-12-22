@@ -12,7 +12,7 @@ test("static health document is research-only", async ({ request }) => {
   expect(payload.registry.hypothesisCount).toBe(
     counts.FALSIFIED + counts["FAIL-N"] + counts.UNSCORED + counts.PASS,
   );
-  expect(payload.registry.hypothesisCount).toBeGreaterThanOrEqual(39);
+  expect(payload.registry.hypothesisCount).toBeGreaterThanOrEqual(43);
   expect(counts.FALSIFIED).toBeGreaterThanOrEqual(22);
   expect(counts["FAIL-N"]).toBeGreaterThanOrEqual(7);
   expect(counts.PASS).toBeGreaterThanOrEqual(7);

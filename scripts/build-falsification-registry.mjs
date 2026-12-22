@@ -19,6 +19,7 @@ const kalshi = await readJson("bfi-kalshi-mm/maker-spread-n556.json");
 const kalshiInventory = await readJson("bfi-kalshi-mm/inventory-quoting-n556.json");
 const kalshiToxicity = await readJson("bfi-kalshi-mm/quoting-toxicity-n556.json");
 const kalshiLowvol = await readJson("bfi-kalshi-mm/quoting-lowvol-n556.json");
+const kalshiOnesided = await readJson("bfi-kalshi-mm/quoting-onesided-lag-idle-n556.json");
 
 if (arb.version !== "v1" || arb.paper_only !== true || arb.live_orders !== false) {
   throw new Error("Arb registry.v1.json must be paper-only v1 with live_orders false.");
@@ -38,6 +39,9 @@ if (kalshiToxicity.paper_only !== true || kalshiToxicity.live_orders !== false |
 if (kalshiLowvol.paper_only !== true || kalshiLowvol.live_orders !== false || kalshiLowvol.verdict !== "FAIL") {
   throw new Error("Kalshi low-vol-regime quoting must be paper-only with lab verdict FAIL.");
 }
+if (kalshiOnesided.paper_only !== true || kalshiOnesided.live_orders !== false || kalshiOnesided.verdict !== "FAIL") {
+  throw new Error("Kalshi onesided-lag-idle quoting must be paper-only with lab verdict FAIL.");
+}
 
 const hypotheses = [
   ...arb.hypotheses.map(fromArb),
@@ -46,6 +50,7 @@ const hypotheses = [
   fromKalshi(kalshiInventory),
   fromKalshi(kalshiToxicity),
   fromKalshi(kalshiLowvol),
+  fromKalshi(kalshiOnesided),
 ];
 const ids = new Set();
 for (const item of hypotheses) {
@@ -426,8 +431,8 @@ function validateRegistry(doc, schemaDoc) {
   if (!doc.paperResearchOnly || !doc.noLiveFetchAtRuntime || !doc.notATradingEdge) {
     throw new Error("Canonical falsification registry must stay paper-only with no live fetch.");
   }
-  if (!Array.isArray(doc.hypotheses) || doc.hypotheses.length < 39) {
-    throw new Error("Canonical falsification registry must include Hodge #42, finance #15, Arb Round 7, and Kalshi #9.");
+  if (!Array.isArray(doc.hypotheses) || doc.hypotheses.length < 43) {
+    throw new Error("Canonical falsification registry must include Hodge #42, finance #18, Arb #38, and Kalshi #10.");
   }
   const required = schemaDoc.properties.hypotheses.items.required;
   const counts = { FALSIFIED: 0, "FAIL-N": 0, UNSCORED: 0, PASS: 0 };
@@ -450,8 +455,8 @@ function validateRegistry(doc, schemaDoc) {
       throw new Error(`statusCounts.${status} does not match hypothesis rows.`);
     }
   }
-  if (counts["FAIL-N"] < 7 || counts.UNSCORED < 3 || counts.PASS < 7 || counts.FALSIFIED < 22) {
-    throw new Error("Expected at least FALSIFIED 22, FAIL-N 7, UNSCORED 3, PASS 7.");
+  if (counts["FAIL-N"] < 8 || counts.UNSCORED < 3 || counts.PASS < 8 || counts.FALSIFIED < 24) {
+    throw new Error("Expected at least FALSIFIED 24, FAIL-N 8, UNSCORED 3, PASS 8.");
   }
   if (!doc.multipleTesting || doc.multipleTesting.alpha !== 0.05 || !Array.isArray(doc.multipleTesting.labs)) {
     throw new Error("Falsification registry must publish a per-lab multiple-testing panel at α=0.05.");

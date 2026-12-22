@@ -14,11 +14,11 @@ test("falsification JSON is paper-only and not a trading edge", () => {
 });
 
 test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
-  assert.equal(registry.hypotheses.length >= 39, true);
-  assert.equal(registry.statusCounts.FALSIFIED >= 22, true);
-  assert.equal(registry.statusCounts["FAIL-N"] >= 7, true);
+  assert.equal(registry.hypotheses.length >= 43, true);
+  assert.equal(registry.statusCounts.FALSIFIED >= 24, true);
+  assert.equal(registry.statusCounts["FAIL-N"] >= 8, true);
   assert.equal(registry.statusCounts.UNSCORED >= 3, true);
-  assert.equal(registry.statusCounts.PASS >= 7, true);
+  assert.equal(registry.statusCounts.PASS >= 8, true);
   assert.equal(
     registry.hypotheses.length,
     registry.statusCounts.FALSIFIED +
@@ -121,6 +121,23 @@ test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
   assert.equal(lowvol.displayStatus, "FALSIFIED");
   assert.equal(lowvol.n, 556);
 
+  const robustness = byId["fx-eurchf-garch-evt-robustness-v1"];
+  assert.equal(robustness.displayStatus, "PASS");
+  assert.equal(robustness.n, 15);
+
+  const harPca = byId["fx-har-pca-factor-v1"];
+  assert.equal(harPca.displayStatus, "FALSIFIED");
+  assert.equal(harPca.n, 40824);
+
+  const resolutionRule = byId["cross-venue-resolution-rule-divergence-v1"];
+  assert.equal(resolutionRule.displayStatus, "FAIL-N");
+  assert.equal(resolutionRule.n, 0);
+
+  const onesided = byId["kalshi-quoting-onesided-lag-idle-v1"];
+  assert.equal(onesided.displayStatus, "FALSIFIED");
+  assert.equal(onesided.labVerdict, "FAIL");
+  assert.equal(onesided.n, 556);
+
   const settledLock = byId["cross-venue-kalshi-pm-settled-lock-v1"];
   assert.equal(settledLock.displayStatus, "FAIL-N");
   assert.equal(settledLock.n, 0);
@@ -142,17 +159,17 @@ test("multiple-testing panel reports tests, PASS count, and expected false posit
   assert.match(panel.note, /not a trading edge/i);
   const byLab = Object.fromEntries(panel.labs.map((lab) => [lab.lab, lab]));
   const finance = byLab["bfi-finance-lab"];
-  assert.equal(finance.testsRun, 19);
-  assert.equal(finance.passCount, 7);
-  assert.equal(finance.expectedFalsePositives, 0.95);
+  assert.equal(finance.testsRun, 21);
+  assert.equal(finance.passCount, 8);
+  assert.equal(finance.expectedFalsePositives, 1.05);
   const arb = byLab["bfi-arbitrage"];
-  assert.equal(arb.testsRun, 16);
+  assert.equal(arb.testsRun, 17);
   assert.equal(arb.passCount, 0);
-  assert.equal(arb.expectedFalsePositives, 0.8);
+  assert.equal(arb.expectedFalsePositives, 0.85);
   const kalshi = byLab["bfi-kalshi-mm"];
-  assert.equal(kalshi.testsRun, 4);
+  assert.equal(kalshi.testsRun, 5);
   assert.equal(kalshi.passCount, 0);
-  assert.equal(kalshi.expectedFalsePositives, 0.2);
+  assert.equal(kalshi.expectedFalsePositives, 0.25);
   const passSum = panel.labs.reduce((sum, lab) => sum + lab.passCount, 0);
   assert.equal(passSum, registry.statusCounts.PASS);
 });

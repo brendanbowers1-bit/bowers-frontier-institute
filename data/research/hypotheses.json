@@ -38,6 +38,13 @@
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
         "overlays": [
           {
+            "sha": "654518e24ea4f92b0aceefc87f271196599cda0a",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/38",
+            "ids": [
+              "cross-venue-resolution-rule-divergence-v1"
+            ]
+          },
+          {
             "sha": "70191a444fd5b2cc2467d301fd0cbbe9e7fd5e54",
             "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/36",
             "ids": [
@@ -74,10 +81,11 @@
           "fx_reversal_calendar_wf.json",
           "fx_realized_vol_wf.json",
           "research/falsification/registry.json",
-          "research/falsification/schema.json"
+          "research/falsification/schema.json",
+          "pit_capture_versions.json"
         ],
-        "registrySha": "c9da6c1089fca41d90a5e6142c92baa25ad4dbae",
-        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/15"
+        "registrySha": "39b6e3f2f4272a3d61dddcf60958f360b5e1ed82",
+        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/18"
       },
       {
         "lab": "bowers-frontier-institute",
@@ -107,16 +115,17 @@
       {
         "lab": "bfi-kalshi-mm",
         "repo": "brendanbowers1-bit/bfi-kalshi-mm",
-        "sha": "492bd756b53a12bc5c4b823208afa952b6604364",
-        "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/9",
+        "sha": "0fea7451abea067023a727246daf6b45f074d6b5",
+        "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
         "files": [
           "maker-spread-n556.json",
           "inventory-quoting-n556.json",
           "quoting-toxicity-n556.json",
-          "quoting-lowvol-n556.json"
+          "quoting-lowvol-n556.json",
+          "quoting-onesided-lag-idle-n556.json"
         ],
-        "registrySha": "492bd756b53a12bc5c4b823208afa952b6604364",
-        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/9"
+        "registrySha": "0fea7451abea067023a727246daf6b45f074d6b5",
+        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10"
       }
     ]
   },
@@ -453,6 +462,96 @@
       "verdict": "OPEN as a statistical PASS of MCS-inclusion only. HAR-CF is in 4/6 pair MCS sets. DXY is out of contract. Not a trading edge."
     },
     {
+      "id": "fx-eurchf-garch-evt-robustness",
+      "title": "GARCH-EVT robustness grid",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/16",
+      "prLabel": "bfi-finance-lab#16",
+      "status": "open",
+      "hypothesis": "The Round 8 EURCHF GARCH-EVT PASS is not a lucky specification: at least 8 of 15 pre-registered configs still pass Kupiec UC, Christoffersen CC, and Acerbi-Szekely Z2 at 5% on origins 1-108. Grid = {POT 90/95/97.5} × {rolling 252/504/1008} plus {Student-t, Fernandez-Steel skew-t} × {rolling 252/504/1008}. Origin 109 stays frozen. Expanding-window 90% POT remains the locked Round 8 snapshot and is not re-scored here.",
+      "holdout": "EURCHF origins 1–108; origin 109 frozen. Expanding-window 90% POT stays locked. Source: ECB statistics.",
+      "n": 15,
+      "registrationHash": "sha256:fa61d5144079de86a8546e404dad5ae63a4558f3a954260a5f922c74663a765c",
+      "metrics": [
+        {
+          "label": "Configs adequate",
+          "value": "8/15",
+          "detail": "pre-registered ≥8/15 Kupiec/CC/Z2 at 5%"
+        },
+        {
+          "label": "POT 90%",
+          "value": "robust 252/504/1008",
+          "detail": "252-day 95/97.5 fail; Student-t fails all windows"
+        },
+        {
+          "label": "Origin 109",
+          "value": "untouched",
+          "detail": "not a trading edge"
+        }
+      ],
+      "verdict": "OPEN as a statistical PASS of GARCH-EVT robustness 8/15. Expanding 90% snapshot unchanged. Not a trading edge."
+    },
+    {
+      "id": "fx-har-pca-factor",
+      "title": "PCA common-factor HAR",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/17",
+      "prLabel": "bfi-finance-lab#17",
+      "status": "falsified",
+      "hypothesis": "HAR-PCA (own HAR plus the leave-one-out first principal component of the other five ECB euro pairs' same-decision-date RV, with loadings fit on the train window only) is in the pair-count QLIKE MCS on at least 4 of 6 pairs versus naive last RV, EWMA, GARCH(1,1), and HAR-RV, AND beats HAR-RV on pooled QLIKE under a Diebold-Mariano test with Newey-West HAC errors (mean QLIKE_pca - QLIKE_har_rv < 0 and one-sided p < 0.10). Origins 1-108 only; origin 109 stays frozen. DXY/DTWEXBGS is not in the public-source contract. Leave-one-out equal-weight HAR-CF is a separate scored hypothesis.",
+      "holdout": "Six ECB euro pairs, pooled n=40,824; origin 109 frozen. Source: ECB statistics.",
+      "n": 40824,
+      "registrationHash": "sha256:00eedb54a7d8caa29cb062851a3e610a994e1507730a407a00166310325681f8",
+      "metrics": [
+        {
+          "label": "HAR-PCA MCS inclusion",
+          "value": "4/6 pairs",
+          "detail": "MCS gate holds; combined gate FALSIFIED"
+        },
+        {
+          "label": "HAR-PCA QLIKE",
+          "value": "-9.5021797589",
+          "detail": "worse than HAR-RV"
+        },
+        {
+          "label": "HAR-RV QLIKE",
+          "value": "-9.5139086404",
+          "detail": "equal-weight HAR-CF remains the passing spec"
+        }
+      ],
+      "verdict": "FALSIFIED. MCS 4/6 holds but pooled DM-HAC does not beat HAR-RV (QLIKE −9.502 vs −9.514). Not a trading edge."
+    },
+    {
+      "id": "fx-pit-phase144",
+      "title": "Versioned phase144 PIT capture refresh",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/18",
+      "prLabel": "bfi-finance-lab#18",
+      "status": "open",
+      "hypothesis": "A versioned PIT refresh (phase144) extends the frozen phase133 ECB major-pair capture without mutating it. Overlap through 2026-11-04 stays bit-identical.",
+      "holdout": "phase133 last observation 2026-11-04 frozen; phase144 last observation 2026-12-17. Origin 109 frozen.",
+      "n": 2,
+      "registrationHash": "sha256:c5e67f427362523541b041d0d2971791e6a65f16fdbf212ced649f006e41d67b",
+      "metrics": [
+        {
+          "label": "phase133 SHA-256",
+          "value": "c5e67f4273625235",
+          "detail": "frozen; never mutated"
+        },
+        {
+          "label": "phase144 last date",
+          "value": "2026-12-17",
+          "detail": "overlap ≤2026-11-04 bit-identical"
+        },
+        {
+          "label": "Verify",
+          "value": "validate_pit_capture_replay_identity.py",
+          "detail": "not a scored forecast; not a trading edge"
+        }
+      ],
+      "verdict": "OPEN as a provenance pin of versioned PIT identity. phase133 SHA-256 frozen. Not a trading edge."
+    },
+    {
       "id": "kalshi-inventory-quoting",
       "title": "Kalshi inventory-aware Avellaneda-Stoikov quoting",
       "lab": "bfi-kalshi-mm",
@@ -541,6 +640,36 @@
         }
       ],
       "verdict": "FALSIFIED (lab FAIL). n=556 low-vol-regime quoting. After-fee 95% CI [−$1.28, −$0.60] per $100. Not a trading edge."
+    },
+    {
+      "id": "kalshi-quoting-onesided-lag-idle",
+      "title": "Kalshi onesided-lag-idle join-the-touch quoting",
+      "lab": "bfi-kalshi-mm",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
+      "prLabel": "bfi-kalshi-mm#10",
+      "status": "falsified",
+      "hypothesis": "Onesided-lag-idle join-the-touch quoting (idle when lagged fill_kind is yes_only or no_only) on the frozen Kalshi paper tape reaches n≥400 with a strictly positive after-fee mean EV and a 95% CI entirely above zero.",
+      "holdout": "Paper tape n=556; second holdout sealed. Idle after lagged one-sided fill_kind. Distinct from toxicity and low-vol FAILs.",
+      "n": 556,
+      "registrationHash": "sha256:b090f1364bd7f620d82cca2403de16983887aee109113d65cc7e9f56fa0364b0",
+      "metrics": [
+        {
+          "label": "Mean after-fee EV",
+          "value": "−$1.06 / $100",
+          "detail": "lab verdict FAIL"
+        },
+        {
+          "label": "n / n_target",
+          "value": "556 / 400",
+          "detail": "n met; CI entirely negative"
+        },
+        {
+          "label": "95% CI after fees",
+          "value": "[−$1.59, −$0.62]",
+          "detail": "per $100 notional"
+        }
+      ],
+      "verdict": "FALSIFIED (lab FAIL). n=556 onesided-lag-idle quoting. After-fee 95% CI [−$1.59, −$0.62] per $100. Not a trading edge."
     },
     {
       "id": "fx-regime-conditional-var",

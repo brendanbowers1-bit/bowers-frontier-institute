@@ -28,6 +28,11 @@
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
       "overlays": [
         {
+          "sha": "654518e24ea4f92b0aceefc87f271196599cda0a",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/38",
+          "ids": ["cross-venue-resolution-rule-divergence-v1"]
+        },
+        {
           "sha": "70191a444fd5b2cc2467d301fd0cbbe9e7fd5e54",
           "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/36",
           "ids": ["kalshi-near-res-time-decay-v1"]
@@ -58,10 +63,11 @@
         "fx_reversal_calendar_wf.json",
         "fx_realized_vol_wf.json",
         "research/falsification/registry.json",
-        "research/falsification/schema.json"
+        "research/falsification/schema.json",
+        "pit_capture_versions.json"
       ],
-      "registrySha": "c9da6c1089fca41d90a5e6142c92baa25ad4dbae",
-      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/15"
+      "registrySha": "39b6e3f2f4272a3d61dddcf60958f360b5e1ed82",
+      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/18"
     },
     {
       "lab": "bowers-frontier-institute",
@@ -91,16 +97,17 @@
     {
       "lab": "bfi-kalshi-mm",
       "repo": "brendanbowers1-bit/bfi-kalshi-mm",
-      "sha": "492bd756b53a12bc5c4b823208afa952b6604364",
-      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/9",
+      "sha": "0fea7451abea067023a727246daf6b45f074d6b5",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
       "files": [
         "maker-spread-n556.json",
         "inventory-quoting-n556.json",
         "quoting-toxicity-n556.json",
-        "quoting-lowvol-n556.json"
+        "quoting-lowvol-n556.json",
+        "quoting-onesided-lag-idle-n556.json"
       ],
-      "registrySha": "492bd756b53a12bc5c4b823208afa952b6604364",
-      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/9"
+      "registrySha": "0fea7451abea067023a727246daf6b45f074d6b5",
+      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10"
     }
   ]
 }
