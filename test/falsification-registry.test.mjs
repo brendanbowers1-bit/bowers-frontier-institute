@@ -162,6 +162,9 @@ test("multiple-testing panel reports tests, PASS count, and expected false posit
   assert.equal(finance.testsRun, 21);
   assert.equal(finance.passCount, 8);
   assert.equal(finance.expectedFalsePositives, 1.05);
+  assert.equal(finance.holmPassCount, 0);
+  assert.equal(finance.bhFdrPassCount, 0);
+  assert.equal(finance.rawPassRate, 0.381);
   const arb = byLab["bfi-arbitrage"];
   assert.equal(arb.testsRun, 17);
   assert.equal(arb.passCount, 0);

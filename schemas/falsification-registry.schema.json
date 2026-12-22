@@ -52,13 +52,33 @@
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["lab", "testsRun", "passCount", "expectedFalsePositives", "alpha"],
+            "required": [
+              "lab",
+              "testsRun",
+              "passCount",
+              "expectedFalsePositives",
+              "alpha",
+              "scoredTests",
+              "rawPassRate",
+              "holmPassCount",
+              "holmPassRate",
+              "bhFdrPassCount",
+              "bhFdrPassRate",
+              "holmAlpha"
+            ],
             "properties": {
               "lab": { "type": "string", "minLength": 1 },
               "testsRun": { "type": "integer", "minimum": 1 },
               "passCount": { "type": "integer", "minimum": 0 },
               "expectedFalsePositives": { "type": "number", "minimum": 0 },
-              "alpha": { "type": "number", "const": 0.05 }
+              "alpha": { "type": "number", "const": 0.05 },
+              "scoredTests": { "type": "integer", "minimum": 0 },
+              "rawPassRate": { "type": "number", "minimum": 0, "maximum": 1 },
+              "holmPassCount": { "type": "integer", "minimum": 0 },
+              "holmPassRate": { "type": "number", "minimum": 0, "maximum": 1 },
+              "bhFdrPassCount": { "type": "integer", "minimum": 0 },
+              "bhFdrPassRate": { "type": "number", "minimum": 0, "maximum": 1 },
+              "holmAlpha": { "type": "number", "minimum": 0 }
             }
           }
         }

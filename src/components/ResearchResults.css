@@ -102,7 +102,7 @@
   border: 1px solid #3a3a3f;
   border-radius: 1rem;
   content-visibility: auto;
-  contain-intrinsic-size: auto 22rem;
+  contain-intrinsic-size: auto 28rem;
 }
 
 .research-card-head {
@@ -240,9 +240,76 @@
   color: #ddd8cc;
 }
 
+.multiple-testing-scroll {
+  overflow-x: auto;
+}
+
 .multiple-testing-table {
   width: 100%;
   border-collapse: collapse;
+}
+
+.research-card-actions {
+  margin: 0 0 0.85rem;
+}
+
+.research-card-actions button,
+.falsification-drawer button {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  color: #050506;
+  background: #f4f4ef;
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+.research-card-actions button:focus-visible,
+.falsification-drawer button:focus-visible {
+  outline: 2px solid #f4f4ef;
+  outline-offset: 3px;
+}
+
+.falsification-drawer {
+  width: min(40rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1.25rem 1.35rem 1.4rem;
+  color: #f4f4ef;
+  background: #141416;
+  border: 1px solid #3a3a3f;
+  border-radius: 1rem;
+}
+
+.falsification-drawer::backdrop {
+  background: rgb(5 5 6 / 72%);
+}
+
+.falsification-drawer-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.falsification-drawer h2,
+.falsification-drawer h3 {
+  margin: 0 0 0.75rem;
+}
+
+.falsification-drawer pre {
+  margin: 0.35rem 0 0.9rem;
+  padding: 0.65rem 0.75rem;
+  overflow-x: auto;
+  background: #050506;
+  border: 1px solid #3a3a3f;
+  border-radius: 0.5rem;
+}
+
+.falsification-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
 }
 
 .multiple-testing-table th,
@@ -349,9 +416,18 @@
 .research-methods-link a,
 .methods-registry-links a,
 .methods-article a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
   color: #f4f4ef;
   text-decoration: underline;
   text-underline-offset: 0.18em;
+}
+
+.research-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
 }
 
 .methods-article {
