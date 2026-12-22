@@ -76,6 +76,9 @@ for (const source of pin.sources) {
     if (!matchesLabFilter(pr, source) || Number(pr.number) <= pinnedPr) {
       continue;
     }
+    if (source.freshness?.requireMerged && !pr.merged_at) {
+      continue;
+    }
     const checks = pr.merged_at ? [] : await fetchCheckRuns(source.repo, pr.head.sha, auth, env);
     if (isGreenPull(pr, checks)) {
       green.push(pr);
