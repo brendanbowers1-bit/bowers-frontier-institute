@@ -42,3 +42,4 @@ jobs:
           python research/scripts/verify_604.py
           python research/scripts/verify_605.py
           python research/scripts/verify_606.py
+          python research/scripts/verify_607.py
