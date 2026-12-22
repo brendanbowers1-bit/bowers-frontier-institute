@@ -1,0 +1,16 @@
+{
+  "id": "HC-611-van-geemen-half-twist",
+  "title": "van Geemen half-twist of a remaining Weil plane",
+  "variety": "A fourfold obtained by half-twisting H^1 of a remaining Weil member (Q(sqrt(-2)) disc 5, Q(i) disc 3, or Q(sqrt(-5)) disc 2), typically a K3 or abelian surface product",
+  "class": "the image of W_K under the half-twist, expected of type (2,2) on the twisted variety",
+  "in_divisor_span": false,
+  "cycle_constructed": false,
+  "algebraicity": "open",
+  "counterexample_to_HC": false,
+  "status": "open",
+  "attempt": "Pre-registered after iteration 610 locked Poincaré Gram diag(24, 8d^2, 8d) and showed that naive CM-type sign flips miss W_K. Those sign flips are not van Geemen's correspondence.",
+  "next_methods": [
+    "Encode the half-twist of the weight-1 Hodge structure by a Dirichlet character of K as an exact map on 4-vectors",
+    "Keep residue primes 5, 3, 5 and the Poincaré/Hermitian/BBF disc distinction as negative controls"
+  ]
+}

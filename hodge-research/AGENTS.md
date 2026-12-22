@@ -36,17 +36,21 @@ a published theorem.
 - Hom-divisor cups realize \(W_K\) for \(\mathbb Q(i)\) disc \(1\) and
   miss for \(\mathbb Q(\sqrt{-3})\), even on the split member. Schoen
   applies by citation; the cycle is not in this lab. Poincaré Gram on
-  \(\langle h^2\rangle\oplus W_K\) is \(\mathrm{diag}(24,8,8)\) for
-  \(\mathbb Q(i)\) and \(\mathrm{diag}(24,72,24)\) for
-  \(\mathbb Q(\sqrt{-3})\).
+  \(\langle h^2\rangle\oplus W_K\) is \(\mathrm{diag}(24, 8d^2, 8d)\)
+  for \(K=\mathbb Q(\sqrt{-d})\). Remaining members
+  \(\mathbb Q(\sqrt{-2})\) disc \(5\), \(\mathbb Q(i)\) disc \(3\),
+  \(\mathbb Q(\sqrt{-5})\) disc \(2\) have residue primes \(5,3,5\) and
+  no lab cycle. Hermitian disc, Poincaré square-class of \(W_K\), and
+  BBF discs \(2\) and \(6\) are distinct invariants.
 
 ## Not settled
 
 - For \(K=\mathbb Q(\sqrt{-d})\), \(d=2,3,5\), and for \(\mathbb Q(i)\)
   disc \(3\), \(W_K\) is rank \(2\) of type \((2,2)\) but no lab cycle
   exists (`HC-606-nonsplit`, `HC-609-schoen-qsqrt3`,
-  `HC-610-remaining-weil`). Schoen applies to \(\mathbb Q(\sqrt{-3})\)
-  by citation only. The general Weil fourfold remains open
+  `HC-610-remaining-weil`, `HC-611-van-geemen-half-twist`). Schoen
+  applies to \(\mathbb Q(\sqrt{-3})\) by citation only. The general
+  Weil fourfold remains open
   (`research/registries/preregistration_604.json`).
 - The unrestricted rational Hodge conjecture is open. Do not announce a proof
   without a complete argument that an independent verifier can check.
@@ -62,6 +66,7 @@ python3 research/scripts/verify_606.py
 python3 research/scripts/verify_607.py
 python3 research/scripts/verify_608.py
 python3 research/scripts/verify_609.py
+python3 research/scripts/verify_610.py
 ```
 
 must exit 0. New claims need a new verifier that fails on a false assertion.
