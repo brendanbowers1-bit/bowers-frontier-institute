@@ -16,7 +16,7 @@ import {
 test("PIN freshness keeps Hodge on hodge- branches so site PRs do not look like lab results", () => {
   const hodge = pin.sources.find((source) => source.lab === "hodge-research");
   assert.equal(hodge.freshness.headBranchPrefix, "cursor/hodge-");
-  assert.equal(pinnedPrNumber(hodge), 42);
+  assert.equal(pinnedPrNumber(hodge), 58);
 });
 
 test("pinned PR number uses the newest overlay, not the base registry PR", () => {
@@ -104,6 +104,7 @@ test("freshness plan skips private labs without a registry token", () => {
   assert.equal(byLab["bfi-arbitrage"].pinnedPr, 38);
   assert.equal(byLab["bfi-finance-lab"].pinnedPr, 18);
   assert.equal(byLab["bfi-kalshi-mm"].pinnedPr, 10);
+  assert.equal(byLab["hodge-research"].pinnedPr, 58);
 });
 
 test("CI runs the freshness check and never mentions exchange APIs", async () => {
