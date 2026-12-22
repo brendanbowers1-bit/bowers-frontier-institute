@@ -60,6 +60,13 @@ for (const item of hypotheses) {
   statusCounts[item.displayStatus] += 1;
 }
 
+const ALPHA = 0.05;
+const multipleTesting = {
+  alpha: ALPHA,
+  note: "Expected false positives = tests_run × α under a naive independent-tests model. PASS remains a pre-registered statistical gate only, not a trading edge.",
+  labs: buildMultipleTesting(hypotheses, ALPHA),
+};
+
 const registry = {
   schemaVersion: "1.0.0",
   paperResearchOnly: true,
@@ -75,6 +82,7 @@ const registry = {
   disclaimer:
     "Pinned falsification book from Arb registry.v1.json, the finance lab registry, and the Kalshi confirmatory tape. Statuses are FALSIFIED, FAIL-N (n below the frozen n_target), UNSCORED, or PASS. PASS is a pre-registered statistical gate only. Not a trading edge. Nothing here is a live order, fund transfer, or advice.",
   statusCounts,
+  multipleTesting,
   hypotheses,
 };
 
@@ -368,6 +376,23 @@ function formatNumber(value) {
   return `${sign}${abs.toFixed(digits)}`;
 }
 
+function buildMultipleTesting(items, alpha) {
+  const byLab = new Map();
+  for (const item of items) {
+    const current = byLab.get(item.lab) ?? { lab: item.lab, testsRun: 0, passCount: 0 };
+    current.testsRun += 1;
+    if (item.displayStatus === "PASS") {
+      current.passCount += 1;
+    }
+    byLab.set(item.lab, current);
+  }
+  return [...byLab.values()].map((lab) => ({
+    ...lab,
+    alpha,
+    expectedFalsePositives: Number((lab.testsRun * alpha).toFixed(2)),
+  }));
+}
+
 function formatCounts(counts) {
   return DISPLAY_STATUSES.map((status) => `${status} ${counts[status]}`).join(", ");
 }
@@ -427,5 +452,18 @@ function validateRegistry(doc, schemaDoc) {
   }
   if (counts["FAIL-N"] < 7 || counts.UNSCORED < 3 || counts.PASS < 7 || counts.FALSIFIED < 22) {
     throw new Error("Expected at least FALSIFIED 22, FAIL-N 7, UNSCORED 3, PASS 7.");
+  }
+  if (!doc.multipleTesting || doc.multipleTesting.alpha !== 0.05 || !Array.isArray(doc.multipleTesting.labs)) {
+    throw new Error("Falsification registry must publish a per-lab multiple-testing panel at α=0.05.");
+  }
+  const expectedPass = doc.multipleTesting.labs.reduce((sum, lab) => sum + lab.passCount, 0);
+  if (expectedPass !== counts.PASS) {
+    throw new Error("multipleTesting PASS counts must match statusCounts.PASS.");
+  }
+  for (const lab of doc.multipleTesting.labs) {
+    const expected = Number((lab.testsRun * doc.multipleTesting.alpha).toFixed(2));
+    if (lab.expectedFalsePositives !== expected) {
+      throw new Error(`${lab.lab} expectedFalsePositives must equal testsRun × α.`);
+    }
   }
 }

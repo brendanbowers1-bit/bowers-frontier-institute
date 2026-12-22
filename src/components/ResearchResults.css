@@ -145,6 +145,53 @@
   color: #c9c4b8;
 }
 
+.multiple-testing {
+  margin: 1.75rem 0 0;
+  padding: 1.15rem 1.25rem 1.3rem;
+  background: #141416;
+  border: 1px solid #3a3a3f;
+  border-radius: 1rem;
+}
+
+.multiple-testing h2 {
+  margin: 0 0 0.55rem;
+  color: #f4f4ef;
+}
+
+.multiple-testing-lede {
+  margin: 0 0 1rem;
+  color: #ddd8cc;
+}
+
+.multiple-testing-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.multiple-testing-table th,
+.multiple-testing-table td {
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+  border-bottom: 1px solid #3a3a3f;
+}
+
+.multiple-testing-table th {
+  color: #c9c4b8;
+  font-weight: 500;
+}
+
+.multiple-testing-table td {
+  color: #f4f4ef;
+}
+
+.multiple-testing-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
 .research-status {
   padding: 0.25rem 0.65rem;
   font-size: 0.8rem;
