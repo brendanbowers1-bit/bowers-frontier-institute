@@ -29,6 +29,18 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 607
+
+The generic SU\((2,2)\)-invariant Hodge classes on a Weil fourfold split
+as \(\langle h^2\rangle\oplus W_K\) (dimensions \(1+2=3\)) for the split
+disc-\(1\) member and the non-split cases of iteration 606. Split
+Hom-cups miss \(W_K\) on \(\mathbb Q(\sqrt{-2})\), \(\mathbb Q(\sqrt{-3})\),
+\(\mathbb Q(\sqrt{-5})\). \(\mathbb Q(\sqrt{-3})\) is flagged as a Schoen
+case with no cycle in this lab. Pre-registered next test
+`HC-608-k3-mt-and-kummer`. Details are in
+`research/proofs/iteration_607_mt_decomposition.md` and
+`research/notes/iteration_607_mt_and_obstruction.md`.
+
 ## Computed in iteration 606
 
 Non-split Weil-type fourfolds for \(\mathbb Q(\sqrt{-2})\), \(\mathbb Q(\sqrt{-3})\),
@@ -133,5 +145,8 @@ geometric Picard number of this reduction is 14. The interval over
 
 1. Construct a cycle for a Weil class on a special abelian fourfold of Weil
    type, or keep `HC-604-Weil` and `HC-606-nonsplit` open. Do not announce
-   a counterexample.
-2. The unrestricted rational Hodge conjecture remains open.
+   a counterexample. Schoen applies to \(\mathbb Q(\sqrt{-3})\) by citation;
+   that cycle is not in this lab.
+2. Mumford–Tate groups of \(S_3\) and Fermat, and Hodge classes on
+   \(K_2(E\times E)\), pre-registered as `HC-608-k3-mt-and-kummer`.
+3. The unrestricted rational Hodge conjecture remains open.

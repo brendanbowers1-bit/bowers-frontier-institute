@@ -1,3 +1,26 @@
+# Checkpoint 607
+
+Date: 21 December 2026 (America/Denver).
+
+## SU(2,2) decomposition
+
+On a general Weil fourfold the SU-invariant rational Hodge classes of
+type \((2,2)\) are \(\langle h^2\rangle\oplus W_K\), dimensions
+\(1+2=3\). The same split holds for disc \(1\) and for the non-split
+discs \(5,2,2\) and \(\mathbb Q(i)\) disc \(3\). A test element of
+\(\mathrm{SU}(2,2)\) preserves both summands. Split Hom-cups realize
+\(W_K\) only on \(E^4\); they miss the three other fields, and they do
+not live on \(\mathbb Q(i)\) disc \(3\). Polarization products, the
+naive even wedge, and the \((4,0)\) eigenwedge miss \(W_K\). Schoen
+applies to \(\mathbb Q(\sqrt{-3})\) (cycle not in CI). Non-split
+algebraicity is open. Product formula 103 / 123 / 404 still holds.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_607.py
+```
+
 # Checkpoint 606
 
 Date: 21 December 2026 (America/Denver).

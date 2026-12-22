@@ -1,0 +1,19 @@
+{
+  "title": "Geometric negative controls for Weil fourfolds",
+  "purpose": "can_say_no: a candidate correspondence must be allowed to miss W_K",
+  "split_hom_cups": {
+    "hits_abstract_Q_i_plane": true,
+    "misses_Q_sqrt_minus_2_det5": true,
+    "misses_Q_sqrt_minus_3_det2": true,
+    "misses_Q_sqrt_minus_5_det2": true,
+    "Q_i_det3_abstract_same_plane": true,
+    "Q_i_det3_cycles_live_on_that_AV": false
+  },
+  "other_candidates": {
+    "polarization_products_hit_W": false,
+    "naive_even_wedge_in_W": false,
+    "type_4_0_eigenwedge_in_W": false,
+    "type_4_0_hodge_type": [4, 0]
+  },
+  "comment": "The locked E^4 Hom-divisor cups are a correspondence on the split member only. Transferring them to another imaginary quadratic field misses W_K. Polarization products, the naive even-basis 4-vector, and the (4,0) eigenwedge also miss. Q(i) disc 3 has the same abstract 4-vectors as disc 1 because the K-action is the same; those Hom-divisors nevertheless do not live on a non-split fourfold."
+}

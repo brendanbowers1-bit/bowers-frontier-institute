@@ -1,0 +1,17 @@
+{
+  "id": "HC-608-k3-mt-and-kummer",
+  "title": "Mumford–Tate groups of the laboratory K3 surfaces, and Hodge classes on a generalized Kummer fourfold",
+  "variety": "S_3, the Fermat quartic F, the product S_3 × F, and K_2(E × E) for a CM elliptic curve E",
+  "class": "the Hodge ring of S_3 × F beyond NS ⊠ NS and graphs; exceptional classes on K_2(E × E)",
+  "in_divisor_span": "unknown",
+  "cycle_constructed": false,
+  "algebraicity": "open",
+  "counterexample_to_HC": false,
+  "status": "open",
+  "attempt": "Pre-registered before any computation. Iteration 607 classified Weil fourfolds under SU(2,2) and did not treat K3 Mumford–Tate groups or generalized Kummers.",
+  "next_methods": [
+    "Compute MT(S_3) and MT(F) from End_Hdg and the Hodge numbers already in CI",
+    "Evaluate dim H^{2,2}(S_3 × F) two ways (product formula versus a point-count / lattice method)",
+    "List Hodge classes on K_2(E × E) against algebraic cycles (A-classes plus exceptional)"
+  ]
+}
