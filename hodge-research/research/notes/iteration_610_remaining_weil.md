@@ -33,11 +33,10 @@ rational Hodge conjecture is not claimed.
 ## Open
 
 - A cycle for any remaining member (`HC-610-remaining-weil`).
-- The actual van Geemen half-twist correspondence (`HC-611-van-geemen-half-twist`).
+- The type-\((1,3)\) even embedding (`HC-612-type13-k3-embedding`).
 - `HC-604-Weil`, `HC-606-nonsplit`, unrestricted Hodge.
 
 ## Next target (pre-registered)
 
-`HC-611-van-geemen-half-twist`: encode van Geemen’s half-twist as an
-exact map from a remaining Weil plane to a Hodge class on another
-fourfold, or record why it does not yet sit in this laboratory.
+`HC-611-van-geemen-half-twist` is executed in iteration 611. The successor
+target is `HC-612-type13-k3-embedding`.

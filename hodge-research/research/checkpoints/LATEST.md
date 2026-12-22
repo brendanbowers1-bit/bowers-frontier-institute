@@ -1,3 +1,21 @@
+# Checkpoint 611
+
+Date: 22 December 2026 (America/Denver).
+
+## van Geemen half-twist of remaining Weil members
+
+Hodge numbers \((2,4,2)\), rank \(8\), signature \((4,4)\), disc class
+\(1\), odd, \(c_2=-1\). Not K3 type. Square-\(6\) hyperplane matches
+coarse \(K_2\) invariants and fails Hasse at \(2\). Type \((1,3)\) is
+K3 type and is not Weil type. No lab cycle. Locks 103 / 123 / 404 /
+202. Unrestricted Hodge open.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_611.py
+```
+
 # Checkpoint 610
 
 Date: 22 December 2026 (America/Denver).
