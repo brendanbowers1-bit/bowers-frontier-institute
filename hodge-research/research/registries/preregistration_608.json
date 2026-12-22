@@ -8,7 +8,7 @@
   "algebraicity": "open",
   "counterexample_to_HC": false,
   "status": "open",
-  "attempt": "Pre-registered before any computation. Iteration 607 classified Weil fourfolds under SU(2,2) and did not treat K3 Mumford–Tate groups or generalized Kummers.",
+  "attempt": "Iteration 608 computed MT(S_3)=SO(T), MT(F)=U(1), dim H^{2,2}(S_3×F)=202 (all algebraic), and BBF discs 2 and 6. K_2(E×E) does not supply a cycle on a non-split Weil fourfold. Exceptional (2,2) classes on K_2 beyond Sym^2 NS were not spanned.",
   "next_methods": [
     "Compute MT(S_3) and MT(F) from End_Hdg and the Hodge numbers already in CI",
     "Evaluate dim H^{2,2}(S_3 × F) two ways (product formula versus a point-count / lattice method)",

@@ -77,7 +77,5 @@ CM type) is type \((4,0)\), not \((2,2)\).
 
 ## Next target (pre-registered)
 
-`HC-608-k3-mt-and-kummer`: Mumford–Tate groups of \(S_3\) and the Fermat
-quartic, the Hodge ring of \(S_3\times F\), and Hodge classes on a
-generalized Kummer fourfold \(K_2(E\times E)\). No computation of that
-target is claimed in this iteration.
+`HC-608-k3-mt-and-kummer` is executed in iteration 608. The successor
+target is `HC-609-schoen-qsqrt3`.

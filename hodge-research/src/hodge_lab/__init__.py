@@ -2,8 +2,9 @@
 
 The unrestricted rational Hodge conjecture is open. Import
 `product_formula` for the K3 × K3 Hodge-class count, `weil_type`
-for Weil planes and discriminants, and `mt_weil` for the SU(2,2)
-decomposition of H^4 on those fourfolds.
+for Weil planes and discriminants, `mt_weil` for the SU(2,2)
+decomposition of H^4, and `hk_fourfolds` for K3 Mumford–Tate groups
+and BBF lattices of K3^{[2]} / K_2(A).
 """
 
 from .product_formula import (
@@ -11,6 +12,7 @@ from .product_formula import (
     FERMAT,
     HDG_FALSE_RM_FIVEFOLD,
     HDG_FXF,
+    HDG_S3XF,
     HDG_S3XS3,
     HDG_S3XS3XP1,
     S3,
@@ -26,6 +28,7 @@ __all__ = [
     "FERMAT",
     "HDG_FALSE_RM_FIVEFOLD",
     "HDG_FXF",
+    "HDG_S3XF",
     "HDG_S3XS3",
     "HDG_S3XS3XP1",
     "S3",

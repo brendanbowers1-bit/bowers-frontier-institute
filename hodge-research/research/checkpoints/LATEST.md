@@ -1,3 +1,23 @@
+# Checkpoint 608
+
+Date: 21 December 2026 (America/Denver).
+
+## K3 Mumford–Tate and generalized Kummer BBF
+
+\(S_3\): \(\mathrm{MT}^{\mathrm{der}}=\mathrm{SO}(T)\simeq\mathrm{SO}(2,10)\).
+Fermat: norm-1 torus of \(\mathbb Q(i)\). \(S_3\times F\) has 202 Hodge
+classes, all algebraic (\(\mathrm{Hom}=0\)). BBF: \(K3^{[2]}\) rank 23
+disc 2; \(K_2(A)\) rank 7 disc 6. Ten wrong BBF inputs rejected.
+Non-split Weil classes do not lift through \(K_2(E\times E)\). Product
+formula 103 / 123 / 404 still holds. Algebraicity of non-split \(W_K\)
+is open.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_608.py
+```
+
 # Checkpoint 607
 
 Date: 21 December 2026 (America/Denver).
