@@ -6,17 +6,17 @@ Approve this chain in **one step**, then merge **bottom-up, one at a time**. Do 
 
 ## Safe merge order
 
-**#6 → #25 → #28 → #29 → #30 → #31 → #34 → #37 → #38 → #39 → #40 → #43 → #44 → #45 → #46 → #47 → #48 → #49 → #50 → #51 → #52 → #53 → #54 → #55 → #56 → #59 → #60 → #62 → #63 → this PR (Round 11 pin + provenance CI, stacked on #63)**
+**#6 → #25 → #28 → #29 → #30 → #31 → #34 → #37 → #38 → #39 → #40 → #43 → #44 → #45 → #46 → #47 → #48 → #49 → #50 → #51 → #52 → #53 → #54 → #55 → #56 → #59 → #60 → #62 → #63 → #65 (Round 11 pin + provenance CI, stacked on #63)**
 
 That is every open site-stack PR, including Round 9 **#53–#56**, Round 10 **#59–#60, #62–#63**, and this Round 11 pin. GitHub skipped **#57/#58** and **#61** (Hodge Python). Wait for GitHub to restack after each merge. Never merge a child onto `main` while its parent is open.
 
 ## Approve
 
-- [ ] Chain is still the order above. Head of this note is **this PR** on **#63**.
-- [ ] Each PR is green (Frontend including freshness on **#49+**, public-registry schema on **#59+**, provenance integrity on this PR, Playwright/Lighthouse including named axe + mobile visual snapshots, Currency hedge, self-improve).
-- [ ] Counts on **this PR**: research **44**, falsification **51** (FALSIFIED **26** / FAIL-N **8** / UNSCORED **4** / PASS **13**). Hodge Picard still **[10, 13]**. `End_Hdg(T)=Q`, 103 algebraic classes. Fivefold **123**, Fermat×Fermat **404**, HC-604-Weil open / not a counterexample. Unmerged Hodge site cards pin **#57/#58/#61** (103/123/404 preserved; HC-606-nonsplit open; b₄=70 / h²²=36). Freshness (`requireMerged`) still ignores open Hodge Python PRs until they merge. Unmerged finance overlays **#19–#23**.
-- [ ] Public `/registry.json` + JSON Schema on **#59+**: every row has a GitHub PR URL, 40-hex commit, taxonomy `PASS` / `FALSIFIED` / `FAIL-N` / `UNSCORED`, and a provenance hash or artifact path. Counts match the UI. `check:provenance` on this PR re-checks pin hashes, counts, badges, and internal links.
-- [ ] Lighthouse on **#51+**: a11y **1.00**, performance **≥0.95** as **3-run medians** on `/`, research, falsification, methods, trades. axe **0**. Named mobile visual set (390×844). The published Holm/BH ledger table on this PR must keep those budgets.
+- [ ] Chain is still the order above. Head of this note is **#65** on **#63**.
+- [ ] Each PR is green (Frontend including freshness on **#49+**, public-registry schema on **#59+**, provenance integrity on #65, Playwright/Lighthouse including named axe + mobile visual snapshots, Currency hedge, self-improve).
+- [ ] Counts on **#65**: research **44**, falsification **51** (FALSIFIED **26** / FAIL-N **8** / UNSCORED **4** / PASS **13**). Hodge Picard still **[10, 13]**. `End_Hdg(T)=Q`, 103 algebraic classes. Fivefold **123**, Fermat×Fermat **404**, HC-604-Weil open / not a counterexample. Unmerged Hodge site cards pin **#57/#58/#61** (103/123/404 preserved; HC-606-nonsplit open; b₄=70 / h²²=36). Freshness (`requireMerged`) still ignores open Hodge Python PRs until they merge. Unmerged finance overlays **#19–#23**.
+- [ ] Public `/registry.json` + JSON Schema on **#59+**: every row has a GitHub PR URL, 40-hex commit, taxonomy `PASS` / `FALSIFIED` / `FAIL-N` / `UNSCORED`, and a provenance hash or artifact path. Counts match the UI. `check:provenance` on #65 re-checks pin hashes, counts, badges, and internal links.
+- [ ] Lighthouse on **#51+**: a11y **1.00**, performance **≥0.95** as **3-run medians** on `/`, research, falsification, methods, trades. axe **0**. Named mobile visual set (390×844). The published Holm/BH ledger table on #65 must keep those budgets.
 - [ ] Multiple-testing panel on `/falsification.html`: conservative Holm/FDR stay **0.0%** (unadjusted PASS treated as p=α). Finance site family is **29 tests / 13 PASS / 1.45 expected FP**. Published Finance **#23** ledger (unmerged, not recomputed): Discovery m=21 Holm 5% **9** / BH 5% **12**; Calibration m=27 Holm 5% **4** / BH 5% **6**; combined m=**48**; Romano–Wolf not computed. Arb 17 / 0 / 0.85; Kalshi 5 / 0 / 0.25. PASS is not an edge.
 - [ ] Freshness CI (**#49**): Pins: finance **#23** (overlays **#19–#23**), arb overlay **#38**, kalshi **#10**, Hodge overlay **#61** (`cursor/hodge-*`, merged PRs only). Private labs skip without `REGISTRY_GITHUB_TOKEN`. See `docs/REGISTRY_GITHUB_TOKEN.md`.
 - [ ] Provenance panel on **#55**: frozen phase133 SHA-256 `c5e67f427362523541b041d0d2971791e6a65f16fdbf212ced649f006e41d67b`; phase144 sha256 `d5153a654a4c0c9409594a87a338f48f8508e35903e3cc50497cb0c672c48a53`; overlap bit-identical. Verify commands on `/methods.html`.
@@ -48,24 +48,24 @@ That is every open site-stack PR, including Round 9 **#53–#56**, Round 10 **#5
 | **#50** | Multiple-testing panel on `/falsification.html` | **Medium.** New UI + i18n. | Needs pin counts; later PRs add Holm/FDR then the published ledger. |
 | **#51** | Lighthouse 3-run medians; named mobile visual set | **Medium.** Snapshot grouping + LH aggregation. | Must follow the panel so snapshots include it. |
 | **#52** | Prior merge-readiness note | **Low.** Docs. **Superseded.** Keep open; stack parent of #53. | Named #48–#51. |
-| **#53** | Pin finance #16/#17/#18, Arb #38, Kalshi #10 | **Medium.** Counts were 36 / 43. **Pin superseded by this PR.** Keep open. | Merge-by-id keeps funding-carry, shock n=200, time-decay n=200, oracle n=22. |
+| **#53** | Pin finance #16/#17/#18, Arb #38, Kalshi #10 | **Medium.** Counts were 36 / 43. **Pin superseded by #65.** Keep open. | Merge-by-id keeps funding-carry, shock n=200, time-decay n=200, oracle n=22. |
 | **#54** | Filterable falsification explorer | **Medium.** New filter UI + i18n. Keyboard + axe. | Needs #53 rows. FAIL maps to FALSIFIED. |
 | **#55** | Provenance hashes and verify commands | **Low–medium.** Methods + research UI. | Needs the phase133 pin from #53. |
 | **#56** | Round 9 merge-readiness note | **Low.** Docs. **Superseded.** Keep open; stack parent of #59. | Named #53–#55. |
 | **#59** | Public `registry.json` + JSON Schema integrity CI | **Medium.** New static export + CI check. | GitHub skipped #57/#58/#61 for the site stack because Hodge Python took those numbers; #59 sets Hodge freshness `requireMerged`. |
 | **#60** | Holm/FDR rates + keyboard detail drawer | **Medium.** Falsification UI + i18n. | Needs #59 export. Conservative adjusted PASS stays 0. |
 | **#62** | `CITATION.cff`, JSON-LD, Copy BibTeX | **Low–medium.** Metadata + extra buttons. | GitHub skipped #61. |
-| **#63** | Round 10 merge-readiness note | **Low.** Docs. **Superseded by this note.** Keep open; stack parent of this PR. | Named #59, #60, and #62. |
-| **this PR** | Pin finance #19–#23 + Hodge #57/#58/#61; provenance CI; Cloudflare Pages config; SEO sitemap | **Medium.** Rebuilds vendor JSON, registries, visual snapshots. | Last so it can name #63 and the published Holm/BH ledger. |
+| **#63** | Round 10 merge-readiness note | **Low.** Docs. **Superseded by this note.** Keep open; stack parent of #65. | Named #59, #60, and #62. |
+| **#65** | Pin finance #19–#23 + Hodge #57/#58/#61; provenance CI; Cloudflare Pages config; SEO sitemap | **Medium.** Rebuilds vendor JSON, registries, visual snapshots. | Last so it can name #63 and the published Holm/BH ledger. |
 
 ## Conflicts (why bottom-up is mandatory)
 
 - **Same files, later wins:** `vendor/labs/**`, `data/research/*.json`, `public/health.json`, `public/registry.json`, `e2e/visual.spec.js-snapshots/**`, `.github/workflows/ci.yml`, `docs/MERGE_PLAN.md`, `lighthouserc.json`. Merging a child first against `main` will conflict with its parent.
 - **This PR vs #53 vs #48 vs #43 vs #37:** each rewrites the pin. This PR is the superset. Do not merge an older pin onto `main` after a newer one.
 - **#51 vs #46 vs #30/#39:** visual PNGs and LH config. Keep order so GitHub does not ask you to resolve binary snapshots by hand.
-- **#60 vs #54 vs #50 vs this PR:** all edit `/falsification.html`. The published ledger sits on the Holm/FDR + filter page.
-- **#59 vs this PR:** public export is built from the pin. Do not ship registry.json without the 44/51 pin.
-- **#49 vs this PR:** freshness pin numbers move to finance **#23** and Hodge overlay **#61**.
+- **#60 vs #54 vs #50 vs #65:** all edit `/falsification.html`. The published ledger sits on the Holm/FDR + filter page.
+- **#59 vs #65:** public export is built from the pin. Do not ship registry.json without the 44/51 pin.
+- **#49 vs #65:** freshness pin numbers move to finance **#23** and Hodge overlay **#61**.
 - **No expected textual conflict** if you merge exactly in the order above. GitHub stacked PRs retarget the next child when the parent lands.
 
 ## Could be closed (do not close them yourself)
@@ -92,7 +92,7 @@ These are **not** in the site stack. They target `main` independently. Closing t
 
 Rebuild Pages from `main`. Confirm `/research.html` shows 44 cards plus the provenance strip and Copy BibTeX, `/falsification.html` shows 51 rows (26 / 8 / 4 / 13) plus conservative Holm/FDR 0.0% and the published Finance #23 ledger (9/12 and 4/6), `/methods.html` shows frozen phase133 SHA-256, verify commands, and Copy BibTeX, `/registry.json` matches those counts, `check:provenance` is in Frontend, Lighthouse medians stay ≥0.95, axe stays 0, and `health.json` stays DSN-free. Still no live orders.
 
-## Remaining readiness (not this PR)
+## Remaining readiness (not #65)
 
 - Deploy Cloudflare Pages from a human-owned account (config only is in-tree).
 - Merge Hodge Python **#57/#58/#61** before flipping `requireMerged` off.
