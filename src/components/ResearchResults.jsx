@@ -1,6 +1,7 @@
 import hypothesesDoc from "../../data/research/hypotheses.json";
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { methodsHref } from "../i18n/messages.js";
+import { ProvenancePanel } from "./ProvenancePanel.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
 import { ResearchStructuredData } from "./ResearchStructuredData.jsx";
 import "./ResearchResults.css";
@@ -82,6 +83,8 @@ export function ResearchResults() {
             <span>{t("research.statusFailN", "FAIL-N")}</span>
           </li>
         </ul>
+
+        <ProvenancePanel t={t} variant="compact" />
 
         <h2 className="research-latest">{t("research.latest", "Latest from the pinned registry")}</h2>
 

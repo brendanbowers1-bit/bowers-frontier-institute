@@ -84,7 +84,16 @@
     "notEdgeTitle": "What PASS is not",
     "notEdgeBody": "PASS does not mean deploy, size, or trade. It does not clear costs, latency, or inventory. A later version can still be FALSIFIED (HAR-RS v1 PASS, v2 FALSIFIED). Could-clear on the shared cost model is a cost-bar check, not a pass.",
     "paperTitle": "Paper / research only",
-    "paperBody": "Pinned JSON is vendored at build time. The browser does not fetch live lab APIs, exchange APIs, or order endpoints. Nothing here holds funds or emits a trading signal."
+    "paperBody": "Pinned JSON is vendored at build time. The browser does not fetch live lab APIs, exchange APIs, or order endpoints. Nothing here holds funds or emits a trading signal.",
+    "provenanceTitle": "Provenance and reproducibility",
+    "provenanceLede": "Pinned snapshots are immutable. phase133 is never rewritten; phase144 is a versioned PIT refresh whose overlap through 2026-11-04 is bit-identical. Second holdouts stay sealed. Commands below reproduce the pin in the lab repos. Not a trading edge.",
+    "provenancePhase133": "Frozen phase133 SHA-256",
+    "provenancePhase144": "phase144 PIT",
+    "provenanceOverlap": "last {date}; overlap bit-identical",
+    "provenanceSealed": "Sealed holdouts",
+    "provenanceSealedBody": "Origin 109 on ECB FX work stays frozen. Arb and Kalshi second holdouts stay sealed until primary n_target is met and the after-fee 95% CI is entirely above zero.",
+    "provenanceVerifyTitle": "Verification commands",
+    "provenanceVerifyLede": "Run in the lab checkout named on the card. These commands do not place orders or call exchange APIs."
   },
   "falsification": {
     "kicker": "Paper / research only",

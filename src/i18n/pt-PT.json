@@ -84,7 +84,16 @@
     "notEdgeTitle": "O que PASS não é",
     "notEdgeBody": "PASS não significa implementar, dimensionar ou negociar. Não limpa custos, latência nem inventário. Uma versão posterior ainda pode ser FALSIFIED (HAR-RS v1 PASS, v2 FALSIFIED). Could-clear no modelo de custos partilhado é uma verificação de barreira de custo, não uma aprovação.",
     "paperTitle": "Papel / só investigação",
-    "paperBody": "O JSON afixado é incorporado no momento da compilação. O navegador não vai buscar APIs de laboratório em tempo real, APIs de bolsa nem pontos de ordem. Nada aqui detém fundos nem emite um sinal de negociação."
+    "paperBody": "O JSON afixado é incorporado no momento da compilação. O navegador não vai buscar APIs de laboratório em tempo real, APIs de bolsa nem pontos de ordem. Nada aqui detém fundos nem emite um sinal de negociação.",
+    "provenanceTitle": "Proveniência e reprodutibilidade",
+    "provenanceLede": "Os instantâneos afixados são imutáveis. phase133 nunca é reescrito; phase144 é uma actualização PIT versionada cuja sobreposição até 2026-11-04 é bit-a-bit idêntica. Os segundos holdouts permanecem selados. Os comandos abaixo reproduzem o pin nos repositórios de laboratório. Não é vantagem de negociação.",
+    "provenancePhase133": "SHA-256 congelado de phase133",
+    "provenancePhase144": "PIT phase144",
+    "provenanceOverlap": "último {date}; sobreposição bit-a-bit idêntica",
+    "provenanceSealed": "Holdouts selados",
+    "provenanceSealedBody": "A origem 109 no trabalho FX do BCE permanece congelada. Os segundos holdouts de Arb e Kalshi permanecem selados até o n_target primário ser atingido e o IC 95% após taxas ficar inteiramente acima de zero.",
+    "provenanceVerifyTitle": "Comandos de verificação",
+    "provenanceVerifyLede": "Correr no checkout de laboratório nomeado no cartão. Estes comandos não colocam ordens nem chamam APIs de bolsa."
   },
   "falsification": {
     "kicker": "Papel / só investigação",
