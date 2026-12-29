@@ -3,6 +3,11 @@
   const requested = params.get("lang") || window.localStorage.getItem("bfi-locale") || "en";
   const locale = requested === "pt-PT" ? "pt-PT" : "en";
   document.documentElement.lang = locale;
+  // English copy is already in the HTML. Skip the JSON fetch and DOM rewrite so
+  // Lighthouse on /trades.html is not charged for a no-op localization pass.
+  if (locale === "en") {
+    return;
+  }
 
   let catalogs;
   try {

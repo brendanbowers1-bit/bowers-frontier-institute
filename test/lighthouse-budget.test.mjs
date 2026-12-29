@@ -18,6 +18,11 @@ test("Lighthouse locks 3-run medians at 1.00 on every category and every page", 
 
 test("Playwright CI keeps named axe and mobile visual snapshot jobs", async () => {
   const yaml = await readFile(".github/workflows/ci.yml", "utf8");
+  assert.match(yaml, /Lighthouse 3-run medians/);
+  assert.ok(
+    yaml.indexOf("npm run check:lighthouse") < yaml.indexOf("npx playwright install"),
+    "Lighthouse must run on a fresh runner before Playwright",
+  );
   assert.match(yaml, /Accessibility audit \(axe, WCAG 2.2 AA\)/);
   assert.match(yaml, /Visual regression snapshots/);
   const visual = await readFile("e2e/visual.spec.js", "utf8");

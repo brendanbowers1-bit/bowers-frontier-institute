@@ -4,12 +4,12 @@
       "staticDistDir": "./dist",
       "numberOfRuns": 3,
       "url": [
+        "/trades.html",
         "/",
         "/research.html",
         "/falsification.html",
         "/methods.html",
-        "/falsified.html",
-        "/trades.html"
+        "/falsified.html"
       ],
       "settings": {
         "preset": "desktop",

@@ -37,6 +37,8 @@ test("static trades page strings stay in sync with catalogs", () => {
   const page = JSON.parse(readFileSync("public/i18n/page-strings.json", "utf8"));
   assert.deepEqual(page.en.trades, en.trades);
   assert.deepEqual(page["pt-PT"].trades, pt.trades);
+  const i18nPage = readFileSync("public/i18n-page.js", "utf8");
+  assert.match(i18nPage, /if \(locale === "en"\)/);
 });
 
 test("research path detection covers Pages and preview URLs", () => {
