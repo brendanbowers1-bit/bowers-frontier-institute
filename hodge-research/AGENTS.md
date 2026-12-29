@@ -50,7 +50,10 @@ a published theorem.
   \(4\) and primitively embeds in \(\mathrm{II}_{3,19}\) (Nikulin).
   Remaining Weil half-twists are not IHS: \(h^{2,0}=2\), signature
   \((4,4)\), \(c_2=-1\neq c_2(U^4)\). OG6 has \(b_2=8\) but signature
-  \((3,5)\) and disc \(3\).
+  \((3,5)\) and disc \(3\). Type-(1,3) even CM models have discs
+  \(64\), \(4\), \(2500\) with integral \(\iota^2=-d\); each uniquely
+  embeds in \(\mathrm{II}_{3,19}\). Schoen, Markman, and Kuga–Satake
+  are citations and do not cover remaining Weil members.
 
 ## Not settled
 
@@ -59,7 +62,8 @@ a published theorem.
   exists (`HC-606-nonsplit`, `HC-609-schoen-qsqrt3`,
   `HC-610-remaining-weil`, `HC-611-van-geemen-half-twist`,
   `HC-612-type13-k3-embedding`,
-  `HC-613-type13-cm-endomorphism`). Schoen
+  `HC-613-type13-cm-endomorphism`,
+  `HC-614-ns-weierstrass`). Schoen
   applies to \(\mathbb Q(\sqrt{-3})\) by citation only. The general
   Weil fourfold remains open
   (`research/registries/preregistration_604.json`).
@@ -80,6 +84,7 @@ python3 research/scripts/verify_609.py
 python3 research/scripts/verify_610.py
 python3 research/scripts/verify_611.py
 python3 research/scripts/verify_612.py
+python3 research/scripts/verify_613.py
 ```
 
 must exit 0. New claims need a new verifier that fails on a false assertion.

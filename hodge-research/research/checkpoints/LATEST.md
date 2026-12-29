@@ -1,3 +1,21 @@
+# Checkpoint 613
+
+Date: 29 December 2026 (America/Denver).
+
+## Type (1,3) CM; literature cross-check
+
+Integral \(\iota\) with \(\iota^2=-d\) on even models of discs 64, 4,
+2500. Each uniquely Nikulin-embeds in \(\mathrm{II}_{3,19}\).
+\(\mathbb Q(i)\) matches disc 4 of iteration 612. Not Weil type.
+Schoen / Markman / Kuga–Satake are citations and miss remaining Weil
+members. Locks 103 / 123 / 404 / 202. Unrestricted Hodge open.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_613.py
+```
+
 # Checkpoint 612
 
 Date: 29 December 2026 (America/Denver).

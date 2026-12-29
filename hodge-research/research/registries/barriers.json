@@ -51,6 +51,16 @@
       "still_works_for": "none of these identifications",
       "consequence": "non-K3-type motivic realizations of remaining Weil half-twists are blocked by Hodge numbers, signature, and Hasse-Minkowski",
       "counterexample_to_HC": false
+    },
+    {
+      "id": "cm-even-not-weil",
+      "iteration": 613,
+      "claimed_analogue": "Integral CM by Q(sqrt(-2)), Q(i), or Q(sqrt(-5)) on a type-(1,3) even lattice produces a cycle on a remaining Weil fourfold",
+      "tested_on": "even models of discs 64, 4, 2500 with ι²=-d",
+      "result": "each even model is K3 type of signature (2,6) and uniquely embeds in II_{3,19}; type (1,3) is not Weil type (2,2); Schoen and Markman do not apply",
+      "still_works_for": "Hodge endomorphisms of the type-(1,3) K3-type structures",
+      "consequence": "CM on the Nikulin K3s does not algebraize remaining W_K",
+      "counterexample_to_HC": false
     }
   ]
 }
