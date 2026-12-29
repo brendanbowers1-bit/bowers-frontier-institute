@@ -3,7 +3,7 @@ import { liveFeedUnavailableReason } from "./liveFeedPolicy.js";
 const LIVE_FEED_ENDPOINT = "/api/credit-collars";
 
 export async function fetchLiveCreditCollars({ signal, symbols } = {}) {
-  const blocked = liveFeedUnavailableReason(import.meta.env?.BASE_URL ?? "/");
+  const blocked = liveFeedUnavailableReason(import.meta.env?.BASE_URL ?? "/", import.meta.env ?? {});
   if (blocked) {
     throw new Error(blocked);
   }

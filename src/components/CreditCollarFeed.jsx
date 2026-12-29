@@ -17,11 +17,15 @@ import {
   optimizeCreditCollars,
 } from "../data/creditCollars";
 import { fetchLiveCreditCollars } from "../lib/creditCollarFeedClient";
+import { liveFeedUnavailableReason } from "../lib/liveFeedPolicy.js";
 import { useLocale } from "../i18n/LocaleContext.jsx";
 
 const WATCHLIST_KEY = "br3n-collar-watchlist";
 const ALERTS_KEY = "br3n-collar-alerts";
 const ALERT_THRESHOLD_KEY = "br3n-collar-alert-threshold";
+const SNAPSHOT_ONLY = Boolean(
+  liveFeedUnavailableReason(import.meta.env?.BASE_URL ?? "/", import.meta.env ?? {}),
+);
 
 export function CreditCollarFeed() {
   const { t } = useLocale();
@@ -30,7 +34,7 @@ export function CreditCollarFeed() {
   const [feedCandidates, setFeedCandidates] = useState(creditCollarCandidates);
   const [feedMeta, setFeedMeta] = useState(collarFeedMeta);
   const [feedStatus, setFeedStatus] = useState("snapshot");
-  const [feedNotice, setFeedNotice] = useState("");
+  const [feedNotice, setFeedNotice] = useState(SNAPSHOT_ONLY ? "unavailable" : "");
   const [refreshing, setRefreshing] = useState(false);
   const [watchlist, setWatchlist] = useState(() => readStoredArray(WATCHLIST_KEY));
   const [alertsEnabled, setAlertsEnabled] = useState(() => window.localStorage.getItem(ALERTS_KEY) === "enabled");
@@ -60,6 +64,9 @@ export function CreditCollarFeed() {
   }, []);
 
   useEffect(() => {
+    if (SNAPSHOT_ONLY) {
+      return undefined;
+    }
     const controller = new AbortController();
     const initialRefresh = window.setTimeout(() => refreshFeed(controller.signal), 0);
     const interval = window.setInterval(() => refreshFeed(controller.signal), 45_000);

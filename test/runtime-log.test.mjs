@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createRuntimeLog } from "../src/lib/runtimeLog.js";
 import { logServerError } from "../server/runtimeLog.mjs";
+import { fetchLiveCreditCollars } from "../src/lib/creditCollarFeedClient.js";
 import { liveFeedUnavailableReason } from "../src/lib/liveFeedPolicy.js";
 
 test("client runtime log emits structured JSON without stacks", () => {
@@ -38,9 +39,29 @@ test("server runtime log writes a single JSON error line", () => {
 });
 
 test("live feed is blocked on GitHub Pages subpaths", () => {
-  assert.equal(liveFeedUnavailableReason("/"), null);
+  assert.match(liveFeedUnavailableReason("/"), /opt-in|disabled/);
   assert.match(
     liveFeedUnavailableReason("/bowers-frontier-institute/"),
     /static subpath/,
   );
+  assert.equal(liveFeedUnavailableReason("/", { VITE_LIVE_CREDIT_FEED: "true" }), null);
+  assert.match(
+    liveFeedUnavailableReason("/bowers-frontier-institute/", { VITE_LIVE_CREDIT_FEED: "true" }),
+    /static subpath/,
+  );
+});
+
+test("live collar fetch does not hit /api on static snapshots", async () => {
+  let called = false;
+  const original = globalThis.fetch;
+  globalThis.fetch = async () => {
+    called = true;
+    return { ok: false, status: 404, headers: new Headers() };
+  };
+  try {
+    await assert.rejects(() => fetchLiveCreditCollars(), /opt-in|disabled|subpath/);
+    assert.equal(called, false);
+  } finally {
+    globalThis.fetch = original;
+  }
 });

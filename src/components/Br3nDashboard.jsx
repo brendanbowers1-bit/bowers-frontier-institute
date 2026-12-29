@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Area,
@@ -40,7 +40,6 @@ import {
   weeklyTradeOutput,
 } from "../data/weeklyTradeDiscovery";
 import { yieldCurve } from "../data/yieldCurve";
-import { useReducedMotion } from "../hooks/useReducedMotion";
 import { researchHref } from "../i18n/messages.js";
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { Br3nCrest } from "./Br3nCrest";
@@ -77,21 +76,9 @@ const metrics = [
 
 export function Br3nDashboard() {
   const { t, locale } = useLocale();
-  const reducedMotion = useReducedMotion();
   const [period, setPeriod] = useState("3M");
   const [assetClass, setAssetClass] = useState("FX");
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [introElapsed, setIntroElapsed] = useState(false);
-
-  useEffect(() => {
-    if (reducedMotion) {
-      return undefined;
-    }
-    const timeout = window.setTimeout(() => setIntroElapsed(true), 720);
-    return () => window.clearTimeout(timeout);
-  }, [reducedMotion]);
-
-  const loading = !reducedMotion && !introElapsed;
 
   const researchUrl = `${researchHref(import.meta.env.BASE_URL)}?lang=${encodeURIComponent(locale)}`;
 
@@ -110,10 +97,6 @@ export function Br3nDashboard() {
     () => volatilitySeries.slice(-Math.min(periodLengths[period], volatilitySeries.length)),
     [period],
   );
-
-  if (loading) {
-    return <Br3nLoader />;
-  }
 
   return (
     <div className="br3n-shell">
@@ -504,7 +487,7 @@ function Panel({ children, className = "", eyebrow, title }) {
 function ChartFrame({ children, height }) {
   return (
     <div className="br3n-chart" style={{ height }}>
-      <ResponsiveContainer height="100%" minHeight={240} width="100%">
+      <ResponsiveContainer height="100%" minHeight={height} width="100%">
         {children}
       </ResponsiveContainer>
     </div>
@@ -586,13 +569,13 @@ function CorrelationHeatmap() {
   );
 }
 
-function Br3nLoader() {
+export function Br3nLoader() {
   return (
     <div aria-busy="true" aria-live="polite" className="br3n-loader" role="status">
       <motion.div
         animate={{ opacity: 1, scale: 1 }}
         className="br3n-loader-card"
-        initial={{ opacity: 0, scale: 0.96 }}
+        initial={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       >
         <Br3nCrest />
