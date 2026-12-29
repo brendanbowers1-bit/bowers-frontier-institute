@@ -1,0 +1,16 @@
+{
+  "id": "HC-613-type13-cm-endomorphism",
+  "title": "Hodge-compatible CM by remaining K on the even Nikulin lattice T=U^2+D4(-1)",
+  "variety": "The unique (up to O(II_{3,19})) K3 with transcendental lattice the even type-(1,3) model T, if a Hodge-compatible action of K in {Q(sqrt(-2)), Q(i), Q(sqrt(-5))} exists",
+  "class": "an isometry iota of T_Q with iota^2=-d preserving a Hodge line of type (1,3), or a Hasse/representation obstruction at a named place",
+  "in_divisor_span": false,
+  "cycle_constructed": false,
+  "algebraicity": "open",
+  "counterexample_to_HC": false,
+  "status": "open",
+  "attempt": "Pre-registered after iteration 612 proved a Nikulin primitive embedding of T into II_{3,19}. That embedding does not encode which imaginary quadratic fields act. It does not settle remaining Weil type (2,2).",
+  "next_methods": [
+    "Search for an isometry of T_Q of square -d with the type-(1,3) eigenspace condition, or prove a local obstruction (representation of -d by the adjoint form / Hasse of End)",
+    "Keep h^{2,0}=2 of the Weil half-twist, the Hasse mismatch with U^4, and OG6 signature (3,5) as negative controls that this test does not produce a cycle on remaining Weil fourfolds"
+  ]
+}

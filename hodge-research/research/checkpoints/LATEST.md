@@ -1,3 +1,23 @@
+# Checkpoint 612
+
+Date: 29 December 2026 (America/Denver).
+
+## Type (1,3) Nikulin embedding; Weil HT is not IHS
+
+Even model \(T=U^2\oplus D_4(-1)\) of the type-(1,3) half-twist has
+signature \((2,6)\), disc \(4\), \(A=(\mathbb Z/2)^2\). Unique primitive
+embedding into \(\mathrm{II}_{3,19}\). NS signature \((1,13)\). Type
+(1,3) is not Weil type. Remaining Weil half-twists have Hodge
+\((2,4,2)\) and signature \((4,4)\): not IHS. \(c_2=-1\neq c_2(U^4)\).
+OG6 has \(b_2=8\) but signature \((3,5)\) disc \(3\). No lab cycle.
+Locks 103 / 123 / 404 / 202. Unrestricted Hodge open.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_612.py
+```
+
 # Checkpoint 611
 
 Date: 22 December 2026 (America/Denver).

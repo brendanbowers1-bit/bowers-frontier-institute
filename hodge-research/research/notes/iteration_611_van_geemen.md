@@ -52,12 +52,12 @@ rank \(12\)) or \(T(F)\) (rank \(2\)).
 ## Open
 
 - A cycle for remaining Weil \(W_K\) (`HC-610-remaining-weil`).
-- Even-integral embedding of a type-\((1,3)\) half-twist into
-  \(\mathrm{II}_{3,19}\) (`HC-612-type13-k3-embedding`).
+- Hodge-compatible CM by remaining \(K\) on the even Nikulin lattice
+  (`HC-613-type13-cm-endomorphism`).
 - Unrestricted Hodge.
 
-## Next target (pre-registered)
+## Next target after 612
 
-`HC-612-type13-k3-embedding`: Nikulin primitive embedding of an even
-model of the type-\((1,3)\) half-twist into the K3 lattice, or a
-discriminant-form obstruction. Does not settle Weil type \((2,2)\).
+`HC-612-type13-k3-embedding` is executed in iteration 612: even
+\(T=U^2\oplus D_4(-1)\) primitively embeds in \(\mathrm{II}_{3,19}\).
+Does not settle Weil type \((2,2)\).

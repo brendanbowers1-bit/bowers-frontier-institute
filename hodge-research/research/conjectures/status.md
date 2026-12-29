@@ -29,6 +29,20 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 612
+
+Type (1,3) even model \(T=U^2\oplus D_4(-1)\) has disc \(4\) and
+discriminant group \((\mathbb Z/2)^2\). Nikulin gives a unique
+primitive embedding into \(\mathrm{II}_{3,19}\); NS is
+\(U\oplus E_8(-1)\oplus D_4(-1)\). Type (1,3) is not Weil type.
+Remaining Weil half-twists of Hodge \((2,4,2)\) and signature
+\((4,4)\) match no IHS (OG6 has \(b_2=8\) but signature \((3,5)\)
+disc \(3\); Weil HT is not isometric over \(\mathbb Q_2\) to
+\(U^4\)). Kuga–Satake dimension 64 is a citation, not a lab cycle.
+Pre-registered next test `HC-613-type13-cm-endomorphism`. Details
+are in `research/proofs/iteration_612_type13_embedding.md` and
+`research/notes/iteration_612_type13_embedding.md`.
+
 ## Computed in iteration 611
 
 van Geemen half-twist of the remaining Weil members has Hodge numbers
@@ -196,9 +210,11 @@ geometric Picard number of this reduction is 14. The interval over
 2. Construct a cycle for the remaining Weil families
    (`HC-610-remaining-weil`), or keep them open. The van Geemen
    half-twist of those members is not K3 type
-   (`HC-611-van-geemen-half-twist`). Test a type-\((1,3)\) even
-   embedding into \(\mathrm{II}_{3,19}\)
-   (`HC-612-type13-k3-embedding`) or keep it open. Schoen’s
-   \(\mathbb Q(\sqrt{-3})\) cycle is still not in this lab. Do not
-   announce a counterexample.
+  (`HC-611-van-geemen-half-twist`). The type-\((1,3)\) even
+   lattice embeds in \(\mathrm{II}_{3,19}\)
+   (`HC-612-type13-k3-embedding`) and is not Weil type. Test
+   Hodge-compatible CM on that lattice
+   (`HC-613-type13-cm-endomorphism`) or keep it open. Schoen’s
+  \(\mathbb Q(\sqrt{-3})\) cycle is still not in this lab. Do not
+  announce a counterexample.
 3. The unrestricted rational Hodge conjecture remains open.
