@@ -4,7 +4,7 @@ Date: 29 December 2026 (America/Denver). Research only. The unrestricted
 rational Hodge conjecture is not claimed.
 
 Machine lock: `research/registries/literature_crosscheck.json`, checked
-by `verify_613.py`.
+by `verify_614.py` (and still by `verify_613.py`).
 
 ## How to read this table
 
@@ -24,6 +24,9 @@ by `verify_613.py`.
 | Markman: disc-1 Weil classes via \(K3^{[2]}\) | citation only | **not applicable** (discs 5, 3, 2) |
 | Kuga–Satake algebraicity for projective K3s (Deligne, André 1996) | citation only | KS of type (1,3) has dimension 64; **not** a remaining Weil fourfold |
 | Period-map surjectivity / Torelli for K3s | citation only | supplies a complex K3 for type (1,3), **not** a \(W_K\) cycle |
+| Moonen–Zarhin: exceptional Hodge classes on abelian fourfolds are Weil classes (Math. Ann. 315, 1999) | citation only | **identifies** remaining \(W_K\); does **not** algebraize discs 5, 3, 2 |
+| van Geemen–Voisin: Matsushita conjecture for hyperkähler fourfolds (IMRN 2016) | citation only | IHS Lagrangian fibrations; **not** remaining abelian Weil fourfolds |
+| Markman: Torelli/monodromy of IHS, including generalized Kummers (2011 survey) | citation only | disc-1 and BBF of \(K_n\); **not** remaining discs 5, 3, 2 |
 
 ## Remaining members, honest verdicts
 
@@ -32,12 +35,19 @@ Split Hom-cups require \(K=\mathbb Q(i)\) and disc 1. None of those
 hypotheses hold here. van Geemen’s half-twist of Weil type is weight 2
 of Hodge numbers \((2,4,2)\), which is not an IHS Hodge structure.
 Type (1,3) **is** K3 type and **is not** Weil type.
+Moonen–Zarhin identifies remaining \(W_K\) as exceptional Hodge classes
+and does not construct cycles. van Geemen–Voisin is about hyperkähler
+fourfolds. Markman’s survey does not extend disc-1 algebraicity to
+discs \(5,3,2\).
 
 ## References used as citations (not reproduced)
 
 - Nikulin, *Integer symmetric bilinear forms and some of their applications*, Math. USSR Izv. **14** (1980), Theorem 1.12.4.
 - Deligne, *La conjecture de Weil pour les surfaces K3*, Invent. Math. **15** (1972).
 - André, *Pour une théorie inconditionnelle des motifs*, Publ. Math. IHÉS **83** (1996).
+- B. Moonen, Yu. G. Zarhin, *Hodge classes on abelian varieties of low dimension*, Math. Ann. **315** (1999), 711–733.
+- B. van Geemen, C. Voisin, *On a conjecture of Matsushita*, Int. Math. Res. Not. IMRN 2016, no. 10, 3111–3123.
+- E. Markman, *A survey of Torelli and monodromy results for holomorphic-symplectic varieties*, Complex and Differential Geometry, Springer Proc. Math. **8** (2011), 257–322; arXiv:1101.4606.
 - Bayer-Fluckiger–van Geemen–Schütt, arXiv:2401.04072 (degree-4 RM; not used for remaining Weil).
 - van Geemen–Schütt, Forum of Mathematics, Sigma **13** (2025), e2 (dihedral families; \(n=16\) not quoted unless the statement includes it).
 

@@ -1,3 +1,29 @@
+# Checkpoint 614
+
+Date: 29 December 2026 (America/Denver).
+
+## Remaining Weil MT / quaternion KS / Clemens–Schmid
+
+Generic \(\mathrm{MT}^{\mathrm{der}}=\mathrm{SU}(2,2)\), Lefschetz
+\(\mathrm{GU}(V,\Phi)\), Sato–Tate compact form
+\(\mathrm{U}(2)\times\mathrm{U}(2)\). Hodge tensors
+\(\langle h^2\rangle\oplus W_K\) of dimensions \(1+2=3\). Quaternion
+\(B=(-d,\det)_{\mathbb Q}\) is non-split for remaining members (Hilbert
+\(-1\) at \(2\) and the residue prime) and split for disc 1. Twisted
+Kuga–Satake does not realize remaining \(W_K\). Picard–Lefschetz \(N\)
+on one elliptic factor: \(N^2=0\), \(h^2\in\ker N\), remaining
+\(W_K\not\subset\ker N\); Abel–Jacobi in Griffiths \(J^2\). Independent
+stdlib genus / Nikulin verifier locks even discs \(64,4,2500\).
+Moonen–Zarhin / van Geemen–Voisin / Markman survey are citations and
+miss remaining members. Locks 103 / 123 / 404 / 202. Unrestricted Hodge
+open. Weierstrass of even-CM NS stays open as `HC-615-ns-weierstrass`.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_614.py
+```
+
 # Checkpoint 613
 
 Date: 29 December 2026 (America/Denver).
