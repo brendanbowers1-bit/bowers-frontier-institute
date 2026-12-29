@@ -57,8 +57,8 @@ if (!wranglerConfig.includes('pages_build_output_dir = "dist"')) {
   fail("Cloudflare Pages wrangler.toml must publish dist.");
 }
 
-if (!vercelConfig.includes("falsification") || !vercelConfig.includes("methods")) {
-  fail("Vercel rewrites must keep falsification.html and methods.html as static routes.");
+if (!vercelConfig.includes("falsification") || !vercelConfig.includes("methods") || !vercelConfig.includes("falsified")) {
+  fail("Vercel rewrites must keep falsification.html, methods.html, and falsified.html as static routes.");
 }
 
 const vercelRewrites = JSON.parse(vercelConfig).rewrites?.map((rule) => rule.source).join(" ") ?? "";
@@ -69,8 +69,13 @@ if (!vercelRewrites.includes("feed.xml") && !vercelRewrites.includes("feed\\.xml
   fail("Vercel rewrites must keep feed.xml as a static route.");
 }
 
-if (!sitemap.includes("research.html") || !sitemap.includes("falsification.html") || !sitemap.includes("methods.html")) {
-  fail("sitemap.xml must list research, falsification, and methods.");
+if (
+  !sitemap.includes("research.html") ||
+  !sitemap.includes("falsification.html") ||
+  !sitemap.includes("methods.html") ||
+  !sitemap.includes("falsified.html")
+) {
+  fail("sitemap.xml must list research, falsification, methods, and falsified.");
 }
 
 if (!sitemap.includes("registry.csv") || !sitemap.includes("feed.xml")) {

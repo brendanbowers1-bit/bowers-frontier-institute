@@ -7,7 +7,7 @@
   "noRealFunds": true,
   "noExchangeApiKeys": true,
   "noTradingSignals": true,
-  "pinnedAt": "2026-12-22T18:00:00Z",
+  "pinnedAt": "2026-12-29T16:00:00Z",
   "sources": [
     {
       "lab": "bfi-arbitrage",
@@ -24,7 +24,10 @@
         "research/falsification/registry.v1.json",
         "research/falsification/registry.v1.schema.json",
         "round9-holm-bh-dsr-ledger.json",
-        "round9-power-audit.json"
+        "round9-power-audit.json",
+        "round10-holm-bh-dsr-ledger.json",
+        "round10-late-oracle-family.json",
+        "round10-comp-harness.json"
       ],
       "registrySha": "7a347f4e15829fc5135f2e9a0bf7b030748bdd31",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
@@ -79,6 +82,34 @@
             "arb-power-audit-n2854",
             "pm-yes-no-complement-lastprint-v1"
           ]
+        },
+        {
+          "sha": "d9ace5ae72ef8d52bc97e4b4819b0b45de459606",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/41",
+          "unmergedStacked": true,
+          "ids": [
+            "arb-round10-holm-ledger",
+            "arb-round10-holm-bh-dsr-ledger-v1"
+          ]
+        },
+        {
+          "sha": "1f211b7d1e14f731e7488e663d0312a64ce6c373",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/42",
+          "unmergedStacked": true,
+          "ids": [
+            "arb-late-oracle-family",
+            "pm-late-oracle-family-v1"
+          ]
+        },
+        {
+          "sha": "905c7bc5a20832ed09f5a948341996bfd40ea585",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/43",
+          "unmergedStacked": true,
+          "ids": [
+            "arb-comp-collection-harness",
+            "pm-comp-collection-harness-v1"
+          ],
+          "note": "Collection harness; no freeze of xvenue/rule-divergence. P&L UNSCORED."
         }
       ]
     },
@@ -107,7 +138,9 @@
         "round13-rw-sensitivity.json",
         "round13-academic-rw-stress.json",
         "round14-ewma-decomp.json",
-        "round15-joint-rw.json"
+        "round15-joint-rw.json",
+        "round14-eurchf-har-rw.json",
+        "round16-phase151.json"
       ],
       "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -271,6 +304,34 @@
             "fx-phase150-joint-rw-synthesis-v1",
             "fx-phase150-academic-ledger-v1"
           ]
+        },
+        {
+          "sha": "8d8f622067a59929b4a5c092214c13e022498f18",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/36",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-eurchf-ortho-lowvol-diag",
+            "fx-eurchf-ortho-lowvol-diag-v1",
+            "fx-har-term-slope-dispersion",
+            "fx-har-term-slope-dispersion-v1",
+            "fx-rw-survivor-regime-stability",
+            "fx-rw-survivor-regime-stability-v1"
+          ]
+        },
+        {
+          "sha": "621785002441c04799374fbf5fa5f541c3db3782",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/37",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-phase151-utility-frontier",
+            "fx-utility-frontier-v1",
+            "fx-c10-joint-power-mde",
+            "fx-c10-joint-power-mde-v1",
+            "fx-challenge-lr-imbalance-v1",
+            "fx-challenge-menkhoff-mom-combo-v1",
+            "fx-phase151-academic-ledger",
+            "fx-phase151-academic-ledger-v1"
+          ]
         }
       ]
     },
@@ -300,7 +361,8 @@
         "iter-608-k3-mt-kummer.json",
         "iter-609-schoen-qsqrt3.json",
         "iter-610-remaining-weil.json",
-        "iter-611-van-geemen.json"
+        "iter-611-van-geemen.json",
+        "iter-612-type13.json"
       ],
       "freshness": {
         "headBranchPrefix": "cursor/hodge-",
@@ -362,6 +424,14 @@
           "ids": [
             "hodge-iter-611-van-geemen"
           ]
+        },
+        {
+          "sha": "e1ae978dd8fca97e79c846745b5127afbb4b6fd1",
+          "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/71",
+          "unmergedStacked": true,
+          "ids": [
+            "hodge-iter-612-type13"
+          ]
         }
       ]
     },
@@ -376,7 +446,9 @@
         "quoting-toxicity-n556.json",
         "quoting-lowvol-n556.json",
         "quoting-onesided-lag-idle-n556.json",
-        "quoting-paired-flatten-n556.json"
+        "quoting-paired-flatten-n556.json",
+        "regime-archetype-n556.json",
+        "quoting-intra-window-timestamp-n556.json"
       ],
       "registrySha": "0fea7451abea067023a727246daf6b45f074d6b5",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
@@ -388,6 +460,49 @@
           "ids": [
             "kalshi-quoting-paired-flatten",
             "kalshi-quoting-paired-flatten-v1"
+          ]
+        },
+        {
+          "sha": "446306886cd1ce163534a4b49a99e09ea3f15134",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/12",
+          "unmergedStacked": true,
+          "ids": [
+            "kalshi-regime-archetype",
+            "kalshi-regime-archetype-bucket-grid-v1",
+            "kalshi-quoting-intra-window-timestamp",
+            "kalshi-quoting-intra-window-timestamp-v1"
+          ]
+        }
+      ]
+    },
+    {
+      "lab": "bfi-finance-agents",
+      "repo": "brendanbowers1-bit/bfi-finance-agents",
+      "private": true,
+      "sha": "d553f5d2d201acfa95a128fa90b10c8a85e21928",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/6",
+      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/6",
+      "files": [
+        "round6-soglia-fx-audit.json",
+        "round7-soglia-fx-size.json"
+      ],
+      "overlays": [
+        {
+          "sha": "d553f5d2d201acfa95a128fa90b10c8a85e21928",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/6",
+          "unmergedStacked": true,
+          "ids": [
+            "soglia-fx-real-audit",
+            "soglia-fx-real-audit-v1"
+          ]
+        },
+        {
+          "sha": "44d1d63b2f5c97f1013265dd7b60211a717c4e52",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/7",
+          "unmergedStacked": true,
+          "ids": [
+            "soglia-fx-size-cal",
+            "soglia-fx-size-cal-v1"
           ]
         }
       ]

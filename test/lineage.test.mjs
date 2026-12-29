@@ -38,6 +38,10 @@ test("Round 12 pins name published predecessors and lab verify commands", () => 
   assert.equal(research["fx-phase150-grand-joint"].verifyCommand, "python3 scripts/validate_phase150_academic_suite.py");
   assert.equal(research["hodge-iter-611-van-geemen"].predecessorId, "hodge-iter-610-remaining-weil");
   assert.equal(research["hodge-iter-611-van-geemen"].verifyCommand, "python3 research/scripts/verify_611.py");
+  assert.equal(research["hodge-iter-612-type13"].predecessorId, "hodge-iter-611-van-geemen");
+  assert.equal(research["hodge-iter-612-type13"].verifyCommand, "python3 research/scripts/verify_612.py");
+  assert.equal(research["fx-phase151-utility-frontier"].predecessorId, "fx-phase150-grand-joint");
+  assert.equal(research["soglia-fx-size-cal"].predecessorId, "soglia-fx-real-audit");
   assert.equal(research["kalshi-quoting-paired-flatten"].predecessorId, "kalshi-quoting-onesided-lag-idle");
   assert.equal(falsif["fx-vrp-semivariance-asymm-v1"].predecessorId, "fx-vrp-cw-cost-regime-factor-v1");
   assert.equal(falsif["fx-phase150-joint-rw-synthesis-v1"].verifyCommand, "python3 scripts/validate_phase150_academic_suite.py");

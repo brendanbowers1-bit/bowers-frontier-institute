@@ -216,6 +216,14 @@ try {
   if (joint?.n !== 41 || joint.metrics?.[0]?.value !== "6/41") {
     throw new Error("Published hypotheses.json is missing Finance #35 grand joint RW 6/41.");
   }
+  const utility = hypotheses.hypotheses.find((item) => item.id === "fx-phase151-utility-frontier");
+  if (utility?.metrics?.[0]?.value !== "0/20" || utility.unmergedStacked !== true) {
+    throw new Error("Published hypotheses.json is missing Finance #37 Family G 0/20.");
+  }
+  const hodge612 = hypotheses.hypotheses.find((item) => item.id === "hodge-iter-612-type13");
+  if (hodge612?.metrics?.[0]?.value !== "(1, 6, 1)" || hodge612.unmergedStacked !== true) {
+    throw new Error("Published hypotheses.json is missing Hodge #71 type-(1,3) (1, 6, 1).");
+  }
   const hodge611 = hypotheses.hypotheses.find((item) => item.id === "hodge-iter-611-van-geemen");
   if (hodge611?.metrics?.[0]?.value !== "(2, 4, 2)" || hodge611.unmergedStacked !== true) {
     throw new Error("Published hypotheses.json is missing Hodge #69 half-twist (2, 4, 2).");
@@ -261,6 +269,15 @@ try {
     !methodsPage.includes('href="#methods-article"')
   ) {
     throw new Error("Methods HTML is missing the dedicated entry and skip landmark.");
+  }
+
+  const falsifiedPage = await fetchText(origin, `${basePath}/falsified.html`);
+  if (
+    !falsifiedPage.includes('id="root"') ||
+    !/assets\/falsified-[^"]+\.js/.test(falsifiedPage) ||
+    !falsifiedPage.includes('href="#what-we-falsified"')
+  ) {
+    throw new Error("Falsified HTML is missing the dedicated entry and skip landmark.");
   }
 
   const falsification = JSON.parse(await fetchText(origin, `${basePath}/research/falsification.json`));

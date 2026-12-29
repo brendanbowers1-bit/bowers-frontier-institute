@@ -1,0 +1,26 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "kalshi-quoting-intra-window-timestamp-v1",
+  "name": "Kalshi intra-window timestamp quoting",
+  "title": "Kalshi intra-window timestamp quoting",
+  "freeze_hash": "2d3952ef376ed71e0d208b6be924eb06c2cf0908835ec32e75cb5637a106ea13",
+  "n": 556,
+  "n_target": null,
+  "n_holdout": 556,
+  "effect": null,
+  "ci": null,
+  "verdict": "UNSCORED",
+  "power_badge": "UNSCORED",
+  "effect_unit": "unscored",
+  "holdout": {
+    "start": "2026-10-01T00:00:00Z",
+    "end": "2027-03-01T00:00:00Z",
+    "timezone": "UTC",
+    "note": "score_on_this_tape=false, pnl_looked_at=false. Needs fill timestamps + 1s last-print. Not another leftover-marking quoting hyp. Second holdout 2026-11-10 ≤ t < 2026-11-24 UTC stays sealed. Unmerged stacked PR #12."
+  },
+  "pr": 12,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/12",
+  "hypothesis": "Intra-window timestamp quoting, structurally not join-touch leftover-marking, is frozen before any look at that variant's P&L on this tape."
+}

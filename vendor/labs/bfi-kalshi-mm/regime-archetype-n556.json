@@ -1,0 +1,26 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "kalshi-regime-archetype-bucket-grid-v1",
+  "name": "Kalshi regime/archetype bucket grid",
+  "title": "Kalshi regime/archetype bucket grid",
+  "freeze_hash": "4f615ab5f365229180395ce9d24488c55acd1373de3cb3249f8331c4ba6fd0d1",
+  "n": 556,
+  "n_target": null,
+  "n_holdout": 556,
+  "effect": 0,
+  "ci": null,
+  "verdict": "UNSCORED",
+  "power_badge": "UNSCORED",
+  "effect_unit": "completion_cells",
+  "holdout": {
+    "start": "2026-10-01T00:00:00Z",
+    "end": "2027-03-01T00:00:00Z",
+    "timezone": "UTC",
+    "note": "24 pre-declared cells. 0/24 clear two-sided completion CI-low ≥ 55%. Nearest powered cell spread:1_tick|liquidity:thick n_filled=33, 42.4% [25.8%, 59.4%]; local BE 90.9%. Diagnostic, not a fishing PASS. Second holdout sealed. Unmerged stacked PR #12."
+  },
+  "pr": 12,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/12",
+  "hypothesis": "A locked spread × event-time × liquidity × archetype bucket grid on the DEV split (n=556) yields at least one cell whose two-sided completion CI-low is ≥ 55% before any leftover-marking quoting hyp is scored."
+}

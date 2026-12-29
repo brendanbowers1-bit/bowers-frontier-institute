@@ -1,6 +1,5 @@
 import { featuredWork } from "@/data/featuredWork";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
 import { cn } from "@/lib/utils";
@@ -10,16 +9,21 @@ const STATUS_STYLE = {
   prototype: "text-[var(--color-accent)]",
   "research map": "text-[var(--color-gold)]",
   architecture: "text-[var(--color-ivory-muted)]",
+  "paper only": "text-[var(--color-gold)]",
+  open: "text-[var(--color-accent)]",
+  falsified: "text-[var(--color-gold)]",
+  methods: "text-[var(--color-ivory-muted)]",
 };
 
 export function FeaturedWork() {
+  const base = import.meta.env.BASE_URL;
   return (
     <section id="work" className="py-20 sm:py-28" aria-labelledby="work-title">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           label="Featured work"
           title="Selected research"
-          lead="Current and in-progress initiatives. Overview links are disabled until dedicated pages exist."
+          lead="Plain-English summaries of pinned lab programs. Paper/research only. Unrestricted Hodge is not claimed. No live trading."
         />
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -56,15 +60,12 @@ export function FeaturedWork() {
                 <p className="mt-3 flex-1 text-sm font-light leading-relaxed text-[var(--color-steel-light)]">
                   {item.description}
                 </p>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  disabled
-                  className="mt-5 w-fit px-0 font-mono-label text-[var(--color-steel)]"
-                  title="Overview page not yet available"
+                <a
+                  href={`${base}${item.href}`}
+                  className="mt-5 w-fit px-0 font-mono-label text-sm text-[var(--color-gold)] underline underline-offset-4"
                 >
-                  Overview — coming soon
-                </Button>
+                  Open published results
+                </a>
               </article>
             </Reveal>
           ))}

@@ -262,6 +262,43 @@ assertPin("kalshi-quoting-paired-flatten", byResearch["kalshi-quoting-paired-fla
   unmerged: true,
   status: "falsified",
 });
+assertPin("fx-eurchf-ortho-lowvol-diag", byResearch["fx-eurchf-ortho-lowvol-diag"], {
+  n: 2268,
+  metric: "0.473549",
+  pr: "/pull/36",
+  unmerged: true,
+  status: "falsified",
+});
+assertPin("fx-phase151-utility-frontier", byResearch["fx-phase151-utility-frontier"], {
+  n: 309,
+  metric: "0/20",
+  pr: "/pull/37",
+  unmerged: true,
+});
+assertPin("hodge-iter-612-type13", byResearch["hodge-iter-612-type13"], {
+  n: 8,
+  metric: "(1, 6, 1)",
+  pr: "/pull/71",
+  unmerged: true,
+});
+assertPin("soglia-fx-size-cal", byResearch["soglia-fx-size-cal"], {
+  n: 2816,
+  metric: "0.08 / 0.16",
+  pr: "/pull/7",
+  unmerged: true,
+});
+assertPin("arb-late-oracle-family", byResearch["arb-late-oracle-family"], {
+  n: 22,
+  metric: "22 / 200",
+  pr: "/pull/42",
+  unmerged: true,
+});
+assertPin("kalshi-regime-archetype", byResearch["kalshi-regime-archetype"], {
+  n: 556,
+  metric: "0 / 24",
+  pr: "/pull/12",
+  unmerged: true,
+});
 
 if (byFalsification["fx-vrp-dispersion-proxy-v1"]?.displayStatus !== "PASS") {
   fail("VRP overlay must be a PASS badge.");
@@ -313,6 +350,24 @@ if (byFalsification["pm-yes-no-complement-lastprint-v1"]?.displayStatus !== "UNS
 }
 if (byFalsification["kalshi-quoting-paired-flatten-v1"]?.displayStatus !== "FALSIFIED") {
   fail("Kalshi paired-flatten overlay must be a FALSIFIED badge.");
+}
+if (byFalsification["fx-eurchf-ortho-lowvol-diag-v1"]?.displayStatus !== "FALSIFIED") {
+  fail("EURCHF ortho overlay must be a FALSIFIED badge.");
+}
+if (byFalsification["fx-utility-frontier-v1"]?.displayStatus !== "PASS") {
+  fail("Utility-frontier overlay must pin the published PASS badge.");
+}
+if (byFalsification["soglia-fx-real-audit-v1"]?.displayStatus !== "FALSIFIED") {
+  fail("SOGLIA #6 size-control overlay must be a FALSIFIED badge.");
+}
+if (byFalsification["soglia-fx-size-cal-v1"]?.displayStatus !== "PASS") {
+  fail("SOGLIA #7 size-cal overlay must pin the published PASS badge.");
+}
+if (byFalsification["pm-late-oracle-family-v1"]?.displayStatus !== "FAIL-N") {
+  fail("Arb late-oracle overlay must be FAIL-N.");
+}
+if (byFalsification["kalshi-regime-archetype-bucket-grid-v1"]?.displayStatus !== "UNSCORED") {
+  fail("Kalshi regime-archetype overlay must stay UNSCORED.");
 }
 
 const ledger = falsification.multipleTesting?.publishedLedgers?.[0];
@@ -566,9 +621,12 @@ try {
     !csv.includes("fx-overhedge-replication-v1") ||
     !csv.includes("fx-phase150-grand-joint") ||
     !csv.includes("hodge-iter-611-van-geemen") ||
-    !csv.includes("kalshi-quoting-paired-flatten")
+    !csv.includes("kalshi-quoting-paired-flatten") ||
+    !csv.includes("fx-phase151-utility-frontier") ||
+    !csv.includes("hodge-iter-612-type13") ||
+    !csv.includes("soglia-fx-size-cal")
   ) {
-    fail("registry.csv is missing Round 13/14 pin ids.");
+    fail("registry.csv is missing Round 13/14/15 pin ids.");
   }
   if (!atom.includes("http://www.w3.org/2005/Atom") || !atom.includes("Not a trading feed")) {
     fail("feed.xml must be a paper-only Atom feed.");
@@ -578,15 +636,17 @@ try {
     !atom.includes("fx-romano-wolf-ledger-v1") ||
     !atom.includes("hodge-iter-609-schoen-qsqrt3") ||
     !atom.includes("fx-phase150-joint-rw-synthesis-v1") ||
-    !atom.includes("hodge-iter-611-van-geemen")
+    !atom.includes("hodge-iter-611-van-geemen") ||
+    !atom.includes("fx-phase151-academic-ledger-v1") ||
+    !atom.includes("soglia-fx-size-cal-v1")
   ) {
-    fail("feed.xml is missing Round 13/14 pin ids.");
+    fail("feed.xml is missing Round 13/14/15 pin ids.");
   }
 } catch (error) {
   fail(`CSV/Atom export is missing or unreadable: ${error.message}`);
 }
 
-const htmlFiles = ["index.html", "research.html", "falsification.html", "methods.html"];
+const htmlFiles = ["index.html", "research.html", "falsification.html", "methods.html", "falsified.html"];
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   if (!html.includes('rel="canonical"')) {
@@ -608,7 +668,7 @@ if (!robots.includes("Sitemap:")) {
 }
 try {
   const sitemap = await readFile("public/sitemap.xml", "utf8");
-  for (const path of ["research.html", "falsification.html", "methods.html", "registry.json", "registry.csv", "feed.xml"]) {
+  for (const path of ["research.html", "falsification.html", "methods.html", "falsified.html", "registry.json", "registry.csv", "feed.xml"]) {
     if (!sitemap.includes(path)) {
       fail(`sitemap.xml is missing ${path}.`);
     }

@@ -7,6 +7,7 @@ const appShell = [
   `${basePath}research.html`,
   `${basePath}falsification.html`,
   `${basePath}methods.html`,
+  `${basePath}falsified.html`,
   `${basePath}health.json`,
   `${basePath}manifest.webmanifest`,
   `${basePath}favicon.svg`,

@@ -1,0 +1,177 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-lab#37 registry.json and PR body. Family G RW 27/27 worse than static. A–F joint 10/53. Not recomputed. Not a trading edge.",
+  "pr": 37,
+  "sha": "621785002441c04799374fbf5fa5f541c3db3782",
+  "publishedLedger": {
+    "lab": "bfi-finance-lab",
+    "sourcePr": 37,
+    "sourcePrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/37",
+    "sourceSha": "621785002441c04799374fbf5fa5f541c3db3782",
+    "unmergedStacked": true,
+    "romanoWolfComputed": true,
+    "m": 86,
+    "grandJointAF": {
+      "families": "A-F",
+      "m": 53,
+      "primaryBlock": 10,
+      "rw5": {
+        "10": 10
+      },
+      "note": "Primary b=10 RW 10/53: 6 EWMA G10 drag + 4 Family F asymm_vol. c10 classified underpowered_for_joint_control (joint RW p=0.0917, MDE 0.956, |β|/MDE 0.913, power 0.395)."
+    },
+    "families": [
+      {
+        "name": "Academic Family G (utility-frontier G10 hedges)",
+        "m": 27,
+        "holm5": 27,
+        "bh5": 27,
+        "rw5": 27,
+        "rwScored": 27,
+        "note": "0/20 KS gamma × cost cells beat static 100% on CE. impossibility_frontier true. CE −182.8763 at γ=4 5bp. RW 27/27 remain worse than static."
+      },
+      {
+        "name": "Academic Family H (C11/C12)",
+        "m": 6,
+        "holm5": 1,
+        "bh5": 1,
+        "rw5": 1,
+        "rwScored": 6,
+        "note": "Sole survivor c11_imbalance_hml +5.88% RW p=0.000."
+      },
+      {
+        "name": "Grand joint A–F",
+        "m": 53,
+        "holm5": null,
+        "bh5": null,
+        "rw5": 10,
+        "rwScored": 53,
+        "note": "Primary b=10 RW 10/53. Not a trading edge."
+      }
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "fx-utility-frontier-v1",
+      "title": "Family G utility-frontier and tail-risk sensitivity",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 37,
+      "registration": "retrospective",
+      "hypothesis": "Map the utility and tail-risk frontier of G10 Kroner-Sultan EWMA dynamic hedges vs static 100% at gamma in {1,2,4,8,12} and roll costs {0,2,5,10} bp, plus expanding-window CRRA-optimal, CVaR-constrained, and max-drawdown-constrained rules, under B=1200 studentized Romano-Wolf. Either identify the (gamma, cost) cells where dynamic hedging outperforms static 100% on CE, or establish a sharp negative result.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-carry-preserving-hedge-v1",
+      "verifyCommand": "python3 scripts/validate_phase151_academic_suite.py",
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 309,
+        "note": "0/20 KS gamma x cost cells beat static 100% on CE_gamma (impossibility_frontier=true). Least-bad gamma=12 at 0bp CE -76.9. Family G RW 27/27 (all worse than static). Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0,
+        "n_frontier_cells": 20
+      },
+      "spec_hash": "1c83fd78ed683854546f64687884da0171887897a2903cfbbc241ee87818c970"
+    },
+    {
+      "id": "fx-c10-joint-power-mde-v1",
+      "title": "C10 joint power/MDE and PPW block-length study",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 37,
+      "registration": "retrospective",
+      "hypothesis": "Formal power/MDE and Patton-Politis-White (2009) optimal block-length study of c10_hml_beta_dvol on the grand joint Families A-E pool (m=41) and the expanded A-E+F pool (m=53) to classify the Family E singleton as underpowered for joint control versus a genuine null.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-c10-hml-dvol-stress-v1",
+      "verifyCommand": "python3 scripts/validate_phase151_academic_suite.py",
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 388,
+        "note": "c10 classified underpowered_for_joint_control on A-E m=41 and A-E+F m=53 at b=10. Joint RW p=0.0917 at b=10. MDE stepdown 0.956 vs |beta|=0.873 (obs/MDE=0.913); power at observed alt 0.395. AF joint RW 10/53. Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0,
+        "n_tests_ae": 41,
+        "power_badge": "underpowered_for_joint_control"
+      },
+      "spec_hash": "93fd101dc7052e9c88672380a8ecbb0b7bd7ba8088065734692b7088fd34c16f"
+    },
+    {
+      "id": "fx-challenge-lr-imbalance-v1",
+      "title": "C11 LRV dollar-carry and global-imbalance analogue",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 37,
+      "registration": "retrospective",
+      "hypothesis": "Retrospective empirical challenge C11 to Lustig, Roussanov & Verdelhan (2011, 2014) dollar-carry / two-factor spanning and Della Corte, Riddiough & Sarno (2016) global-imbalance currency premia on pinned ECB/BIS fixtures.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-challenge-dollar-vol-hedge-v1",
+      "verifyCommand": "python3 scripts/validate_phase151_academic_suite.py",
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 23,
+        "note": "Dollar-carry -0.70% ann (RW p=0.92). HML alpha after DOL -0.92% (RW p=0.92). BIS 12m rate-gap imbalance HML +5.88% (Family H RW p=0.000, sole 1/6 H survivor). Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0
+      },
+      "spec_hash": "8a7d1fedd1d68e0b32fff495bbf8c43d5ba1f567edfcf486cc3448b460930f23"
+    },
+    {
+      "id": "fx-challenge-menkhoff-mom-combo-v1",
+      "title": "C12 Menkhoff momentum variants and mom-value combo",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 37,
+      "registration": "retrospective",
+      "hypothesis": "Retrospective empirical challenge C12 to Menkhoff, Sarno, Schmeling & Schrimpf (2012, 2017) currency momentum/value on pinned 2010-2026 ECB/BIS fixtures, distinct from C9.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-challenge-lr-imbalance-v1",
+      "verifyCommand": "python3 scripts/validate_phase151_academic_suite.py",
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 23,
+        "note": "6-1 momentum +2.64% (RW p=0.632). High-vol-state 12-1 momentum -1.50% (RW p=0.744). 50/50 mom+value combo +0.58% (RW p=0.920). None survive Family H RW. Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0
+      },
+      "spec_hash": "24be8489f3c32e79637482cda2e83202b6ac559518a731d79e2f222bbc4b5f81"
+    },
+    {
+      "id": "fx-phase151-academic-ledger-v1",
+      "title": "Phase 151 Holm/BH/Romano-Wolf academic ledger",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 37,
+      "registration": "retrospective",
+      "hypothesis": "Append-only Phase 151 multiple-testing ledger that scores Family G (utility-frontier and tail-risk G10 hedges), Family H (C11/C12 challenges), and the expanded Families A-F joint synthesis (m=53) with Holm, Benjamini-Hochberg, and studentized Romano-Wolf.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-phase150-academic-ledger-v1",
+      "verifyCommand": "python3 scripts/validate_phase151_academic_suite.py",
+      "result": {
+        "effect": 3,
+        "effect_unit": "families_scored",
+        "holdout_touched": false,
+        "n": 86,
+        "note": "Family G m=27: RW<0.05 27/27 (all worse than static 100%; 0/20 CE cells positive). Family H m=6: RW<0.05 1/6 (c11_imbalance_hml). Families A-F joint m=53: RW<0.05 10/53 at b=10. phase147/148/149/150 ledgers untouched. Origin 109 frozen.",
+        "verdict": "PASS",
+        "prior_verdicts_restated": false,
+        "families_scored": 3,
+        "romano_wolf_computed": true
+      },
+      "spec_hash": "77201d0a71fc94ae97213d5e70fdd8db00b0e94d49b1ca74922624e670ade330"
+    }
+  ]
+}

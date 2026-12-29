@@ -2,14 +2,16 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-test("Lighthouse locks 3-run medians at perf ≥0.95 and a11y 1.00 on every page", async () => {
+test("Lighthouse locks 3-run medians at all categories ≥0.95 and a11y 1.00 on every page", async () => {
   const config = JSON.parse(await readFile("lighthouserc.json", "utf8"));
   assert.equal(config.ci.collect.numberOfRuns, 3);
   assert.equal(config.ci.assert.aggregationMethod, "median");
   assert.equal(config.ci.assert.assertions["categories:performance"][1].minScore, 0.95);
   assert.equal(config.ci.assert.assertions["categories:accessibility"][1].minScore, 1);
+  assert.equal(config.ci.assert.assertions["categories:best-practices"][1].minScore, 0.95);
+  assert.equal(config.ci.assert.assertions["categories:seo"][1].minScore, 0.95);
   const urls = config.ci.collect.url;
-  for (const path of ["/", "/research.html", "/falsification.html", "/methods.html", "/trades.html"]) {
+  for (const path of ["/", "/research.html", "/falsification.html", "/methods.html", "/falsified.html", "/trades.html"]) {
     assert.equal(urls.includes(path), true, `missing ${path}`);
   }
 });

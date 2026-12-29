@@ -3,11 +3,12 @@ import { readFile } from "node:fs/promises";
 const failures = [];
 const fail = (message) => failures.push(message);
 
-const [indexHtml, researchHtml, falsificationHtml, methodsHtml, dashboard, dashboardCss, indexCss] = await Promise.all([
+const [indexHtml, researchHtml, falsificationHtml, methodsHtml, falsifiedHtml, dashboard, dashboardCss, indexCss] = await Promise.all([
   readFile("index.html", "utf8"),
   readFile("research.html", "utf8"),
   readFile("falsification.html", "utf8"),
   readFile("methods.html", "utf8"),
+  readFile("falsified.html", "utf8"),
   readFile("src/components/Br3nDashboard.jsx", "utf8"),
   readFile("src/components/Br3nDashboard.css", "utf8"),
   readFile("src/index.css", "utf8"),
@@ -89,6 +90,25 @@ if (!methodsHtml.includes('rel="canonical"')) {
   fail("methods.html must include a canonical URL.");
 }
 
+if (!falsifiedHtml.includes('lang="en"')) {
+  fail("falsified.html must set html lang.");
+}
+if (!falsifiedHtml.includes('name="viewport"')) {
+  fail("falsified.html must include a viewport meta tag.");
+}
+if (!falsifiedHtml.includes("skip-link") || !falsifiedHtml.includes('href="#what-we-falsified"')) {
+  fail("falsified.html must include a skip link to what we falsified.");
+}
+if (falsifiedHtml.includes("fonts.googleapis.com")) {
+  fail("Falsified page must self-host fonts instead of Google Fonts.");
+}
+if (!falsifiedHtml.includes('property="og:image"') || !falsifiedHtml.includes("og:image:alt")) {
+  fail("Falsified page must include an Open Graph image with alt text.");
+}
+if (!falsifiedHtml.includes('rel="canonical"')) {
+  fail("falsified.html must include a canonical URL.");
+}
+
 if (indexHtml.includes("fonts.googleapis.com")) {
   fail("Dashboard must self-host fonts instead of Google Fonts.");
 }
@@ -112,16 +132,18 @@ if (
   !indexHtml.includes('property="og:image"') ||
   !researchHtml.includes('property="og:image"') ||
   !falsificationHtml.includes('property="og:image"') ||
-  !methodsHtml.includes('property="og:image"')
+  !methodsHtml.includes('property="og:image"') ||
+  !falsifiedHtml.includes('property="og:image"')
 ) {
-  fail("Dashboard, research, falsification, and methods pages must include an Open Graph image.");
+  fail("Dashboard, research, falsification, methods, and falsified pages must include an Open Graph image.");
 }
 
 if (
   !indexHtml.includes("og:image:alt") ||
   !researchHtml.includes("og:image:alt") ||
   !falsificationHtml.includes("og:image:alt") ||
-  !methodsHtml.includes("og:image:alt")
+  !methodsHtml.includes("og:image:alt") ||
+  !falsifiedHtml.includes("og:image:alt")
 ) {
   fail("Open Graph images must include alt text.");
 }
@@ -130,7 +152,8 @@ if (
   !indexHtml.includes("twitter:image:alt") ||
   !researchHtml.includes("twitter:image:alt") ||
   !falsificationHtml.includes("twitter:image:alt") ||
-  !methodsHtml.includes("twitter:image:alt")
+  !methodsHtml.includes("twitter:image:alt") ||
+  !falsifiedHtml.includes("twitter:image:alt")
 ) {
   fail("Twitter card images must include alt text.");
 }

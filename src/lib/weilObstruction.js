@@ -4,7 +4,7 @@ export const WEIL_OBSTRUCTION = {
   paperOnly: true,
   unrestrictedHodge: "open",
   notACounterexample: true,
-  note: "Verified certificate counts only. Hom-cups hit Q(i) disc 1 and miss Q(sqrt(-3)). Remaining members sit outside Schoen, Markman, and Hom-cups. A numerical Poincaré d=2 match with BBF disc 2 is not a cycle. The van Geemen half-twist has Hodge numbers (2,4,2) and is not K3 type. Unrestricted Hodge remains open.",
+  note: "Verified certificate counts only. Hom-cups hit Q(i) disc 1 and miss Q(sqrt(-3)). Remaining members sit outside Schoen, Markman, and Hom-cups. A numerical Poincaré d=2 match with BBF disc 2 is not a cycle. The van Geemen half-twist has Hodge numbers (2,4,2) and is not K3 type. Type-(1,3) is K3 type (1,6,1) and is not Weil type (2,2). Unrestricted Hodge remains open and is not claimed.",
   halfTwist: {
     construction: "van Geemen half-twist",
     hodgeNumbers: [2, 4, 2],
@@ -13,6 +13,17 @@ export const WEIL_OBSTRUCTION = {
     labCycle: false,
     unrestrictedHodge: "open",
     source: "Hodge #69 certificate",
+  },
+  type13: {
+    construction: "type-(1,3) Nikulin embedding",
+    hodgeNumbers: [1, 6, 1],
+    k3Type: true,
+    signature: [2, 6],
+    remainingWeilHodge: [2, 4, 2],
+    remainingWeilIhs: false,
+    labCycle: false,
+    unrestrictedHodge: "open",
+    source: "Hodge #71 certificate",
   },
   members: [
     {

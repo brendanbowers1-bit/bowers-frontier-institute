@@ -280,4 +280,25 @@ test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(paired.status, "falsified");
   assert.equal(paired.n, 556);
   assert.match(paired.metrics[0].value, /−\$1\.52/);
+
+  const ortho = byId["fx-eurchf-ortho-lowvol-diag"];
+  assert.equal(ortho.status, "falsified");
+  assert.equal(ortho.n, 2268);
+  assert.match(ortho.verdict, /FALSIFIED/);
+
+  const utility = byId["fx-phase151-utility-frontier"];
+  assert.equal(utility.n, 309);
+  assert.equal(utility.metrics[0].value, "0/20");
+  assert.match(utility.verdict, /not a trading edge/i);
+
+  const hodge612 = byId["hodge-iter-612-type13"];
+  assert.equal(hodge612.n, 8);
+  assert.equal(hodge612.metrics[0].value, "(1, 6, 1)");
+  assert.match(hodge612.verdict, /unrestricted Hodge remains open/i);
+  assert.equal(hodge612.predecessorId, "hodge-iter-611-van-geemen");
+
+  const soglia = byId["soglia-fx-size-cal"];
+  assert.equal(soglia.n, 2816);
+  assert.equal(soglia.metrics[2].value, "2");
+  assert.match(soglia.verdict, /genuine_null/i);
 });

@@ -61,19 +61,26 @@ test("Weil obstruction map is scoped to verified certificate counts and keeps un
   assert.deepEqual(WEIL_OBSTRUCTION.halfTwist.hodgeNumbers, [2, 4, 2]);
   assert.equal(WEIL_OBSTRUCTION.halfTwist.k3Type, false);
   assert.equal(WEIL_OBSTRUCTION.halfTwist.labCycle, false);
+  assert.deepEqual(WEIL_OBSTRUCTION.type13.hodgeNumbers, [1, 6, 1]);
+  assert.equal(WEIL_OBSTRUCTION.type13.k3Type, true);
+  assert.equal(WEIL_OBSTRUCTION.type13.remainingWeilIhs, false);
 });
 
-test("Grand joint Romano–Wolf panel pins published 6/41 and power badges without inventing genuine_null", () => {
+test("Grand joint Romano–Wolf panel pins published 6/41, A–F 10/53, and genuine_null from SOGLIA #7 only", () => {
   assert.equal(GRAND_JOINT_RW.paperOnly, true);
   assert.equal(GRAND_JOINT_RW.notATradingEdge, true);
   assert.equal(GRAND_JOINT_RW.grandJoint.m, 41);
   assert.equal(GRAND_JOINT_RW.grandJoint.rw5[5], 7);
   assert.equal(GRAND_JOINT_RW.grandJoint.rw5[10], 6);
   assert.equal(GRAND_JOINT_RW.grandJoint.rw5[20], 10);
+  assert.equal(GRAND_JOINT_RW.grandJointAF.m, 53);
+  assert.equal(GRAND_JOINT_RW.grandJointAF.rw5[10], 10);
   assert.equal(GRAND_JOINT_RW.power.n80, 2854);
-  assert.equal(GRAND_JOINT_RW.power.genuineNullPublished, 0);
+  assert.equal(GRAND_JOINT_RW.power.genuineNullPublished, 2);
   const byId = Object.fromEntries(GRAND_JOINT_RW.power.rows.map((row) => [row.id, row]));
   assert.equal(byId["historical-n80"].badge, "underpowered");
   assert.equal(byId["fx-vrp-semivariance-asymm-v1"].badge, "FALSIFIED");
   assert.equal(byId["kalshi-quoting-paired-flatten-v1"].badge, "FALSIFIED");
+  assert.equal(byId["soglia-fx-size-cal-v1"].badge, "genuine_null");
+  assert.equal(byId["fx-c10-joint-power-mde-v1"].badge, "underpowered");
 });

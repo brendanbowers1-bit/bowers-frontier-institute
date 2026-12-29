@@ -20,7 +20,7 @@ test("public registry is paper-only and matches UI counts", () => {
   assert.equal(registry.falsification.length >= 84, true);
   assert.deepEqual(registry.counts.statusCounts, falsification.statusCounts);
   assert.equal(registry.counts.statusCounts.FALSIFIED >= 31, true);
-  assert.equal(registry.counts.statusCounts["FAIL-N"], 8);
+  assert.equal(registry.counts.statusCounts["FAIL-N"] >= 8, true);
   assert.equal(registry.counts.statusCounts.UNSCORED >= 6, true);
   assert.equal(registry.counts.statusCounts.PASS >= 39, true);
 });
