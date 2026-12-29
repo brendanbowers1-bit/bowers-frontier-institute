@@ -467,6 +467,9 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByTestId("replication-json")).toHaveAttribute("href", /replication-manifest\.json$/);
   await expect(page.getByTestId("replication-row-fx-hash-chain-provenance-v1")).toContainText("pass");
   await expect(page.getByTestId("replication-row-hodge-iter-614-remaining-mt")).toContainText("3");
+  await expect(page.getByTestId("cross-repo-audit")).toBeVisible();
+  await expect(page.getByTestId("cross-repo-row-bfi-finance-lab-51")).toContainText("20");
+  await expect(page.getByTestId("cross-repo-row-hodge-research-77")).toContainText("2");
   await expect(page.getByRole("heading", { name: /Grand joint Romano–Wolf and power\/MDE/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Falsification chains/i })).toBeVisible();
   await expect(page.getByTestId("lineage-chain-fx-garch-evt-xi-bound")).toBeVisible();
@@ -520,4 +523,55 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await page.getByTestId("falsified-filter-reset").click();
   await page.getByTestId("falsified-filter-method").selectOption("RW");
   await expect(page.locator("[data-testid^='falsified-open-']").first()).toBeVisible();
+  await page.getByTestId("falsified-filter-reset").click();
+  await page.getByTestId("falsified-filter-domain").selectOption("Kalshi");
+  await expect(page.locator("[data-testid^='falsified-open-']").first()).toBeVisible();
+  const [falsifiedJson] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByTestId("falsified-export-json").click(),
+  ]);
+  expect(falsifiedJson.suggestedFilename()).toMatch(/falsified-.*\.json/);
+  const [falsifiedCsv] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByTestId("falsified-export-csv").click(),
+  ]);
+  expect(falsifiedCsv.suggestedFilename()).toMatch(/\.csv$/);
+  const [falsifiedBib] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByTestId("falsified-export-bibtex").click(),
+  ]);
+  expect(falsifiedBib.suggestedFilename()).toMatch(/\.bib$/);
+});
+
+test("research and falsified explorers have zero console errors", async ({ page }) => {
+  const errors = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") {
+      errors.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => {
+    errors.push(String(error));
+  });
+
+  await page.goto("/research.html?lang=en", { waitUntil: "domcontentloaded" });
+  await expect(page.getByTestId("research-filter")).toBeVisible();
+  await page.getByTestId("research-filter-domain").selectOption("FX");
+  await page.getByTestId("research-filter-verdict").selectOption("FALSIFIED");
+  await page.getByTestId("research-filter-method").selectOption("Holm");
+  await expect(page.getByTestId("research-filter-count")).toBeVisible();
+  const [researchJson] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByTestId("research-export-json").click(),
+  ]);
+  expect(researchJson.suggestedFilename()).toMatch(/research-.*\.json/);
+  await page.getByTestId("research-export-csv").click({ trial: true });
+  await page.getByTestId("research-export-bibtex").click({ trial: true });
+
+  await page.goto("/falsified.html?lang=en", { waitUntil: "domcontentloaded" });
+  await expect(page.getByTestId("falsified-filter-domain")).toBeVisible();
+  await page.getByTestId("falsified-filter-domain").selectOption("SOGLIA");
+  await page.getByTestId("falsified-filter-verdict").selectOption("FALSIFIED");
+  await page.getByTestId("falsified-filter-method").selectOption("RW");
+  expect(errors, errors.join("\n")).toEqual([]);
 });

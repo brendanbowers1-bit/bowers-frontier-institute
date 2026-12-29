@@ -481,7 +481,7 @@
   max-width: 38rem;
   margin: 1.55rem 0 0;
   font-size: clamp(1rem, 1.4vw, 1.18rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.8;
   color: rgba(244, 244, 239, 0.52);
 }

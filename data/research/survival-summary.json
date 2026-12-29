@@ -3,13 +3,13 @@
   "paperResearchOnly": true,
   "notATradingEdge": true,
   "updated": "2026-12-29",
-  "tested": 134,
-  "scored": 118,
+  "tested": 147,
+  "scored": 130,
   "statusCounts": {
-    "FALSIFIED": 42,
+    "FALSIFIED": 45,
     "FAIL-N": 9,
-    "UNSCORED": 16,
-    "PASS": 67
+    "UNSCORED": 17,
+    "PASS": 76
   },
   "conservativeHolm": 0,
   "conservativeBh": 0,
@@ -22,5 +22,5 @@
     "m": 53
   },
   "genuineNullPublished": 2,
-  "genuineNullNote": "SOGLIA FX #7 only (2 cells). Family C 24/24 and 36/36 genuine_null labels stay out of grand-joint."
+  "genuineNullNote": "SOGLIA FX #7 only (2 cells). Family C 24/24, 36/36, and 72/72 genuine_null labels stay out of grand-joint."
 }

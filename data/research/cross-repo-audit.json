@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "paperResearchOnly": true,
+  "notATradingEdge": true,
+  "updated": "2026-12-22",
+  "count": 5,
+  "pins": [
+    {
+      "lab": "bfi-finance-lab",
+      "pr": 50,
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/50",
+      "sha": "3557bfaf4c568b63b549d18600b636b39cc61f07",
+      "specHash": "sha256:916345e74645a605bc95a3f2c005ae49f9d1d2f9e967411622e8141d7d8ff811",
+      "specPublished": true,
+      "hashChainArtifacts": 0,
+      "independentVerifierCount": 1,
+      "freshness": "pinned-unmerged",
+      "tip": false,
+      "ids": [
+        "fx-hml-fx-phase161-v1",
+        "fx-hml-fx-nested-span-v1",
+        "fx-ewma-mechanism-holm-sign-v1",
+        "fx-gfc-n7-not-tested-v1"
+      ]
+    },
+    {
+      "lab": "bfi-finance-lab",
+      "pr": 51,
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/51",
+      "sha": "a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      "specHash": "sha256:a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      "specPublished": false,
+      "hashChainArtifacts": 20,
+      "independentVerifierCount": 1,
+      "freshness": "current",
+      "tip": true,
+      "ids": [
+        "fx-ratedisp-ablation-v1",
+        "fx-harx-ratedisp-g10-v1",
+        "fx-harx-dist-tail-v1",
+        "fx-hash-chain-provenance-r17-v1"
+      ]
+    },
+    {
+      "lab": "hodge-research",
+      "pr": 77,
+      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/77",
+      "sha": "26ddb101b74d4f2044ebb2988d4f421be589a5b3",
+      "specHash": "sha256:26ddb101b74d4f2044ebb2988d4f421be589a5b3",
+      "specPublished": false,
+      "hashChainArtifacts": 0,
+      "independentVerifierCount": 2,
+      "freshness": "pinned-unmerged",
+      "tip": true,
+      "ids": [
+        "hodge-iter-615-weierstrass"
+      ]
+    },
+    {
+      "lab": "bfi-kalshi-mm",
+      "pr": 18,
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/18",
+      "sha": "530d0e5707d2219c7bf7ed846f7b56458eca3d35",
+      "specHash": "sha256:530d0e5707d2219c7bf7ed846f7b56458eca3d35",
+      "specPublished": false,
+      "hashChainArtifacts": 0,
+      "independentVerifierCount": 1,
+      "freshness": "current",
+      "tip": true,
+      "ids": [
+        "kalshi-no-arb-frontier-v1"
+      ]
+    },
+    {
+      "lab": "bfi-finance-agents",
+      "pr": 12,
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/12",
+      "sha": "a21a868fda39809b1654b1f2db89cc6d9a7af807",
+      "specHash": "sha256:cdf798079ddb921f798fbfc47df349023522e1568915b6bed5d85a8415cfad31",
+      "specPublished": true,
+      "hashChainArtifacts": 0,
+      "independentVerifierCount": 1,
+      "freshness": "current",
+      "tip": true,
+      "ids": [
+        "soglia-fx-as-caviar-v1",
+        "soglia-fx-vol-race-v1",
+        "soglia-fx-turnover-genuine-null-v1",
+        "soglia-fx-crisis-invariance-v1"
+      ]
+    }
+  ]
+}

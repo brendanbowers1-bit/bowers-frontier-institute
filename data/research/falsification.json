@@ -194,7 +194,9 @@
           "round16-eurchf-flip-decomp.json",
           "round23-phase158.json",
           "round24-phase159.json",
-          "round25-phase160.json"
+          "round25-phase160.json",
+          "round26-phase161.json",
+          "round17-ratedisp-g10.json"
         ],
         "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -505,6 +507,38 @@
               "fx-hml-fx-stitch-v1"
             ],
             "note": "EWMA Holm 0/3 hedge_drag_is_regime_conditional=false. HML_FX 5.51%/yr is_just_dollar_factor=false. claim_upgraded=false."
+          },
+          {
+            "sha": "3557bfaf4c568b63b549d18600b636b39cc61f07",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/50",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-hml-fx-phase161",
+              "fx-hml-fx-phase161-v1",
+              "fx-hml-fx-nested-span",
+              "fx-hml-fx-nested-span-v1",
+              "fx-ewma-mechanism-holm-sign",
+              "fx-ewma-mechanism-holm-sign-v1",
+              "fx-gfc-n7-not-tested",
+              "fx-gfc-n7-not-tested-v1"
+            ],
+            "note": "Phase 161. HML_FX 4.85%/yr n=337. Nested spanning Holm 0/4 RW 1/4 full_nest_spanned_at_05=true. EWMA Holm-with-sign 0/3. GFC n=7 not_tested_n_lt_12. Linter 73/73. Spec 916345e7…. C11 stays FALSIFIED."
+          },
+          {
+            "sha": "a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/51",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-ratedisp-ablation",
+              "fx-ratedisp-ablation-v1",
+              "fx-harx-ratedisp-g10",
+              "fx-harx-ratedisp-g10-v1",
+              "fx-harx-dist-tail",
+              "fx-harx-dist-tail-v1",
+              "fx-hash-chain-provenance-r17",
+              "fx-hash-chain-provenance-r17-v1"
+            ],
+            "note": "Round 17 lab stack on #46. Rate-disp ablation PASS. G10 HAR-X RW 3/6. HAR-Q 4/6. Hash-chain 20/20. Spec hashes not published in the PR body."
           }
         ]
       },
@@ -537,7 +571,8 @@
           "iter-611-van-geemen.json",
           "iter-612-type13.json",
           "iter-613-type13-cm.json",
-          "iter-614-remaining-mt.json"
+          "iter-614-remaining-mt.json",
+          "iter-615-weierstrass.json"
         ],
         "freshness": {
           "headBranchPrefix": "cursor/hodge-",
@@ -624,6 +659,15 @@
               "hodge-iter-614-remaining-mt"
             ],
             "note": "Iteration 614 remaining Weil MT SU(2,2), quaternion KS non-split, Clemens–Schmid rank 2, three verifiers. Unrestricted Hodge open."
+          },
+          {
+            "sha": "26ddb101b74d4f2044ebb2988d4f421be589a5b3",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/77",
+            "unmergedStacked": true,
+            "ids": [
+              "hodge-iter-615-weierstrass"
+            ],
+            "note": "Iteration 615 Weierstrass Kodaira II*+I0*+8I1, Euler 24, U⊕E8⊕D4 disc 4. Griffiths J² dim_C=28. N(W_K) rank 2 Hodge-flat. Abel–Jacobi not engaged. Brauer order 2. Two verifiers. Unrestricted Hodge open."
           }
         ]
       },
@@ -643,7 +687,8 @@
           "quoting-intra-window-timestamp-n556.json",
           "structural-scanner-census.json",
           "subset-select-bucket-grid.json",
-          "quoting-immediate-cross-n2016.json"
+          "quoting-immediate-cross-n2016.json",
+          "round18-no-arb-frontier.json"
         ],
         "registrySha": "0fea7451abea067023a727246daf6b45f074d6b5",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
@@ -697,6 +742,16 @@
               "kalshi-quoting-immediate-cross-complete-v1"
             ],
             "note": "Immediate-cross OOS FAIL. 27.8% completion. −$0.33/100. DSR 0.00. n=2016."
+          },
+          {
+            "sha": "530d0e5707d2219c7bf7ed846f7b56458eca3d35",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/18",
+            "unmergedStacked": true,
+            "ids": [
+              "kalshi-no-arb-frontier",
+              "kalshi-no-arb-frontier-v1"
+            ],
+            "note": "3-snapshot NO_ARB frontier. 0 after-fee taker arbs on all 3 snaps. Unique markets 161393/161410/161913. Spec hash not published."
           }
         ]
       },
@@ -713,7 +768,8 @@
           "round8-soglia-regime-sign.json",
           "round9-soglia-xsection.json",
           "round10-soglia-mcs.json",
-          "round11-soglia-garch-holdout.json"
+          "round11-soglia-garch-holdout.json",
+          "round12-soglia-dyn-tail.json"
         ],
         "overlays": [
           {
@@ -777,6 +833,22 @@
               "soglia-fx-em-pre2015-holdout-v1"
             ],
             "note": "GARCH/GJR vs RV20; CAViaR CC; vol-targeted 0/12; EM pre-2015 RV20 +34.70 bp. Family C 36/36 genuine_null stays out of grand-joint."
+          },
+          {
+            "sha": "a21a868fda39809b1654b1f2db89cc6d9a7af807",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/12",
+            "unmergedStacked": true,
+            "ids": [
+              "soglia-fx-as-caviar",
+              "soglia-fx-as-caviar-v1",
+              "soglia-fx-vol-race",
+              "soglia-fx-vol-race-v1",
+              "soglia-fx-turnover-genuine-null",
+              "soglia-fx-turnover-genuine-null-v1",
+              "soglia-fx-crisis-invariance",
+              "soglia-fx-crisis-invariance-v1"
+            ],
+            "note": "Round 12. Family A AS-CAViaR 0/0/0 FALSIFIED 17/18 genuine_null. Family B MCS {median-12} PASS. Family C 72/72 genuine_null out of grand-joint. Family D Holm 6/6 clustering present. SPEC cdf79807…. Metric 7de826b9…."
           }
         ]
       }
@@ -784,10 +856,10 @@
   },
   "disclaimer": "Pinned falsification book from Arb registry.v1.json, the finance lab registry, and the Kalshi confirmatory tape. Statuses are FALSIFIED, FAIL-N (n below the frozen n_target), UNSCORED, or PASS. PASS is a pre-registered statistical gate only. Not a trading edge. Nothing here is a live order, fund transfer, or advice.",
   "statusCounts": {
-    "FALSIFIED": 42,
+    "FALSIFIED": 45,
     "FAIL-N": 9,
-    "UNSCORED": 16,
-    "PASS": 67
+    "UNSCORED": 17,
+    "PASS": 76
   },
   "multipleTesting": {
     "alpha": 0.05,
@@ -809,45 +881,45 @@
       },
       {
         "lab": "bfi-finance-lab",
-        "testsRun": 89,
-        "passCount": 61,
+        "testsRun": 97,
+        "passCount": 67,
         "alpha": 0.05,
-        "expectedFalsePositives": 4.45,
-        "scoredTests": 87,
-        "rawPassRate": 0.6854,
+        "expectedFalsePositives": 4.85,
+        "scoredTests": 94,
+        "rawPassRate": 0.6907,
         "holmPassCount": 0,
         "holmPassRate": 0,
         "bhFdrPassCount": 0,
         "bhFdrPassRate": 0,
-        "holmAlpha": 0.000575
+        "holmAlpha": 0.000532
       },
       {
         "lab": "bfi-finance-agents",
-        "testsRun": 9,
-        "passCount": 6,
+        "testsRun": 13,
+        "passCount": 8,
         "alpha": 0.05,
-        "expectedFalsePositives": 0.45,
-        "scoredTests": 9,
-        "rawPassRate": 0.6667,
+        "expectedFalsePositives": 0.65,
+        "scoredTests": 13,
+        "rawPassRate": 0.6154,
         "holmPassCount": 0,
         "holmPassRate": 0,
         "bhFdrPassCount": 0,
         "bhFdrPassRate": 0,
-        "holmAlpha": 0.005556
+        "holmAlpha": 0.003846
       },
       {
         "lab": "bfi-kalshi-mm",
-        "testsRun": 11,
-        "passCount": 0,
+        "testsRun": 12,
+        "passCount": 1,
         "alpha": 0.05,
-        "expectedFalsePositives": 0.55,
-        "scoredTests": 6,
-        "rawPassRate": 0,
+        "expectedFalsePositives": 0.6,
+        "scoredTests": 7,
+        "rawPassRate": 0.0833,
         "holmPassCount": 0,
         "holmPassRate": 0,
         "bhFdrPassCount": 0,
         "bhFdrPassRate": 0,
-        "holmAlpha": 0.008333
+        "holmAlpha": 0.007143
       }
     ],
     "publishedLedgers": [
@@ -1176,6 +1248,7 @@
       "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect −$7.06 / 100 contracts. Not a trading edge.",
       "note": "",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1216,6 +1289,7 @@
       "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect −20.01 bps. Not a trading edge.",
       "note": "",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1256,6 +1330,7 @@
       "verdict": "FAIL-N. n=327 missed the frozen n_target=400. Lab verdict FALSIFIED is not promoted. Not a trading edge.",
       "note": "primary holdout; second holdout 2026-11-10 to 2026-11-24 stayed sealed",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1296,6 +1371,7 @@
       "verdict": "UNSCORED. No holdout score has been published yet. Not a trading edge.",
       "note": "",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1336,6 +1412,7 @@
       "verdict": "UNSCORED. No holdout score has been published yet. Not a trading edge.",
       "note": "",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1376,6 +1453,7 @@
       "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect −164.03 bps. Not a trading edge.",
       "note": "retrospective two-snapshot public-book lock scored 2026-11-05; not a pre-registered window",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1416,6 +1494,7 @@
       "verdict": "FAIL-N. n=16 missed the frozen n_target=200. Lab verdict FALSIFIED is not promoted. Not a trading edge.",
       "note": "Primary n=16 missed frozen n_target=200. Paper-only public fundingHistory. Second holdout stayed sealed. Not a rerun of AVAX/LINK.",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1456,6 +1535,7 @@
       "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect $2.07 / 100 contracts. Not a trading edge.",
       "note": "primary holdout; second holdout stayed sealed",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1496,6 +1576,7 @@
       "verdict": "FAIL-N. n=6 missed the frozen n_target=200. Lab verdict FAIL-N is not promoted. Not a trading edge.",
       "note": "primary holdout; second holdout stayed sealed",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1536,6 +1617,7 @@
       "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect $4.51 / 100 contracts. Not a trading edge.",
       "note": "primary holdout; second holdout unsealed after CI entirely positive",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1576,6 +1658,7 @@
       "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect $7.85 / 100 contracts. Not a trading edge.",
       "note": "primary holdout; second holdout 2026-11-10 to 2026-11-24 was unsealed because primary n met and CI lo > 0; it did not replicate",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1616,6 +1699,7 @@
       "verdict": "FAIL-N. n=0 missed the frozen n_target=80. Lab verdict FAIL-N is not promoted. Not a trading edge.",
       "note": "primary holdout; second holdout stayed sealed",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1656,6 +1740,7 @@
       "verdict": "FALSIFIED. Holdout did not clear the frozen gates. Effect $2.75 / 100 contracts. Not a trading edge.",
       "note": "primary holdout replayed to n=200 in the frozen window; second holdout stayed sealed",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1696,6 +1781,7 @@
       "verdict": "FAIL-N. n=22 missed the frozen n_target=200. Lab verdict FAIL-N is not promoted. Not a trading edge.",
       "note": "primary holdout expanded via historical replay; second stayed sealed",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1736,6 +1822,7 @@
       "verdict": "FAIL-N. n=0 missed the frozen n_target=80. Lab verdict FAIL-N is not promoted. Not a trading edge.",
       "note": "primary holdout; second holdout stayed sealed",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1776,6 +1863,7 @@
       "verdict": "FAIL-N. n=0 missed the frozen n_target=80. Lab verdict FAIL-N is not promoted. Not a trading edge.",
       "note": "primary holdout; second holdout stayed sealed",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1816,6 +1904,7 @@
       "verdict": "FAIL-N. n=0 missed the frozen n_target=80. Lab verdict FAIL-N is not promoted. Not a trading edge.",
       "note": "primary holdout; second holdout stayed sealed",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1857,6 +1946,7 @@
       "note": "Paper/research only. tests-run 14; unadjusted expected FP 0.35. Holm/BH survivors FLB (FALSIFIED), momentum (FAIL-N n=6), maker-skew (FAIL-N n=26). DSR>0.95: FLB, maker-skew. Holm ∩ PASS-bar none. Confirmed after-fee edge: no. Unmerged stacked PR #39.",
       "unmergedStacked": true,
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -1898,6 +1988,7 @@
       "note": "Not collected. Freeze hash b2d714fea5a7becdfbc5eb97d0733a5cf927f482ccb05d5b8590796849259655. Power/MDE vs PR #27 170.5 bps all-in break-even locked before any new holdout look. n80=2854; historical n=80 MDE $10.18/100. Sealed seconds stay sealed. Unmerged stacked PR #40. Paper only; not a trading edge.",
       "unmergedStacked": true,
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": "arb-holm-bh-dsr-ledger-v1",
@@ -1939,6 +2030,7 @@
       "note": "Paper/research only. tests-run 18; unadjusted expected FP 0.45. Holm/BH survivors FLB (FALSIFIED), momentum (FAIL-N n=6), maker-skew (FAIL-N n=26). DSR>0.95: FLB, maker-skew. Holm ∩ PASS-bar none. Confirmed after-fee edge: no. Unmerged stacked PR #41.",
       "unmergedStacked": true,
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": "arb-holm-bh-dsr-ledger-v1",
@@ -1980,6 +2072,7 @@
       "note": "Headline cell bp15_p082 n=22 mean +12.43, 95% CI [−9.70, +32.67], p=0.125, MDE 80% 30.87. All six cells FAIL-N. Holm rejects none. n < 200 and MDE ≫ 170.5 bps. Unmerged stacked PR #42. Not a trading edge.",
       "unmergedStacked": true,
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": "pm-yes-no-complement-lastprint-v1",
@@ -2021,6 +2114,7 @@
       "note": "n_holdout eligible 0. n80 gap 2854. Tape prints (unscored) 3, all rejected. P&L UNSCORED. Does not freeze xvenue/rule-divergence. Unmerged stacked PR #43. Not a trading edge.",
       "unmergedStacked": true,
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": "pm-late-oracle-family-v1",
@@ -2062,6 +2156,7 @@
       "note": "Public tape 2026-12-29. Aligned hours 336. Hits 0/169. 7d abs max 9.27%. 72h abs>5% 98. Latest 7d/72h −5.38%/−4.99% (flag false). Orders placed 0. Funding-carry stays FAIL-N n=16. Unmerged stacked PR #45. Not a trading edge.",
       "unmergedStacked": true,
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": "pm-comp-collection-harness-v1",
@@ -2103,6 +2198,7 @@
       "note": "ETH/SOL funding 0/169 hits. Flags-only UNSCORED. Orders placed 0. Funding-carry stays FAIL-N n=16. Unmerged stacked PR #47. Not a trading edge.",
       "unmergedStacked": true,
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": "pm-btc-funding-spread-monitor-v1",
@@ -2144,6 +2240,7 @@
       "note": "Complement n80 replay n_holdout=3 < n_target=2854. P&L UNSCORED. Frozen spec b2d714fe…. Unmerged stacked PR #48. Not a trading edge.",
       "unmergedStacked": true,
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": true,
       "predecessorId": "pm-yes-no-complement-lastprint-v1",
@@ -2187,6 +2284,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2228,6 +2326,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2269,6 +2368,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2310,6 +2410,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2351,6 +2452,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2392,6 +2494,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2433,6 +2536,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2474,6 +2578,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2515,6 +2620,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2556,6 +2662,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2597,6 +2704,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2638,6 +2746,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2679,6 +2788,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2720,6 +2830,7 @@
       "predecessorId": "fx-har-rs-semivariance-v1",
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2761,6 +2872,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2802,6 +2914,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2843,6 +2956,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2884,6 +2998,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2925,6 +3040,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -2966,6 +3082,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3007,6 +3124,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3049,6 +3167,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_fx_vrp_dispersion_proxy.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3091,6 +3210,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3133,6 +3253,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3175,6 +3296,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3217,6 +3339,7 @@
       "predecessorId": "fx-eurchf-garch-evt-pot-var-99-v1",
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3259,6 +3382,7 @@
       "predecessorId": "fx-eurchf-garch-evt-pot-var-99-v1",
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3301,6 +3425,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3343,6 +3468,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3385,6 +3511,7 @@
       "predecessorId": "fx-garch-evt-eurcad-overconservative-v1",
       "verifyCommand": "python3 scripts/validate_fx_garch_evt_xi_bound.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3427,6 +3554,7 @@
       "predecessorId": "fx-vrp-dispersion-proxy-v1",
       "verifyCommand": "python3 scripts/validate_fx_vrp_robust_placebo.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3469,6 +3597,7 @@
       "predecessorId": "fx-vrp-robust-placebo-v1",
       "verifyCommand": "python3 scripts/validate_fx_vrp_oos_spa.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3511,6 +3640,7 @@
       "predecessorId": "fx-vrp-oos-spa-v1",
       "verifyCommand": "python3 scripts/validate_fx_vrp_idiosyncratic_resid.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3553,6 +3683,7 @@
       "predecessorId": "fx-rounds-1-10-holm-bh-ledger-v1",
       "verifyCommand": "python3 scripts/validate_fx_romano_wolf_ledger.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3595,6 +3726,7 @@
       "predecessorId": "fx-vrp-robust-placebo-v1",
       "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3637,6 +3769,7 @@
       "predecessorId": "fx-overhedge-replication-v1",
       "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3679,6 +3812,7 @@
       "predecessorId": "fx-overhedge-replication-v1",
       "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3721,6 +3855,7 @@
       "predecessorId": "fx-overhedge-replication-v1",
       "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3763,6 +3898,7 @@
       "predecessorId": "fx-overhedge-replication-v1",
       "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3805,6 +3941,7 @@
       "predecessorId": "fx-overhedge-replication-v1",
       "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3847,6 +3984,7 @@
       "predecessorId": "fx-overhedge-replication-v1",
       "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3889,6 +4027,7 @@
       "predecessorId": "fx-overhedge-replication-v1",
       "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3931,6 +4070,7 @@
       "predecessorId": "fx-romano-wolf-ledger-v1",
       "verifyCommand": "python3 scripts/validate_fx_rw_block_sensitivity.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -3973,6 +4113,7 @@
       "predecessorId": "fx-vrp-idiosyncratic-resid-v1",
       "verifyCommand": "python3 scripts/validate_fx_vrp_cw_stress.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4015,6 +4156,7 @@
       "predecessorId": "fx-vrp-cw-cost-regime-factor-v1",
       "verifyCommand": "python3 scripts/validate_fx_vrp_semivariance_asymm.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4057,6 +4199,7 @@
       "predecessorId": "fx-phase147-academic-ledger-v1",
       "verifyCommand": "python3 scripts/validate_phase148_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4099,6 +4242,7 @@
       "predecessorId": "fx-overhedge-replication-v1",
       "verifyCommand": "python3 scripts/validate_phase148_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4141,6 +4285,7 @@
       "predecessorId": "fx-challenge-meese-rogoff-ml-v1",
       "verifyCommand": "python3 scripts/validate_phase148_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4183,6 +4328,7 @@
       "predecessorId": "fx-challenge-ewma-g10-stress-v1",
       "verifyCommand": "python3 scripts/validate_phase148_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4225,6 +4371,7 @@
       "predecessorId": "fx-challenge-carry-crash-skew-v1",
       "verifyCommand": "python3 scripts/validate_phase148_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4267,6 +4414,7 @@
       "predecessorId": "fx-challenge-ewma-g10-stress-v1",
       "verifyCommand": "python3 scripts/validate_phase149_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4309,6 +4457,7 @@
       "predecessorId": "fx-challenge-fama-lrv-carry-v1",
       "verifyCommand": "python3 scripts/validate_phase149_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4351,6 +4500,7 @@
       "predecessorId": "fx-challenge-forward-premium-nonlin-v1",
       "verifyCommand": "python3 scripts/validate_phase149_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4393,6 +4543,7 @@
       "predecessorId": "fx-challenge-momentum-value-v1",
       "verifyCommand": "python3 scripts/validate_phase149_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4435,6 +4586,7 @@
       "predecessorId": "fx-phase148-romano-wolf-ledger-v1",
       "verifyCommand": "python3 scripts/validate_phase149_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4477,6 +4629,7 @@
       "predecessorId": "fx-ewma-g10-decomp-v1",
       "verifyCommand": "python3 scripts/validate_phase150_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4519,6 +4672,7 @@
       "predecessorId": "fx-challenge-dollar-vol-hedge-v1",
       "verifyCommand": "python3 scripts/validate_phase150_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4561,6 +4715,7 @@
       "predecessorId": "fx-phase149-academic-ledger-v1",
       "verifyCommand": "python3 scripts/validate_phase150_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4603,6 +4758,7 @@
       "predecessorId": "fx-phase150-joint-rw-synthesis-v1",
       "verifyCommand": "python3 scripts/validate_phase150_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4645,6 +4801,7 @@
       "predecessorId": "fx-vrp-cw-cost-regime-factor-v1",
       "verifyCommand": "python3 scripts/validate_fx_eurchf_ortho_lowvol.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4687,6 +4844,7 @@
       "predecessorId": "fx-har-shrink-factor-v1",
       "verifyCommand": "python3 scripts/validate_fx_har_term_slope_dispersion.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4729,6 +4887,7 @@
       "predecessorId": "fx-rw-block-sensitivity-v1",
       "verifyCommand": "python3 scripts/validate_fx_rw_survivor_regime.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4771,6 +4930,7 @@
       "predecessorId": "fx-carry-preserving-hedge-v1",
       "verifyCommand": "python3 scripts/validate_phase151_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4813,6 +4973,7 @@
       "predecessorId": "fx-c10-hml-dvol-stress-v1",
       "verifyCommand": "python3 scripts/validate_phase151_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4855,6 +5016,7 @@
       "predecessorId": "fx-challenge-dollar-vol-hedge-v1",
       "verifyCommand": "python3 scripts/validate_phase151_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4897,6 +5059,7 @@
       "predecessorId": "fx-challenge-lr-imbalance-v1",
       "verifyCommand": "python3 scripts/validate_phase151_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4939,6 +5102,7 @@
       "predecessorId": "fx-phase150-academic-ledger-v1",
       "verifyCommand": "python3 scripts/validate_phase151_academic_suite.py",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -4983,6 +5147,7 @@
       "predecessorId": "fx-eurchf-ortho-lowvol-diag-v1",
       "verifyCommand": "make replay-eurchf-ortho",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5027,6 +5192,7 @@
       "predecessorId": "fx-rw-survivor-regime-stability-v1",
       "verifyCommand": "make replay-rw-baiperron",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5072,6 +5238,7 @@
       "predecessorId": "fx-har-term-slope-dispersion-v1",
       "verifyCommand": "make replay-har-slope-cs",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5117,6 +5284,7 @@
       "predecessorId": "fx-phase151-academic-ledger-v1",
       "verifyCommand": "make phase153-ledger",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5162,6 +5330,7 @@
       "predecessorId": "fx-c11-cost-robust-v1",
       "verifyCommand": "make phase153-ledger",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5206,6 +5375,7 @@
       "predecessorId": "fx-c11-cost-robust-v1",
       "verifyCommand": "make phase154-ledger",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5250,6 +5420,7 @@
       "predecessorId": "fx-c11-rate-gap-closed-v1",
       "verifyCommand": "make phase154-ledger",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5294,6 +5465,7 @@
       "predecessorId": "fx-rr-realized-skew-v1",
       "verifyCommand": "make phase155-ledger",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5339,6 +5511,7 @@
       "predecessorId": "fx-lsv-forward-premium-slope-v1",
       "verifyCommand": "make phase155-ledger",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5384,6 +5557,7 @@
       "predecessorId": "fx-phase155-meta-ak-v1",
       "verifyCommand": "make phase156-ledger",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5430,6 +5604,7 @@
       "predecessorId": "fx-phase156-decompose-meta-v1",
       "verifyCommand": "make phase157-prereg",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5474,6 +5649,7 @@
       "predecessorId": "fx-eurchf-ortho-robust-v1",
       "verifyCommand": "make replay-eurchf-flip-decomp",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5518,6 +5694,7 @@
       "predecessorId": "fx-eurchf-flip-decomp-v1",
       "verifyCommand": "make replay-lowvol-rate-disp",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5564,6 +5741,7 @@
       "predecessorId": "fx-lowvol-rate-disp-v1",
       "verifyCommand": "make replay-harx-tar-lstar",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5608,6 +5786,7 @@
       "predecessorId": "fx-harx-tar-lstar-v1",
       "verifyCommand": "make hash-chain-provenance",
       "hashChainStatus": "pass",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5654,6 +5833,7 @@
       "predecessorId": "fx-phase157-2027-prereg-v1",
       "verifyCommand": "make phase158-latex",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5700,6 +5880,7 @@
       "predecessorId": "fx-phase158-latex-manuscript-v1",
       "verifyCommand": "make phase158-replication",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5746,6 +5927,7 @@
       "predecessorId": "fx-phase158-replication-package-v1",
       "verifyCommand": "make phase158-referee2",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5792,6 +5974,7 @@
       "predecessorId": "fx-phase158-referee2-appendix-v1",
       "verifyCommand": "make phase158-synthesis",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5836,6 +6019,7 @@
       "predecessorId": "fx-c11-rate-gap-closed-v1",
       "verifyCommand": "make phase159-c11-reconcile",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5880,6 +6064,7 @@
       "predecessorId": "fx-phase159-c11-reconcile-v1",
       "verifyCommand": "make phase160-ewma-regime",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5924,6 +6109,364 @@
       "predecessorId": "fx-ewma-hedge-drag-regime-v1",
       "verifyCommand": "make phase160-hml-stitch",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
+      "independentVerifierCount": 1,
+      "sealedHoldout": false
+    },
+    {
+      "id": "fx-hml-fx-phase161-v1",
+      "title": "HML_FX 4.85%/yr (descriptive HAC; not a new factor)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/50",
+      "prLabel": "bfi-finance-lab#50",
+      "displayStatus": "PASS",
+      "labVerdict": "pass",
+      "hypothesis": "Stitched HML_FX remains a 4.85%/yr descriptive HAC result and is not promoted as a new factor.",
+      "holdout": "Unmerged stacked PR #50 on #49. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 337,
+      "nTarget": 337,
+      "registrationHash": "sha256:916345e74645a605bc95a3f2c005ae49f9d1d2f9e967411622e8141d7d8ff811",
+      "sourceSha": "3557bfaf4c568b63b549d18600b636b39cc61f07",
+      "methods": [
+        "RW"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "percent_per_year"
+        },
+        {
+          "label": "n",
+          "value": "337",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "sha256:916345e74645…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. HML_FX 4.848750%/yr HAC p=0.012326 t=2.5163 n=337. Descriptive HAC PASS. Not a new factor. C11 stays FALSIFIED. claim_upgraded=false. Paper/research only. Not a trading edge. Evidence advancement denied. Not a trading edge.",
+      "note": "HML_FX 4.848750%/yr HAC p=0.012326 t=2.5163 n=337. Descriptive HAC PASS. Not a new factor. C11 stays FALSIFIED. claim_upgraded=false. Paper/research only. Not a trading edge.",
+      "predecessorId": "fx-hml-fx-stitch-v1",
+      "verifyCommand": "make phase161-hml-fx",
+      "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
+      "independentVerifierCount": 1,
+      "sealedHoldout": false
+    },
+    {
+      "id": "fx-hml-fx-nested-span-v1",
+      "title": "HML_FX spanned by full nest (Holm 0/4, RW 1/4 DOL)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/50",
+      "prLabel": "bfi-finance-lab#50",
+      "displayStatus": "PASS",
+      "labVerdict": "pass",
+      "hypothesis": "HML_FX is spanned by the full nest (DOL+dVOL+MOM+value) at 5%.",
+      "holdout": "Unmerged stacked PR #50 on #49. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 4,
+      "nTarget": 4,
+      "registrationHash": "sha256:916345e74645a605bc95a3f2c005ae49f9d1d2f9e967411622e8141d7d8ff811",
+      "sourceSha": "3557bfaf4c568b63b549d18600b636b39cc61f07",
+      "methods": [
+        "Holm",
+        "RW"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "4",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "sha256:916345e74645…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Nested spanning Holm 0/4, RW 1/4 (DOL nest). full_nest_spanned_at_05=true. HML is spanned by DOL+dVOL+MOM+value. Not an independent factor. Paper/research only. Not a trading edge. Evidence advancement denied. Not a trading edge.",
+      "note": "Nested spanning Holm 0/4, RW 1/4 (DOL nest). full_nest_spanned_at_05=true. HML is spanned by DOL+dVOL+MOM+value. Not an independent factor. Paper/research only. Not a trading edge.",
+      "predecessorId": "fx-hml-fx-phase161-v1",
+      "verifyCommand": "make phase161-nested-span",
+      "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
+      "independentVerifierCount": 1,
+      "sealedHoldout": false
+    },
+    {
+      "id": "fx-ewma-mechanism-holm-sign-v1",
+      "title": "EWMA mechanism Holm-with-sign 0/3 (does not explain sign flip)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/50",
+      "prLabel": "bfi-finance-lab#50",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "fail",
+      "hypothesis": "EWMA mechanism explains the EURCHF sign flip after Holm-with-sign.",
+      "holdout": "Unmerged stacked PR #50 on #49. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 3,
+      "nTarget": 3,
+      "registrationHash": "sha256:916345e74645a605bc95a3f2c005ae49f9d1d2f9e967411622e8141d7d8ff811",
+      "sourceSha": "3557bfaf4c568b63b549d18600b636b39cc61f07",
+      "methods": [
+        "Holm"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "3",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "sha256:916345e74645…"
+        }
+      ],
+      "verdict": "FALSIFIED. EWMA mechanism Holm-with-sign 0/3. mechanism_explains_sign_flip=false. C11 stays FALSIFIED. claim_upgraded=false. Paper/research only. Not a trading edge. Not a trading edge.",
+      "note": "EWMA mechanism Holm-with-sign 0/3. mechanism_explains_sign_flip=false. C11 stays FALSIFIED. claim_upgraded=false. Paper/research only. Not a trading edge.",
+      "predecessorId": "fx-hml-fx-nested-span-v1",
+      "verifyCommand": "make phase161-ewma-mechanism",
+      "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
+      "independentVerifierCount": 1,
+      "sealedHoldout": false
+    },
+    {
+      "id": "fx-gfc-n7-not-tested-v1",
+      "title": "GFC window n=7 not_tested_n_lt_12",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/50",
+      "prLabel": "bfi-finance-lab#50",
+      "displayStatus": "UNSCORED",
+      "labVerdict": "not_tested_n_lt_12",
+      "hypothesis": "The GFC window can be scored once n meets the n=12 floor.",
+      "holdout": "Unmerged stacked PR #50 on #49. n=7 below n_target=12. Paper/research only; not a trading edge.",
+      "n": 7,
+      "nTarget": 12,
+      "registrationHash": "sha256:916345e74645a605bc95a3f2c005ae49f9d1d2f9e967411622e8141d7d8ff811",
+      "sourceSha": "3557bfaf4c568b63b549d18600b636b39cc61f07",
+      "methods": [],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "7",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "sha256:916345e74645…"
+        }
+      ],
+      "verdict": "UNSCORED. No holdout score has been published yet. Not a trading edge.",
+      "note": "GFC window n=7 is below the n=12 test floor (not_tested_n_lt_12). Gap closed as documentation, not a scored holdout. Paper/research only. Not a trading edge.",
+      "predecessorId": "fx-ewma-mechanism-holm-sign-v1",
+      "verifyCommand": "make phase161-gfc-window",
+      "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
+      "independentVerifierCount": 1,
+      "sealedHoldout": false
+    },
+    {
+      "id": "fx-ratedisp-ablation-v1",
+      "title": "Rate-disp ablation PASS (LOO 6/7, CS-std restores, placebo FPR 0.11)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/51",
+      "prLabel": "bfi-finance-lab#51",
+      "displayStatus": "PASS",
+      "labVerdict": "pass",
+      "hypothesis": "Leave-one-out and CS-std ablation of the rate-disp family survives placebo FPR.",
+      "holdout": "Unmerged stacked PR #51 on #46. Holdouts remain closed. Paper/research only; not a trading edge.",
+      "n": 7,
+      "nTarget": 7,
+      "registrationHash": "sha256:a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      "sourceSha": "a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      "methods": [
+        "RW"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "7",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "commit a86c967b5e1e"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Rate-disp ablation PASS. LOO 6/7. CS-std restores both. Placebo FPR 0.11474. Unmerged stacked PR #51 on #46. Spec hash not published in the PR body. Paper/research only. Not a trading edge. Evidence advancement denied. Not a trading edge.",
+      "note": "Rate-disp ablation PASS. LOO 6/7. CS-std restores both. Placebo FPR 0.11474. Unmerged stacked PR #51 on #46. Spec hash not published in the PR body. Paper/research only. Not a trading edge.",
+      "predecessorId": "fx-lowvol-rate-disp-v1",
+      "verifyCommand": "make replay-ratedisp-ablation",
+      "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
+      "independentVerifierCount": 1,
+      "sealedHoldout": true
+    },
+    {
+      "id": "fx-harx-ratedisp-g10-v1",
+      "title": "G10 HAR-X rate-disp RW 3/6",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/51",
+      "prLabel": "bfi-finance-lab#51",
+      "displayStatus": "PASS",
+      "labVerdict": "pass",
+      "hypothesis": "G10 HAR-X with rate-disp survives Romano–Wolf on at least half the pairs.",
+      "holdout": "Unmerged stacked PR #51 on #46. Holdouts remain closed. Paper/research only; not a trading edge.",
+      "n": 6,
+      "nTarget": 6,
+      "registrationHash": "sha256:a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      "sourceSha": "a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      "methods": [
+        "RW"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "6",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "commit a86c967b5e1e"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. G10 HAR-X rate-disp Romano–Wolf 3/6. Unmerged stacked PR #51 on #46. Spec hash not published in the PR body. Paper/research only. Not a trading edge. Evidence advancement denied. Not a trading edge.",
+      "note": "G10 HAR-X rate-disp Romano–Wolf 3/6. Unmerged stacked PR #51 on #46. Spec hash not published in the PR body. Paper/research only. Not a trading edge.",
+      "predecessorId": "fx-ratedisp-ablation-v1",
+      "verifyCommand": "make replay-harx-ratedisp-g10",
+      "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
+      "independentVerifierCount": 1,
+      "sealedHoldout": true
+    },
+    {
+      "id": "fx-harx-dist-tail-v1",
+      "title": "HAR-Q dist-tail 4/6",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/51",
+      "prLabel": "bfi-finance-lab#51",
+      "displayStatus": "PASS",
+      "labVerdict": "pass",
+      "hypothesis": "HAR-Q dist-tail inclusion meets the 4/6 pair gate.",
+      "holdout": "Unmerged stacked PR #51 on #46. Holdouts remain closed. Paper/research only; not a trading edge.",
+      "n": 6,
+      "nTarget": 6,
+      "registrationHash": "sha256:a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      "sourceSha": "a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      "methods": [
+        "RW"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "6",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "commit a86c967b5e1e"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. HAR-Q dist-tail 4/6. Unmerged stacked PR #51 on #46. Spec hash not published in the PR body. Paper/research only. Not a trading edge. Evidence advancement denied. Not a trading edge.",
+      "note": "HAR-Q dist-tail 4/6. Unmerged stacked PR #51 on #46. Spec hash not published in the PR body. Paper/research only. Not a trading edge.",
+      "predecessorId": "fx-harx-ratedisp-g10-v1",
+      "verifyCommand": "make replay-harx-dist-tail",
+      "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
+      "independentVerifierCount": 1,
+      "sealedHoldout": true
+    },
+    {
+      "id": "fx-hash-chain-provenance-r17-v1",
+      "title": "Hash-chain provenance CI (20/20 PASS)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/51",
+      "prLabel": "bfi-finance-lab#51",
+      "displayStatus": "PASS",
+      "labVerdict": "pass",
+      "hypothesis": "Hash-chain provenance CI (20/20 PASS)",
+      "holdout": "Unmerged stacked PR #51 on #46. Paper/research only; not a trading edge.",
+      "n": 20,
+      "nTarget": 20,
+      "registrationHash": "sha256:a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      "sourceSha": "a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      "methods": [],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "20",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "commit a86c967b5e1e"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Hash-chain provenance CI 20/20 PASS. Unmerged stacked PR #51 on #46. Spec hash not published in the PR body. Paper/research only. Not a trading edge. Evidence advancement denied. Not a trading edge.",
+      "note": "Hash-chain provenance CI 20/20 PASS. Unmerged stacked PR #51 on #46. Spec hash not published in the PR body. Paper/research only. Not a trading edge.",
+      "predecessorId": "fx-hash-chain-provenance-v1",
+      "verifyCommand": "make hash-chain-provenance",
+      "hashChainStatus": "pass",
+      "hashChainArtifacts": 20,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -5966,6 +6509,7 @@
       "predecessorId": null,
       "verifyCommand": "python3 -m soglia.verify --fixture public-fx-512",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -6008,6 +6552,7 @@
       "predecessorId": "soglia-fx-real-audit-v1",
       "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -6054,6 +6599,7 @@
       "predecessorId": "soglia-fx-size-cal-v1",
       "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-regime-sign",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -6100,6 +6646,7 @@
       "predecessorId": "soglia-fx-regime-sign-v1",
       "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-xsection",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -6146,6 +6693,7 @@
       "predecessorId": "soglia-fx-xsection-rv20-v1",
       "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-mcs",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -6192,6 +6740,7 @@
       "predecessorId": "soglia-fx-mcs-median12-v1",
       "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-garch",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -6237,6 +6786,7 @@
       "predecessorId": "soglia-fx-garch-gjr-rv20-v1",
       "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-caviar",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -6283,6 +6833,7 @@
       "predecessorId": "soglia-fx-caviar-harq-v1",
       "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-vol-target",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false
     },
@@ -6329,8 +6880,194 @@
       "predecessorId": "soglia-fx-vol-targeted-basket-v1",
       "verifyCommand": "python3 -m soglia.verify --fixture em-pre2015-holdout",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": true
+    },
+    {
+      "id": "soglia-fx-as-caviar-v1",
+      "title": "Family A AS-CAViaR Holm/BH/RW 0/0/0 (17/18 genuine_null)",
+      "lab": "bfi-finance-agents",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/12",
+      "prLabel": "bfi-finance-agents#12",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "FALSIFIED",
+      "hypothesis": "AS-CAViaR VaR forecasts are rejected after Holm/BH/Romano–Wolf. 17/18 cells are genuine_null.",
+      "holdout": "Public FX fixture. Unmerged stacked PR bfi-finance-agents#12. Seed 20261222. Paper/research only; not a trading edge.",
+      "n": 2816,
+      "nTarget": null,
+      "registrationHash": "sha256:cdf798079ddb921f798fbfc47df349023522e1568915b6bed5d85a8415cfad31",
+      "sourceSha": "a21a868fda39809b1654b1f2db89cc6d9a7af807",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "registration": "pre_registered",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "2,816",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:cdf798079ddb…"
+        }
+      ],
+      "verdict": "FALSIFIED. Family A AS-CAViaR Holm/BH/RW 0/0/0 FALSIFIED. 17/18 genuine_null. Paper/research only. Not a trading edge. Not a trading edge.",
+      "note": "Family A AS-CAViaR Holm/BH/RW 0/0/0 FALSIFIED. 17/18 genuine_null. Paper/research only. Not a trading edge.",
+      "predecessorId": "soglia-fx-em-pre2015-holdout-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-as-caviar",
+      "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
+      "independentVerifierCount": 1,
+      "sealedHoldout": false
+    },
+    {
+      "id": "soglia-fx-vol-race-v1",
+      "title": "Family B 5d/20d vol race MCS {median-12}",
+      "lab": "bfi-finance-agents",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/12",
+      "prLabel": "bfi-finance-agents#12",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "5-day vs 20-day vol race remains MCS {median-12}. Documented vol clustering, not a trading book.",
+      "holdout": "Public FX fixture. Unmerged stacked PR bfi-finance-agents#12. Seed 20261222. Paper/research only; not a trading edge.",
+      "n": 2816,
+      "nTarget": null,
+      "registrationHash": "sha256:cdf798079ddb921f798fbfc47df349023522e1568915b6bed5d85a8415cfad31",
+      "sourceSha": "a21a868fda39809b1654b1f2db89cc6d9a7af807",
+      "methods": [
+        "Holm",
+        "RW"
+      ],
+      "registration": "pre_registered",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "2,816",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:cdf798079ddb…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Family B 5d/20d vol race Holm 0/0/0. MCS {median-12} PASS of clustering present. Paper vol clustering, not a trading book. Not a trading edge. Evidence advancement denied. Not a trading edge.",
+      "note": "Family B 5d/20d vol race Holm 0/0/0. MCS {median-12} PASS of clustering present. Paper vol clustering, not a trading book. Not a trading edge.",
+      "predecessorId": "soglia-fx-as-caviar-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-vol-race",
+      "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
+      "independentVerifierCount": 1,
+      "sealedHoldout": false
+    },
+    {
+      "id": "soglia-fx-turnover-genuine-null-v1",
+      "title": "Family C turnover 0/0/0 FALSIFIED (72/72 genuine_null, out of grand-joint)",
+      "lab": "bfi-finance-agents",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/12",
+      "prLabel": "bfi-finance-agents#12",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "FALSIFIED",
+      "hypothesis": "Turnover-family cells are genuine_null after Holm/BH/Romano–Wolf and stay out of the grand-joint ledger.",
+      "holdout": "Public FX fixture. Unmerged stacked PR bfi-finance-agents#12. Family C stays out of grand-joint. Paper/research only; not a trading edge.",
+      "n": 2816,
+      "nTarget": null,
+      "registrationHash": "sha256:cdf798079ddb921f798fbfc47df349023522e1568915b6bed5d85a8415cfad31",
+      "sourceSha": "a21a868fda39809b1654b1f2db89cc6d9a7af807",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "registration": "pre_registered",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "2,816",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:cdf798079ddb…"
+        }
+      ],
+      "verdict": "FALSIFIED. Family C turnover Holm/BH/RW 0/0/0 FALSIFIED. 72/72 genuine_null. Stays out of grand-joint. Paper/research only. Not a trading edge. Not a trading edge.",
+      "note": "Family C turnover Holm/BH/RW 0/0/0 FALSIFIED. 72/72 genuine_null. Stays out of grand-joint. Paper/research only. Not a trading edge.",
+      "predecessorId": "soglia-fx-vol-race-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-turnover",
+      "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
+      "independentVerifierCount": 1,
+      "sealedHoldout": false
+    },
+    {
+      "id": "soglia-fx-crisis-invariance-v1",
+      "title": "Family D crisis invariance Holm 6/6 (clustering present; gap not Holm-significant)",
+      "lab": "bfi-finance-agents",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/12",
+      "prLabel": "bfi-finance-agents#12",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "Vol clustering is present in both crisis and calm windows. The crisis–calm gap is not Holm-significant. Not a trading edge.",
+      "holdout": "Public FX fixture. Unmerged stacked PR bfi-finance-agents#12. Seed 20261222. Paper/research only; not a trading edge.",
+      "n": 2816,
+      "nTarget": null,
+      "registrationHash": "sha256:cdf798079ddb921f798fbfc47df349023522e1568915b6bed5d85a8415cfad31",
+      "sourceSha": "a21a868fda39809b1654b1f2db89cc6d9a7af807",
+      "methods": [
+        "Holm"
+      ],
+      "registration": "pre_registered",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "2,816",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:cdf798079ddb…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Family D crisis invariance Holm 6/6/6 PASS of clustering present in crisis and calm. Crisis–calm gap not Holm-significant. Not a trading edge. Evidence advancement denied. Not a trading edge.",
+      "note": "Family D crisis invariance Holm 6/6/6 PASS of clustering present in crisis and calm. Crisis–calm gap not Holm-significant. Not a trading edge.",
+      "predecessorId": "soglia-fx-turnover-genuine-null-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-crisis-invariance",
+      "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
+      "independentVerifierCount": 1,
+      "sealedHoldout": false
     },
     {
       "id": "kalshi-maker-spread-n556",
@@ -6367,6 +7104,7 @@
       "verdict": "UNSCORED. n=556 confirmatory tape; after-fee 95% CI [−$2.04 / 100 contracts, −$0.94 / 100 contracts] / $100. Second holdout sealed. Not a confirmatory claim. Not a trading edge.",
       "note": "Primary n_holdout=328 plus next-open 228. Second holdout Nov 10–24 UTC sealed. After-fee CI entirely below zero.",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -6407,6 +7145,7 @@
       "verdict": "FALSIFIED. Lab verdict FAIL. After-fee 95% CI [−$1.39 / 100 contracts, −$0.25 / 100 contracts]. Not a trading edge.",
       "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Distinct from maker-spread-n556 UNSCORED. Second holdout sealed.",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -6447,6 +7186,7 @@
       "verdict": "FALSIFIED. Lab verdict FAIL. After-fee 95% CI [−$0.89 / 100 contracts, −$0.36 / 100 contracts]. Not a trading edge.",
       "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Distinct from maker-spread-n556 UNSCORED and inventory FAIL. Second holdout sealed.",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -6487,6 +7227,7 @@
       "verdict": "FALSIFIED. Lab verdict FAIL. After-fee 95% CI [−$1.28 / 100 contracts, −$0.60 / 100 contracts]. Not a trading edge.",
       "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Quotes only when reconstructed book spread ≤ 2 ticks. Distinct from maker-spread-n556 UNSCORED and inventory FAIL. Second holdout sealed.",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -6527,6 +7268,7 @@
       "verdict": "FALSIFIED. Lab verdict FAIL. After-fee 95% CI [−$1.59 / 100 contracts, −$0.62 / 100 contracts]. Not a trading edge.",
       "note": "Paper tape n=556. Lab verdict FAIL: after-fee 95% CI entirely below zero. Idle after lagged one-sided fill_kind. Distinct from toxicity and low-vol FAILs. Second holdout sealed.",
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": null,
@@ -6568,6 +7310,7 @@
       "note": "Paper tape n=556. Lab verdict FAIL: after-fee mean −$1.52 / 100, 95% CI [−$2.10, −$1.04] entirely below zero. DSR 0.00. Min two-sided completion for +EV 63.3% vs observed 18.7%. Second holdout sealed. Distinct from onesided-lag-idle FAIL.",
       "unmergedStacked": true,
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": "kalshi-quoting-onesided-lag-idle-v1",
@@ -6609,6 +7352,7 @@
       "note": "24 pre-declared cells. 0/24 clear two-sided completion CI-low ≥ 55%. Nearest powered cell spread:1_tick|liquidity:thick n_filled=33, 42.4% [25.8%, 59.4%]; local BE 90.9%. Diagnostic, not a fishing PASS. Second holdout sealed. Unmerged stacked PR #12.",
       "unmergedStacked": true,
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": "kalshi-quoting-paired-flatten-v1",
@@ -6650,6 +7394,7 @@
       "note": "score_on_this_tape=false, pnl_looked_at=false. Needs fill timestamps + 1s last-print. Not another leftover-marking quoting hyp. Second holdout 2026-11-10 ≤ t < 2026-11-24 UTC stays sealed. Unmerged stacked PR #12.",
       "unmergedStacked": true,
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": "kalshi-regime-archetype-bucket-grid-v1",
@@ -6691,6 +7436,7 @@
       "note": "Dec 22 census: 136,536 markets, 16,978 quoted parlays, 0 after-fee taker arbs. Verdict NO_ARB. Not a quoting hyp. Published census sha256 prefix ca310e37…d5b5c (full hash not published; not invented). Spec kalshi-structural-scanner-v1 prefix 87a71308…7390a. Unmerged stacked PR #13. Not a trading edge.",
       "unmergedStacked": true,
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": "kalshi-regime-archetype-bucket-grid-v1",
@@ -6732,6 +7478,7 @@
       "note": "24 pre-declared cells. 0/24 clear two-sided completion CI-low ≥ 55%. Closest powered cell mid_band:favorite|liquidity:thick n_filled=34, 50.0% [34.3%, 66.7%]; local BE 56.3%. Quoting hyp UNSCORED (score_on_this_tape=false). Unmerged stacked PR #14. Sibling of #13; bases on #12. Not a trading edge.",
       "unmergedStacked": true,
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": false,
       "predecessorId": "kalshi-regime-archetype-bucket-grid-v1",
@@ -6773,10 +7520,53 @@
       "note": "Round 12 immediate-cross OOS FAIL. 27.8% completion. Mean P&L −$0.33/100. DSR 0.00. n=2016 windows. Tape identity c113c11d…. Unmerged stacked PR #16. Not a trading edge.",
       "unmergedStacked": true,
       "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
       "independentVerifierCount": 1,
       "sealedHoldout": true,
       "predecessorId": "kalshi-subset-select-bucket-grid-v1",
       "verifyCommand": "make immediate-cross-fixture"
+    },
+    {
+      "id": "kalshi-no-arb-frontier-v1",
+      "title": "Kalshi 3-snapshot NO_ARB frontier (0 after-fee taker arbs)",
+      "lab": "bfi-kalshi-mm",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/18",
+      "prLabel": "bfi-kalshi-mm#18",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "A fee-exact taker scanner finds zero after-fee complement arbs on three locked snapshots. Maker clears-if-filled counts are not assumed fills. Not a quoting edge.",
+      "holdout": "3-snapshot NO_ARB frontier stacked on #13. Complements 0 after-fee taker arbs on all 3 snaps (max leftover −0.06 cents). Unique markets 161393/161410/161913. Near-miss 22/24/20. Maker clears-if-filled 341711/342986/342237 (not assumed fills). Spec hash not published in the PR body. Unmerged stacked PR #18. Not a trading edge.",
+      "n": 3,
+      "nTarget": 3,
+      "registrationHash": "sha256:530d0e5707d2219c7bf7ed846f7b56458eca3d35",
+      "sourceSha": "530d0e5707d2219c7bf7ed846f7b56458eca3d35",
+      "methods": [],
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "0.00000000",
+          "detail": "after_fee_taker_arbs"
+        },
+        {
+          "label": "n / n_target",
+          "value": "3 / 3",
+          "detail": "confirmatory tape; second holdout sealed"
+        },
+        {
+          "label": "95% CI",
+          "value": "—",
+          "detail": "after fees per $100 notional"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Evidence advancement is not a trading edge.",
+      "note": "3-snapshot NO_ARB frontier stacked on #13. Complements 0 after-fee taker arbs on all 3 snaps (max leftover −0.06 cents). Unique markets 161393/161410/161913. Near-miss 22/24/20. Maker clears-if-filled 341711/342986/342237 (not assumed fills). Spec hash not published in the PR body. Unmerged stacked PR #18. Not a trading edge.",
+      "unmergedStacked": true,
+      "hashChainStatus": "n/a",
+      "hashChainArtifacts": null,
+      "independentVerifierCount": 1,
+      "sealedHoldout": false,
+      "predecessorId": "kalshi-structural-scanner-v1",
+      "verifyCommand": "python3 -m kalshi.verify --fixture no-arb-frontier-3snap"
     }
   ]
 }

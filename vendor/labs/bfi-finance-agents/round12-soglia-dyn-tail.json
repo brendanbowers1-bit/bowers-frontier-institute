@@ -1,0 +1,143 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-agents#12 PR body. Family A AS-CAViaR, Family B 5d/20d vol race, Family C turnover genuine_null, Family D crisis invariance. Metric hash 7de826b9d77ea267f749f6922bbb25302c8a9933fbdf531c36dace2bf3cfea41. SPEC cdf798079ddb921f798fbfc47df349023522e1568915b6bed5d85a8415cfad31. Seed 20261222. Family C 72/72 genuine_null stays out of grand-joint. Not recomputed. Not a trading edge.",
+  "pr": 12,
+  "sha": "a21a868fda39809b1654b1f2db89cc6d9a7af807",
+  "metric_hash": "7de826b9d77ea267f749f6922bbb25302c8a9933fbdf531c36dace2bf3cfea41",
+  "hypotheses": [
+    {
+      "id": "soglia-fx-as-caviar-v1",
+      "title": "Family A AS-CAViaR Holm/BH/RW 0/0/0 (17/18 genuine_null)",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 12,
+      "sha": "a21a868fda39809b1654b1f2db89cc6d9a7af807",
+      "registration": "pre_registered",
+      "hypothesis": "AS-CAViaR VaR forecasts are rejected after Holm/BH/Romano–Wolf. 17/18 cells are genuine_null.",
+      "holdout": "Public FX fixture. Unmerged stacked PR bfi-finance-agents#12. Seed 20261222. Paper/research only; not a trading edge.",
+      "predecessorId": "soglia-fx-em-pre2015-holdout-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-as-caviar",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 2816,
+        "note": "Family A AS-CAViaR Holm/BH/RW 0/0/0 FALSIFIED. 17/18 genuine_null. Paper/research only. Not a trading edge.",
+        "verdict": "FALSIFIED",
+        "holm": 0,
+        "bh": 0,
+        "rw": 0,
+        "genuine_null": "17/18"
+      },
+      "spec_hash": "cdf798079ddb921f798fbfc47df349023522e1568915b6bed5d85a8415cfad31",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "soglia-fx-vol-race-v1",
+      "title": "Family B 5d/20d vol race MCS {median-12}",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 12,
+      "sha": "a21a868fda39809b1654b1f2db89cc6d9a7af807",
+      "registration": "pre_registered",
+      "hypothesis": "5-day vs 20-day vol race remains MCS {median-12}. Documented vol clustering, not a trading book.",
+      "holdout": "Public FX fixture. Unmerged stacked PR bfi-finance-agents#12. Seed 20261222. Paper/research only; not a trading edge.",
+      "predecessorId": "soglia-fx-as-caviar-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-vol-race",
+      "methods": [
+        "Holm",
+        "RW"
+      ],
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 2816,
+        "note": "Family B 5d/20d vol race Holm 0/0/0. MCS {median-12} PASS of clustering present. Paper vol clustering, not a trading book. Not a trading edge.",
+        "verdict": "PASS",
+        "mcs1d": "median-12",
+        "holm": 0
+      },
+      "spec_hash": "cdf798079ddb921f798fbfc47df349023522e1568915b6bed5d85a8415cfad31",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "soglia-fx-turnover-genuine-null-v1",
+      "title": "Family C turnover 0/0/0 FALSIFIED (72/72 genuine_null, out of grand-joint)",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 12,
+      "sha": "a21a868fda39809b1654b1f2db89cc6d9a7af807",
+      "registration": "pre_registered",
+      "hypothesis": "Turnover-family cells are genuine_null after Holm/BH/Romano–Wolf and stay out of the grand-joint ledger.",
+      "holdout": "Public FX fixture. Unmerged stacked PR bfi-finance-agents#12. Family C stays out of grand-joint. Paper/research only; not a trading edge.",
+      "predecessorId": "soglia-fx-vol-race-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-turnover",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 2816,
+        "note": "Family C turnover Holm/BH/RW 0/0/0 FALSIFIED. 72/72 genuine_null. Stays out of grand-joint. Paper/research only. Not a trading edge.",
+        "verdict": "FALSIFIED",
+        "holm": 0,
+        "bh": 0,
+        "rw": 0,
+        "genuine_null": "72/72"
+      },
+      "spec_hash": "cdf798079ddb921f798fbfc47df349023522e1568915b6bed5d85a8415cfad31",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "soglia-fx-crisis-invariance-v1",
+      "title": "Family D crisis invariance Holm 6/6 (clustering present; gap not Holm-significant)",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 12,
+      "sha": "a21a868fda39809b1654b1f2db89cc6d9a7af807",
+      "registration": "pre_registered",
+      "hypothesis": "Vol clustering is present in both crisis and calm windows. The crisis–calm gap is not Holm-significant. Not a trading edge.",
+      "holdout": "Public FX fixture. Unmerged stacked PR bfi-finance-agents#12. Seed 20261222. Paper/research only; not a trading edge.",
+      "predecessorId": "soglia-fx-turnover-genuine-null-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-crisis-invariance",
+      "methods": [
+        "Holm"
+      ],
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 2816,
+        "note": "Family D crisis invariance Holm 6/6/6 PASS of clustering present in crisis and calm. Crisis–calm gap not Holm-significant. Not a trading edge.",
+        "verdict": "PASS",
+        "holm": "6/6"
+      },
+      "spec_hash": "cdf798079ddb921f798fbfc47df349023522e1568915b6bed5d85a8415cfad31",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    }
+  ]
+}

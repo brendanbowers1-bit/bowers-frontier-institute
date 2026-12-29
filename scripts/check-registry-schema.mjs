@@ -131,6 +131,24 @@ const hodge614 = replication.entries.find((item) => item.id === "hodge-iter-614-
 if (!hodge614 || hodge614.independentVerifierCount !== 3) {
   fail("Hodge #75 replication row must pin three independent verifiers");
 }
+const hodge615 = replication.entries.find((item) => item.id === "hodge-iter-615-weierstrass");
+if (!hodge615 || hodge615.independentVerifierCount !== 2) {
+  fail("Hodge #77 replication row must pin two independent verifiers");
+}
+const hashChainR17 = replication.entries.find((item) => item.id === "fx-hash-chain-provenance-r17-v1");
+if (!hashChainR17 || hashChainR17.hashChainStatus !== "pass" || hashChainR17.hashChainArtifacts !== 20) {
+  fail("Finance #51 hash-chain row must pin 20/20 PASS artifacts");
+}
+const crossRepo = JSON.parse(await readFile("data/research/cross-repo-audit.json", "utf8"));
+if (crossRepo.count !== 5 || crossRepo.pins?.length !== 5) {
+  fail("cross-repo-audit must pin exactly the five Round 18 lab PRs");
+}
+if (!crossRepo.pins.some((pin) => pin.pr === 51 && pin.hashChainArtifacts === 20 && pin.freshness === "current")) {
+  fail("cross-repo-audit must pin finance #51 as current with 20 hash-chain artifacts");
+}
+if (!crossRepo.pins.some((pin) => pin.pr === 77 && pin.independentVerifierCount === 2)) {
+  fail("cross-repo-audit must pin Hodge #77 with two verifiers");
+}
 for (const item of replication.entries) {
   if (item.specHash && !HASH_RE.test(item.specHash)) {
     fail(`replication ${item.id} specHash is not sha256:40-64 hex`);

@@ -44,6 +44,10 @@ test("Round 12 pins name published predecessors and lab verify commands", () => 
   assert.equal(research["hodge-iter-613-type13-cm"].verifyCommand, "python3 research/scripts/verify_613.py");
   assert.equal(research["hodge-iter-614-remaining-mt"].predecessorId, "hodge-iter-613-type13-cm");
   assert.equal(research["hodge-iter-614-remaining-mt"].verifyCommand, "python3 research/scripts/verify_614.py");
+  assert.equal(research["hodge-iter-615-weierstrass"].predecessorId, "hodge-iter-614-remaining-mt");
+  assert.equal(research["hodge-iter-615-weierstrass"].verifyCommand, "python3 research/scripts/verify_615.py");
+  assert.equal(research["fx-hml-fx-nested-span"].predecessorId, "fx-hml-fx-phase161");
+  assert.equal(research["kalshi-no-arb-frontier"].predecessorId, "kalshi-structural-scanner");
   assert.equal(research["fx-phase159-c11-reconcile"].predecessorId, "fx-c11-rate-gap-closed");
   assert.equal(research["soglia-fx-em-pre2015-holdout"].predecessorId, "soglia-fx-vol-targeted-basket");
   assert.equal(research["fx-phase151-utility-frontier"].predecessorId, "fx-phase150-grand-joint");

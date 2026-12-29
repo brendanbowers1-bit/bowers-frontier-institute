@@ -13,6 +13,20 @@ const DISPLAY = ["PASS", "FALSIFIED", "FAIL-N", "UNSCORED"];
 const PR_RE = /^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/[0-9]+$/;
 const SHA_RE = /^[0-9a-f]{40}$/;
 const FEATURED_AUDIT_IDS = [
+  "fx-hml-fx-phase161-v1",
+  "fx-hml-fx-nested-span-v1",
+  "fx-ewma-mechanism-holm-sign-v1",
+  "fx-gfc-n7-not-tested-v1",
+  "fx-ratedisp-ablation-v1",
+  "fx-harx-ratedisp-g10-v1",
+  "fx-harx-dist-tail-v1",
+  "fx-hash-chain-provenance-r17-v1",
+  "hodge-iter-615-weierstrass",
+  "soglia-fx-as-caviar-v1",
+  "soglia-fx-vol-race-v1",
+  "soglia-fx-turnover-genuine-null-v1",
+  "soglia-fx-crisis-invariance-v1",
+  "kalshi-no-arb-frontier-v1",
   "fx-eurchf-flip-decomp-v1",
   "fx-lowvol-rate-disp-v1",
   "fx-harx-tar-lstar-v1",
@@ -114,6 +128,20 @@ const ARTIFACTS = {
   "pm-eth-sol-funding-spread-monitor": "vendor/labs/bfi-arbitrage/round12-eth-sol-funding-monitor.json",
   "pm-complement-n80-replay": "vendor/labs/bfi-arbitrage/round12-complement-n80-replay.json",
   "kalshi-quoting-immediate-cross-complete": "vendor/labs/bfi-kalshi-mm/quoting-immediate-cross-n2016.json",
+  "fx-hml-fx-phase161": "vendor/labs/bfi-finance-lab/round26-phase161.json",
+  "fx-hml-fx-nested-span": "vendor/labs/bfi-finance-lab/round26-phase161.json",
+  "fx-ewma-mechanism-holm-sign": "vendor/labs/bfi-finance-lab/round26-phase161.json",
+  "fx-gfc-n7-not-tested": "vendor/labs/bfi-finance-lab/round26-phase161.json",
+  "fx-ratedisp-ablation": "vendor/labs/bfi-finance-lab/round17-ratedisp-g10.json",
+  "fx-harx-ratedisp-g10": "vendor/labs/bfi-finance-lab/round17-ratedisp-g10.json",
+  "fx-harx-dist-tail": "vendor/labs/bfi-finance-lab/round17-ratedisp-g10.json",
+  "fx-hash-chain-provenance-r17": "vendor/labs/bfi-finance-lab/round17-ratedisp-g10.json",
+  "hodge-iter-615-weierstrass": "vendor/labs/hodge-research/iter-615-weierstrass.json",
+  "soglia-fx-as-caviar": "vendor/labs/bfi-finance-agents/round12-soglia-dyn-tail.json",
+  "soglia-fx-vol-race": "vendor/labs/bfi-finance-agents/round12-soglia-dyn-tail.json",
+  "soglia-fx-turnover-genuine-null": "vendor/labs/bfi-finance-agents/round12-soglia-dyn-tail.json",
+  "soglia-fx-crisis-invariance": "vendor/labs/bfi-finance-agents/round12-soglia-dyn-tail.json",
+  "kalshi-no-arb-frontier": "vendor/labs/bfi-kalshi-mm/round18-no-arb-frontier.json",
   "arb-holm-bh-dsr-ledger": "vendor/labs/bfi-arbitrage/round9-holm-bh-dsr-ledger.json",
   "arb-power-audit-n2854": "vendor/labs/bfi-arbitrage/round9-power-audit.json",
   "kalshi-quoting-paired-flatten": "vendor/labs/bfi-kalshi-mm/quoting-paired-flatten-n556.json",
@@ -211,6 +239,19 @@ const FALSIFICATION_ARTIFACTS = {
   "pm-eth-sol-funding-spread-monitor-v1": "vendor/labs/bfi-arbitrage/round12-eth-sol-funding-monitor.json",
   "pm-complement-n80-replay-v1": "vendor/labs/bfi-arbitrage/round12-complement-n80-replay.json",
   "kalshi-quoting-immediate-cross-complete-v1": "vendor/labs/bfi-kalshi-mm/quoting-immediate-cross-n2016.json",
+  "fx-hml-fx-phase161-v1": "vendor/labs/bfi-finance-lab/round26-phase161.json",
+  "fx-hml-fx-nested-span-v1": "vendor/labs/bfi-finance-lab/round26-phase161.json",
+  "fx-ewma-mechanism-holm-sign-v1": "vendor/labs/bfi-finance-lab/round26-phase161.json",
+  "fx-gfc-n7-not-tested-v1": "vendor/labs/bfi-finance-lab/round26-phase161.json",
+  "fx-ratedisp-ablation-v1": "vendor/labs/bfi-finance-lab/round17-ratedisp-g10.json",
+  "fx-harx-ratedisp-g10-v1": "vendor/labs/bfi-finance-lab/round17-ratedisp-g10.json",
+  "fx-harx-dist-tail-v1": "vendor/labs/bfi-finance-lab/round17-ratedisp-g10.json",
+  "fx-hash-chain-provenance-r17-v1": "vendor/labs/bfi-finance-lab/round17-ratedisp-g10.json",
+  "soglia-fx-as-caviar-v1": "vendor/labs/bfi-finance-agents/round12-soglia-dyn-tail.json",
+  "soglia-fx-vol-race-v1": "vendor/labs/bfi-finance-agents/round12-soglia-dyn-tail.json",
+  "soglia-fx-turnover-genuine-null-v1": "vendor/labs/bfi-finance-agents/round12-soglia-dyn-tail.json",
+  "soglia-fx-crisis-invariance-v1": "vendor/labs/bfi-finance-agents/round12-soglia-dyn-tail.json",
+  "kalshi-no-arb-frontier-v1": "vendor/labs/bfi-kalshi-mm/round18-no-arb-frontier.json",
 };
 
 const hypotheses = JSON.parse(await readFile(join(root, "data/research/hypotheses.json"), "utf8"));
@@ -286,13 +327,16 @@ validatePublicRegistry(registry, schema, hypotheses, falsification);
 
 const replicationManifest = buildReplicationManifest(hypotheses, falsification, registry);
 const replicationAuditUi = buildReplicationAuditUi(replicationManifest);
+const crossRepoAudit = buildCrossRepoAudit(replicationManifest);
 const replicationPath = join(root, "public/replication-manifest.json");
 const dataReplicationPath = join(root, "data/research/replication-manifest.json");
 const replicationCsvPath = join(root, "public/replication-manifest.csv");
 const replicationAuditUiPath = join(root, "data/research/replication-audit-ui.json");
+const crossRepoAuditPath = join(root, "data/research/cross-repo-audit.json");
 const replicationSerialized = `${JSON.stringify(replicationManifest, null, 2)}\n`;
 const replicationCsvSerialized = replicationToCsv(replicationManifest);
 const replicationAuditUiSerialized = `${JSON.stringify(replicationAuditUi, null, 2)}\n`;
+const crossRepoAuditSerialized = `${JSON.stringify(crossRepoAudit, null, 2)}\n`;
 
 const serialized = `${JSON.stringify(registry, null, 2)}\n`;
 const schemaSerialized = `${JSON.stringify(schema, null, 2)}\n`;
@@ -307,6 +351,7 @@ if (check) {
   const existingDataReplication = await readFile(dataReplicationPath, "utf8");
   const existingReplicationCsv = await readFile(replicationCsvPath, "utf8");
   const existingAuditUi = await readFile(replicationAuditUiPath, "utf8");
+  const existingCrossRepo = await readFile(crossRepoAuditPath, "utf8");
   if (existing !== serialized) {
     throw new Error("public/registry.json is out of date. Run: node scripts/build-public-registry.mjs");
   }
@@ -328,6 +373,9 @@ if (check) {
   if (existingAuditUi !== replicationAuditUiSerialized) {
     throw new Error("replication-audit-ui.json is out of date. Run: node scripts/build-public-registry.mjs");
   }
+  if (existingCrossRepo !== crossRepoAuditSerialized) {
+    throw new Error("cross-repo-audit.json is out of date. Run: node scripts/build-public-registry.mjs");
+  }
   console.log(
     `Public registry check passed (research ${registry.counts.research}, falsification ${registry.counts.falsification}; CSV/Atom parity; replication ${replicationManifest.entries.length}).`,
   );
@@ -340,7 +388,8 @@ if (check) {
   await writeFile(dataReplicationPath, replicationSerialized);
   await writeFile(replicationCsvPath, replicationCsvSerialized);
   await writeFile(replicationAuditUiPath, replicationAuditUiSerialized);
-  console.log(`Wrote ${outPath}, ${csvPath}, ${atomPath}, ${publicSchemaPath}, ${replicationPath}, ${replicationCsvPath}, and ${replicationAuditUiPath}.`);
+  await writeFile(crossRepoAuditPath, crossRepoAuditSerialized);
+  console.log(`Wrote ${outPath}, ${csvPath}, ${atomPath}, ${publicSchemaPath}, ${replicationPath}, ${replicationCsvPath}, ${replicationAuditUiPath}, and ${crossRepoAuditPath}.`);
 }
 
 function researchStatus(item) {
@@ -422,6 +471,9 @@ function hashChainStatusFor(item) {
 }
 
 function verifierCountFor(item) {
+  if (/hodge-iter-615/.test(item.id ?? "")) {
+    return 2;
+  }
   if (/hodge-iter-614/.test(item.id ?? "")) {
     return 3;
   }
@@ -448,6 +500,7 @@ function buildReplicationManifest(researchDoc, falsificationDoc, publicDoc) {
       commitSha: item.sourceSha ?? published.commitSha ?? null,
       specHash: item.registrationHash ?? published.provenanceHash ?? null,
       hashChainStatus: hashChainStatusFor(item),
+      hashChainArtifacts: item.hashChainArtifacts ?? (/hash-chain-provenance-r17/.test(item.id ?? "") ? 20 : /hash-chain-provenance/.test(item.id ?? "") ? 16 : 0),
       independentVerifierCount: verifierCountFor(item),
       sealedHoldout: item.sealedHoldout === true || published.sealedHoldout === true || isSealed(item.holdout, item.verdict),
       displayStatus,
@@ -474,6 +527,92 @@ function buildReplicationManifest(researchDoc, falsificationDoc, publicDoc) {
   };
 }
 
+function buildCrossRepoAudit(manifest) {
+  const pins = [
+    {
+      lab: "bfi-finance-lab",
+      pr: 50,
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/50",
+      sha: "3557bfaf4c568b63b549d18600b636b39cc61f07",
+      specHash: "sha256:916345e74645a605bc95a3f2c005ae49f9d1d2f9e967411622e8141d7d8ff811",
+      specPublished: true,
+      hashChainArtifacts: 0,
+      independentVerifierCount: 1,
+      freshness: "pinned-unmerged",
+      tip: false,
+      ids: ["fx-hml-fx-phase161-v1", "fx-hml-fx-nested-span-v1", "fx-ewma-mechanism-holm-sign-v1", "fx-gfc-n7-not-tested-v1"],
+    },
+    {
+      lab: "bfi-finance-lab",
+      pr: 51,
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/51",
+      sha: "a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      specHash: "sha256:a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      specPublished: false,
+      hashChainArtifacts: 20,
+      independentVerifierCount: 1,
+      freshness: "current",
+      tip: true,
+      ids: ["fx-ratedisp-ablation-v1", "fx-harx-ratedisp-g10-v1", "fx-harx-dist-tail-v1", "fx-hash-chain-provenance-r17-v1"],
+    },
+    {
+      lab: "hodge-research",
+      pr: 77,
+      prUrl: "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/77",
+      sha: "26ddb101b74d4f2044ebb2988d4f421be589a5b3",
+      specHash: "sha256:26ddb101b74d4f2044ebb2988d4f421be589a5b3",
+      specPublished: false,
+      hashChainArtifacts: 0,
+      independentVerifierCount: 2,
+      freshness: "pinned-unmerged",
+      tip: true,
+      ids: ["hodge-iter-615-weierstrass"],
+    },
+    {
+      lab: "bfi-kalshi-mm",
+      pr: 18,
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/18",
+      sha: "530d0e5707d2219c7bf7ed846f7b56458eca3d35",
+      specHash: "sha256:530d0e5707d2219c7bf7ed846f7b56458eca3d35",
+      specPublished: false,
+      hashChainArtifacts: 0,
+      independentVerifierCount: 1,
+      freshness: "current",
+      tip: true,
+      ids: ["kalshi-no-arb-frontier-v1"],
+    },
+    {
+      lab: "bfi-finance-agents",
+      pr: 12,
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/12",
+      sha: "a21a868fda39809b1654b1f2db89cc6d9a7af807",
+      specHash: "sha256:cdf798079ddb921f798fbfc47df349023522e1568915b6bed5d85a8415cfad31",
+      specPublished: true,
+      hashChainArtifacts: 0,
+      independentVerifierCount: 1,
+      freshness: "current",
+      tip: true,
+      ids: ["soglia-fx-as-caviar-v1", "soglia-fx-vol-race-v1", "soglia-fx-turnover-genuine-null-v1", "soglia-fx-crisis-invariance-v1"],
+    },
+  ];
+  for (const pin of pins) {
+    for (const id of pin.ids) {
+      const row = manifest.entries.find((item) => item.id === id);
+      if (!row) {
+        throw new Error(`cross-repo audit is missing replication row ${id}`);
+      }
+    }
+  }
+  return {
+    schemaVersion: "1.0.0",
+    paperResearchOnly: true,
+    notATradingEdge: true,
+    updated: manifest.updated,
+    count: pins.length,
+    pins,
+  };
+}
+
 function buildReplicationAuditUi(manifest) {
   const featuredIds = new Set(FEATURED_AUDIT_IDS);
   return {
@@ -494,6 +633,7 @@ function replicationToCsv(doc) {
     "commitSha",
     "specHash",
     "hashChainStatus",
+    "hashChainArtifacts",
     "independentVerifierCount",
     "sealedHoldout",
     "displayStatus",
@@ -510,6 +650,7 @@ function replicationToCsv(doc) {
         csvCell(item.commitSha),
         csvCell(item.specHash),
         csvCell(item.hashChainStatus),
+        csvCell(item.hashChainArtifacts),
         csvCell(item.independentVerifierCount),
         csvCell(item.sealedHoldout),
         csvCell(item.displayStatus),

@@ -133,6 +133,13 @@
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. Predecessor fx-phase159-c11-reconcile. Verify: make phase160-ewma-regime</summary>
   </entry>
   <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-ewma-mechanism-holm-sign</id>
+    <title>FALSIFIED: EWMA mechanism Holm-with-sign 0/3 (does not explain sign flip)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-ewma-mechanism-holm-sign" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. Predecessor fx-hml-fx-nested-span. Verify: make phase161-ewma-mechanism</summary>
+  </entry>
+  <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-garch-evt-other-five</id>
     <title>PASS: Other-five 90% POT GARCH-EVT</title>
     <updated>2026-12-22T00:00:00Z</updated>
@@ -145,6 +152,13 @@
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-garch-evt-xi-bound" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. Predecessor fx-garch-evt-other-five. Verify: python3 scripts/validate_fx_garch_evt_xi_bound.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-gfc-n7-not-tested</id>
+    <title>UNSCORED: GFC window n=7 not_tested_n_lt_12</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-gfc-n7-not-tested" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status UNSCORED. Lab bfi-finance-lab. Predecessor fx-ewma-mechanism-holm-sign. Verify: make phase161-gfc-window</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-har-common-factor</id>
@@ -210,6 +224,20 @@
     <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. No published predecessor. Verify: python3 scripts/validate_pit_capture_replay_identity.py</summary>
   </entry>
   <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-harx-dist-tail</id>
+    <title>PASS: HAR-Q dist-tail 4/6</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-harx-dist-tail" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-harx-ratedisp-g10. Verify: make replay-harx-dist-tail</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-harx-ratedisp-g10</id>
+    <title>PASS: G10 HAR-X rate-disp RW 3/6</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-harx-ratedisp-g10" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-ratedisp-ablation. Verify: make replay-harx-ratedisp-g10</summary>
+  </entry>
+  <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-harx-tar-lstar</id>
     <title>FALSIFIED: TAR/LSTAR HAR-X (FALSIFIED 0/6 Holm/RW)</title>
     <updated>2026-12-22T00:00:00Z</updated>
@@ -224,11 +252,32 @@
     <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-harx-tar-lstar. Verify: make hash-chain-provenance</summary>
   </entry>
   <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-hash-chain-provenance-r17</id>
+    <title>PASS: Hash-chain provenance CI (20/20 PASS)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-hash-chain-provenance-r17" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-hash-chain-provenance. Verify: make hash-chain-provenance</summary>
+  </entry>
+  <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-heavy-tail-var</id>
     <title>FALSIFIED: Student-t / FHS 99% VaR vs Gaussian EWMA</title>
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-heavy-tail-var" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. No published predecessor. Verify: python3 scripts/validate_pit_capture_replay_identity.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-hml-fx-nested-span</id>
+    <title>PASS: HML_FX spanned by full nest (Holm 0/4, RW 1/4 DOL)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-hml-fx-nested-span" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-hml-fx-phase161. Verify: make phase161-nested-span</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-hml-fx-phase161</id>
+    <title>PASS: HML_FX 4.85%/yr (descriptive HAC; not a new factor)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-hml-fx-phase161" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-hml-fx-stitch. Verify: make phase161-hml-fx</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-hml-fx-stitch</id>
@@ -369,6 +418,13 @@
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-pit-phase144" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status UNSCORED. Lab bfi-finance-lab. No published predecessor. Verify: python3 scripts/validate_pit_capture_replay_identity.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-ratedisp-ablation</id>
+    <title>PASS: Rate-disp ablation PASS (LOO 6/7, CS-std restores, placebo FPR 0.11)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-ratedisp-ablation" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-lowvol-rate-disp. Verify: make replay-ratedisp-ablation</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#fx-realized-vol</id>
@@ -588,6 +644,13 @@
     <summary>Paper/research only. Not a trading edge. No live orders. Status UNSCORED. Lab hodge-research. Predecessor hodge-iter-613-type13-cm. Verify: python3 research/scripts/verify_614.py</summary>
   </entry>
   <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#hodge-iter-615-weierstrass</id>
+    <title>UNSCORED: Iteration 615 Weierstrass Kodaira II*+I0*+8I1, Euler 24, U⊕E8⊕D4</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#hodge-iter-615-weierstrass" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status UNSCORED. Lab hodge-research. Predecessor hodge-iter-614-remaining-mt. Verify: python3 research/scripts/verify_615.py</summary>
+  </entry>
+  <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#hodge-picard-bound</id>
     <title>UNSCORED: Hodge Picard bound for S_3</title>
     <updated>2026-12-22T00:00:00Z</updated>
@@ -628,6 +691,13 @@
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#kalshi-near-res-time-decay" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-arbitrage. No published predecessor. Verify: PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#kalshi-no-arb-frontier</id>
+    <title>PASS: Kalshi 3-snapshot NO_ARB frontier (0 after-fee taker arbs)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#kalshi-no-arb-frontier" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-kalshi-mm. Predecessor kalshi-structural-scanner. Verify: python3 -m kalshi.verify --fixture no-arb-frontier-3snap</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#kalshi-quoting-immediate-cross-complete</id>
@@ -742,11 +812,25 @@
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-arbitrage. No published predecessor. Verify: PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json</summary>
   </entry>
   <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#soglia-fx-as-caviar</id>
+    <title>FALSIFIED: Family A AS-CAViaR Holm/BH/RW 0/0/0 (17/18 genuine_null)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#soglia-fx-as-caviar" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-agents. Predecessor soglia-fx-em-pre2015-holdout. Verify: python3 -m soglia.verify --fixture public-fx-as-caviar</summary>
+  </entry>
+  <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#soglia-fx-caviar-harq</id>
     <title>FALSIFIED: CAViaR/HAR-Q Christoffersen CC rejections (Holm/RW 0)</title>
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#soglia-fx-caviar-harq" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-agents. Predecessor soglia-fx-garch-gjr-rv20. Verify: python3 -m soglia.verify --fixture public-fx-2816-caviar</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#soglia-fx-crisis-invariance</id>
+    <title>PASS: Family D crisis invariance Holm 6/6 (clustering present; gap not Holm-significant)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#soglia-fx-crisis-invariance" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-agents. Predecessor soglia-fx-turnover-genuine-null. Verify: python3 -m soglia.verify --fixture public-fx-crisis-invariance</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#soglia-fx-em-pre2015-holdout</id>
@@ -789,6 +873,20 @@
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#soglia-fx-size-cal" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-agents. Predecessor soglia-fx-real-audit. Verify: python3 -m soglia.verify --fixture public-fx-2816</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#soglia-fx-turnover-genuine-null</id>
+    <title>FALSIFIED: Family C turnover 0/0/0 FALSIFIED (72/72 genuine_null, out of grand-joint)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#soglia-fx-turnover-genuine-null" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-agents. Predecessor soglia-fx-vol-race. Verify: python3 -m soglia.verify --fixture public-fx-turnover</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#soglia-fx-vol-race</id>
+    <title>PASS: Family B 5d/20d vol race MCS {median-12}</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#soglia-fx-vol-race" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-agents. Predecessor soglia-fx-as-caviar. Verify: python3 -m soglia.verify --fixture public-fx-vol-race</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/research.html#soglia-fx-vol-targeted-basket</id>
@@ -1043,6 +1141,13 @@
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. Predecessor fx-phase159-c11-reconcile-v1. Verify: make phase160-ewma-regime</summary>
   </entry>
   <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-ewma-mechanism-holm-sign-v1</id>
+    <title>FALSIFIED: EWMA mechanism Holm-with-sign 0/3 (does not explain sign flip)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-ewma-mechanism-holm-sign-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. Predecessor fx-hml-fx-nested-span-v1. Verify: make phase161-ewma-mechanism</summary>
+  </entry>
+  <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-garch-evt-eurcad-overconservative-v1</id>
     <title>FALSIFIED: EURCAD 90% POT GARCH-EVT over-conservative miss</title>
     <updated>2026-12-22T00:00:00Z</updated>
@@ -1062,6 +1167,13 @@
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-garch-evt-xi-bound-v1" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. Predecessor fx-garch-evt-eurcad-overconservative-v1. Verify: python3 scripts/validate_fx_garch_evt_xi_bound.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-gfc-n7-not-tested-v1</id>
+    <title>UNSCORED: GFC window n=7 not_tested_n_lt_12</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-gfc-n7-not-tested-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status UNSCORED. Lab bfi-finance-lab. Predecessor fx-ewma-mechanism-holm-sign-v1. Verify: make phase161-gfc-window</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-har-common-factor-v1</id>
@@ -1127,11 +1239,32 @@
     <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. No published predecessor. Verify: python3 scripts/validate_pit_capture_replay_identity.py</summary>
   </entry>
   <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-harx-dist-tail-v1</id>
+    <title>PASS: HAR-Q dist-tail 4/6</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-harx-dist-tail-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-harx-ratedisp-g10-v1. Verify: make replay-harx-dist-tail</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-harx-ratedisp-g10-v1</id>
+    <title>PASS: G10 HAR-X rate-disp RW 3/6</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-harx-ratedisp-g10-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-ratedisp-ablation-v1. Verify: make replay-harx-ratedisp-g10</summary>
+  </entry>
+  <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-harx-tar-lstar-v1</id>
     <title>FALSIFIED: TAR/LSTAR HAR-X (FALSIFIED 0/6 Holm/RW)</title>
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-harx-tar-lstar-v1" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. Predecessor fx-lowvol-rate-disp-v1. Verify: make replay-harx-tar-lstar</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-hash-chain-provenance-r17-v1</id>
+    <title>PASS: Hash-chain provenance CI (20/20 PASS)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-hash-chain-provenance-r17-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-hash-chain-provenance-v1. Verify: make hash-chain-provenance</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-hash-chain-provenance-v1</id>
@@ -1146,6 +1279,20 @@
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-heavy-tail-var-99-v1" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. No published predecessor. Verify: python3 scripts/validate_pit_capture_replay_identity.py</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-hml-fx-nested-span-v1</id>
+    <title>PASS: HML_FX spanned by full nest (Holm 0/4, RW 1/4 DOL)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-hml-fx-nested-span-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-hml-fx-phase161-v1. Verify: make phase161-nested-span</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-hml-fx-phase161-v1</id>
+    <title>PASS: HML_FX 4.85%/yr (descriptive HAC; not a new factor)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-hml-fx-phase161-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-hml-fx-stitch-v1. Verify: make phase161-hml-fx</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-hml-fx-stitch-v1</id>
@@ -1314,6 +1461,13 @@
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-phase159-c11-reconcile-v1" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-lab. Predecessor fx-c11-rate-gap-closed-v1. Verify: make phase159-c11-reconcile</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-ratedisp-ablation-v1</id>
+    <title>PASS: Rate-disp ablation PASS (LOO 6/7, CS-std restores, placebo FPR 0.11)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-ratedisp-ablation-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-lab. Predecessor fx-lowvol-rate-disp-v1. Verify: make replay-ratedisp-ablation</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#fx-realized-vol-1d-v1</id>
@@ -1512,6 +1666,13 @@
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-arbitrage. No published predecessor. Verify: PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json</summary>
   </entry>
   <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#kalshi-no-arb-frontier-v1</id>
+    <title>PASS: Kalshi 3-snapshot NO_ARB frontier (0 after-fee taker arbs)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#kalshi-no-arb-frontier-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-kalshi-mm. Predecessor kalshi-structural-scanner-v1. Verify: python3 -m kalshi.verify --fixture no-arb-frontier-3snap</summary>
+  </entry>
+  <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#kalshi-quoting-immediate-cross-complete-v1</id>
     <title>FALSIFIED: Kalshi immediate-cross quoting OOS (FAIL)</title>
     <updated>2026-12-22T00:00:00Z</updated>
@@ -1680,11 +1841,25 @@
     <summary>Paper/research only. Not a trading edge. No live orders. Status UNSCORED. Lab bfi-arbitrage. Predecessor arb-holm-bh-dsr-ledger-v1. Verify: PYTHONPATH=. python3 -m research.power_audit</summary>
   </entry>
   <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#soglia-fx-as-caviar-v1</id>
+    <title>FALSIFIED: Family A AS-CAViaR Holm/BH/RW 0/0/0 (17/18 genuine_null)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#soglia-fx-as-caviar-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-agents. Predecessor soglia-fx-em-pre2015-holdout-v1. Verify: python3 -m soglia.verify --fixture public-fx-as-caviar</summary>
+  </entry>
+  <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#soglia-fx-caviar-harq-v1</id>
     <title>FALSIFIED: CAViaR/HAR-Q Christoffersen CC rejections (Holm/RW 0)</title>
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#soglia-fx-caviar-harq-v1" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-agents. Predecessor soglia-fx-garch-gjr-rv20-v1. Verify: python3 -m soglia.verify --fixture public-fx-2816-caviar</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#soglia-fx-crisis-invariance-v1</id>
+    <title>PASS: Family D crisis invariance Holm 6/6 (clustering present; gap not Holm-significant)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#soglia-fx-crisis-invariance-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-agents. Predecessor soglia-fx-turnover-genuine-null-v1. Verify: python3 -m soglia.verify --fixture public-fx-crisis-invariance</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#soglia-fx-em-pre2015-holdout-v1</id>
@@ -1727,6 +1902,20 @@
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#soglia-fx-size-cal-v1" />
     <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-agents. Predecessor soglia-fx-real-audit-v1. Verify: python3 -m soglia.verify --fixture public-fx-2816</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#soglia-fx-turnover-genuine-null-v1</id>
+    <title>FALSIFIED: Family C turnover 0/0/0 FALSIFIED (72/72 genuine_null, out of grand-joint)</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#soglia-fx-turnover-genuine-null-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status FALSIFIED. Lab bfi-finance-agents. Predecessor soglia-fx-vol-race-v1. Verify: python3 -m soglia.verify --fixture public-fx-turnover</summary>
+  </entry>
+  <entry>
+    <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#soglia-fx-vol-race-v1</id>
+    <title>PASS: Family B 5d/20d vol race MCS {median-12}</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#soglia-fx-vol-race-v1" />
+    <summary>Paper/research only. Not a trading edge. No live orders. Status PASS. Lab bfi-finance-agents. Predecessor soglia-fx-as-caviar-v1. Verify: python3 -m soglia.verify --fixture public-fx-vol-race</summary>
   </entry>
   <entry>
     <id>https://brendanbowers1-bit.github.io/bowers-frontier-institute/falsification.html#soglia-fx-vol-targeted-basket-v1</id>

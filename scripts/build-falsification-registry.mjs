@@ -35,6 +35,7 @@ const kalshiTimestamp = await readJson("bfi-kalshi-mm/quoting-intra-window-times
 const kalshiScanner = await readJson("bfi-kalshi-mm/structural-scanner-census.json");
 const kalshiSubset = await readJson("bfi-kalshi-mm/subset-select-bucket-grid.json");
 const kalshiImmediateCross = await readJson("bfi-kalshi-mm/quoting-immediate-cross-n2016.json");
+const kalshiNoArbFrontier = await readJson("bfi-kalshi-mm/round18-no-arb-frontier.json");
 const arbHolmDsr = await readJson("bfi-arbitrage/round9-holm-bh-dsr-ledger.json");
 const arbPowerAudit = await readJson("bfi-arbitrage/round9-power-audit.json");
 const arbRound10Holm = await readJson("bfi-arbitrage/round10-holm-bh-dsr-ledger.json");
@@ -71,6 +72,8 @@ const financeOverlays = [
   await readJson("bfi-finance-lab/round23-phase158.json"),
   await readJson("bfi-finance-lab/round24-phase159.json"),
   await readJson("bfi-finance-lab/round25-phase160.json"),
+  await readJson("bfi-finance-lab/round26-phase161.json"),
+  await readJson("bfi-finance-lab/round17-ratedisp-g10.json"),
 ];
 const sogliaOverlays = [
   await readJson("bfi-finance-agents/round6-soglia-fx-audit.json"),
@@ -79,6 +82,7 @@ const sogliaOverlays = [
   await readJson("bfi-finance-agents/round9-soglia-xsection.json"),
   await readJson("bfi-finance-agents/round10-soglia-mcs.json"),
   await readJson("bfi-finance-agents/round11-soglia-garch-holdout.json"),
+  await readJson("bfi-finance-agents/round12-soglia-dyn-tail.json"),
 ];
 const sogliaHypotheses = sogliaOverlays.flatMap((doc) => doc.hypotheses ?? []);
 const overlayHypotheses = financeOverlays.flatMap((doc) => doc.hypotheses ?? []);
@@ -123,11 +127,11 @@ if (
 if (arbHolmDsr.verdict !== "UNSCORED" || arbHolmDsr.n !== 14 || arbPowerAudit.n_target !== 2854) {
   throw new Error("Arb #39/#40 overlays must pin Holm/DSR ledger n=14 UNSCORED and power-audit n80=2854.");
 }
-if (overlayHypotheses.length !== 68) {
-  throw new Error("Finance #19–#49 overlays must contribute exactly 68 falsification rows.");
+if (overlayHypotheses.length !== 76) {
+  throw new Error("Finance #19–#51 overlays must contribute exactly 76 falsification rows.");
 }
-if (sogliaHypotheses.length !== 9) {
-  throw new Error("SOGLIA FX #6–#11 overlays must contribute exactly 9 falsification rows.");
+if (sogliaHypotheses.length !== 13) {
+  throw new Error("SOGLIA FX #6–#12 overlays must contribute exactly 13 falsification rows.");
 }
 if (
   !holmBhLedger ||
@@ -219,6 +223,9 @@ if (arbComplementReplay.verdict !== "UNSCORED" || arbComplementReplay.n !== 3 ||
 if (kalshiImmediateCross.verdict !== "FAIL" || kalshiImmediateCross.n !== 2016) {
   throw new Error("Kalshi #16 immediate-cross must be paper-only FAIL at n=2016.");
 }
+if (kalshiNoArbFrontier.verdict !== "PASS" || kalshiNoArbFrontier.n !== 3) {
+  throw new Error("Kalshi #18 NO_ARB frontier must be paper-only PASS at n=3 snapshots.");
+}
 
 const hypotheses = [
   ...arb.hypotheses.map(fromArb),
@@ -244,6 +251,7 @@ const hypotheses = [
   fromKalshi(kalshiScanner),
   fromKalshi(kalshiSubset),
   fromKalshi(kalshiImmediateCross),
+  fromKalshi(kalshiNoArbFrontier),
 ].map(attachLineage);
 const ids = new Set();
 for (const item of hypotheses) {
@@ -338,7 +346,7 @@ const survival = {
   },
   genuineNullPublished: GRAND_JOINT_RW.power.genuineNullPublished,
   genuineNullNote:
-    "SOGLIA FX #7 only (2 cells). Family C 24/24 and 36/36 genuine_null labels stay out of grand-joint.",
+    "SOGLIA FX #7 only (2 cells). Family C 24/24, 36/36, and 72/72 genuine_null labels stay out of grand-joint.",
 };
 
 const serialized = `${JSON.stringify(registry, null, 2)}\n`;
@@ -533,6 +541,7 @@ function fromFinance(item) {
 function auditFields(item) {
   return {
     hashChainStatus: item.hash_chain ?? "n/a",
+    hashChainArtifacts: item.hash_chain_artifacts ?? null,
     independentVerifierCount: item.independent_verifier_count ?? 1,
     sealedHoldout: item.sealed_holdout === true,
   };

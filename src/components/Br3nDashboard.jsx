@@ -80,8 +80,22 @@ export function Br3nDashboard() {
   const [plotsReady, setPlotsReady] = useState(false);
 
   useEffect(() => {
-    const timeout = window.setTimeout(() => setPlotsReady(true), 0);
-    return () => window.clearTimeout(timeout);
+    let idleId = 0;
+    let timeoutId = 0;
+    const arm = () => setPlotsReady(true);
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(arm, { timeout: 1800 });
+    } else {
+      timeoutId = window.setTimeout(arm, 200);
+    }
+    return () => {
+      if (idleId && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId) {
+        window.clearTimeout(timeoutId);
+      }
+    };
   }, []);
 
   const researchUrl = `${researchHref(import.meta.env.BASE_URL)}?lang=${encodeURIComponent(locale)}`;
@@ -157,12 +171,7 @@ export function Br3nDashboard() {
       </button>
 
       <main className="br3n-main">
-        <motion.header
-          animate={{ opacity: 1, y: 0 }}
-          className="br3n-hero"
-          initial={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <header className="br3n-hero">
           <div>
             <div className="br3n-hero-brand">
               <Br3nCrest />
@@ -177,14 +186,9 @@ export function Br3nDashboard() {
             </p>
           </div>
           <div className="br3n-hero-right">
-            <motion.div
-              animate={{ opacity: 1, rotate: 0, scale: 1 }}
-              className="br3n-ribbon-stage"
-              initial={{ opacity: 0, rotate: -8, scale: 0.94 }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <div className="br3n-ribbon-stage">
               <Br3nRibbonMark />
-            </motion.div>
+            </div>
             <div className="br3n-hero-tape" aria-label={t("dashboard.marketOverview", "Market overview")}>
               {fxRates.slice(0, 4).map((rate) => (
                 <motion.div className="br3n-tape-item" key={rate.pair} whileHover={{ y: -3 }}>
@@ -198,7 +202,7 @@ export function Br3nDashboard() {
               ))}
             </div>
           </div>
-        </motion.header>
+        </header>
 
         <section className="br3n-controls" id="overview" tabIndex={-1}>
           <div className="br3n-filter-group">
@@ -229,12 +233,7 @@ export function Br3nDashboard() {
           </div>
         </section>
 
-        <motion.section
-          animate={{ opacity: 1, y: 0 }}
-          className="br3n-command-strip"
-          initial={{ opacity: 0, y: 10 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-        >
+        <section className="br3n-command-strip">
           <div>
             <BarChart3 size={16} />
             <span>{t("dashboard.signalEngine", "Signal engine")}</span>
@@ -250,7 +249,7 @@ export function Br3nDashboard() {
             <span>{t("dashboard.governance", "Governance")}</span>
             <strong>{t("disclosure.noExecution", "No execution surface · research only")}</strong>
           </div>
-        </motion.section>
+        </section>
 
         <PwaInstallPrompt />
 
@@ -259,8 +258,8 @@ export function Br3nDashboard() {
         </section>
 
         <section className="br3n-metric-grid">
-          {metrics.map((metric, index) => (
-            <MetricCard index={index} key={metric.labelKey} metric={metric} />
+          {metrics.map((metric) => (
+            <MetricCard key={metric.labelKey} metric={metric} />
           ))}
         </section>
 
@@ -395,17 +394,11 @@ export function Br3nDashboard() {
   );
 }
 
-function MetricCard({ metric, index }) {
+function MetricCard({ metric }) {
   const { t } = useLocale();
   const Icon = metric.icon;
   return (
-    <motion.article
-      animate={{ opacity: 1, y: 0 }}
-      className="br3n-metric"
-      initial={{ opacity: 0, y: 18 }}
-      transition={{ delay: index * 0.06, duration: 0.45 }}
-      whileHover={{ y: -4 }}
-    >
+    <motion.article className="br3n-metric" whileHover={{ y: -4 }}>
       <Icon size={18} />
       <span>{t(metric.labelKey, metric.label)}</span>
       <strong>{metric.value}</strong>

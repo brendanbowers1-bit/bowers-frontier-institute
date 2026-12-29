@@ -183,7 +183,9 @@
         "round16-eurchf-flip-decomp.json",
         "round23-phase158.json",
         "round24-phase159.json",
-        "round25-phase160.json"
+        "round25-phase160.json",
+        "round26-phase161.json",
+        "round17-ratedisp-g10.json"
       ],
       "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -494,6 +496,38 @@
             "fx-hml-fx-stitch-v1"
           ],
           "note": "EWMA Holm 0/3 hedge_drag_is_regime_conditional=false. HML_FX 5.51%/yr is_just_dollar_factor=false. claim_upgraded=false."
+        },
+        {
+          "sha": "3557bfaf4c568b63b549d18600b636b39cc61f07",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/50",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-hml-fx-phase161",
+            "fx-hml-fx-phase161-v1",
+            "fx-hml-fx-nested-span",
+            "fx-hml-fx-nested-span-v1",
+            "fx-ewma-mechanism-holm-sign",
+            "fx-ewma-mechanism-holm-sign-v1",
+            "fx-gfc-n7-not-tested",
+            "fx-gfc-n7-not-tested-v1"
+          ],
+          "note": "Phase 161. HML_FX 4.85%/yr n=337. Nested spanning Holm 0/4 RW 1/4 full_nest_spanned_at_05=true. EWMA Holm-with-sign 0/3. GFC n=7 not_tested_n_lt_12. Linter 73/73. Spec 916345e7…. C11 stays FALSIFIED."
+        },
+        {
+          "sha": "a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/51",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-ratedisp-ablation",
+            "fx-ratedisp-ablation-v1",
+            "fx-harx-ratedisp-g10",
+            "fx-harx-ratedisp-g10-v1",
+            "fx-harx-dist-tail",
+            "fx-harx-dist-tail-v1",
+            "fx-hash-chain-provenance-r17",
+            "fx-hash-chain-provenance-r17-v1"
+          ],
+          "note": "Round 17 lab stack on #46. Rate-disp ablation PASS. G10 HAR-X RW 3/6. HAR-Q 4/6. Hash-chain 20/20. Spec hashes not published in the PR body."
         }
       ]
     },
@@ -526,7 +560,8 @@
         "iter-611-van-geemen.json",
         "iter-612-type13.json",
         "iter-613-type13-cm.json",
-        "iter-614-remaining-mt.json"
+        "iter-614-remaining-mt.json",
+        "iter-615-weierstrass.json"
       ],
       "freshness": {
         "headBranchPrefix": "cursor/hodge-",
@@ -613,6 +648,15 @@
             "hodge-iter-614-remaining-mt"
           ],
           "note": "Iteration 614 remaining Weil MT SU(2,2), quaternion KS non-split, Clemens–Schmid rank 2, three verifiers. Unrestricted Hodge open."
+        },
+        {
+          "sha": "26ddb101b74d4f2044ebb2988d4f421be589a5b3",
+          "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/77",
+          "unmergedStacked": true,
+          "ids": [
+            "hodge-iter-615-weierstrass"
+          ],
+          "note": "Iteration 615 Weierstrass Kodaira II*+I0*+8I1, Euler 24, U⊕E8⊕D4 disc 4. Griffiths J² dim_C=28. N(W_K) rank 2 Hodge-flat. Abel–Jacobi not engaged. Brauer order 2. Two verifiers. Unrestricted Hodge open."
         }
       ]
     },
@@ -632,7 +676,8 @@
         "quoting-intra-window-timestamp-n556.json",
         "structural-scanner-census.json",
         "subset-select-bucket-grid.json",
-        "quoting-immediate-cross-n2016.json"
+        "quoting-immediate-cross-n2016.json",
+        "round18-no-arb-frontier.json"
       ],
       "registrySha": "0fea7451abea067023a727246daf6b45f074d6b5",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
@@ -686,6 +731,16 @@
             "kalshi-quoting-immediate-cross-complete-v1"
           ],
           "note": "Immediate-cross OOS FAIL. 27.8% completion. −$0.33/100. DSR 0.00. n=2016."
+        },
+        {
+          "sha": "530d0e5707d2219c7bf7ed846f7b56458eca3d35",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/18",
+          "unmergedStacked": true,
+          "ids": [
+            "kalshi-no-arb-frontier",
+            "kalshi-no-arb-frontier-v1"
+          ],
+          "note": "3-snapshot NO_ARB frontier. 0 after-fee taker arbs on all 3 snaps. Unique markets 161393/161410/161913. Spec hash not published."
         }
       ]
     },
@@ -702,7 +757,8 @@
         "round8-soglia-regime-sign.json",
         "round9-soglia-xsection.json",
         "round10-soglia-mcs.json",
-        "round11-soglia-garch-holdout.json"
+        "round11-soglia-garch-holdout.json",
+        "round12-soglia-dyn-tail.json"
       ],
       "overlays": [
         {
@@ -766,6 +822,22 @@
             "soglia-fx-em-pre2015-holdout-v1"
           ],
           "note": "GARCH/GJR vs RV20; CAViaR CC; vol-targeted 0/12; EM pre-2015 RV20 +34.70 bp. Family C 36/36 genuine_null stays out of grand-joint."
+        },
+        {
+          "sha": "a21a868fda39809b1654b1f2db89cc6d9a7af807",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/12",
+          "unmergedStacked": true,
+          "ids": [
+            "soglia-fx-as-caviar",
+            "soglia-fx-as-caviar-v1",
+            "soglia-fx-vol-race",
+            "soglia-fx-vol-race-v1",
+            "soglia-fx-turnover-genuine-null",
+            "soglia-fx-turnover-genuine-null-v1",
+            "soglia-fx-crisis-invariance",
+            "soglia-fx-crisis-invariance-v1"
+          ],
+          "note": "Round 12. Family A AS-CAViaR 0/0/0 FALSIFIED 17/18 genuine_null. Family B MCS {median-12} PASS. Family C 72/72 genuine_null out of grand-joint. Family D Holm 6/6 clustering present. SPEC cdf79807…. Metric 7de826b9…."
         }
       ]
     }

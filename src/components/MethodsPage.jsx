@@ -12,6 +12,7 @@ import { GrandJointRwPanel } from "./GrandJointRwPanel.jsx";
 import { RomanoWolfComparison } from "./RomanoWolfComparison.jsx";
 import { WeilObstructionMap } from "./WeilObstructionMap.jsx";
 import { ReplicationAudit } from "./ReplicationAudit.jsx";
+import { CrossRepoAudit } from "./CrossRepoAudit.jsx";
 import "./ResearchResults.css";
 
 export function MethodsPage() {
@@ -74,6 +75,7 @@ export function MethodsPage() {
             <p>{t("methods.paperBody")}</p>
           </section>
           <ReplicationAudit t={t} locale={locale} />
+          <CrossRepoAudit t={t} />
           <ProvenancePanel t={t} variant="full" />
           <RomanoWolfComparison t={t} />
           <GrandJointRwPanel t={t} />
