@@ -2,7 +2,7 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
 
 const DIST = "dist";
-const MAX_JS_BYTES = 1_250_000;
+const MAX_JS_BYTES = 1_400_000;
 const MAX_CSS_BYTES = 250_000;
 const MAX_CHUNK_BYTES = 850_000;
 

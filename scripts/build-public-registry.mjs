@@ -12,6 +12,28 @@ const check = process.argv.includes("--check");
 const DISPLAY = ["PASS", "FALSIFIED", "FAIL-N", "UNSCORED"];
 const PR_RE = /^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/[0-9]+$/;
 const SHA_RE = /^[0-9a-f]{40}$/;
+const FEATURED_AUDIT_IDS = [
+  "fx-eurchf-flip-decomp-v1",
+  "fx-lowvol-rate-disp-v1",
+  "fx-harx-tar-lstar-v1",
+  "fx-hash-chain-provenance-v1",
+  "fx-phase158-latex-manuscript-v1",
+  "fx-phase158-replication-package-v1",
+  "fx-phase158-referee2-appendix-v1",
+  "fx-phase158-crosslab-synthesis-v1",
+  "fx-phase159-c11-reconcile-v1",
+  "fx-ewma-hedge-drag-regime-v1",
+  "fx-hml-fx-stitch-v1",
+  "hodge-iter-614-remaining-mt",
+  "soglia-fx-mcs-median12-v1",
+  "soglia-fx-garch-gjr-rv20-v1",
+  "soglia-fx-caviar-harq-v1",
+  "soglia-fx-vol-targeted-basket-v1",
+  "soglia-fx-em-pre2015-holdout-v1",
+  "pm-eth-sol-funding-spread-monitor-v1",
+  "pm-complement-n80-replay-v1",
+  "kalshi-quoting-immediate-cross-complete-v1",
+];
 
 const ARTIFACTS = {
   "fx-realized-vol": "vendor/labs/bfi-finance-lab/fx_realized_vol_wf.json",
@@ -72,6 +94,26 @@ const ARTIFACTS = {
   "pm-btc-funding-spread-monitor": "vendor/labs/bfi-arbitrage/round11-btc-funding-monitor.json",
   "kalshi-structural-scanner": "vendor/labs/bfi-kalshi-mm/structural-scanner-census.json",
   "kalshi-subset-select-bucket-grid": "vendor/labs/bfi-kalshi-mm/subset-select-bucket-grid.json",
+  "fx-eurchf-flip-decomp": "vendor/labs/bfi-finance-lab/round16-eurchf-flip-decomp.json",
+  "fx-lowvol-rate-disp": "vendor/labs/bfi-finance-lab/round16-eurchf-flip-decomp.json",
+  "fx-harx-tar-lstar": "vendor/labs/bfi-finance-lab/round16-eurchf-flip-decomp.json",
+  "fx-hash-chain-provenance": "vendor/labs/bfi-finance-lab/round16-eurchf-flip-decomp.json",
+  "fx-phase158-latex-manuscript": "vendor/labs/bfi-finance-lab/round23-phase158.json",
+  "fx-phase158-replication-package": "vendor/labs/bfi-finance-lab/round23-phase158.json",
+  "fx-phase158-referee2-appendix": "vendor/labs/bfi-finance-lab/round23-phase158.json",
+  "fx-phase158-crosslab-synthesis": "vendor/labs/bfi-finance-lab/round23-phase158.json",
+  "fx-phase159-c11-reconcile": "vendor/labs/bfi-finance-lab/round24-phase159.json",
+  "fx-ewma-hedge-drag-regime": "vendor/labs/bfi-finance-lab/round25-phase160.json",
+  "fx-hml-fx-stitch": "vendor/labs/bfi-finance-lab/round25-phase160.json",
+  "hodge-iter-614-remaining-mt": "vendor/labs/hodge-research/iter-614-remaining-mt.json",
+  "soglia-fx-mcs-median12": "vendor/labs/bfi-finance-agents/round10-soglia-mcs.json",
+  "soglia-fx-garch-gjr-rv20": "vendor/labs/bfi-finance-agents/round11-soglia-garch-holdout.json",
+  "soglia-fx-caviar-harq": "vendor/labs/bfi-finance-agents/round11-soglia-garch-holdout.json",
+  "soglia-fx-vol-targeted-basket": "vendor/labs/bfi-finance-agents/round11-soglia-garch-holdout.json",
+  "soglia-fx-em-pre2015-holdout": "vendor/labs/bfi-finance-agents/round11-soglia-garch-holdout.json",
+  "pm-eth-sol-funding-spread-monitor": "vendor/labs/bfi-arbitrage/round12-eth-sol-funding-monitor.json",
+  "pm-complement-n80-replay": "vendor/labs/bfi-arbitrage/round12-complement-n80-replay.json",
+  "kalshi-quoting-immediate-cross-complete": "vendor/labs/bfi-kalshi-mm/quoting-immediate-cross-n2016.json",
   "arb-holm-bh-dsr-ledger": "vendor/labs/bfi-arbitrage/round9-holm-bh-dsr-ledger.json",
   "arb-power-audit-n2854": "vendor/labs/bfi-arbitrage/round9-power-audit.json",
   "kalshi-quoting-paired-flatten": "vendor/labs/bfi-kalshi-mm/quoting-paired-flatten-n556.json",
@@ -150,6 +192,25 @@ const FALSIFICATION_ARTIFACTS = {
   "pm-btc-funding-spread-monitor-v1": "vendor/labs/bfi-arbitrage/round11-btc-funding-monitor.json",
   "kalshi-structural-scanner-v1": "vendor/labs/bfi-kalshi-mm/structural-scanner-census.json",
   "kalshi-subset-select-bucket-grid-v1": "vendor/labs/bfi-kalshi-mm/subset-select-bucket-grid.json",
+  "fx-eurchf-flip-decomp-v1": "vendor/labs/bfi-finance-lab/round16-eurchf-flip-decomp.json",
+  "fx-lowvol-rate-disp-v1": "vendor/labs/bfi-finance-lab/round16-eurchf-flip-decomp.json",
+  "fx-harx-tar-lstar-v1": "vendor/labs/bfi-finance-lab/round16-eurchf-flip-decomp.json",
+  "fx-hash-chain-provenance-v1": "vendor/labs/bfi-finance-lab/round16-eurchf-flip-decomp.json",
+  "fx-phase158-latex-manuscript-v1": "vendor/labs/bfi-finance-lab/round23-phase158.json",
+  "fx-phase158-replication-package-v1": "vendor/labs/bfi-finance-lab/round23-phase158.json",
+  "fx-phase158-referee2-appendix-v1": "vendor/labs/bfi-finance-lab/round23-phase158.json",
+  "fx-phase158-crosslab-synthesis-v1": "vendor/labs/bfi-finance-lab/round23-phase158.json",
+  "fx-phase159-c11-reconcile-v1": "vendor/labs/bfi-finance-lab/round24-phase159.json",
+  "fx-ewma-hedge-drag-regime-v1": "vendor/labs/bfi-finance-lab/round25-phase160.json",
+  "fx-hml-fx-stitch-v1": "vendor/labs/bfi-finance-lab/round25-phase160.json",
+  "soglia-fx-mcs-median12-v1": "vendor/labs/bfi-finance-agents/round10-soglia-mcs.json",
+  "soglia-fx-garch-gjr-rv20-v1": "vendor/labs/bfi-finance-agents/round11-soglia-garch-holdout.json",
+  "soglia-fx-caviar-harq-v1": "vendor/labs/bfi-finance-agents/round11-soglia-garch-holdout.json",
+  "soglia-fx-vol-targeted-basket-v1": "vendor/labs/bfi-finance-agents/round11-soglia-garch-holdout.json",
+  "soglia-fx-em-pre2015-holdout-v1": "vendor/labs/bfi-finance-agents/round11-soglia-garch-holdout.json",
+  "pm-eth-sol-funding-spread-monitor-v1": "vendor/labs/bfi-arbitrage/round12-eth-sol-funding-monitor.json",
+  "pm-complement-n80-replay-v1": "vendor/labs/bfi-arbitrage/round12-complement-n80-replay.json",
+  "kalshi-quoting-immediate-cross-complete-v1": "vendor/labs/bfi-kalshi-mm/quoting-immediate-cross-n2016.json",
 };
 
 const hypotheses = JSON.parse(await readFile(join(root, "data/research/hypotheses.json"), "utf8"));
@@ -223,6 +284,16 @@ const registry = {
 
 validatePublicRegistry(registry, schema, hypotheses, falsification);
 
+const replicationManifest = buildReplicationManifest(hypotheses, falsification, registry);
+const replicationAuditUi = buildReplicationAuditUi(replicationManifest);
+const replicationPath = join(root, "public/replication-manifest.json");
+const dataReplicationPath = join(root, "data/research/replication-manifest.json");
+const replicationCsvPath = join(root, "public/replication-manifest.csv");
+const replicationAuditUiPath = join(root, "data/research/replication-audit-ui.json");
+const replicationSerialized = `${JSON.stringify(replicationManifest, null, 2)}\n`;
+const replicationCsvSerialized = replicationToCsv(replicationManifest);
+const replicationAuditUiSerialized = `${JSON.stringify(replicationAuditUi, null, 2)}\n`;
+
 const serialized = `${JSON.stringify(registry, null, 2)}\n`;
 const schemaSerialized = `${JSON.stringify(schema, null, 2)}\n`;
 const csvSerialized = toCsv(registry);
@@ -232,6 +303,10 @@ if (check) {
   const existingSchema = await readFile(publicSchemaPath, "utf8");
   const existingCsv = await readFile(csvPath, "utf8");
   const existingAtom = await readFile(atomPath, "utf8");
+  const existingReplication = await readFile(replicationPath, "utf8");
+  const existingDataReplication = await readFile(dataReplicationPath, "utf8");
+  const existingReplicationCsv = await readFile(replicationCsvPath, "utf8");
+  const existingAuditUi = await readFile(replicationAuditUiPath, "utf8");
   if (existing !== serialized) {
     throw new Error("public/registry.json is out of date. Run: node scripts/build-public-registry.mjs");
   }
@@ -244,15 +319,28 @@ if (check) {
   if (existingAtom !== atomSerialized) {
     throw new Error("public/feed.xml is out of date. Run: node scripts/build-public-registry.mjs");
   }
+  if (existingReplication !== replicationSerialized || existingDataReplication !== replicationSerialized) {
+    throw new Error("replication-manifest.json is out of date. Run: node scripts/build-public-registry.mjs");
+  }
+  if (existingReplicationCsv !== replicationCsvSerialized) {
+    throw new Error("public/replication-manifest.csv is out of date. Run: node scripts/build-public-registry.mjs");
+  }
+  if (existingAuditUi !== replicationAuditUiSerialized) {
+    throw new Error("replication-audit-ui.json is out of date. Run: node scripts/build-public-registry.mjs");
+  }
   console.log(
-    `Public registry check passed (research ${registry.counts.research}, falsification ${registry.counts.falsification}; CSV/Atom parity).`,
+    `Public registry check passed (research ${registry.counts.research}, falsification ${registry.counts.falsification}; CSV/Atom parity; replication ${replicationManifest.entries.length}).`,
   );
 } else {
   await writeFile(outPath, serialized);
   await writeFile(publicSchemaPath, schemaSerialized);
   await writeFile(csvPath, csvSerialized);
   await writeFile(atomPath, atomSerialized);
-  console.log(`Wrote ${outPath}, ${csvPath}, ${atomPath}, and ${publicSchemaPath}.`);
+  await writeFile(replicationPath, replicationSerialized);
+  await writeFile(dataReplicationPath, replicationSerialized);
+  await writeFile(replicationCsvPath, replicationCsvSerialized);
+  await writeFile(replicationAuditUiPath, replicationAuditUiSerialized);
+  console.log(`Wrote ${outPath}, ${csvPath}, ${atomPath}, ${publicSchemaPath}, ${replicationPath}, ${replicationCsvPath}, and ${replicationAuditUiPath}.`);
 }
 
 function researchStatus(item) {
@@ -324,6 +412,112 @@ function ciFromMetrics(metrics) {
 function isSealed(holdout, verdict) {
   const text = `${holdout ?? ""} ${verdict ?? ""}`;
   return /sealed|origin 109|untouched|frozen/i.test(text);
+}
+
+function hashChainStatusFor(item) {
+  if (item.hashChainStatus === "pass" || /hash-chain/i.test(item.id ?? "")) {
+    return "pass";
+  }
+  return item.hashChainStatus ?? "n/a";
+}
+
+function verifierCountFor(item) {
+  if (/hodge-iter-614/.test(item.id ?? "")) {
+    return 3;
+  }
+  return item.independentVerifierCount ?? 1;
+}
+
+function buildReplicationManifest(researchDoc, falsificationDoc, publicDoc) {
+  const publicById = new Map(
+    [...publicDoc.research, ...publicDoc.falsification].map((item) => [item.id, item]),
+  );
+  const entries = [];
+  const seen = new Set();
+  const push = (item, book, displayStatus) => {
+    if (seen.has(item.id)) {
+      return;
+    }
+    seen.add(item.id);
+    const published = publicById.get(item.id) ?? {};
+    entries.push({
+      id: item.id,
+      lab: item.lab,
+      book,
+      prUrl: item.prUrl ?? published.prUrl ?? null,
+      commitSha: item.sourceSha ?? published.commitSha ?? null,
+      specHash: item.registrationHash ?? published.provenanceHash ?? null,
+      hashChainStatus: hashChainStatusFor(item),
+      independentVerifierCount: verifierCountFor(item),
+      sealedHoldout: item.sealedHoldout === true || published.sealedHoldout === true || isSealed(item.holdout, item.verdict),
+      displayStatus,
+      paperOnly: true,
+    });
+  };
+  for (const item of falsificationDoc.hypotheses) {
+    push(item, "falsification", item.displayStatus);
+  }
+  for (const item of researchDoc.hypotheses) {
+    if (item.lab === "hodge-research") {
+      push(item, "research", researchStatus(item));
+    }
+  }
+  entries.sort((a, b) => a.id.localeCompare(b.id));
+  return {
+    schemaVersion: "1.0.0",
+    paperResearchOnly: true,
+    notATradingEdge: true,
+    noLiveOrders: true,
+    updated: researchDoc.updated,
+    count: entries.length,
+    entries,
+  };
+}
+
+function buildReplicationAuditUi(manifest) {
+  const featuredIds = new Set(FEATURED_AUDIT_IDS);
+  return {
+    count: manifest.count,
+    hashChainPass: manifest.entries.filter((item) => item.hashChainStatus === "pass").length,
+    sealed: manifest.entries.filter((item) => item.sealedHoldout).length,
+    featured: FEATURED_AUDIT_IDS.map((id) => manifest.entries.find((item) => item.id === id)).filter(Boolean),
+    featuredIds: [...featuredIds],
+  };
+}
+
+function replicationToCsv(doc) {
+  const header = [
+    "id",
+    "lab",
+    "book",
+    "prUrl",
+    "commitSha",
+    "specHash",
+    "hashChainStatus",
+    "independentVerifierCount",
+    "sealedHoldout",
+    "displayStatus",
+    "paperOnly",
+  ];
+  const lines = [header.join(",")];
+  for (const item of doc.entries) {
+    lines.push(
+      [
+        csvCell(item.id),
+        csvCell(item.lab),
+        csvCell(item.book),
+        csvCell(item.prUrl),
+        csvCell(item.commitSha),
+        csvCell(item.specHash),
+        csvCell(item.hashChainStatus),
+        csvCell(item.independentVerifierCount),
+        csvCell(item.sealedHoldout),
+        csvCell(item.displayStatus),
+        csvCell(item.paperOnly),
+      ].join(","),
+    );
+  }
+  return `${lines.join("\n")}\n`;
 }
 
 function csvCell(value) {

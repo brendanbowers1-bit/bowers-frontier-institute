@@ -1,0 +1,26 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "pm-complement-n80-replay-v1",
+  "name": "Round-12 complement n80 replay",
+  "title": "Round-12 complement n80 replay (UNSCORED n=3/2854)",
+  "n": 3,
+  "n_target": 2854,
+  "n_holdout": 3,
+  "effect": 0,
+  "effect_unit": "windows",
+  "ci": null,
+  "verdict": "UNSCORED",
+  "freeze_hash": "b2d714fea5a7becdfbc5eb97d0733a5cf927f482ccb05d5b8590796849259655",
+  "hash_chain": "n/a",
+  "independent_verifier_count": 1,
+  "sealed_holdout": true,
+  "hypothesis": "A frozen complement n80 replay scores P&L only after n_holdout reaches 2854. n=3 is below the freeze. P&L stays UNSCORED.",
+  "holdout": {
+    "note": "Complement n80 replay n_holdout=3 < n_target=2854. P&L UNSCORED. Frozen spec b2d714fe…. Unmerged stacked PR #48. Not a trading edge."
+  },
+  "pr": 48,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/48",
+  "sha": "15eb0a04f2b940dca0673c5be9224f12055cf37b"
+}

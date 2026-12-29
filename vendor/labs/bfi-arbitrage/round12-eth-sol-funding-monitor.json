@@ -1,0 +1,24 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "pm-eth-sol-funding-spread-monitor-v1",
+  "name": "ETH/SOL basis monitor (flags-only)",
+  "title": "ETH/SOL basis monitor (flags-only)",
+  "n": 169,
+  "n_target": null,
+  "effect": 0,
+  "effect_unit": "hits",
+  "ci": null,
+  "verdict": "UNSCORED",
+  "hash_chain": "n/a",
+  "independent_verifier_count": 1,
+  "sealed_holdout": false,
+  "hypothesis": "A paper monitor flags ETH/SOL perp basis when the frozen thresholds fire. Records flags. Does not place orders. Not a scored hypothesis. Not a rerun of hl-funding-carry-after-fee-v1.",
+  "holdout": {
+    "note": "ETH/SOL funding 0/169 hits. Flags-only UNSCORED. Orders placed 0. Funding-carry stays FAIL-N n=16. Unmerged stacked PR #47. Not a trading edge."
+  },
+  "pr": 47,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/47",
+  "sha": "1dd5920386d5cc0eafbd70e4c5cc4dd48a7b835b"
+}

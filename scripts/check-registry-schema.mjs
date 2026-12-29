@@ -17,6 +17,10 @@ const falsificationSchema = JSON.parse(await readFile("schemas/falsification-reg
 const publicSchema = JSON.parse(await readFile("schemas/public-registry.schema.json", "utf8"));
 const csv = await readFile("public/registry.csv", "utf8");
 const atom = await readFile("public/feed.xml", "utf8");
+const survival = JSON.parse(await readFile("data/research/survival-summary.json", "utf8"));
+const publicSurvival = JSON.parse(await readFile("public/survival-summary.json", "utf8"));
+const replication = JSON.parse(await readFile("public/replication-manifest.json", "utf8"));
+const replicationCsv = await readFile("public/replication-manifest.csv", "utf8");
 
 assertConst(hypotheses, researchSchema, "research hypotheses");
 assertConst(falsification, falsificationSchema, "falsification registry");
@@ -89,6 +93,56 @@ if (atomEntries !== expectedExport) {
   fail(`feed.xml has ${atomEntries} entries, expected ${expectedExport}`);
 }
 
+if (survival.tested !== falsification.hypotheses.length || publicSurvival.tested !== falsification.hypotheses.length) {
+  fail("survival-summary tested count drifted from the falsification book");
+}
+if (survival.conservativeHolm !== 0 || survival.conservativeBh !== 0) {
+  fail("survival-summary conservative Holm/BH must stay 0");
+}
+if (survival.genuineNullPublished !== 2) {
+  fail("survival-summary genuine_null must stay 2 (SOGLIA #7 only)");
+}
+if (survival.publishedRwGrandJointAE?.survivors !== 6 || survival.publishedRwGrandJointAE?.m !== 41) {
+  fail("survival-summary grand joint A–E must stay 6/41");
+}
+if (survival.publishedRwGrandJointAF?.survivors !== 10 || survival.publishedRwGrandJointAF?.m !== 53) {
+  fail("survival-summary grand joint A–F must stay 10/53");
+}
+for (const status of DISPLAY) {
+  if (survival.statusCounts?.[status] !== statusCounts[status]) {
+    fail(`survival-summary statusCounts.${status} drifted from the falsification book`);
+  }
+}
+if (JSON.stringify(survival) !== JSON.stringify(publicSurvival)) {
+  fail("public/survival-summary.json drifted from data/research/survival-summary.json");
+}
+if (replication.count !== replication.entries?.length) {
+  fail("replication-manifest count drifted from entries");
+}
+const replicationCsvRows = replicationCsv.trim().split("\n").slice(1).filter(Boolean);
+if (replicationCsvRows.length !== replication.entries.length) {
+  fail(`replication-manifest.csv has ${replicationCsvRows.length} rows, expected ${replication.entries.length}`);
+}
+const hashChainPass = replication.entries.filter((item) => item.hashChainStatus === "pass");
+if (hashChainPass.length < 1) {
+  fail("replication-manifest must include at least one hash-chain PASS row");
+}
+const hodge614 = replication.entries.find((item) => item.id === "hodge-iter-614-remaining-mt");
+if (!hodge614 || hodge614.independentVerifierCount !== 3) {
+  fail("Hodge #75 replication row must pin three independent verifiers");
+}
+for (const item of replication.entries) {
+  if (item.specHash && !HASH_RE.test(item.specHash)) {
+    fail(`replication ${item.id} specHash is not sha256:40-64 hex`);
+  }
+  if (item.commitSha && !SHA_RE.test(item.commitSha)) {
+    fail(`replication ${item.id} commitSha is not 40-hex`);
+  }
+  if (item.paperOnly !== true) {
+    fail(`replication ${item.id} must stay paper-only`);
+  }
+}
+
 const csvIds = new Set(
   csvRows.map((line) => {
     const match = line.match(/^"([^"]+)"/);
@@ -132,6 +186,9 @@ try {
     "registry.schema.json",
     "feed.xml",
     "health.json",
+    "replication-manifest.json",
+    "replication-manifest.csv",
+    "survival-summary.json",
     "CITATION.cff",
     "manifest.webmanifest",
   ]);

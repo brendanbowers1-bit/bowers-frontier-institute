@@ -343,6 +343,50 @@ assertPin("pm-btc-funding-spread-monitor", byResearch["pm-btc-funding-spread-mon
   pr: "/pull/45",
   unmerged: true,
 });
+assertPin("fx-eurchf-flip-decomp", byResearch["fx-eurchf-flip-decomp"], {
+  n: 2268,
+  metric: "2/6",
+  pr: "/pull/46",
+  unmerged: true,
+});
+assertPin("fx-phase159-c11-reconcile", byResearch["fx-phase159-c11-reconcile"], {
+  n: 2268,
+  metric: "FALSIFIED",
+  pr: "/pull/48",
+  unmerged: true,
+  status: "falsified",
+});
+assertPin("fx-hml-fx-stitch", byResearch["fx-hml-fx-stitch"], {
+  n: 313,
+  metric: "5.51%/yr",
+  pr: "/pull/49",
+  unmerged: true,
+});
+assertPin("hodge-iter-614-remaining-mt", byResearch["hodge-iter-614-remaining-mt"], {
+  n: 3,
+  metric: "SU(2,2)",
+  pr: "/pull/75",
+  unmerged: true,
+});
+assertPin("soglia-fx-mcs-median12", byResearch["soglia-fx-mcs-median12"], {
+  n: 2816,
+  metric: "{median-12}",
+  pr: "/pull/10",
+  unmerged: true,
+});
+assertPin("pm-eth-sol-funding-spread-monitor", byResearch["pm-eth-sol-funding-spread-monitor"], {
+  n: 169,
+  metric: "0 / 169",
+  pr: "/pull/47",
+  unmerged: true,
+});
+assertPin("kalshi-quoting-immediate-cross-complete", byResearch["kalshi-quoting-immediate-cross-complete"], {
+  n: 2016,
+  metric: "27.8%",
+  pr: "/pull/16",
+  unmerged: true,
+  status: "falsified",
+});
 assertPin("kalshi-structural-scanner", byResearch["kalshi-structural-scanner"], {
   n: 136536,
   metric: "136,536",
@@ -658,6 +702,36 @@ if (!sogliaPin?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/8") &
 if (!sogliaPin?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/9") && overlay.sha === "c2d204864dd8758224e083bb10fa01a1a160d609")) {
   fail("SOGLIA pin must overlay unmerged PR #9 at SHA c2d20486.");
 }
+if (!finance?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/46") && overlay.sha === "e510a37e30ba8d2a62cb08eb5ce5a277dc9acb28")) {
+  fail("Finance pin must overlay unmerged PR #46 at SHA e510a37e.");
+}
+if (!finance?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/47") && overlay.sha === "eca8482143e81c3bf02eb892b25f8a0866d5567a")) {
+  fail("Finance pin must overlay unmerged PR #47 at SHA eca84821.");
+}
+if (!finance?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/48") && overlay.sha === "6b0961704efe8b5a71316ae35a1df15878e2a9a1")) {
+  fail("Finance pin must overlay unmerged PR #48 at SHA 6b096170.");
+}
+if (!finance?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/49") && overlay.sha === "c0b35dd9276295d34b195421b76de61871e546e5")) {
+  fail("Finance pin must overlay unmerged PR #49 at SHA c0b35dd9.");
+}
+if (!hodge?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/75") && overlay.sha === "a5d9710c1b6c5da52508259d66010abb27995aac")) {
+  fail("Hodge pin must overlay unmerged PR #75 at SHA a5d9710c.");
+}
+if (!arb?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/47") && overlay.sha === "1dd5920386d5cc0eafbd70e4c5cc4dd48a7b835b")) {
+  fail("Arb pin must overlay unmerged PR #47 at SHA 1dd59203.");
+}
+if (!arb?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/48") && overlay.sha === "15eb0a04f2b940dca0673c5be9224f12055cf37b")) {
+  fail("Arb pin must overlay unmerged PR #48 at SHA 15eb0a04.");
+}
+if (!kalshiPin?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/16") && overlay.sha === "8acea4d1e3b0c4b756a8135c654e5a1785b21564")) {
+  fail("Kalshi pin must overlay unmerged PR #16 at SHA 8acea4d1.");
+}
+if (!sogliaPin?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/10") && overlay.sha === "5dd282fffb86e84c42fb5617fcca71baf3ee05ed")) {
+  fail("SOGLIA pin must overlay unmerged PR #10 at SHA 5dd282ff.");
+}
+if (!sogliaPin?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/11") && overlay.sha === "50a2472133a05098b4c4b12de6efe0a747e14158")) {
+  fail("SOGLIA pin must overlay unmerged PR #11 at SHA 50a24721.");
+}
 
 for (const source of pin.sources) {
   for (const file of source.files ?? []) {
@@ -717,9 +791,12 @@ try {
     !csv.includes("kalshi-quoting-paired-flatten") ||
     !csv.includes("fx-phase151-utility-frontier") ||
     !csv.includes("hodge-iter-612-type13") ||
-    !csv.includes("soglia-fx-size-cal")
+    !csv.includes("soglia-fx-size-cal") ||
+    !csv.includes("hodge-iter-614-remaining-mt") ||
+    !csv.includes("fx-phase159-c11-reconcile") ||
+    !csv.includes("kalshi-quoting-immediate-cross-complete")
   ) {
-    fail("registry.csv is missing Round 13/14/15 pin ids.");
+    fail("registry.csv is missing Round 13/14/15/17 pin ids.");
   }
   if (!atom.includes("http://www.w3.org/2005/Atom") || !atom.includes("Not a trading feed")) {
     fail("feed.xml must be a paper-only Atom feed.");
@@ -731,9 +808,11 @@ try {
     !atom.includes("fx-phase150-joint-rw-synthesis-v1") ||
     !atom.includes("hodge-iter-611-van-geemen") ||
     !atom.includes("fx-phase151-academic-ledger-v1") ||
-    !atom.includes("soglia-fx-size-cal-v1")
+    !atom.includes("soglia-fx-size-cal-v1") ||
+    !atom.includes("hodge-iter-614-remaining-mt") ||
+    !atom.includes("fx-harx-tar-lstar-v1")
   ) {
-    fail("feed.xml is missing Round 13/14/15 pin ids.");
+    fail("feed.xml is missing Round 13/14/15/17 pin ids.");
   }
 } catch (error) {
   fail(`CSV/Atom export is missing or unreadable: ${error.message}`);
@@ -761,7 +840,7 @@ if (!robots.includes("Sitemap:")) {
 }
 try {
   const sitemap = await readFile("public/sitemap.xml", "utf8");
-  for (const path of ["research.html", "falsification.html", "methods.html", "falsified.html", "registry.json", "registry.csv", "feed.xml"]) {
+  for (const path of ["research.html", "falsification.html", "methods.html", "falsified.html", "registry.json", "registry.csv", "feed.xml", "replication-manifest.json", "replication-manifest.csv", "survival-summary.json"]) {
     if (!sitemap.includes(path)) {
       fail(`sitemap.xml is missing ${path}.`);
     }

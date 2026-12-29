@@ -7,7 +7,7 @@
   "noRealFunds": true,
   "noExchangeApiKeys": true,
   "noTradingSignals": true,
-  "pinnedAt": "2026-12-29T18:00:00Z",
+  "pinnedAt": "2026-12-29T21:00:00Z",
   "sources": [
     {
       "lab": "bfi-arbitrage",
@@ -28,7 +28,9 @@
         "round10-holm-bh-dsr-ledger.json",
         "round10-late-oracle-family.json",
         "round10-comp-harness.json",
-        "round11-btc-funding-monitor.json"
+        "round11-btc-funding-monitor.json",
+        "round12-eth-sol-funding-monitor.json",
+        "round12-complement-n80-replay.json"
       ],
       "registrySha": "7a347f4e15829fc5135f2e9a0bf7b030748bdd31",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
@@ -121,6 +123,26 @@
             "pm-btc-funding-spread-monitor-v1"
           ],
           "note": "Paper monitor 0/169 hits. Not a scored hypothesis. Funding-carry stays FAIL-N n=16."
+        },
+        {
+          "sha": "1dd5920386d5cc0eafbd70e4c5cc4dd48a7b835b",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/47",
+          "unmergedStacked": true,
+          "ids": [
+            "pm-eth-sol-funding-spread-monitor",
+            "pm-eth-sol-funding-spread-monitor-v1"
+          ],
+          "note": "ETH/SOL flags-only monitor. UNSCORED. Not a scored hypothesis."
+        },
+        {
+          "sha": "15eb0a04f2b940dca0673c5be9224f12055cf37b",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/48",
+          "unmergedStacked": true,
+          "ids": [
+            "pm-complement-n80-replay",
+            "pm-complement-n80-replay-v1"
+          ],
+          "note": "Complement n80 replay UNSCORED at n=3/2854."
         }
       ]
     },
@@ -157,7 +179,11 @@
         "round19-phase154.json",
         "round20-phase155.json",
         "round21-phase156.json",
-        "round22-phase157.json"
+        "round22-phase157.json",
+        "round16-eurchf-flip-decomp.json",
+        "round23-phase158.json",
+        "round24-phase159.json",
+        "round25-phase160.json"
       ],
       "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -414,6 +440,60 @@
             "fx-phase157-2027-prereg-v1"
           ],
           "note": "Sealed 2027 pre-registration. scored_on_2027=false. PRE-REG, not a PASS."
+        },
+        {
+          "sha": "e510a37e30ba8d2a62cb08eb5ce5a277dc9acb28",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/46",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-eurchf-flip-decomp",
+            "fx-eurchf-flip-decomp-v1",
+            "fx-lowvol-rate-disp",
+            "fx-lowvol-rate-disp-v1",
+            "fx-harx-tar-lstar",
+            "fx-harx-tar-lstar-v1",
+            "fx-hash-chain-provenance",
+            "fx-hash-chain-provenance-v1"
+          ],
+          "note": "EURCHF 2/6 flip decomp PASS; BIS low-vol RW 6/6 PASS; TAR/LSTAR HAR-X FALSIFIED 0/6; hash-chain 16/16. Parallel stack off #38."
+        },
+        {
+          "sha": "eca8482143e81c3bf02eb892b25f8a0866d5567a",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/47",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-phase158-latex-manuscript",
+            "fx-phase158-latex-manuscript-v1",
+            "fx-phase158-replication-package",
+            "fx-phase158-replication-package-v1",
+            "fx-phase158-referee2-appendix",
+            "fx-phase158-referee2-appendix-v1",
+            "fx-phase158-crosslab-synthesis",
+            "fx-phase158-crosslab-synthesis-v1"
+          ],
+          "note": "Phase 158 LaTeX/replication package. Not a trading edge."
+        },
+        {
+          "sha": "6b0961704efe8b5a71316ae35a1df15878e2a9a1",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/48",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-phase159-c11-reconcile",
+            "fx-phase159-c11-reconcile-v1"
+          ],
+          "note": "C11 stays FALSIFIED. claim_upgraded=false."
+        },
+        {
+          "sha": "c0b35dd9276295d34b195421b76de61871e546e5",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/49",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-ewma-hedge-drag-regime",
+            "fx-ewma-hedge-drag-regime-v1",
+            "fx-hml-fx-stitch",
+            "fx-hml-fx-stitch-v1"
+          ],
+          "note": "EWMA Holm 0/3 hedge_drag_is_regime_conditional=false. HML_FX 5.51%/yr is_just_dollar_factor=false. claim_upgraded=false."
         }
       ]
     },
@@ -445,7 +525,8 @@
         "iter-610-remaining-weil.json",
         "iter-611-van-geemen.json",
         "iter-612-type13.json",
-        "iter-613-type13-cm.json"
+        "iter-613-type13-cm.json",
+        "iter-614-remaining-mt.json"
       ],
       "freshness": {
         "headBranchPrefix": "cursor/hodge-",
@@ -523,6 +604,15 @@
           "ids": [
             "hodge-iter-613-type13-cm"
           ]
+        },
+        {
+          "sha": "a5d9710c1b6c5da52508259d66010abb27995aac",
+          "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/75",
+          "unmergedStacked": true,
+          "ids": [
+            "hodge-iter-614-remaining-mt"
+          ],
+          "note": "Iteration 614 remaining Weil MT SU(2,2), quaternion KS non-split, Clemens–Schmid rank 2, three verifiers. Unrestricted Hodge open."
         }
       ]
     },
@@ -541,7 +631,8 @@
         "regime-archetype-n556.json",
         "quoting-intra-window-timestamp-n556.json",
         "structural-scanner-census.json",
-        "subset-select-bucket-grid.json"
+        "subset-select-bucket-grid.json",
+        "quoting-immediate-cross-n2016.json"
       ],
       "registrySha": "0fea7451abea067023a727246daf6b45f074d6b5",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
@@ -585,6 +676,16 @@
             "kalshi-subset-select-bucket-grid-v1"
           ],
           "note": "0/24 subset completion cells. Quoting hyp UNSCORED. Sibling of #13; bases on #12."
+        },
+        {
+          "sha": "8acea4d1e3b0c4b756a8135c654e5a1785b21564",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/16",
+          "unmergedStacked": true,
+          "ids": [
+            "kalshi-quoting-immediate-cross-complete",
+            "kalshi-quoting-immediate-cross-complete-v1"
+          ],
+          "note": "Immediate-cross OOS FAIL. 27.8% completion. −$0.33/100. DSR 0.00. n=2016."
         }
       ]
     },
@@ -599,7 +700,9 @@
         "round6-soglia-fx-audit.json",
         "round7-soglia-fx-size.json",
         "round8-soglia-regime-sign.json",
-        "round9-soglia-xsection.json"
+        "round9-soglia-xsection.json",
+        "round10-soglia-mcs.json",
+        "round11-soglia-garch-holdout.json"
       ],
       "overlays": [
         {
@@ -637,6 +740,32 @@
             "soglia-fx-xsection-rv20",
             "soglia-fx-xsection-rv20-v1"
           ]
+        },
+        {
+          "sha": "5dd282fffb86e84c42fb5617fcca71baf3ee05ed",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/10",
+          "unmergedStacked": true,
+          "ids": [
+            "soglia-fx-mcs-median12",
+            "soglia-fx-mcs-median12-v1"
+          ],
+          "note": "MCS 1d = {median-12}. Vol clustering, not a trading book."
+        },
+        {
+          "sha": "50a2472133a05098b4c4b12de6efe0a747e14158",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/11",
+          "unmergedStacked": true,
+          "ids": [
+            "soglia-fx-garch-gjr-rv20",
+            "soglia-fx-garch-gjr-rv20-v1",
+            "soglia-fx-caviar-harq",
+            "soglia-fx-caviar-harq-v1",
+            "soglia-fx-vol-targeted-basket",
+            "soglia-fx-vol-targeted-basket-v1",
+            "soglia-fx-em-pre2015-holdout",
+            "soglia-fx-em-pre2015-holdout-v1"
+          ],
+          "note": "GARCH/GJR vs RV20; CAViaR CC; vol-targeted 0/12; EM pre-2015 RV20 +34.70 bp. Family C 36/36 genuine_null stays out of grand-joint."
         }
       ]
     }

@@ -131,7 +131,18 @@
     "weilAlgebraicity": "Algebraicity",
     "weilHalfTwist": "van Geemen half-twist",
     "weilK3Yes": "K3 type",
-    "weilK3No": "not K3 type"
+    "weilK3No": "not K3 type",
+    "weilVerifiers": "Verifiers",
+    "replicationTitle": "Replication and pre-registration audit",
+    "replicationLede": "Machine-readable spec SHA-256, hash-chain provenance, independent verifier count, and sealed-holdout flags for every pinned row. Paper/research only. Not a trading edge.",
+    "replicationRows": "Audit rows",
+    "replicationHashChain": "Hash-chain PASS",
+    "replicationSealed": "Sealed holdouts",
+    "replicationJson": "replication-manifest.json",
+    "replicationCsv": "replication-manifest.csv",
+    "replicationCaption": "Newest pinned labs",
+    "replicationId": "Id",
+    "replicationDrawerLink": "Spec hash, hash-chain, verifiers, sealed holdout"
   },
   "falsification": {
     "kicker": "Paper / research only",
@@ -233,7 +244,12 @@
     "explorerTitle": "Cross-lab lineage explorer",
     "explorerLede": "Zero-dependency filter of the pinned book. Default is FALSIFIED. Switch verdict, method, or lab, then open a row for the evidence lineage: PR, commit SHA, and pre-registration hash.",
     "allTitle": "Every published FALSIFIED row",
-    "allLede": "Full board, including older FX, Arb, and Kalshi misses. Filter and sort on the registry."
+    "allLede": "Full board, including older FX, Arb, and Kalshi misses. Filter and sort on the registry.",
+    "survivalTitle": "Cross-lab falsification survival",
+    "survivalLede": "Cumulative hypotheses in the pinned book versus conservative Holm/BH (always 0 on this site) versus published Romano–Wolf grand-joint survivors versus genuine_null badges. SOGLIA Family C 24/24 and 36/36 cells stay out of grand-joint. Counts are schema-gated. Not a trading edge.",
+    "survivalTested": "Hypotheses tested",
+    "survivalHolm": "Conservative Holm/BH",
+    "survivalRw": "Grand-joint RW"
   },
   "error": {
     "title": "Dashboard unavailable. Refresh to retry.",

@@ -1,5 +1,5 @@
 import { FEATURED_LINEAGE_TIPS, lineageChain, predecessorIdFor } from "../lib/lineage.js";
-import { falsificationHref, researchHref } from "../i18n/messages.js";
+import { falsificationHref, methodsHref, researchHref } from "../i18n/messages.js";
 
 export function HypothesisLineage({ item, byId, t, locale, book = "research", compact = false, includeVerify = true }) {
   const predecessorId = predecessorIdFor(item);
@@ -58,6 +58,14 @@ export function HypothesisLineage({ item, byId, t, locale, book = "research", co
             )}
           </dd>
         </div>
+        <div>
+          <dt>{t("methods.replicationTitle", "Replication and pre-registration audit")}</dt>
+          <dd data-testid={`lineage-audit-${item.id}`}>
+            <a href={`${methodsHref(import.meta.env.BASE_URL)}?lang=${encodeURIComponent(locale)}#replication-audit`}>
+              {t("methods.replicationDrawerLink", "Spec hash, hash-chain, verifiers, sealed holdout")}
+            </a>
+          </dd>
+        </div>
         {includeVerify ? (
           <div>
             <dt>{t("research.verifyCommand", "Verification command")}</dt>
@@ -90,6 +98,12 @@ export function LineageChains({ research, falsification, t, locale }) {
         <a href={csvHref}>{t("methods.lineageCsv", "Machine-readable CSV")}</a>
         <span aria-hidden="true"> · </span>
         <a href={atomHref}>{t("methods.lineageAtom", "Atom feed")}</a>
+        <span aria-hidden="true"> · </span>
+        <a href={`${base}replication-manifest.json`}>{t("methods.replicationJson", "replication-manifest.json")}</a>
+        <span aria-hidden="true"> · </span>
+        <a href={`${methodsHref(base)}?lang=${encodeURIComponent(locale)}#replication-audit`}>
+          {t("methods.replicationTitle", "Replication and pre-registration audit")}
+        </a>
       </p>
       {researchTips.map((id) => (
         <ChainList

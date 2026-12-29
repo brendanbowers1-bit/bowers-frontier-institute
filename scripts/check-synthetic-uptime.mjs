@@ -5,6 +5,7 @@ import { extname, normalize } from "node:path";
 
 const distDir = new URL("../dist/", import.meta.url);
 const lighthousePath = new URL("../lighthouserc.json", import.meta.url);
+const mobileLighthousePath = new URL("../lighthouserc.mobile.json", import.meta.url);
 const healthSource = new URL("../public/health.json", import.meta.url);
 const hypothesesSource = new URL("../data/research/hypotheses.json", import.meta.url);
 
@@ -73,12 +74,26 @@ if (perfMin < 1 || a11yMin < 1 || bpMin < 1 || seoMin < 1) {
 if (lighthouse.ci?.collect?.numberOfRuns < 3 || lighthouse.ci?.assert?.aggregationMethod !== "median") {
   throw new Error("Lighthouse CI must use 3-run medians.");
 }
+const mobile = JSON.parse(await readFile(mobileLighthousePath, "utf8"));
+const mobilePerf = mobile.ci?.assert?.assertions?.["categories:performance"]?.[1]?.minScore;
+const mobileA11y = mobile.ci?.assert?.assertions?.["categories:accessibility"]?.[1]?.minScore;
+const mobileBp = mobile.ci?.assert?.assertions?.["categories:best-practices"]?.[1]?.minScore;
+const mobileSeo = mobile.ci?.assert?.assertions?.["categories:seo"]?.[1]?.minScore;
+if (mobile.ci?.collect?.settings?.formFactor !== "mobile") {
+  throw new Error("lighthouserc.mobile.json must use the mobile form factor.");
+}
+if (mobilePerf == null || mobileA11y < 1 || mobileBp < 1 || mobileSeo < 1) {
+  throw new Error("Mobile Lighthouse must keep accessibility, best-practices, and SEO at 1.00.");
+}
+if (mobile.ci?.collect?.numberOfRuns < 3 || mobile.ci?.assert?.aggregationMethod !== "median") {
+  throw new Error("Mobile Lighthouse CI must use 3-run medians.");
+}
 
 const port = await listen();
 const origin = `http://127.0.0.1:${port}`;
 
 try {
-  for (const path of ["/", "/health.json", "/research.html", "/falsification.html", "/methods.html", "/falsified.html", "/research/hypotheses.json", "/research/falsification.json", "/registry.json", "/registry.schema.json", "/registry.csv", "/feed.xml", "/CITATION.cff"]) {
+  for (const path of ["/", "/health.json", "/research.html", "/falsification.html", "/methods.html", "/falsified.html", "/research/hypotheses.json", "/research/falsification.json", "/registry.json", "/registry.schema.json", "/registry.csv", "/feed.xml", "/replication-manifest.json", "/replication-manifest.csv", "/survival-summary.json", "/CITATION.cff"]) {
     await assertOk(origin, path);
   }
 
@@ -106,7 +121,7 @@ try {
   }
 
   console.log(
-    `Synthetic uptime passed (DSN-free; ${hypotheses.hypotheses.length} research rows; Lighthouse budgets perf>=${perfMin} a11y>=${a11yMin}).`,
+    `Synthetic uptime passed (DSN-free; ${hypotheses.hypotheses.length} research rows; Lighthouse budgets perf>=${perfMin} a11y>=${a11yMin}; mobile a11y>=${mobileA11y} perf>=${mobilePerf}).`,
   );
 } finally {
   await close();

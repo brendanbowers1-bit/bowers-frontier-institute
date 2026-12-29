@@ -48,6 +48,17 @@ export function WeilObstructionMap({ t }) {
           {t("methods.weilUnrestricted", "Unrestricted Hodge conjecture")}: {WEIL_OBSTRUCTION.type13Cm.unrestrictedHodge}
         </p>
       ) : null}
+      {WEIL_OBSTRUCTION.remainingMtKsCs ? (
+        <p data-testid="weil-remaining-mt">
+          {t("methods.weilRemainingMt", "Remaining Weil MT / KS / Clemens–Schmid")}:{" "}
+          {WEIL_OBSTRUCTION.remainingMtKsCs.mtDerived};{" "}
+          {t("methods.weilQuaternionNs", "quaternion KS non-split")};{" "}
+          {t("methods.weilCsRank", "Clemens–Schmid N(W_K) rank")} {WEIL_OBSTRUCTION.remainingMtKsCs.clemensSchmidRank};{" "}
+          {t("methods.weilVerifiers", "independent verifiers")} {WEIL_OBSTRUCTION.remainingMtKsCs.independentVerifiers}.{" "}
+          {t("methods.weilUnrestricted", "Unrestricted Hodge conjecture")}:{" "}
+          {WEIL_OBSTRUCTION.remainingMtKsCs.unrestrictedHodge}
+        </p>
+      ) : null}
       <div className="multiple-testing-scroll">
         <table className="multiple-testing-table" data-testid="weil-obstruction-map">
           <caption>{t("methods.weilTitle", "Weil fourfold obstruction map")}</caption>

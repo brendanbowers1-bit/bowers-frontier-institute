@@ -35,6 +35,17 @@ export const WEIL_OBSTRUCTION = {
     unrestrictedHodge: "open",
     source: "Hodge #73 certificate",
   },
+  remainingMtKsCs: {
+    construction: "remaining Weil MT / quaternion KS / Clemens–Schmid",
+    mtDerived: "SU(2,2)",
+    quaternionNonSplit: true,
+    clemensSchmidRank: 2,
+    independentVerifiers: 3,
+    evenModelDiscs: [64, 4, 2500],
+    labCycle: false,
+    unrestrictedHodge: "open",
+    source: "Hodge #75 certificate",
+  },
   members: [
     {
       id: "qi-hom-cups",

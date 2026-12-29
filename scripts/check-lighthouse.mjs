@@ -6,20 +6,29 @@ if (!existsSync("dist/index.html")) {
   process.exit(1);
 }
 
-const result = spawnSync(
+const env = {
+  ...process.env,
+  CHROME_FLAGS: "--no-sandbox --headless=new --disable-gpu --disable-dev-shm-usage",
+};
+
+const desktop = spawnSync(
   "npx",
   ["--no-install", "lhci", "autorun", "--config=lighthouserc.json"],
-  {
-    stdio: "inherit",
-    env: {
-      ...process.env,
-      CHROME_FLAGS: "--no-sandbox --headless=new --disable-gpu --disable-dev-shm-usage",
-    },
-  },
+  { stdio: "inherit", env },
 );
 
-if (result.status !== 0) {
-  process.exit(result.status === null ? 1 : result.status);
+if (desktop.status !== 0) {
+  process.exit(desktop.status === null ? 1 : desktop.status);
 }
 
-console.log("Lighthouse CI budgets passed.");
+const mobile = spawnSync(
+  "npx",
+  ["--no-install", "lhci", "autorun", "--config=lighthouserc.mobile.json"],
+  { stdio: "inherit", env },
+);
+
+if (mobile.status !== 0) {
+  process.exit(mobile.status === null ? 1 : mobile.status);
+}
+
+console.log("Lighthouse CI desktop and mobile budgets passed.");

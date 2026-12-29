@@ -1,0 +1,142 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-agents#11 PR body. GARCH/GJR vs RV20, CAViaR CC, vol-targeted basket, EM pre-2015 holdout. Not recomputed. Not a trading edge.",
+  "pr": 11,
+  "sha": "50a2472133a05098b4c4b12de6efe0a747e14158",
+  "metric_hash": "5c3455f8e75606ff9528cfbb9a321bf2f3d874dbc83e14a6fc5d67450d7fb87d",
+  "hypotheses": [
+    {
+      "id": "soglia-fx-garch-gjr-rv20-v1",
+      "title": "GARCH/GJR beat RV20 rank; MCS still {median-12}",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 11,
+      "sha": "50a2472133a05098b4c4b12de6efe0a747e14158",
+      "registration": "pre_registered",
+      "hypothesis": "GARCH and GJR beat RV20 on rank, but 1-day MCS remains {median-12}. Documented vol clustering, not a trading book.",
+      "holdout": "Public FX fixture 2,816 days. Unmerged stacked PR bfi-finance-agents#11. Paper/research only; not a trading edge.",
+      "predecessorId": "soglia-fx-mcs-median12-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-garch",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 2816,
+        "note": "GARCH/GJR beat RV20 on rank. MCS 1d still {median-12}. Paper vol clustering, not a trading book. Not a trading edge.",
+        "verdict": "PASS",
+        "mcs1d": "median-12"
+      },
+      "spec_hash": "5c3455f8e75606ff9528cfbb9a321bf2f3d874dbc83e14a6fc5d67450d7fb87d",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "soglia-fx-caviar-harq-v1",
+      "title": "CAViaR/HAR-Q Christoffersen CC rejections (Holm/RW 0)",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 11,
+      "sha": "50a2472133a05098b4c4b12de6efe0a747e14158",
+      "registration": "pre_registered",
+      "hypothesis": "CAViaR and HAR-Q VaR forecasts are rejected by Christoffersen CC. Holm/BH/RW 0/0/0.",
+      "holdout": "Public FX fixture. Unmerged stacked PR bfi-finance-agents#11. Paper/research only; not a trading edge.",
+      "predecessorId": "soglia-fx-garch-gjr-rv20-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-caviar",
+      "methods": [
+        "Holm",
+        "RW"
+      ],
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 2816,
+        "note": "CAViaR/HAR-Q Holm/BH/RW 0/0/0 with Christoffersen CC rejections. Not a trading edge.",
+        "verdict": "FALSIFIED",
+        "holm": 0,
+        "bh": 0,
+        "rw": 0
+      },
+      "spec_hash": "5c3455f8e75606ff9528cfbb9a321bf2f3d874dbc83e14a6fc5d67450d7fb87d",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "soglia-fx-vol-targeted-basket-v1",
+      "title": "Paper vol-targeted basket vs 1/N (0/12 Holm/RW)",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 11,
+      "sha": "50a2472133a05098b4c4b12de6efe0a747e14158",
+      "registration": "pre_registered",
+      "hypothesis": "A paper vol-targeted basket does not beat 1/N after Holm/Romano–Wolf on 12 tests.",
+      "holdout": "Public FX fixture. Unmerged stacked PR bfi-finance-agents#11. Paper/research only; not a trading edge.",
+      "predecessorId": "soglia-fx-caviar-harq-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-vol-target",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 2816,
+        "note": "Vol-targeted basket vs 1/N Holm/RW 0/12. Paper research only. Not a trading edge.",
+        "verdict": "FALSIFIED",
+        "holm": "0/12",
+        "rw": "0/12"
+      },
+      "spec_hash": "5c3455f8e75606ff9528cfbb9a321bf2f3d874dbc83e14a6fc5d67450d7fb87d",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "soglia-fx-em-pre2015-holdout-v1",
+      "title": "EM pre-2015 holdout RV20 +34.70 bp",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 11,
+      "sha": "50a2472133a05098b4c4b12de6efe0a747e14158",
+      "registration": "pre_registered",
+      "hypothesis": "On the EM pre-2015 sealed holdout, lagged RV20 vs abs-move is +34.70 bp and Holm/RW reject. Documented vol clustering, not a trading book.",
+      "holdout": "EM pre-2015 sealed holdout. Unmerged stacked PR bfi-finance-agents#11. Paper/research only; not a trading edge.",
+      "predecessorId": "soglia-fx-vol-targeted-basket-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture em-pre2015-holdout",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 2816,
+        "note": "EM pre-2015 holdout RV20 +34.69537581 bp p=4.97e-78 Holm/RW reject. Vol clustering, not a trading book. Family C 36/36 genuine_null stays out of the grand-joint panel. Not a trading edge.",
+        "verdict": "PASS",
+        "rv20Bp": 34.69537581,
+        "p": "4.97e-78"
+      },
+      "spec_hash": "80f509c73e3c2aed9d80a3a3e4c07848d5f15a39a9cb17b6c5581039b5a71287",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": true
+    }
+  ]
+}
