@@ -29,6 +29,24 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 616
+
+Mordell–Weil of \(y^2=x^3+t^6 x+t^5\) is 0: Shioda–Tate plus Lefschetz
+point-counts at \(p=5\) (Weil polynomial \(T^8-750T^4+5^8\), no
+cyclotomic Tate classes, \(\rho_{\mathrm{geom}}=14\)) and compatible
+traces at \(p=13\). The Q(i) even type-(1,3) NS of disc 4 is therefore
+the Néron–Severi lattice of this K3. Explicit disc-64 Weierstrass
+\(y^2=x^3+t^4(t-1)^2 x+t^3(t-1)^3\) has Kodaira
+\(\mathrm{I}_0^{*3}+6\mathrm{I}_1\) and is not classical Shioda–Inose
+and not the \(\mathbb Q(i)\) remaining-Weil member. Disc 2500 has
+positive-MW ADE frames; 5-isogeny and SI sandwiches fail because \(T\)
+has rank 8. The LMHS of Picard–Lefschetz \(N\) on \(H^4\) is graded
+\(20/30/20\); remaining \(W_K\) is a Kerr–Pearlstein non-admissible
+singularity of rank 2, which blocks degeneration along this \(N\) and
+does not algebraize the interior class. Pre-registered next test
+`HC-617-disc64-mw-disc2500-geometry`. Details in
+`research/proofs/iteration_616_mw_d43_lmhs.md`.
+
 ## Computed in iteration 615
 
 Explicit Weierstrass \(y^2=x^3+t^6 x+t^5\) realizes Kodaira

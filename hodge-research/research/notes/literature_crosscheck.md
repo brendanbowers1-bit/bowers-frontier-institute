@@ -4,7 +4,8 @@ Date: 29 December 2026 (America/Denver). Research only. The unrestricted
 rational Hodge conjecture is not claimed.
 
 Machine lock: `research/registries/literature_crosscheck.json`, checked
-by `verify_615.py` (and still by `verify_613.py` / `verify_614.py`).
+by `verify_616.py` (and still by `verify_613.py` / `verify_614.py` /
+`verify_615.py`).
 
 ## How to read this table
 
@@ -30,6 +31,10 @@ by `verify_615.py` (and still by `verify_613.py` / `verify_614.py`).
 | Voisin: infinitesimal invariant of normal functions (LNM 1594, 1994) | citation only | remaining \(N(W_K)\) is topological; **not** an algebraicity theorem |
 | Huybrechts–Stellari: equivalences of twisted K3s (Math. Ann. 332, 2005) | citation only | twisted Mukai lattices; **not** remaining abelian Weil fourfolds |
 | O'Grady: moduli of sheaves / EPW sextics (Duke 134, 2006) | citation only | IHS fourfolds; **not** remaining Weil |
+| Shioda–Tate (J. Math. Soc. Japan 24, 1972; CMU St. Pauli 39, 1990) | used for disc-4 MW | elliptic K3 formula; **not** remaining Weil |
+| Artin–Tate / Lefschetz trace formula | used for disc-4 reductions | \(\rho_{\mathbb C}\le\rho_{\mathrm{geom}}\); **not** remaining Weil |
+| Shioda–Inose (1977) | citation only | wants \(T\) of rank \(\le 4\); type (1,3) has rank 8 |
+| Kerr–Pearlstein admissible normal functions | citation only | remaining NF is **not** admissible along this \(N\) |
 
 ## Remaining members, honest verdicts
 
@@ -54,6 +59,9 @@ discs \(5,3,2\).
 - C. Voisin, *Transcendental methods in the study of algebraic cycles*, Algebraic Cycles and Hodge Theory, Lecture Notes in Math. **1594**, Springer 1994, 153–222.
 - D. Huybrechts, P. Stellari, *Equivalences of twisted K3 surfaces*, Math. Ann. **332** (2005), 901–936.
 - K. G. O'Grady, *Irreducible symplectic 4-folds and Eisenbud–Popescu–Walter sextics*, Duke Math. J. **134** (2006), 99–137.
+- T. Shioda, *On elliptic modular surfaces*, J. Math. Soc. Japan **24** (1972), 20–59; *On the Mordell–Weil lattices*, Comment. Math. Univ. St. Pauli **39** (1990), 211–240.
+- T. Shioda, H. Inose, *On singular K3 surfaces*, Complex analysis and algebraic geometry, Iwanami, 1977, 119–136.
+- M. Kerr, G. Pearlstein, *An exponential history of functions with logarithmic growth*, Topology of Stratified Spaces, MSRI Publ. **58**, 2011, 281–374; *Boundary components of Mumford–Tate domains*, Duke Math. J. **165** (2016), 661–736.
 - Bayer-Fluckiger–van Geemen–Schütt, arXiv:2401.04072 (degree-4 RM; not used for remaining Weil).
 - van Geemen–Schütt, Forum of Mathematics, Sigma **13** (2025), e2 (dihedral families; \(n=16\) not quoted unless the statement includes it).
 

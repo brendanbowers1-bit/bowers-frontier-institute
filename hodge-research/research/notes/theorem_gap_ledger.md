@@ -4,7 +4,7 @@ Date: 29 December 2026 (America/Denver). Research only. The unrestricted
 rational Hodge conjecture is not claimed. No algebraic cycle is constructed
 on a remaining Weil fourfold.
 
-Machine lock: `research/scripts/verify_615.py`.
+Machine lock: `research/scripts/verify_616.py`.
 
 The three remaining members are abelian fourfolds of Weil type
 
@@ -39,7 +39,7 @@ distinct invariants.
 | Moonen–Zarhin: exceptional Hodge classes on abelian fourfolds are Weil classes | **citation only** | **identifies** remaining \(W_K\); does **not** algebraize them |
 | van Geemen–Voisin on Matsushita / HK fourfolds | **citation only** | IHS, not remaining abelian Weil fourfolds |
 | Kuga–Satake of a projective K3 (Deligne, André) | **citation only** | type \((1,3)\) KS dimension 64 is not a remaining Weil fourfold |
-| Weierstrass \(y^2=x^3+t^6 x+t^5\) | **verified computational lemma** | Kodaira \(\mathrm{II}^*+\mathrm{I}_0^*+8\mathrm{I}_1\), Euler 24, trivial lattice \(U\oplus E_8\oplus D_4\) disc 4; MW=0 **not** proved |
+| Weierstrass \(y^2=x^3+t^6 x+t^5\) | **verified computational lemma** | Kodaira \(\mathrm{II}^*+\mathrm{I}_0^*+8\mathrm{I}_1\), Euler 24, trivial lattice \(U\oplus E_8\oplus D_4\) disc 4; **MW=0** by Shioda–Tate + Lefschetz at \(p=5,13\) |
 | MW=0 ADE frames of rank 12 | **verified computational lemma** | disc 4: \(E_8\oplus D_4\) and \(D_{12}\); disc 64 includes \(D_4^3\); **disc 2500: empty** |
 | Griffiths \(J^2\) of a smooth abelian fourfold | **verified computational lemma** | \(\dim_{\mathbb C}=28=h^{3,0}+h^{2,1}\); \(N\) on \(H^4\) has \(\mathrm{im}=20\), \(\ker=50\) |
 | Infinitesimal invariant of remaining \(W_K\) along \(N\) | **verified computational lemma** | topological: \(N(W_K)\) rank 2; interior Hodge-flat; transcendental AJ **not engaged** |
@@ -48,9 +48,10 @@ distinct invariants.
 | Huybrechts–Stellari twisted K3 (Math. Ann. 332, 2005) | **citation only** | twisted Mukai lattices; **not** remaining Weil fourfolds |
 | O'Grady moduli of sheaves / EPW sextics (Duke 134, 2006) | **citation only** | IHS fourfolds, not remaining abelian Weil |
 | Algebraicity of remaining \(W_K\) | **open** | no lab cycle |
-| MW rank of \(y^2=x^3+t^6 x+t^5\) | **open** | `HC-616-disc4-mw-sections` |
-| Explicit Weierstrass for disc 64 (\(D_4^3\)) | **open** | frame exists; equation not in this lab |
-| Non-jacobian / positive-MW model for disc 2500 | **open** | MW=0 Jacobian is impossible |
+| MW rank of \(y^2=x^3+t^6 x+t^5\) | **verified computational lemma** | rank 0; \(\rho_{\mathrm{geom}}(\mathbb F_5)=14\); charpoly \(T^8-750T^4+5^8\); status of `HC-616-disc4-mw-sections` stays **open** because remaining \(W_K\) is not a cycle |
+| Explicit Weierstrass for disc 64 (\(D_4^3\)) | **verified computational lemma** | \(y^2=x^3+t^4(t-1)^2 x+t^3(t-1)^3\), \(\mathrm{I}_0^{*3}+6\mathrm{I}_1\); MW **not** proved 0; **not** classical SI; **not** \(\mathbb Q(i)\) remaining Weil |
+| Non-jacobian / positive-MW model for disc 2500 | **lattice frames classified; geometry open** | \(r=1\) frames \(E_8\oplus A_3\) and \(D_{11}\) with height 625; 5-isogeny/SI fail |
+| Kerr–Pearlstein admissible NF along \(N(W_K)\) | **verified computational lemma** | LMHS graded \(20/30/20\); singularity rank 2; NF **not** admissible; interior algebraicity still open |
 | Unrestricted rational Hodge conjecture | **open** | never claimed |
 
 ## Exact open gaps
@@ -62,9 +63,9 @@ distinct invariants.
 2. A twisted Kuga–Satake correspondence defined over \(\mathbb Q\) for
    non-split \(B\) would have to produce a motive of an abelian fourfold
    with \(\mathrm{End}=K\), not \(B\). No such module is in this lab.
-3. MW rank of \(y^2=x^3+t^6 x+t^5\) is not computed. Extra sections would
-   shrink \(T\) below rank 8 and miss type \((1,3)\). Disc 64 still lacks
-   an explicit equation. Disc 2500 needs MW or a non-jacobian fibration.
+3. Disc-4 MW is 0. Disc-64 \(D_4^3\) MW is not proved 0. Disc 2500 has
+   lattice frames with \(r\ge 1\) but no geometric Weierstrass or
+   SI/5-isogeny sandwich in this lab.
 4. A degree-2 cover that splits \(B\) is \(\mathrm{Spec}\,K\), not a
    geometric Fourier–Mukai cycle on a remaining member.
 

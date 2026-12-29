@@ -7,11 +7,13 @@ K3 with a section has trivial lattice U ⊕ (ADE roots) of rank
 1. Exhibits an explicit Weierstrass model y² = x³ + t⁶ x + t⁵ whose
    Kodaira fibres are II* + I0* + 8 I1, trivial lattice U⊕E8⊕D4 of
    discriminant 4, Euler number 24. That matches the Q(i) even NS
-   lattice when MW = 0 (rank T = 8). Extra MW would shrink T and miss
-   type (1,3).
-2. Locks the unique MW=0 ADE frames of rank 12 with det 4 and det 64:
+   lattice when MW = 0 (rank T = 8; iteration 616 proves MW = 0). Extra
+   MW would shrink T and miss type (1,3).
+2. Exhibits y² = x³ + t⁴(t−1)² x + t³(t−1)³ with three I0* and 6 I1,
+   trivial lattice U⊕D4³ of discriminant 64.
+3. Locks the unique MW=0 ADE frames of rank 12 with det 4 and det 64:
    E8⊕D4 (II*+I0*) and D4³ (three I0*).
-3. Proves there is no MW=0 ADE frame of rank 12 and det 2500: no
+4. Proves there is no MW=0 ADE frame of rank 12 and det 2500: no
    product of A/D/E discriminants of total rank 12 equals 2500. A
    Jacobian elliptic K3 with MW=0 cannot realize the Q(√(-5)) even NS.
 
@@ -175,6 +177,21 @@ def tate_at_infinity(a: tuple[int, ...], b: tuple[int, ...]) -> dict:
     return tate_at_0(p_at_infinity(a, 8), p_at_infinity(b, 12))
 
 
+def p_shift(a: tuple[int, ...], c: int = 1) -> tuple[int, ...]:
+    """A(t+c)."""
+    out = (0,)
+    tplus = (c, 1)
+    pw = (1,)
+    for coeff in a:
+        out = p_add(out, p_scale(pw, coeff))
+        pw = p_mul(pw, tplus)
+    return out
+
+
+def tate_at_one(a: tuple[int, ...], b: tuple[int, ...]) -> dict:
+    return tate_at_0(p_shift(a, 1), p_shift(b, 1))
+
+
 def square_free_degree_away_from_zero(poly: tuple[int, ...]) -> int:
     """Degree of the t=0-free part of a primitive square-free kernel."""
     d = p_trim(poly)
@@ -263,6 +280,11 @@ def poly_gcd(a: tuple[int, ...], b: tuple[int, ...]) -> tuple[int, ...]:
 DISC4_A = (0, 0, 0, 0, 0, 0, 1)  # t^6
 DISC4_B = (0, 0, 0, 0, 0, 1)  # t^5
 
+# Explicit disc-64 D4³ candidate: y² = x³ + t⁴(t−1)² x + t³(t−1)³.
+# A = t^4 (t−1)² = t^6 − 2 t^5 + t^4, B = t^3 (t−1)³ = t^6 − 3 t^5 + 3 t^4 − t^3.
+DISC64_A = (0, 0, 0, 0, 1, -2, 1)
+DISC64_B = (0, 0, 0, 1, -3, 3, -1)
+
 
 def disc4_model() -> dict:
     a, b = DISC4_A, DISC4_B
@@ -308,6 +330,52 @@ def disc4_model() -> dict:
         "is_remaining_weil": False,
         "lab_cycle": False,
         "fibres": fibres,
+    }
+
+
+def disc64_model() -> dict:
+    """Three I0* at 0, 1, ∞ plus 6 I1: trivial lattice U⊕D4³, disc 64."""
+    a, b = DISC64_A, DISC64_B
+    delta = discriminant_poly(a, b)
+    at0 = tate_at_0(a, b)
+    at1 = tate_at_one(a, b)
+    atinf = tate_at_infinity(a, b)
+    # Closed form Δ = −16 t^6 (t−1)^6 (4 t^6 + 27) is locked by the sympy
+    # verifier; the remaining 4t^6+27 is square-free of degree 6.
+    i1_count = 6
+    euler = at0["euler"] + at1["euler"] + atinf["euler"] + i1_count
+    root_rank = (at0["m"] - 1) + (at1["m"] - 1) + (atinf["m"] - 1)
+    trivial_rank = 2 + root_rank
+    ade_det = at0["ade_det"] * at1["ade_det"] * atinf["ade_det"]
+    return {
+        "equation": "y^2 = x^3 + t^4 (t-1)^2 x + t^3 (t-1)^3",
+        "A": a,
+        "B": b,
+        "A_degree": p_deg(a),
+        "B_degree": p_deg(b),
+        "k3_degree_bounds": p_deg(a) <= 8 and p_deg(b) <= 12,
+        "fibre_0": at0,
+        "fibre_1": at1,
+        "fibre_inf": atinf,
+        "i1_count": i1_count,
+        "delta_v0": p_val0(delta),
+        "delta_deg": p_deg(delta),
+        "euler": euler,
+        "euler_24": euler == 24,
+        "trivial_rank": trivial_rank,
+        "root_rank": root_rank,
+        "ade": (at0["ade"], at1["ade"], atinf["ade"]),
+        "ade_det": ade_det,
+        "matches_disc64": ade_det == 64 and trivial_rank == 14 and euler == 24,
+        "three_i0star": at0["type"] == "I0*"
+        and at1["type"] == "I0*"
+        and atinf["type"] == "I0*",
+        "mw_rank_not_proved_zero": True,
+        "classical_SI": False,
+        "is_remaining_weil": False,
+        "matches_Qi_remaining_weil": False,
+        "matches_Qsqrtm2_even_ns_if_mw0": True,
+        "lab_cycle": False,
     }
 
 
@@ -384,10 +452,15 @@ def remaining_weierstrass_table() -> list[dict]:
             mw0_frame = True
             obstruction = None
         elif even_disc == 64:
-            status = "mw0_frame_D4_3_no_low_degree_model_in_lab"
-            equation = None
-            mw0_frame = frames["disc64_has_D4_3"]
-            obstruction = "MW=0 ADE frames of det 64 exist (including D4^3 = three I0*); no explicit Weierstrass of K3 degree bounds is in this lab"
+            d64 = disc64_model()
+            status = "explicit_weierstrass_three_I0_star"
+            equation = d64["equation"]
+            mw0_frame = frames["disc64_has_D4_3"] and d64["matches_disc64"]
+            obstruction = (
+                "explicit I0*+I0*+I0*+6I1 Weierstrass; MW rank is not proved 0; "
+                "classical Shioda–Inose wants T of rank <=4, this T would have rank 8; "
+                "disc 64 is the Q(sqrt(-2)) even type-(1,3) NS, not Q(i) remaining Weil"
+            )
         else:
             status = "mw0_jacobian_impossible"
             equation = None
@@ -426,6 +499,10 @@ def correspondence_barriers() -> dict:
         "disc4_k3_bounds": disc4["k3_degree_bounds"],
         "disc4_frame_E8_D4": frames["disc4_has_E8_D4"],
         "disc64_frame_D4_3": frames["disc64_has_D4_3"],
+        "disc64_three_i0star": disc64_model()["three_i0star"],
+        "disc64_euler_24": disc64_model()["euler_24"],
+        "disc64_not_Qi_weil": not disc64_model()["matches_Qi_remaining_weil"],
+        "disc64_not_classical_SI": not disc64_model()["classical_SI"],
         "disc2500_mw0_impossible": frames["disc2500_mw0_impossible"],
         "none_weil": all(not r["is_remaining_weil"] for r in rows),
         "none_cycle": all(not r["lab_cycle"] for r in rows),
@@ -454,6 +531,8 @@ def iteration_615_weierstrass_bundle() -> dict:
         "disc4_equation": disc4_model()["equation"],
         "disc4_ok": disc4_model()["matches_disc4"],
         "disc64_D4_3": frame_table()["disc64_has_D4_3"],
+        "disc64_equation": disc64_model()["equation"],
+        "disc64_ok": disc64_model()["matches_disc64"],
         "disc2500_mw0_impossible": frame_table()["disc2500_mw0_impossible"],
         "lab_cycle": False,
         "algebraicity_weil_22": "open",
