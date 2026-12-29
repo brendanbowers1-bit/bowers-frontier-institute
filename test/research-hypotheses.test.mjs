@@ -301,4 +301,42 @@ test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(soglia.n, 2816);
   assert.equal(soglia.metrics[2].value, "2");
   assert.match(soglia.verdict, /genuine_null/i);
+
+  const orthoRobust = byId["fx-eurchf-ortho-robust"];
+  assert.equal(orthoRobust.status, "falsified");
+  assert.equal(orthoRobust.n, 2268);
+  assert.match(orthoRobust.metrics[0].value, /4\/6/);
+
+  const rateGap = byId["fx-c11-rate-gap-closed"];
+  assert.equal(rateGap.status, "falsified");
+  assert.match(rateGap.verdict, /FALSIFIED/);
+
+  const prereg = byId["fx-phase157-2027-prereg"];
+  assert.equal(prereg.n, 3);
+  assert.match(prereg.verdict, /PRE-REG/);
+  assert.match(prereg.metrics[0].value, /PRE-REG/);
+
+  const hodge613 = byId["hodge-iter-613-type13-cm"];
+  assert.equal(hodge613.n, 3);
+  assert.equal(hodge613.metrics[0].value, "64 / 4 / 2500");
+  assert.match(hodge613.verdict, /unrestricted Hodge remains open/i);
+
+  const sogliaRegime = byId["soglia-fx-regime-sign"];
+  assert.equal(sogliaRegime.n, 2816);
+  assert.equal(sogliaRegime.metrics[2].value, "24/24");
+
+  const rv20 = byId["soglia-fx-xsection-rv20"];
+  assert.match(rv20.metrics[0].value, /27\.24/);
+
+  const fundingMonitor = byId["pm-btc-funding-spread-monitor"];
+  assert.equal(fundingMonitor.n, 169);
+  assert.match(fundingMonitor.metrics[0].value, /0 \/ 169/);
+
+  const scanner = byId["kalshi-structural-scanner"];
+  assert.equal(scanner.n, 136536);
+  assert.equal(scanner.metrics[1].value, "0");
+
+  const subset = byId["kalshi-subset-select-bucket-grid"];
+  assert.equal(subset.n, 556);
+  assert.match(subset.metrics[0].value, /0 \/ 24/);
 });

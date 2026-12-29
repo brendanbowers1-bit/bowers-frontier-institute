@@ -35,6 +35,7 @@ jobs:
       - run: npm run check:falsification-registry
       - run: npm run check:public-registry
       - run: npm run check:provenance
+      - run: npm run check:registry-schema
       - run: npm run check:health
       - run: npm run check:registry-sync
       - name: Fail when a pinned lab result lags a newer green lab PR
@@ -46,6 +47,7 @@ jobs:
       - run: npm run build
       - run: npm run build:pages
       - run: node scripts/smoke-pages-build.mjs
+      - run: npm run check:registry-schema
       - run: npm run check:uptime
       - run: npm run check:links
       - run: npm run check:budget

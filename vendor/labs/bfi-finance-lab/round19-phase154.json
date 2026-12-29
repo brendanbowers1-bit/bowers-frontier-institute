@@ -1,0 +1,82 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "bfi-finance-lab",
+  "pr": 42,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/42",
+  "sha": "eff3abb3f64f4415c5861c10f3157ef7b0dcd522",
+  "pinnedAt": "2026-12-29",
+  "note": "Phase 154. fx-c11-rate-gap-closed-v1 FALSIFIED. Family K m=8 RW 2/8 (negative 20bp). Confirmation 5bp \u22120.0382%. Paper/research only. Not a trading edge.",
+  "hypotheses": [
+    {
+      "id": "fx-c11-rate-gap-closed-v1",
+      "title": "C11 rate-gap closed (FALSIFIED)",
+      "lab": "bfi-finance-lab",
+      "pr": 42,
+      "sha": "eff3abb3f64f4415c5861c10f3157ef7b0dcd522",
+      "predecessorId": "fx-c11-cost-robust-v1",
+      "verifyCommand": "make phase154-ledger",
+      "methods": [
+        "RW"
+      ],
+      "n": 2268,
+      "n_target": 2268,
+      "result": {
+        "verdict": "FALSIFIED",
+        "labVerdict": "fail",
+        "note": "Phase 154 fx-c11-rate-gap-closed-v1 FALSIFIED. Family K m=8 Romano\u2013Wolf 2/8 (negative 20bp). Confirmation 5bp \u22120.0382%. Paper/research only. Not a trading edge. No live orders.",
+        "metrics": {
+          "family": "K",
+          "m": 8,
+          "romanoWolf": "2/8",
+          "confirmation5bp": "-0.0382%"
+        },
+        "n": 2268,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "C11 rate-gap closed (FALSIFIED)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "registration": "retrospective"
+    },
+    {
+      "id": "fx-rr-realized-skew-v1",
+      "title": "Realized-skew residual (Phase 154 Family K)",
+      "lab": "bfi-finance-lab",
+      "pr": 42,
+      "sha": "eff3abb3f64f4415c5861c10f3157ef7b0dcd522",
+      "predecessorId": "fx-c11-rate-gap-closed-v1",
+      "verifyCommand": "make phase154-ledger",
+      "methods": [
+        "RW"
+      ],
+      "n": 2268,
+      "n_target": 2268,
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Phase 154 realized-skew residual. Family K RW 2/8 at 20bp (negative). Experiment PASS of the gate; not a trading edge. Paper/research only. No live orders.",
+        "metrics": {
+          "family": "K",
+          "m": 8,
+          "romanoWolf": "2/8"
+        },
+        "n": 2268,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Realized-skew residual (Phase 154 Family K)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "registration": "retrospective"
+    }
+  ]
+}

@@ -12,6 +12,16 @@ import { WeilObstructionMap } from "./WeilObstructionMap.jsx";
 import "./ResearchResults.css";
 
 const LATEST_IDS = new Set([
+  "fx-phase157-2027-prereg",
+  "fx-c11-rate-gap-closed",
+  "fx-eurchf-ortho-robust",
+  "fx-phase156-decompose-meta",
+  "hodge-iter-613-type13-cm",
+  "soglia-fx-xsection-rv20",
+  "soglia-fx-regime-sign",
+  "pm-btc-funding-spread-monitor",
+  "kalshi-structural-scanner",
+  "kalshi-subset-select-bucket-grid",
   "fx-phase151-academic-ledger",
   "fx-phase151-utility-frontier",
   "fx-c10-joint-power-mde",

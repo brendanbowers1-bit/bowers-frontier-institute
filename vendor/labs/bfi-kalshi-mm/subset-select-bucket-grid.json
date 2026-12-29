@@ -1,0 +1,28 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "kalshi-subset-select-bucket-grid-v1",
+  "name": "Kalshi subset-select bucket grid",
+  "title": "Kalshi subset-select bucket grid",
+  "freeze_hash": "27772640870628c8d3d030d9c94f7a6f817416d10f3f0bdea0e912d6ef91e10c",
+  "spec_hash": "77c68cf8419d76eaa5b75926e2fd830ddddb02784ae33ef466cca6d83e73905f",
+  "n": 556,
+  "n_target": null,
+  "n_holdout": 556,
+  "effect": 0,
+  "ci": null,
+  "verdict": "UNSCORED",
+  "power_badge": "UNSCORED",
+  "effect_unit": "completion_cells",
+  "holdout": {
+    "start": "2026-10-01T00:00:00Z",
+    "end": "2027-03-01T00:00:00Z",
+    "timezone": "UTC",
+    "note": "24 pre-declared cells. 0/24 clear two-sided completion CI-low ≥ 55%. Closest powered cell mid_band:favorite|liquidity:thick n_filled=34, 50.0% [34.3%, 66.7%]; local BE 56.3%. Quoting hyp UNSCORED (score_on_this_tape=false). Unmerged stacked PR #14. Sibling of #13; bases on #12. Not a trading edge."
+  },
+  "pr": 14,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/14",
+  "sha": "9404742ec747371dd54a3fb68ce70fa9ffd75d97",
+  "hypothesis": "A locked mid_band × session_utc × complementary spread×liquidity subset grid on the DEV split (n=556) yields at least one cell whose two-sided completion CI-low is ≥ 55% before any leftover-marking quoting hyp is scored."
+}

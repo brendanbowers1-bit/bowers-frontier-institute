@@ -25,6 +25,16 @@ export const WEIL_OBSTRUCTION = {
     unrestrictedHodge: "open",
     source: "Hodge #71 certificate",
   },
+  type13Cm: {
+    construction: "type-(1,3) CM endomorphism",
+    hodgeNumbers: [1, 6, 1],
+    evenModelDiscs: [64, 4, 2500],
+    k3Type: true,
+    weilType22: false,
+    labCycle: false,
+    unrestrictedHodge: "open",
+    source: "Hodge #73 certificate",
+  },
   members: [
     {
       id: "qi-hom-cups",

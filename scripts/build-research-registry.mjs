@@ -56,11 +56,22 @@ const arbPowerAudit = await readJson("bfi-arbitrage/round9-power-audit.json");
 const arbRound10Holm = await readJson("bfi-arbitrage/round10-holm-bh-dsr-ledger.json");
 const arbLateOracle = await readJson("bfi-arbitrage/round10-late-oracle-family.json");
 const arbCompHarness = await readJson("bfi-arbitrage/round10-comp-harness.json");
+const arbFundingMonitor = await readJson("bfi-arbitrage/round11-btc-funding-monitor.json");
 const kalshiPairedFlatten = await readJson("bfi-kalshi-mm/quoting-paired-flatten-n556.json");
 const kalshiRegime = await readJson("bfi-kalshi-mm/regime-archetype-n556.json");
 const kalshiTimestamp = await readJson("bfi-kalshi-mm/quoting-intra-window-timestamp-n556.json");
+const kalshiScanner = await readJson("bfi-kalshi-mm/structural-scanner-census.json");
+const kalshiSubset = await readJson("bfi-kalshi-mm/subset-select-bucket-grid.json");
 const sogliaAudit = await readJson("bfi-finance-agents/round6-soglia-fx-audit.json");
 const sogliaSize = await readJson("bfi-finance-agents/round7-soglia-fx-size.json");
+const sogliaRegime = await readJson("bfi-finance-agents/round8-soglia-regime-sign.json");
+const sogliaXsection = await readJson("bfi-finance-agents/round9-soglia-xsection.json");
+const eurchfOrthoRobustDoc = await readJson("bfi-finance-lab/round15-eurchf-ortho-robust.json");
+const phase153Doc = await readJson("bfi-finance-lab/round18-phase153.json");
+const phase154Doc = await readJson("bfi-finance-lab/round19-phase154.json");
+const phase155Doc = await readJson("bfi-finance-lab/round20-phase155.json");
+const phase156Doc = await readJson("bfi-finance-lab/round21-phase156.json");
+const phase157Doc = await readJson("bfi-finance-lab/round22-phase157.json");
 const hodge605 = await readJson("hodge-research/iter-605-regression.json");
 const hodge606 = await readJson("hodge-research/iter-606-nonsplit.json");
 const hodge607 = await readJson("hodge-research/iter-607-mt-decomposition.json");
@@ -69,6 +80,7 @@ const hodge609 = await readJson("hodge-research/iter-609-schoen-qsqrt3.json");
 const hodge610 = await readJson("hodge-research/iter-610-remaining-weil.json");
 const hodge611 = await readJson("hodge-research/iter-611-van-geemen.json");
 const hodge612 = await readJson("hodge-research/iter-612-type13.json");
+const hodge613 = await readJson("hodge-research/iter-613-type13-cm.json");
 const vrpRow = vrpDispersion.hypotheses.find((item) => item.id === "fx-vrp-dispersion-proxy-v1");
 const prospectiveHarCf = prospective144.hypotheses.find((item) => item.id === "fx-phase144-prospective-har-cf-v1");
 const prospectiveEvt = prospective144.hypotheses.find((item) => item.id === "fx-phase144-prospective-garch-evt-v1");
@@ -98,6 +110,19 @@ const c10PowerRow = phase151Doc.hypotheses.find((item) => item.id === "fx-c10-jo
 const phase151Row = phase151Doc.hypotheses.find((item) => item.id === "fx-phase151-academic-ledger-v1");
 const sogliaAuditRow = sogliaAudit.hypotheses.find((item) => item.id === "soglia-fx-real-audit-v1");
 const sogliaSizeRow = sogliaSize.hypotheses.find((item) => item.id === "soglia-fx-size-cal-v1");
+const sogliaRegimeRow = sogliaRegime.hypotheses.find((item) => item.id === "soglia-fx-regime-sign-v1");
+const sogliaXsectionRow = sogliaXsection.hypotheses.find((item) => item.id === "soglia-fx-xsection-rv20-v1");
+const orthoRobustRow = eurchfOrthoRobustDoc.hypotheses.find((item) => item.id === "fx-eurchf-ortho-robust-v1");
+const baiperronRow = eurchfOrthoRobustDoc.hypotheses.find((item) => item.id === "fx-rw-baiperron-rolling-v1");
+const harCsRow = eurchfOrthoRobustDoc.hypotheses.find((item) => item.id === "fx-har-slope-cs-resid-v1");
+const c11CostRow = phase153Doc.hypotheses.find((item) => item.id === "fx-c11-cost-robust-v1");
+const phase153Row = phase153Doc.hypotheses.find((item) => item.id === "fx-phase153-academic-ledger-v1");
+const rateGapRow = phase154Doc.hypotheses.find((item) => item.id === "fx-c11-rate-gap-closed-v1");
+const realizedSkewRow = phase154Doc.hypotheses.find((item) => item.id === "fx-rr-realized-skew-v1");
+const lsvRow = phase155Doc.hypotheses.find((item) => item.id === "fx-lsv-forward-premium-slope-v1");
+const metaAkRow = phase155Doc.hypotheses.find((item) => item.id === "fx-phase155-meta-ak-v1");
+const phase156Row = phase156Doc.hypotheses.find((item) => item.id === "fx-phase156-decompose-meta-v1");
+const phase157Row = phase157Doc.hypotheses.find((item) => item.id === "fx-phase157-2027-prereg-v1");
 const heavyTail = financeRegistry.hypotheses.find((item) => item.id === "fx-heavy-tail-var-99-v1");
 const harX = financeRegistry.hypotheses.find((item) => item.id === "fx-har-x-usd-spillover-v1");
 const regimeVar = financeRegistry.hypotheses.find((item) => item.id === "fx-regime-conditional-var-99-v1");
@@ -1195,6 +1220,345 @@ const registry = {
         "UNSCORED. Frozen before any look at this variant's P&L. Unmerged stacked PR #12. Not a trading edge.",
     }),
     hypothesis({
+      id: "fx-eurchf-ortho-robust",
+      title: orthoRobustRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/38",
+      prLabel: "bfi-finance-lab#38",
+      status: "falsified",
+      hypothesis: orthoRobustRow.hypothesis,
+      holdout: orthoRobustRow.holdout,
+      n: orthoRobustRow.result.n,
+      registrationHash: overlayHash(orthoRobustRow),
+      unmergedStacked: true,
+      metrics: [
+        { label: "Pairs still fail", value: "4/6", detail: "replay p=0.473549" },
+        { label: "USD-only residualization p", value: "0.025365", detail: "train-ex-floor p=0.010246" },
+        { label: "SNB floor n", value: "0", detail: "pooled n=13,608" },
+      ],
+      verdict:
+        "FALSIFIED. 4/6 pairs still fail after orthogonality robustness. Unmerged stacked PR #38. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-rw-baiperron-rolling",
+      title: baiperronRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/38",
+      prLabel: "bfi-finance-lab#38",
+      status: "open",
+      hypothesis: baiperronRow.hypothesis,
+      holdout: baiperronRow.holdout,
+      n: baiperronRow.result.n,
+      registrationHash: overlayHash(baiperronRow),
+      unmergedStacked: true,
+      metrics: [
+        { label: "Bai–Perron RW", value: "16/16", detail: "PASS of the rolling gate" },
+        { label: "n / pair", value: "2,268", detail: "origin 109 frozen" },
+        { label: "Confirmed after-fee edge", value: "no", detail: "not a trading edge" },
+      ],
+      verdict:
+        "OPEN as a statistical PASS of Bai–Perron rolling Romano–Wolf 16/16. Unmerged stacked PR #38. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-har-slope-cs-resid",
+      title: harCsRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/38",
+      prLabel: "bfi-finance-lab#38",
+      status: "open",
+      hypothesis: harCsRow.hypothesis,
+      holdout: harCsRow.holdout,
+      n: harCsRow.result.n,
+      registrationHash: overlayHash(harCsRow),
+      unmergedStacked: true,
+      metrics: [
+        { label: "Clark–West", value: "5/6", detail: "SPA p=0.0" },
+        { label: "Romano–Wolf", value: "5/6", detail: "placebo FPR 0.061977" },
+        { label: "Pooled n", value: "13,608", detail: "origin 109 frozen" },
+      ],
+      verdict:
+        "OPEN as a statistical PASS of HAR slope CS residual CW 5/6, SPA p=0, RW 5/6. Unmerged stacked PR #38. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-c11-cost-robust",
+      title: c11CostRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/40",
+      prLabel: "bfi-finance-lab#40",
+      status: "open",
+      hypothesis: c11CostRow.hypothesis,
+      holdout: c11CostRow.holdout,
+      n: c11CostRow.result.n,
+      registrationHash: overlayHash(c11CostRow),
+      unmergedStacked: true,
+      metrics: [
+        { label: "Family J RW", value: "1/6", detail: "negative 20bp discovery" },
+        { label: "Confirmation 5bp", value: "−0.4633%", detail: "economic negative" },
+        { label: "Experiment", value: "PASS", detail: "not a trading edge" },
+      ],
+      verdict:
+        "OPEN as a statistical PASS of an economic-negative C11 cost-robust claim. Family J RW 1/6. Unmerged stacked PR #40. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-phase153-academic-ledger",
+      title: phase153Row.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/40",
+      prLabel: "bfi-finance-lab#40",
+      status: "open",
+      hypothesis: phase153Row.hypothesis,
+      holdout: phase153Row.holdout,
+      n: phase153Row.result.n,
+      registrationHash: overlayHash(phase153Row),
+      unmergedStacked: true,
+      metrics: [
+        { label: "Family J m", value: "6", detail: "Phase 153 ledger" },
+        { label: "Romano–Wolf", value: "1/6", detail: "confirmation 5bp −0.4633%" },
+        { label: "Confirmed after-fee edge", value: "no", detail: "economic negative" },
+      ],
+      verdict:
+        "OPEN as a published Phase 153 ledger pin. Family J RW 1/6. Unmerged stacked PR #40. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-c11-rate-gap-closed",
+      title: rateGapRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/42",
+      prLabel: "bfi-finance-lab#42",
+      status: "falsified",
+      hypothesis: rateGapRow.hypothesis,
+      holdout: rateGapRow.holdout,
+      n: rateGapRow.result.n,
+      registrationHash: overlayHash(rateGapRow),
+      unmergedStacked: true,
+      metrics: [
+        { label: "Family K RW", value: "2/8", detail: "negative 20bp" },
+        { label: "Confirmation 5bp", value: "−0.0382%", detail: "rate-gap closed" },
+        { label: "Lab verdict", value: "FALSIFIED", detail: "unmerged stacked PR" },
+      ],
+      verdict:
+        "FALSIFIED. C11 rate-gap closed. Family K RW 2/8. Unmerged stacked PR #42. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-rr-realized-skew",
+      title: realizedSkewRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/42",
+      prLabel: "bfi-finance-lab#42",
+      status: "open",
+      hypothesis: realizedSkewRow.hypothesis,
+      holdout: realizedSkewRow.holdout,
+      n: realizedSkewRow.result.n,
+      registrationHash: overlayHash(realizedSkewRow),
+      unmergedStacked: true,
+      metrics: [
+        { label: "Family K m", value: "8", detail: "Phase 154" },
+        { label: "Romano–Wolf", value: "2/8", detail: "negative 20bp" },
+        { label: "Confirmed after-fee edge", value: "no", detail: "not a trading edge" },
+      ],
+      verdict:
+        "OPEN as a statistical PASS of the realized-skew residual gate. Unmerged stacked PR #42. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-lsv-forward-premium-slope",
+      title: lsvRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/43",
+      prLabel: "bfi-finance-lab#43",
+      status: "falsified",
+      hypothesis: lsvRow.hypothesis,
+      holdout: lsvRow.holdout,
+      n: lsvRow.result.n,
+      registrationHash: overlayHash(lsvRow),
+      unmergedStacked: true,
+      metrics: [
+        { label: "Family L RW", value: "0/8", detail: "FALSIFIED after costs" },
+        { label: "Confirmation 5bp", value: "−2.4535%", detail: "economic claim FALSIFIED" },
+        { label: "Replication", value: "PASS", detail: "experiment replicates; claim does not" },
+      ],
+      verdict:
+        "FALSIFIED after costs. Family L confirmation 5bp −2.4535%. Unmerged stacked PR #43. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-phase155-meta-ak",
+      title: metaAkRow.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/43",
+      prLabel: "bfi-finance-lab#43",
+      status: "open",
+      hypothesis: metaAkRow.hypothesis,
+      holdout: metaAkRow.holdout,
+      n: metaAkRow.result.n,
+      registrationHash: overlayHash(metaAkRow),
+      unmergedStacked: true,
+      metrics: [
+        { label: "Meta A–K m", value: "113", detail: "raw p<0.05 63 vs E[FD]=5.65" },
+        { label: "Storey π0", value: "0.371681", detail: "HLZ |t|≥3 42; 6 positive all C11" },
+        { label: "Confirmed after-fee edge", value: "no", detail: "not a trading edge" },
+      ],
+      verdict:
+        "OPEN as a published Phase 155 meta A–K pin. Storey π0=0.371681. Unmerged stacked PR #43. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-phase156-decompose-meta",
+      title: phase156Row.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/44",
+      prLabel: "bfi-finance-lab#44",
+      status: "open",
+      hypothesis: phase156Row.hypothesis,
+      holdout: phase156Row.holdout,
+      n: phase156Row.result.n,
+      registrationHash: overlayHash(phase156Row),
+      unmergedStacked: true,
+      metrics: [
+        { label: "m_eff", value: "26", detail: "50/63 hits duplicates" },
+        { label: "De-dup positive m", value: "20", detail: "HLZ positive-mean 0" },
+        { label: "Egger without C11", value: "p=0", detail: "not a trading edge" },
+      ],
+      verdict:
+        "OPEN as a published Phase 156 de-dup pin. m_eff=26. HLZ positive-mean 0. Unmerged stacked PR #44. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "fx-phase157-2027-prereg",
+      title: phase157Row.title,
+      lab: "bfi-finance-lab",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/45",
+      prLabel: "bfi-finance-lab#45",
+      status: "open",
+      hypothesis: phase157Row.hypothesis,
+      holdout: phase157Row.holdout,
+      n: phase157Row.result.n,
+      registrationHash: overlayHash(phase157Row),
+      unmergedStacked: true,
+      metrics: [
+        { label: "Status", value: "PRE-REG", detail: "scored_on_2027=false" },
+        { label: "Window", value: "2027-01-01 / 2027-12-31", detail: "three sealed claims" },
+        { label: "Spec hash", value: "307d0a53a51f…", detail: "not a PASS" },
+      ],
+      verdict:
+        "PRE-REG. Sealed 2027 pre-registration. scored_on_2027=false. Unmerged stacked PR #45. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "hodge-iter-613-type13-cm",
+      title: hodge613.title,
+      lab: "hodge-research",
+      prUrl: hodge613.prUrl,
+      prLabel: hodge613.prLabel,
+      status: "open",
+      hypothesis: hodge613.hypothesis,
+      holdout: hodge613.holdout,
+      n: hodge613.n,
+      registrationHash: `sha256:${hodge613.sha}`,
+      unmergedStacked: true,
+      metrics: [
+        { label: "Even-model discs", value: "64 / 4 / 2500", detail: "Q(√−2), Q(i), Q(√−5)" },
+        { label: "Hodge numbers", value: "(1, 6, 1)", detail: "K3 type; not Weil type (2,2)" },
+        { label: "Unrestricted Hodge", value: "open", detail: "locks 103/123/404/202" },
+      ],
+      verdict: hodge613.verdict,
+    }),
+    hypothesis({
+      id: "soglia-fx-regime-sign",
+      title: sogliaRegimeRow.title,
+      lab: "bfi-finance-agents",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/8",
+      prLabel: "bfi-finance-agents#8",
+      status: "open",
+      hypothesis: sogliaRegimeRow.hypothesis,
+      holdout: sogliaRegimeRow.holdout,
+      n: sogliaRegimeRow.result.n,
+      registrationHash: overlayHash(sogliaRegimeRow),
+      unmergedStacked: true,
+      metrics: [
+        { label: "Holm/BH/RW", value: "0 / 0 / 0", detail: "32-hyp regime/sign" },
+        { label: "Placebo FPR", value: "0.00 / 0.00", detail: "inside [0.00, 0.20]" },
+        { label: "Abs-move genuine_null", value: "24/24", detail: "8 pairs × 2/5/10 bp" },
+      ],
+      verdict:
+        "OPEN as a statistical PASS of the 8-pair regime/sign size audit. Holm/BH/RW 0. Abs-move genuine_null 24/24. Unmerged stacked PR #8. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "soglia-fx-xsection-rv20",
+      title: sogliaXsectionRow.title,
+      lab: "bfi-finance-agents",
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/9",
+      prLabel: "bfi-finance-agents#9",
+      status: "open",
+      hypothesis: sogliaXsectionRow.hypothesis,
+      holdout: sogliaXsectionRow.holdout,
+      n: sogliaXsectionRow.result.n,
+      registrationHash: overlayHash(sogliaXsectionRow),
+      unmergedStacked: true,
+      metrics: [
+        { label: "RV20 HML abs-move", value: "+27.24 bp", detail: "Holm/BH/RW reject; vol clustering" },
+        { label: "Family A Holm/BH/RW", value: "1 / 2 / 2", detail: "not a trading book" },
+        { label: "Family B ensembles", value: "6 / 10 / 6", detail: "log1p MAE ~0.02" },
+      ],
+      verdict:
+        "OPEN as a statistical PASS of documented RV20 vol clustering, not a trading book. Unmerged stacked PR #9. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "pm-btc-funding-spread-monitor",
+      title: arbFundingMonitor.title,
+      lab: "bfi-arbitrage",
+      prUrl: arbFundingMonitor.pr_url,
+      prLabel: "bfi-arbitrage#45",
+      status: "open",
+      hypothesis: arbFundingMonitor.hypothesis,
+      holdout: arbFundingMonitor.holdout.note,
+      n: arbFundingMonitor.n,
+      registrationHash: overlayHash(arbFundingMonitor),
+      unmergedStacked: true,
+      metrics: [
+        { label: "Hits / n", value: "0 / 169", detail: "7d abs max 9.27%" },
+        { label: "Orders placed", value: "0", detail: "flags only; not a scored hyp" },
+        { label: "Funding-carry", value: "FAIL-N n=16", detail: "not rerun" },
+      ],
+      verdict:
+        "UNSCORED. Paper monitor 0/169 hits. Not a scored hypothesis. Unmerged stacked PR #45. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "kalshi-structural-scanner",
+      title: kalshiScanner.title,
+      lab: "bfi-kalshi-mm",
+      prUrl: kalshiScanner.pr_url,
+      prLabel: "bfi-kalshi-mm#13",
+      status: "open",
+      hypothesis: kalshiScanner.hypothesis,
+      holdout: kalshiScanner.holdout.note,
+      n: kalshiScanner.n,
+      registrationHash: overlayHash(kalshiScanner),
+      unmergedStacked: true,
+      metrics: [
+        { label: "Markets", value: "136,536", detail: "quoted parlays 16,978" },
+        { label: "After-fee taker arbs", value: "0", detail: "NO_ARB UNSCORED" },
+        { label: "Census hash", value: "ca310e37…d5b5c", detail: "full hash not published" },
+      ],
+      verdict:
+        "UNSCORED. NO_ARB. Not a quoting hyp. Unmerged stacked PR #13. Not a trading edge.",
+    }),
+    hypothesis({
+      id: "kalshi-subset-select-bucket-grid",
+      title: kalshiSubset.title,
+      lab: "bfi-kalshi-mm",
+      prUrl: kalshiSubset.pr_url,
+      prLabel: "bfi-kalshi-mm#14",
+      status: "open",
+      hypothesis: kalshiSubset.hypothesis,
+      holdout: kalshiSubset.holdout.note,
+      n: kalshiSubset.n,
+      registrationHash: overlayHash(kalshiSubset),
+      unmergedStacked: true,
+      metrics: [
+        { label: "Cells CI-low ≥55%", value: "0 / 24", detail: "diagnostic, not a fishing PASS" },
+        { label: "Best powered completion", value: "50.0%", detail: "[34.3%, 66.7%] vs local BE 56.3%" },
+        { label: "Quoting P&L", value: "not looked at", detail: "score_on_this_tape=false" },
+      ],
+      verdict:
+        "UNSCORED. 0/24 subset completion cells. Quoting hyp unscored. Unmerged stacked PR #14. Not a trading edge.",
+    }),
+    hypothesis({
       id: "fx-har-rs-v2",
       title: harRsV2.title,
       lab: "bfi-finance-lab",
@@ -2082,7 +2446,33 @@ async function readJson(relativePath) {
 }
 
 function hypothesis(fields) {
-  return attachLineage(fields);
+  return attachLineage({
+    ...fields,
+    sourceSha: fields.sourceSha ?? sourceShaFor(fields.lab, fields.id),
+  });
+}
+
+function sourceShaFor(lab, id) {
+  const source = (pin.sources ?? []).find((entry) => entry.lab === lab);
+  for (const overlay of source?.overlays ?? []) {
+    if (overlay.sha && Array.isArray(overlay.ids) && overlay.ids.includes(id)) {
+      return overlay.sha;
+    }
+  }
+  return source?.sha ?? null;
+}
+
+function overlayHash(item) {
+  if (item?.freeze_hash) {
+    return `sha256:${item.freeze_hash}`;
+  }
+  if (item?.spec_hash) {
+    return `sha256:${item.spec_hash}`;
+  }
+  if (item?.sha) {
+    return `sha256:${item.sha}`;
+  }
+  return null;
 }
 
 function assertPin(doc) {
@@ -2265,5 +2655,18 @@ function validateRegistry(doc, schemaDoc) {
     !ids.has("kalshi-regime-archetype")
   ) {
     throw new Error("Canonical registry is missing finance #36/#37, Hodge #71, SOGLIA #6/#7, Arb #41–#43, or Kalshi #12.");
+  }
+  if (
+    !ids.has("fx-eurchf-ortho-robust") ||
+    !ids.has("fx-c11-rate-gap-closed") ||
+    !ids.has("fx-phase157-2027-prereg") ||
+    !ids.has("hodge-iter-613-type13-cm") ||
+    !ids.has("soglia-fx-regime-sign") ||
+    !ids.has("soglia-fx-xsection-rv20") ||
+    !ids.has("pm-btc-funding-spread-monitor") ||
+    !ids.has("kalshi-structural-scanner") ||
+    !ids.has("kalshi-subset-select-bucket-grid")
+  ) {
+    throw new Error("Canonical registry is missing finance #38/#40/#42–#45, Hodge #73, SOGLIA #8/#9, Arb #45, or Kalshi #13/#14.");
   }
 }

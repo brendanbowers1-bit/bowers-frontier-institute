@@ -39,6 +39,15 @@ export function WeilObstructionMap({ t }) {
           {t("methods.weilUnrestricted", "Unrestricted Hodge conjecture")}: {WEIL_OBSTRUCTION.type13.unrestrictedHodge}
         </p>
       ) : null}
+      {WEIL_OBSTRUCTION.type13Cm ? (
+        <p data-testid="weil-type13-cm">
+          {t("methods.weilType13Cm", "Type-(1,3) CM even models")}: discs{" "}
+          {WEIL_OBSTRUCTION.type13Cm.evenModelDiscs.join(" / ")} — Hodge numbers (
+          {WEIL_OBSTRUCTION.type13Cm.hodgeNumbers.join(", ")}) — {t("methods.weilK3Yes", "K3 type")}.{" "}
+          {t("methods.weilNotWeil22", "not Weil type (2,2)")}.{" "}
+          {t("methods.weilUnrestricted", "Unrestricted Hodge conjecture")}: {WEIL_OBSTRUCTION.type13Cm.unrestrictedHodge}
+        </p>
+      ) : null}
       <div className="multiple-testing-scroll">
         <table className="multiple-testing-table" data-testid="weil-obstruction-map">
           <caption>{t("methods.weilTitle", "Weil fourfold obstruction map")}</caption>

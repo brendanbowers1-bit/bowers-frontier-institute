@@ -31,3 +31,15 @@ test("explorer filters by lab, FAIL-N, search id, and sort", () => {
   const ids = byId.map((item) => item.id);
   assert.deepEqual(ids, [...ids].sort());
 });
+
+test("explorer filters PRE-REG and statistical methods without new dependencies", () => {
+  const rows = registry.hypotheses;
+  const prereg = filterFalsificationRows(rows, { verdict: "PRE-REG" });
+  assert.equal(prereg.length >= 1, true);
+  assert.equal(prereg.every((item) => /pre-?reg|pre_registered/i.test(`${item.verdict} ${item.labVerdict} ${item.registration}`)), true);
+
+  const rw = filterFalsificationRows(rows, { method: "RW" });
+  assert.equal(rw.length >= 1, true);
+  const holm = filterFalsificationRows(rows, { method: "Holm" });
+  assert.equal(holm.length >= 1, true);
+});

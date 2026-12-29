@@ -68,24 +68,8 @@ export async function reportError(event, error, extra = {}) {
     }
   }
 
-  if (typeof fetchImpl === "function") {
-    try {
-      const response = await fetchImpl(endpoint, {
-        method: "POST",
-        headers: {
-          accept: "application/json",
-          "content-type": "application/json",
-        },
-        body: JSON.stringify(payload),
-        keepalive: true,
-      });
-      if (response.ok) {
-        return { sent: true, reason: "no_dsn_fallback", stored };
-      }
-    } catch {
-      // GitHub Pages has no /api process. The session ring is the secret-free fallback.
-    }
-  }
-
+  // Static hosts have no /api/runtime-log. A 404 still prints in the
+  // console and fails Lighthouse Best Practices. The session ring is enough.
+  void endpoint;
   return { sent: stored, reason: "no_dsn_fallback", stored };
 }

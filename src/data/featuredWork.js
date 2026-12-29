@@ -14,7 +14,7 @@ export const featuredWork = [
     title: "SOGLIA FX: public-fixture audit",
     domain: "SOGLIA FX",
     description:
-      "Ridge forecasts on a public FX fixture. The 512-day size-control gate failed. The 2,816-day expansion puts placebo FPR inside band and labels GBPUSD/USDMXN at 2 bp genuine_null. Zero rejections is not a trading edge.",
+      "Ridge forecasts on a public FX fixture. The 512-day size-control gate failed. The 2,816-day expansion plus 8-pair regime/sign audit keep Holm/BH/RW at 0. RV20 HML +27.24 bp is documented vol clustering, not a trading book.",
     status: "paper only",
     href: "falsified.html",
   },
@@ -23,7 +23,7 @@ export const featuredWork = [
     title: "Hodge: remaining Weil members",
     domain: "Hodge research",
     description:
-      "Unrestricted Hodge conjecture is not claimed. Iteration 612 is a type-(1,3) K3-type embedding (1,6,1). Remaining Weil half-twists stay (2,4,2) and are not IHS. Locks 103/123/404/202 still hold. Not a proof.",
+      "Unrestricted Hodge conjecture is not claimed. Iteration 613 type-(1,3) CM even models have discs 64/4/2500 and Hodge (1,6,1). They are not Weil type (2,2). Locks 103/123/404/202 still hold. Not a proof.",
     status: "open",
     href: "methods.html#weil-obstruction",
   },

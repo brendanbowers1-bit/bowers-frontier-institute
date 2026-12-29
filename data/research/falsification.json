@@ -18,7 +18,7 @@
     "noRealFunds": true,
     "noExchangeApiKeys": true,
     "noTradingSignals": true,
-    "pinnedAt": "2026-12-29T16:00:00Z",
+    "pinnedAt": "2026-12-29T18:00:00Z",
     "sources": [
       {
         "lab": "bfi-arbitrage",
@@ -38,7 +38,8 @@
           "round9-power-audit.json",
           "round10-holm-bh-dsr-ledger.json",
           "round10-late-oracle-family.json",
-          "round10-comp-harness.json"
+          "round10-comp-harness.json",
+          "round11-btc-funding-monitor.json"
         ],
         "registrySha": "7a347f4e15829fc5135f2e9a0bf7b030748bdd31",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
@@ -121,6 +122,16 @@
               "pm-comp-collection-harness-v1"
             ],
             "note": "Collection harness; no freeze of xvenue/rule-divergence. P&L UNSCORED."
+          },
+          {
+            "sha": "8a7ecc294fa8e6844434af0a8b62f47a3d75a4a6",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/45",
+            "unmergedStacked": true,
+            "ids": [
+              "pm-btc-funding-spread-monitor",
+              "pm-btc-funding-spread-monitor-v1"
+            ],
+            "note": "Paper monitor 0/169 hits. Not a scored hypothesis. Funding-carry stays FAIL-N n=16."
           }
         ]
       },
@@ -151,7 +162,13 @@
           "round14-ewma-decomp.json",
           "round15-joint-rw.json",
           "round14-eurchf-har-rw.json",
-          "round16-phase151.json"
+          "round16-phase151.json",
+          "round15-eurchf-ortho-robust.json",
+          "round18-phase153.json",
+          "round19-phase154.json",
+          "round20-phase155.json",
+          "round21-phase156.json",
+          "round22-phase157.json"
         ],
         "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -343,6 +360,71 @@
               "fx-phase151-academic-ledger",
               "fx-phase151-academic-ledger-v1"
             ]
+          },
+          {
+            "sha": "881be6a5283fcf1158675595759c4da7fdbebd83",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/38",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-eurchf-ortho-robust",
+              "fx-eurchf-ortho-robust-v1",
+              "fx-rw-baiperron-rolling",
+              "fx-rw-baiperron-rolling-v1",
+              "fx-har-slope-cs-resid",
+              "fx-har-slope-cs-resid-v1"
+            ]
+          },
+          {
+            "sha": "150d74465f1aed5b61b3ab42c69e0ca1c52cbbc2",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/40",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-c11-cost-robust",
+              "fx-c11-cost-robust-v1",
+              "fx-phase153-academic-ledger",
+              "fx-phase153-academic-ledger-v1"
+            ]
+          },
+          {
+            "sha": "eff3abb3f64f4415c5861c10f3157ef7b0dcd522",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/42",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-c11-rate-gap-closed",
+              "fx-c11-rate-gap-closed-v1",
+              "fx-rr-realized-skew",
+              "fx-rr-realized-skew-v1"
+            ]
+          },
+          {
+            "sha": "b3b961c3beab832c0ac85bd1ccedb212b2a45e38",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/43",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-lsv-forward-premium-slope",
+              "fx-lsv-forward-premium-slope-v1",
+              "fx-phase155-meta-ak",
+              "fx-phase155-meta-ak-v1"
+            ]
+          },
+          {
+            "sha": "6baadc08ae93a183b0fb66ef0414b60451fb1b57",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/44",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-phase156-decompose-meta",
+              "fx-phase156-decompose-meta-v1"
+            ]
+          },
+          {
+            "sha": "12750cce713854665aa46e4ade4d4887d95446ec",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/45",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-phase157-2027-prereg",
+              "fx-phase157-2027-prereg-v1"
+            ],
+            "note": "Sealed 2027 pre-registration. scored_on_2027=false. PRE-REG, not a PASS."
           }
         ]
       },
@@ -373,7 +455,8 @@
           "iter-609-schoen-qsqrt3.json",
           "iter-610-remaining-weil.json",
           "iter-611-van-geemen.json",
-          "iter-612-type13.json"
+          "iter-612-type13.json",
+          "iter-613-type13-cm.json"
         ],
         "freshness": {
           "headBranchPrefix": "cursor/hodge-",
@@ -443,6 +526,14 @@
             "ids": [
               "hodge-iter-612-type13"
             ]
+          },
+          {
+            "sha": "eb4bc13c1ad92162eb7cd0420584bf9066c2c35f",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/73",
+            "unmergedStacked": true,
+            "ids": [
+              "hodge-iter-613-type13-cm"
+            ]
           }
         ]
       },
@@ -459,7 +550,9 @@
           "quoting-onesided-lag-idle-n556.json",
           "quoting-paired-flatten-n556.json",
           "regime-archetype-n556.json",
-          "quoting-intra-window-timestamp-n556.json"
+          "quoting-intra-window-timestamp-n556.json",
+          "structural-scanner-census.json",
+          "subset-select-bucket-grid.json"
         ],
         "registrySha": "0fea7451abea067023a727246daf6b45f074d6b5",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
@@ -483,6 +576,26 @@
               "kalshi-quoting-intra-window-timestamp",
               "kalshi-quoting-intra-window-timestamp-v1"
             ]
+          },
+          {
+            "sha": "fd7d5b22373a6dc6b82d2059ebb9d8bf8e3e73c9",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/13",
+            "unmergedStacked": true,
+            "ids": [
+              "kalshi-structural-scanner",
+              "kalshi-structural-scanner-v1"
+            ],
+            "note": "136,536-market census. 0 after-fee taker arbs. NO_ARB UNSCORED. Full census hash not published."
+          },
+          {
+            "sha": "9404742ec747371dd54a3fb68ce70fa9ffd75d97",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/14",
+            "unmergedStacked": true,
+            "ids": [
+              "kalshi-subset-select-bucket-grid",
+              "kalshi-subset-select-bucket-grid-v1"
+            ],
+            "note": "0/24 subset completion cells. Quoting hyp UNSCORED. Sibling of #13; bases on #12."
           }
         ]
       },
@@ -495,7 +608,9 @@
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/6",
         "files": [
           "round6-soglia-fx-audit.json",
-          "round7-soglia-fx-size.json"
+          "round7-soglia-fx-size.json",
+          "round8-soglia-regime-sign.json",
+          "round9-soglia-xsection.json"
         ],
         "overlays": [
           {
@@ -515,6 +630,24 @@
               "soglia-fx-size-cal",
               "soglia-fx-size-cal-v1"
             ]
+          },
+          {
+            "sha": "e855997da058b202c03301d3320928ecac997631",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/8",
+            "unmergedStacked": true,
+            "ids": [
+              "soglia-fx-regime-sign",
+              "soglia-fx-regime-sign-v1"
+            ]
+          },
+          {
+            "sha": "c2d204864dd8758224e083bb10fa01a1a160d609",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/9",
+            "unmergedStacked": true,
+            "ids": [
+              "soglia-fx-xsection-rv20",
+              "soglia-fx-xsection-rv20-v1"
+            ]
           }
         ]
       }
@@ -522,10 +655,10 @@
   },
   "disclaimer": "Pinned falsification book from Arb registry.v1.json, the finance lab registry, and the Kalshi confirmatory tape. Statuses are FALSIFIED, FAIL-N (n below the frozen n_target), UNSCORED, or PASS. PASS is a pre-registered statistical gate only. Not a trading edge. Nothing here is a live order, fund transfer, or advice.",
   "statusCounts": {
-    "FALSIFIED": 33,
+    "FALSIFIED": 36,
     "FAIL-N": 9,
-    "UNSCORED": 10,
-    "PASS": 47
+    "UNSCORED": 14,
+    "PASS": 56
   },
   "multipleTesting": {
     "alpha": 0.05,
@@ -533,10 +666,10 @@
     "labs": [
       {
         "lab": "bfi-arbitrage",
-        "testsRun": 22,
+        "testsRun": 23,
         "passCount": 0,
         "alpha": 0.05,
-        "expectedFalsePositives": 1.1,
+        "expectedFalsePositives": 1.15,
         "scoredTests": 16,
         "rawPassRate": 0,
         "holmPassCount": 0,
@@ -547,38 +680,38 @@
       },
       {
         "lab": "bfi-finance-lab",
-        "testsRun": 67,
-        "passCount": 46,
+        "testsRun": 78,
+        "passCount": 53,
         "alpha": 0.05,
-        "expectedFalsePositives": 3.35,
-        "scoredTests": 66,
-        "rawPassRate": 0.6866,
+        "expectedFalsePositives": 3.9,
+        "scoredTests": 76,
+        "rawPassRate": 0.6795,
         "holmPassCount": 0,
         "holmPassRate": 0,
         "bhFdrPassCount": 0,
         "bhFdrPassRate": 0,
-        "holmAlpha": 0.000758
+        "holmAlpha": 0.000658
       },
       {
         "lab": "bfi-finance-agents",
-        "testsRun": 2,
-        "passCount": 1,
+        "testsRun": 4,
+        "passCount": 3,
         "alpha": 0.05,
-        "expectedFalsePositives": 0.1,
-        "scoredTests": 2,
-        "rawPassRate": 0.5,
+        "expectedFalsePositives": 0.2,
+        "scoredTests": 4,
+        "rawPassRate": 0.75,
         "holmPassCount": 0,
         "holmPassRate": 0,
         "bhFdrPassCount": 0,
         "bhFdrPassRate": 0,
-        "holmAlpha": 0.025
+        "holmAlpha": 0.0125
       },
       {
         "lab": "bfi-kalshi-mm",
-        "testsRun": 8,
+        "testsRun": 10,
         "passCount": 0,
         "alpha": 0.05,
-        "expectedFalsePositives": 0.4,
+        "expectedFalsePositives": 0.5,
         "scoredTests": 5,
         "rawPassRate": 0,
         "holmPassCount": 0,
@@ -892,6 +1025,8 @@
       "n": 800,
       "nTarget": 400,
       "registrationHash": "sha256:88a8b92381e6b6726e1a47b3b0a02374dfe974285585f006c7bc285f31292d13",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -927,6 +1062,8 @@
       "n": 1057,
       "nTarget": 400,
       "registrationHash": "sha256:dab68591ce85a140e6bd4ef0266a9015c039a706e843fc475934a48cb4f26275",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -962,6 +1099,8 @@
       "n": 327,
       "nTarget": 400,
       "registrationHash": "sha256:e0dac7785aa23f01cf504d3ad4be98e5bd439da03748f52b7b29404c7b14109b",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -997,6 +1136,8 @@
       "n": null,
       "nTarget": 400,
       "registrationHash": "sha256:27b5680626ecd2b3487fc4da796cf97c8cc0113f7210860cea4bdfe32b06cd78",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1032,6 +1173,8 @@
       "n": null,
       "nTarget": 200,
       "registrationHash": "sha256:646c04fe6874b4816a714fe6e06603bab03e36b3ec46ecf75b51d87187f87049",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1067,6 +1210,8 @@
       "n": 82,
       "nTarget": 30,
       "registrationHash": "sha256:8a4a0d575ba11f6d806b276b2d8e9e7ec88a5f7356d4a9339ee227cff524ffcf",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1102,6 +1247,8 @@
       "n": 16,
       "nTarget": 200,
       "registrationHash": "sha256:55032ec2d304d457be99432ae0af7281cda0a52a7ccb120fafb0c6e427d7f319",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1137,6 +1284,8 @@
       "n": 200,
       "nTarget": 200,
       "registrationHash": "sha256:96680026ab8bbc25a93f0b989babb7c4ac9670d56d1d41890b717231fcd46445",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1172,6 +1321,8 @@
       "n": 6,
       "nTarget": 200,
       "registrationHash": "sha256:eb5012a1a83c8d9fe9493d7c0ed5a0cd04318e459381a91fb50760b7c6b2bb64",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1207,6 +1358,8 @@
       "n": 473,
       "nTarget": 400,
       "registrationHash": "sha256:c1beb6cf03a91a317ae3d7faecb43c4fccbd516c8955866e7d65b7ceeb428b2c",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1242,6 +1395,8 @@
       "n": 793,
       "nTarget": 400,
       "registrationHash": "sha256:6a2c253373699cf5e673d0cebf19504c00b01496602b07b040099862bc84f6d1",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1277,6 +1432,8 @@
       "n": 0,
       "nTarget": 80,
       "registrationHash": "sha256:1464ca0fbded72b0a94965cb406c8ee669314828c61397f33da34f3d421319d0",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1312,6 +1469,8 @@
       "n": 200,
       "nTarget": 200,
       "registrationHash": "sha256:03c96842ec6361b02c1ba2b2a1cca75721059eb229d0778f9d6b99b50edf0915",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1347,6 +1506,8 @@
       "n": 22,
       "nTarget": 200,
       "registrationHash": "sha256:3d7dcc921bf3c9f990fb78e977390d8ca3bf864c2bf6cb14e4c07668577b8146",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1382,6 +1543,8 @@
       "n": 0,
       "nTarget": 80,
       "registrationHash": "sha256:625c3bfdc9fa75e7829de977c2e3763e02c052404da85e5a1159a2d1b9d4dbb0",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1417,6 +1580,8 @@
       "n": 0,
       "nTarget": 80,
       "registrationHash": "sha256:8812b00a20b92490e5553811220e344f922254882ebec5129952baabd2bdfb47",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1452,6 +1617,8 @@
       "n": 0,
       "nTarget": 80,
       "registrationHash": "sha256:a9a2237aac5ce8e437aa9ed484ee64cc3ec60fddd1ab8f875e132620277b7445",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1487,6 +1654,8 @@
       "n": 14,
       "nTarget": null,
       "registrationHash": "sha256:fb9677bc2e9e43c4feeab04066be574906326cf2",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1523,6 +1692,8 @@
       "n": 0,
       "nTarget": 2854,
       "registrationHash": "sha256:b2d714fea5a7becdfbc5eb97d0733a5cf927f482ccb05d5b8590796849259655",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1559,6 +1730,8 @@
       "n": 18,
       "nTarget": null,
       "registrationHash": "sha256:d9ace5ae72ef8d52bc97e4b4819b0b45de459606",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1595,6 +1768,8 @@
       "n": 22,
       "nTarget": 200,
       "registrationHash": "sha256:1f211b7d1e14f731e7488e663d0312a64ce6c373",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1631,6 +1806,8 @@
       "n": 0,
       "nTarget": 2854,
       "registrationHash": "sha256:905c7bc5a20832ed09f5a948341996bfd40ea585",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -1655,6 +1832,44 @@
       "verifyCommand": "PYTHONPATH=. python3 -m research.comp_harness"
     },
     {
+      "id": "pm-btc-funding-spread-monitor-v1",
+      "title": "Deribit–Hyperliquid BTC funding-spread monitor",
+      "lab": "bfi-arbitrage",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/45",
+      "prLabel": "bfi-arbitrage#45",
+      "displayStatus": "UNSCORED",
+      "labVerdict": "UNSCORED",
+      "hypothesis": "Deribit–Hyperliquid BTC funding-spread monitor",
+      "holdout": "Public tape 2026-12-29. Aligned hours 336. Hits 0/169. 7d abs max 9.27%. 72h abs>5% 98. Latest 7d/72h −5.38%/−4.99% (flag false). Orders placed 0. Funding-carry stays FAIL-N n=16. Unmerged stacked PR #45. Not a trading edge.",
+      "n": 169,
+      "nTarget": null,
+      "registrationHash": "sha256:8a7ecc294fa8e6844434af0a8b62f47a3d75a4a6",
+      "sourceSha": "8a7ecc294fa8e6844434af0a8b62f47a3d75a4a6",
+      "methods": [],
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "0.00000000",
+          "detail": "hits"
+        },
+        {
+          "label": "n / n_target",
+          "value": "169",
+          "detail": "frozen sample gate"
+        },
+        {
+          "label": "95% CI",
+          "value": "—",
+          "detail": "no MDE"
+        }
+      ],
+      "verdict": "UNSCORED. No holdout score has been published yet. Not a trading edge.",
+      "note": "Public tape 2026-12-29. Aligned hours 336. Hits 0/169. 7d abs max 9.27%. 72h abs>5% 98. Latest 7d/72h −5.38%/−4.99% (flag false). Orders placed 0. Funding-carry stays FAIL-N n=16. Unmerged stacked PR #45. Not a trading edge.",
+      "unmergedStacked": true,
+      "predecessorId": "pm-comp-collection-harness-v1",
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
+    },
+    {
       "id": "major-pair-nested-logistic-v1",
       "title": "Major-pair nested logistic vs random walk",
       "lab": "bfi-finance-lab",
@@ -1667,6 +1882,9 @@
       "n": 39690,
       "nTarget": null,
       "registrationHash": "sha256:150f1966472dce29d8cf670617127f5d8a35d05aba29a4f055053e543e25072f",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -1702,6 +1920,9 @@
       "n": 39690,
       "nTarget": null,
       "registrationHash": "sha256:3661c6a0148e8b2519c546743416cff4450997b98b9e1148bf1f30d586742a9c",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -1737,6 +1958,9 @@
       "n": 40824,
       "nTarget": null,
       "registrationHash": "sha256:f468995435ae92f6c4d73c607cf934066ec4484e7ee7480e10506fb00ac0c062",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -1772,6 +1996,9 @@
       "n": 40824,
       "nTarget": null,
       "registrationHash": "sha256:ef9c9f2fd1441e853565c1c9881a73665d573914ed02a655f6940fa2287882ca",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -1807,6 +2034,9 @@
       "n": 40824,
       "nTarget": null,
       "registrationHash": "sha256:48fd3238ec69856deda644a92c4a06f917f4d2402a9c8859ef6d001ab53d5fd4",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -1842,6 +2072,9 @@
       "n": 40824,
       "nTarget": null,
       "registrationHash": "sha256:bc4f4a8cf19a814f0492f98c75f270037a94e5df039364002adf48257845130b",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -1877,6 +2110,9 @@
       "n": 40824,
       "nTarget": null,
       "registrationHash": "sha256:3f13315dda68ad91932b20ad31f6037fb187ba024c403c25bb98c742e13ae536",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -1912,6 +2148,9 @@
       "n": 40800,
       "nTarget": null,
       "registrationHash": "sha256:e25f004cf2968880b04c5548b906dba67d64c30b6e450d526c1c334b1d1eadfb",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -1947,6 +2186,9 @@
       "n": 40824,
       "nTarget": null,
       "registrationHash": "sha256:518fb424c038dced2f54c6d3f7b07d772477b719124acfdc2b90ed58a9ce973c",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -1982,6 +2224,9 @@
       "n": 34020,
       "nTarget": null,
       "registrationHash": "sha256:9b16c2e9376a2a27bd382255155ebb4dd362473e029a5860bf390d18f20a9829",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -2017,6 +2262,9 @@
       "n": 5953,
       "nTarget": null,
       "registrationHash": "sha256:069afe2d53774236ac6c6950f0f3d04a4508a201eb984f2597f3681124623eaf",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -2052,6 +2300,9 @@
       "n": 6804,
       "nTarget": null,
       "registrationHash": "sha256:dafa05d356de7fb683fab34e96ed64b5f5cc6043e770e0d95e56bf261843920f",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -2087,6 +2338,9 @@
       "n": 40824,
       "nTarget": null,
       "registrationHash": "sha256:c8ba65f0327dee4b9e2a04b1a60c9d6764b4df4cead3cd1e47533c3664910768",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -2122,6 +2376,9 @@
       "n": 40824,
       "nTarget": null,
       "registrationHash": "sha256:7770c90ccaea69a18149fe7a72f05a4720c31cd5a0e7091cb37d3cd6663129f9",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -2157,6 +2414,9 @@
       "n": 5953,
       "nTarget": null,
       "registrationHash": "sha256:5eca88bd883c09edd3d88a35369771912c3de7e28aa7ac662204326c28b287f2",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -2192,6 +2452,9 @@
       "n": 6804,
       "nTarget": null,
       "registrationHash": "sha256:82e0bf9b5f5fb4599771d7ff40cddacb2d4d2f5a68136be0c7143903c8777bb0",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -2227,6 +2490,9 @@
       "n": 6804,
       "nTarget": null,
       "registrationHash": "sha256:09ab6a0e1671fb527f0e173bd1f33672bc75151736c513c1d4fe7ddad2f3830f",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -2262,6 +2528,9 @@
       "n": 40824,
       "nTarget": null,
       "registrationHash": "sha256:7ec5454575b68ce39388fdd53cd516bc177da5c52ffdbc5a7963355757b7a766",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -2297,6 +2566,9 @@
       "n": 40824,
       "nTarget": null,
       "registrationHash": "sha256:7a97b11e12cbe393e6bda38b3fbb451d45ce8da5360c7496cdf8696803e66841",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -2332,6 +2604,9 @@
       "n": 15,
       "nTarget": null,
       "registrationHash": "sha256:fa61d5144079de86a8546e404dad5ae63a4558f3a954260a5f922c74663a765c",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -2367,6 +2642,9 @@
       "n": 40824,
       "nTarget": null,
       "registrationHash": "sha256:00eedb54a7d8caa29cb062851a3e610a994e1507730a407a00166310325681f8",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "metrics": [
         {
           "label": "Effect",
@@ -2402,6 +2680,9 @@
       "n": 40824,
       "nTarget": null,
       "registrationHash": "sha256:98b785a7dc7e8f49f8cccc7dc76b547acd43edd4a775b5423df05caf5471b7bc",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2438,6 +2719,9 @@
       "n": 180,
       "nTarget": null,
       "registrationHash": "sha256:e424c7db0e12310f1bca5252ff8f24e5e7a9bd4152e4a9c204f919d5fb0acbb1",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2474,6 +2758,9 @@
       "n": 30,
       "nTarget": null,
       "registrationHash": "sha256:df3ee8464bb66f132d4201e84a9edec841236f028a763ff9e8dfad7d69e30f27",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2510,6 +2797,9 @@
       "n": 180,
       "nTarget": null,
       "registrationHash": "sha256:e623554a579d7391f34c5f06b435aa9875c5fd976179f4424d4359439ec99195",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2546,6 +2836,9 @@
       "n": 34020,
       "nTarget": null,
       "registrationHash": "sha256:86b1db2b26a61f18928ce34f4af66c3e58a9e319c15e0fa4a99cb8cb6f52c82b",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2582,6 +2875,9 @@
       "n": 6804,
       "nTarget": null,
       "registrationHash": "sha256:370216c515588be603f72a7e9f3680f39250268b8be4285e84ebf9469e0027b9",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2618,6 +2914,9 @@
       "n": 40824,
       "nTarget": null,
       "registrationHash": "sha256:0234f3ce49c7c27c556785f5cf16f1b18c1288965ac565ed599e518660b7c3a8",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2654,6 +2953,9 @@
       "n": 48,
       "nTarget": null,
       "registrationHash": "sha256:7364fa8c08226f0c7eef099672376b03ae7c8efb438078a958dfdcf10404c06f",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2690,6 +2992,9 @@
       "n": 40824,
       "nTarget": null,
       "registrationHash": "sha256:ef268d6cc679d497c4ab4509d547b90f1d5018eec5a7504a75a039de6b7175dd",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2726,6 +3031,9 @@
       "n": 40824,
       "nTarget": null,
       "registrationHash": "sha256:dcbe3e867a57701e5164672202b3a0195c742757664d2ee07e2a5bc39c1cc937",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2762,6 +3070,9 @@
       "n": 13608,
       "nTarget": null,
       "registrationHash": "sha256:1f1932f4bf5a4242c8191f6cdf7037bf509103eafe6319bc6dace5873be18781",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2798,6 +3109,9 @@
       "n": 13608,
       "nTarget": null,
       "registrationHash": "sha256:2bd7d9b9dec84ae6bec4bee0eff1f2930ec06095f59ad0b46bc8f09cf5aa662b",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2834,6 +3148,9 @@
       "n": 90,
       "nTarget": null,
       "registrationHash": "sha256:58bc05d6cf7dee42026190597a5ee1ee86be71a387141929093b4217a1f9eceb",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2870,6 +3187,9 @@
       "n": 3633,
       "nTarget": null,
       "registrationHash": "sha256:94e00004c0fbd7e9cfa94c65ce3f2c1025095e0df4df41f82830086614b12373",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2906,6 +3226,9 @@
       "n": 1753,
       "nTarget": null,
       "registrationHash": "sha256:6523aecbdadf39e4a67ac9969755d3005db966cd383c00f4aa633398cdbb9311",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2942,6 +3265,9 @@
       "n": 1753,
       "nTarget": null,
       "registrationHash": "sha256:9469b802250c91f6dfa25f27e1a2862adc2dce9bf2d0ebf497b35db8d90e8ff1",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -2978,6 +3304,9 @@
       "n": 1753,
       "nTarget": null,
       "registrationHash": "sha256:a5183ae81c07d43aeb8b1ed933d0473cd646ef31dddb1af061b859797a8a5eb7",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3014,6 +3343,9 @@
       "n": 1753,
       "nTarget": null,
       "registrationHash": "sha256:48aa4d5b39d5052b7c32195091cd59edf5814ebf160d64f3a574ee77cd155aa2",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3050,6 +3382,9 @@
       "n": 1753,
       "nTarget": null,
       "registrationHash": "sha256:a56127901530e163f95baffc0b79dd9498152e357d81a372dc00fd1a70daf55d",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3086,6 +3421,9 @@
       "n": 1753,
       "nTarget": null,
       "registrationHash": "sha256:e8066f9591f258724cfc85d601ff5bfc6e5f17e7c566e6d759f45f0b30eca3ba",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3122,6 +3460,9 @@
       "n": 22,
       "nTarget": null,
       "registrationHash": "sha256:3da14ac0eef977d971cd3b359de12e9bd3af848a1de957829129ba2ad24c98d2",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3158,6 +3499,9 @@
       "n": 16,
       "nTarget": null,
       "registrationHash": "sha256:171325143cf0ead3b88a37e80cf3620cd50dceb2860625806d4e2d3fc1bf76d9",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3194,6 +3538,9 @@
       "n": 13608,
       "nTarget": null,
       "registrationHash": "sha256:19acf42c16803222629a1ce89dd7d4774e1008593bca97aac902e68974b66840",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3230,6 +3577,9 @@
       "n": 13608,
       "nTarget": null,
       "registrationHash": "sha256:4bfd2af6355d9c1c2e260fff4b3040d9f052f068540b21857939acaef04c9ec0",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "pre_registered",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3266,6 +3616,9 @@
       "n": 28,
       "nTarget": null,
       "registrationHash": "sha256:772a1a7a39058a76a75ef7c1108a90bc518e1fb98953c1d6d2e94dc0c1b53fb6",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3302,6 +3655,9 @@
       "n": 135,
       "nTarget": null,
       "registrationHash": "sha256:2af621b63be2a12d45c02c470a67fb0d0c9570864dda375675ce65c85855026d",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3338,6 +3694,9 @@
       "n": 135,
       "nTarget": null,
       "registrationHash": "sha256:93f0a7f6127cfc2c44073618747f1e5bc8f62eac2f22432d0b0a8704d7fc47aa",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3374,6 +3733,9 @@
       "n": 35,
       "nTarget": null,
       "registrationHash": "sha256:65af6115e5c02e314bcac952f546c5aad63bcfe9cc36734304b1298e0667a907",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3410,6 +3772,9 @@
       "n": 35,
       "nTarget": null,
       "registrationHash": "sha256:b40941558984cdf95e0a8f64a9c6d25656b78a60a9264600e22cdbfd4f320b72",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3446,6 +3811,9 @@
       "n": 125,
       "nTarget": null,
       "registrationHash": "sha256:987c4b50b832a27c95890878a6970374ae66cef6d994e883a94df7e12a1de9cf",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3482,6 +3850,9 @@
       "n": 71,
       "nTarget": null,
       "registrationHash": "sha256:8b835c3da142bb44d6040335fcd6f3852ca37f9b93bab3b2431f52b7317aec40",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3518,6 +3889,9 @@
       "n": 29,
       "nTarget": null,
       "registrationHash": "sha256:cdf21b3d536e6fe1b48084d281143100a7df01e361ab886c003a00e2d553b874",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3554,6 +3928,9 @@
       "n": 29,
       "nTarget": null,
       "registrationHash": "sha256:80e4a638d32b84c457eaa61b5128dc16f9f1c00e462e4f04cffa40fd9f3d4294",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3590,6 +3967,9 @@
       "n": 13,
       "nTarget": null,
       "registrationHash": "sha256:53f8b1a3060347b142c8161117344dab2fa86249b94aac1116694a25f0aba4a2",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3626,6 +4006,9 @@
       "n": 201,
       "nTarget": null,
       "registrationHash": "sha256:dffd2f854a4a83f992b5eaa79dfc1828678f58c95bd083fa6cf46cfe602aa5d7",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3662,6 +4045,9 @@
       "n": 50,
       "nTarget": null,
       "registrationHash": "sha256:b72023dcef357a204cc3fbcd7c268d9f5e4c6e58a0d971fbbc44d60e3d3cf246",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3698,6 +4084,9 @@
       "n": 41,
       "nTarget": null,
       "registrationHash": "sha256:f44c7b4a2ec24dcb590c7e68e78b6070886a596f39fb61367424716880da11c5",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3734,6 +4123,9 @@
       "n": 53,
       "nTarget": null,
       "registrationHash": "sha256:13be22f1de2d70ea67878f1086d8784ed37557e37dadb4063058ddd139eb0ee2",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3770,6 +4162,9 @@
       "n": 2268,
       "nTarget": null,
       "registrationHash": "sha256:66a9bcead744cb3307f54c0919e12f5ea23d4011bfc67033a53b763826815cde",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3806,6 +4201,9 @@
       "n": 13608,
       "nTarget": null,
       "registrationHash": "sha256:ff5d43e9d7429209a391186bc89d15fde129401428e319087326b327a8ff49ca",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3842,6 +4240,9 @@
       "n": 16,
       "nTarget": null,
       "registrationHash": "sha256:3a3352cb09c4d8ab8375e7da320504e912ebb4cbfdbcfd96dedca254f5c1f6ee",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3878,6 +4279,9 @@
       "n": 309,
       "nTarget": null,
       "registrationHash": "sha256:1c83fd78ed683854546f64687884da0171887897a2903cfbbc241ee87818c970",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3914,6 +4318,9 @@
       "n": 388,
       "nTarget": null,
       "registrationHash": "sha256:93fd101dc7052e9c88672380a8ecbb0b7bd7ba8088065734692b7088fd34c16f",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3950,6 +4357,9 @@
       "n": 23,
       "nTarget": null,
       "registrationHash": "sha256:8a7d1fedd1d68e0b32fff495bbf8c43d5ba1f567edfcf486cc3448b460930f23",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -3986,6 +4396,9 @@
       "n": 23,
       "nTarget": null,
       "registrationHash": "sha256:24be8489f3c32e79637482cda2e83202b6ac559518a731d79e2f222bbc4b5f81",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -4022,6 +4435,9 @@
       "n": 86,
       "nTarget": null,
       "registrationHash": "sha256:77201d0a71fc94ae97213d5e70fdd8db00b0e94d49b1ca74922624e670ade330",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -4046,6 +4462,464 @@
       "verifyCommand": "python3 scripts/validate_phase151_academic_suite.py"
     },
     {
+      "id": "fx-eurchf-ortho-robust-v1",
+      "title": "EURCHF orthogonality robustness (4/6 still fail)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/38",
+      "prLabel": "bfi-finance-lab#38",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "fail",
+      "hypothesis": "EURCHF orthogonality robustness (4/6 still fail)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 2268,
+      "nTarget": 2268,
+      "registrationHash": "sha256:a3bbd814822fd27b73b63d0906f4ac3041f29d8c911b1339f57ff32b97cf85a0",
+      "sourceSha": "881be6a5283fcf1158675595759c4da7fdbebd83",
+      "methods": [
+        "CW"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "2,268",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "sha256:a3bbd814822f…"
+        }
+      ],
+      "verdict": "FALSIFIED. Replay EURCHF ortho p=0.473549 still fails. 4/6 pairs fail after USD residualization and train-ex-floor diagnostics. USD-only residualization restores (p=0.025365); train-ex-floor restores (p=0.010246). SNB floor n=0. Pooled n=13608. Paper/research only. Not a trading edge. Not a trading edge.",
+      "note": "Replay EURCHF ortho p=0.473549 still fails. 4/6 pairs fail after USD residualization and train-ex-floor diagnostics. USD-only residualization restores (p=0.025365); train-ex-floor restores (p=0.010246). SNB floor n=0. Pooled n=13608. Paper/research only. Not a trading edge.",
+      "predecessorId": "fx-eurchf-ortho-lowvol-diag-v1",
+      "verifyCommand": "make replay-eurchf-ortho"
+    },
+    {
+      "id": "fx-rw-baiperron-rolling-v1",
+      "title": "Bai–Perron rolling Romano–Wolf (16/16 PASS)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/38",
+      "prLabel": "bfi-finance-lab#38",
+      "displayStatus": "PASS",
+      "labVerdict": "pass",
+      "hypothesis": "Bai–Perron rolling Romano–Wolf (16/16 PASS)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 2268,
+      "nTarget": 2268,
+      "registrationHash": "sha256:5efaea6b14b6e7d97c3915211da6ee7dce7c3485495879bcb4024280e0b5e6d2",
+      "sourceSha": "881be6a5283fcf1158675595759c4da7fdbebd83",
+      "methods": [
+        "RW"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "2,268",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "sha256:5efaea6b14b6…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Bai–Perron rolling Romano–Wolf 16/16 PASS. Paper/research only. Not a trading edge. No live orders. Evidence advancement denied. Not a trading edge.",
+      "note": "Bai–Perron rolling Romano–Wolf 16/16 PASS. Paper/research only. Not a trading edge. No live orders.",
+      "predecessorId": "fx-rw-survivor-regime-stability-v1",
+      "verifyCommand": "make replay-rw-baiperron"
+    },
+    {
+      "id": "fx-har-slope-cs-resid-v1",
+      "title": "HAR slope cross-sectional residual (CW 5/6, SPA p=0, RW 5/6)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/38",
+      "prLabel": "bfi-finance-lab#38",
+      "displayStatus": "PASS",
+      "labVerdict": "pass",
+      "hypothesis": "HAR slope cross-sectional residual (CW 5/6, SPA p=0, RW 5/6)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 2268,
+      "nTarget": 2268,
+      "registrationHash": "sha256:2a2fbf0af2b579fb4dbf0044539336bf64d1017419fd87121c3a451c94e70cdd",
+      "sourceSha": "881be6a5283fcf1158675595759c4da7fdbebd83",
+      "methods": [
+        "CW",
+        "RW"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "2,268",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "sha256:2a2fbf0af2b5…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. HAR slope CS residual PASS: Clark–West 5/6, SPA p=0.0, Romano–Wolf 5/6, placebo FPR 0.061977. Paper/research only. Not a trading edge. Evidence advancement denied. Not a trading edge.",
+      "note": "HAR slope CS residual PASS: Clark–West 5/6, SPA p=0.0, Romano–Wolf 5/6, placebo FPR 0.061977. Paper/research only. Not a trading edge.",
+      "predecessorId": "fx-har-term-slope-dispersion-v1",
+      "verifyCommand": "make replay-har-slope-cs"
+    },
+    {
+      "id": "fx-c11-cost-robust-v1",
+      "title": "C11 cost-robust confirmation (Family J RW 1/6, 5bp −0.4633%)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/40",
+      "prLabel": "bfi-finance-lab#40",
+      "displayStatus": "PASS",
+      "labVerdict": "pass",
+      "hypothesis": "C11 cost-robust confirmation (Family J RW 1/6, 5bp −0.4633%)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 2268,
+      "nTarget": 2268,
+      "registrationHash": "sha256:150d74465f1aed5b61b3ab42c69e0ca1c52cbbc2",
+      "sourceSha": "150d74465f1aed5b61b3ab42c69e0ca1c52cbbc2",
+      "methods": [
+        "RW",
+        "Holm"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "2,268",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "commit 150d74465f1a"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Phase 153 Family J m=6 Romano–Wolf 1/6 (negative 20bp discovery). Confirmation 5bp −0.4633%. Experiment PASS / economic negative. Paper/research only. Not a trading edge. No live orders. Evidence advancement denied. Not a trading edge.",
+      "note": "Phase 153 Family J m=6 Romano–Wolf 1/6 (negative 20bp discovery). Confirmation 5bp −0.4633%. Experiment PASS / economic negative. Paper/research only. Not a trading edge. No live orders.",
+      "predecessorId": "fx-phase151-academic-ledger-v1",
+      "verifyCommand": "make phase153-ledger"
+    },
+    {
+      "id": "fx-phase153-academic-ledger-v1",
+      "title": "Phase 153 academic ledger (Family J)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/40",
+      "prLabel": "bfi-finance-lab#40",
+      "displayStatus": "PASS",
+      "labVerdict": "pass",
+      "hypothesis": "Phase 153 academic ledger (Family J)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 6,
+      "nTarget": 6,
+      "registrationHash": "sha256:150d74465f1aed5b61b3ab42c69e0ca1c52cbbc2",
+      "sourceSha": "150d74465f1aed5b61b3ab42c69e0ca1c52cbbc2",
+      "methods": [
+        "RW",
+        "Holm"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "6",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "commit 150d74465f1a"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Pinned Phase 153 academic ledger. Family J RW 1/6. Confirmation 5bp −0.4633%. Paper/research only. Not a trading edge. Evidence advancement denied. Not a trading edge.",
+      "note": "Pinned Phase 153 academic ledger. Family J RW 1/6. Confirmation 5bp −0.4633%. Paper/research only. Not a trading edge.",
+      "predecessorId": "fx-c11-cost-robust-v1",
+      "verifyCommand": "make phase153-ledger"
+    },
+    {
+      "id": "fx-c11-rate-gap-closed-v1",
+      "title": "C11 rate-gap closed (FALSIFIED)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/42",
+      "prLabel": "bfi-finance-lab#42",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "fail",
+      "hypothesis": "C11 rate-gap closed (FALSIFIED)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 2268,
+      "nTarget": 2268,
+      "registrationHash": "sha256:eff3abb3f64f4415c5861c10f3157ef7b0dcd522",
+      "sourceSha": "eff3abb3f64f4415c5861c10f3157ef7b0dcd522",
+      "methods": [
+        "RW"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "2,268",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "commit eff3abb3f64f"
+        }
+      ],
+      "verdict": "FALSIFIED. Phase 154 fx-c11-rate-gap-closed-v1 FALSIFIED. Family K m=8 Romano–Wolf 2/8 (negative 20bp). Confirmation 5bp −0.0382%. Paper/research only. Not a trading edge. No live orders. Not a trading edge.",
+      "note": "Phase 154 fx-c11-rate-gap-closed-v1 FALSIFIED. Family K m=8 Romano–Wolf 2/8 (negative 20bp). Confirmation 5bp −0.0382%. Paper/research only. Not a trading edge. No live orders.",
+      "predecessorId": "fx-c11-cost-robust-v1",
+      "verifyCommand": "make phase154-ledger"
+    },
+    {
+      "id": "fx-rr-realized-skew-v1",
+      "title": "Realized-skew residual (Phase 154 Family K)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/42",
+      "prLabel": "bfi-finance-lab#42",
+      "displayStatus": "PASS",
+      "labVerdict": "pass",
+      "hypothesis": "Realized-skew residual (Phase 154 Family K)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 2268,
+      "nTarget": 2268,
+      "registrationHash": "sha256:eff3abb3f64f4415c5861c10f3157ef7b0dcd522",
+      "sourceSha": "eff3abb3f64f4415c5861c10f3157ef7b0dcd522",
+      "methods": [
+        "RW"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "2,268",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "commit eff3abb3f64f"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Phase 154 realized-skew residual. Family K RW 2/8 at 20bp (negative). Experiment PASS of the gate; not a trading edge. Paper/research only. No live orders. Evidence advancement denied. Not a trading edge.",
+      "note": "Phase 154 realized-skew residual. Family K RW 2/8 at 20bp (negative). Experiment PASS of the gate; not a trading edge. Paper/research only. No live orders.",
+      "predecessorId": "fx-c11-rate-gap-closed-v1",
+      "verifyCommand": "make phase154-ledger"
+    },
+    {
+      "id": "fx-lsv-forward-premium-slope-v1",
+      "title": "LSV forward-premium slope (Family L FALSIFIED after costs)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/43",
+      "prLabel": "bfi-finance-lab#43",
+      "displayStatus": "FALSIFIED",
+      "labVerdict": "fail",
+      "hypothesis": "LSV forward-premium slope (Family L FALSIFIED after costs)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 2268,
+      "nTarget": 2268,
+      "registrationHash": "sha256:b3b961c3beab832c0ac85bd1ccedb212b2a45e38",
+      "sourceSha": "b3b961c3beab832c0ac85bd1ccedb212b2a45e38",
+      "methods": [
+        "RW"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "2,268",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "commit b3b961c3beab"
+        }
+      ],
+      "verdict": "FALSIFIED. Phase 155 Family L confirmation 5bp −2.4535% FALSIFIED after costs. Romano–Wolf 0/8. Replication of the experiment is PASS; the economic claim is FALSIFIED. Paper/research only. Not a trading edge. Not a trading edge.",
+      "note": "Phase 155 Family L confirmation 5bp −2.4535% FALSIFIED after costs. Romano–Wolf 0/8. Replication of the experiment is PASS; the economic claim is FALSIFIED. Paper/research only. Not a trading edge.",
+      "predecessorId": "fx-rr-realized-skew-v1",
+      "verifyCommand": "make phase155-ledger"
+    },
+    {
+      "id": "fx-phase155-meta-ak-v1",
+      "title": "Phase 155 meta A–K (m=113, Storey π0=0.371681)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/43",
+      "prLabel": "bfi-finance-lab#43",
+      "displayStatus": "PASS",
+      "labVerdict": "pass",
+      "hypothesis": "Phase 155 meta A–K (m=113, Storey π0=0.371681)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 113,
+      "nTarget": 113,
+      "registrationHash": "sha256:b3b961c3beab832c0ac85bd1ccedb212b2a45e38",
+      "sourceSha": "b3b961c3beab832c0ac85bd1ccedb212b2a45e38",
+      "methods": [
+        "Holm",
+        "BH"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "113",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "commit b3b961c3beab"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Meta A–K m=113 raw p<0.05 63 vs E[FD]=5.65. Storey π0=0.371681. HLZ |t|≥3 42 (6 positive, all overlapping C11). Paper/research only. Not a trading edge. No live orders. Evidence advancement denied. Not a trading edge.",
+      "note": "Meta A–K m=113 raw p<0.05 63 vs E[FD]=5.65. Storey π0=0.371681. HLZ |t|≥3 42 (6 positive, all overlapping C11). Paper/research only. Not a trading edge. No live orders.",
+      "predecessorId": "fx-lsv-forward-premium-slope-v1",
+      "verifyCommand": "make phase155-ledger"
+    },
+    {
+      "id": "fx-phase156-decompose-meta-v1",
+      "title": "Phase 156 de-duplicate meta A–K (m_eff=26, HLZ positive-mean 0)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/44",
+      "prLabel": "bfi-finance-lab#44",
+      "displayStatus": "PASS",
+      "labVerdict": "pass",
+      "hypothesis": "Phase 156 de-duplicate meta A–K (m_eff=26, HLZ positive-mean 0)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 26,
+      "nTarget": 26,
+      "registrationHash": "sha256:6baadc08ae93a183b0fb66ef0414b60451fb1b57",
+      "sourceSha": "6baadc08ae93a183b0fb66ef0414b60451fb1b57",
+      "methods": [
+        "Holm",
+        "BH"
+      ],
+      "registration": "retrospective",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "26",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "retrospective",
+          "detail": "commit 6baadc08ae93"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Phase 156 m_eff=26. 50/63 hits are duplicates. De-dup positive panel m=20 HLZ positive-mean 0. Egger without C11 still p=0. Paper/research only. Not a trading edge. No live orders. Evidence advancement denied. Not a trading edge.",
+      "note": "Phase 156 m_eff=26. 50/63 hits are duplicates. De-dup positive panel m=20 HLZ positive-mean 0. Egger without C11 still p=0. Paper/research only. Not a trading edge. No live orders.",
+      "predecessorId": "fx-phase155-meta-ak-v1",
+      "verifyCommand": "make phase156-ledger"
+    },
+    {
+      "id": "fx-phase157-2027-prereg-v1",
+      "title": "Phase 157 sealed 2027 pre-registration (unscored)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/45",
+      "prLabel": "bfi-finance-lab#45",
+      "displayStatus": "UNSCORED",
+      "labVerdict": "pre_registered_unscored",
+      "hypothesis": "Phase 157 sealed 2027 pre-registration (unscored)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 3,
+      "nTarget": null,
+      "registrationHash": "sha256:307d0a53a51fa4f96a86d4186bba8b5a5bc67c410697cea73cff102ae54506da",
+      "sourceSha": "12750cce713854665aa46e4ade4d4887d95446ec",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "registration": "pre_registered_unscored",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "false",
+          "detail": "pre_registered_unscored"
+        },
+        {
+          "label": "n",
+          "value": "3",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered_unscored",
+          "detail": "sha256:307d0a53a51f…"
+        }
+      ],
+      "verdict": "PRE-REG. Sealed future window; not scored. Sealed 2027 pre-registration SHA 307d0a53a51fa4f96a86d4186bba8b5a5bc67c410697cea73cff102ae54506da. Three claims (EWMA hedge drag t=−3.4921, HML_FX net 5bp t=1.7633, C11 confirmation t=1.4357). Window 2027-01-01 to 2027-12-31. scored_on_2027=false. PRE-REG, not a PASS. Paper/research only. Not a trading edge. Not a trading edge.",
+      "note": "Sealed 2027 pre-registration SHA 307d0a53a51fa4f96a86d4186bba8b5a5bc67c410697cea73cff102ae54506da. Three claims (EWMA hedge drag t=−3.4921, HML_FX net 5bp t=1.7633, C11 confirmation t=1.4357). Window 2027-01-01 to 2027-12-31. scored_on_2027=false. PRE-REG, not a PASS. Paper/research only. Not a trading edge.",
+      "predecessorId": "fx-phase156-decompose-meta-v1",
+      "verifyCommand": "make phase157-prereg"
+    },
+    {
       "id": "soglia-fx-real-audit-v1",
       "title": "SOGLIA FX public-fixture Ridge audit",
       "lab": "bfi-finance-agents",
@@ -4058,6 +4932,9 @@
       "n": 512,
       "nTarget": null,
       "registrationHash": "sha256:040d41ae0eda80105c1e992a5318720b679bda8d267d9a398514f524f033b218",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -4094,6 +4971,9 @@
       "n": 2816,
       "nTarget": null,
       "registrationHash": "sha256:91c15849fb2d106232326035769f5d529b199c66424213e835ae724553bd9f7f",
+      "sourceSha": null,
+      "methods": [],
+      "registration": "retrospective",
       "unmergedStacked": true,
       "metrics": [
         {
@@ -4118,6 +4998,92 @@
       "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816"
     },
     {
+      "id": "soglia-fx-regime-sign-v1",
+      "title": "SOGLIA FX 8-pair regime/sign audit (Holm/BH/RW 0)",
+      "lab": "bfi-finance-agents",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/8",
+      "prLabel": "bfi-finance-agents#8",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "On the 2,816-day 8-pair public FX fixture, a 32-hypothesis calm-vs-shock plus sign 1/5/20d family keeps Holm/BH/Romano–Wolf at 0 with placebo FPR inside [0.00, 0.20]. Abs-move vs median-12 at 2/5/10 bp is genuine_null on all 8 pairs (24/24 cells).",
+      "holdout": "Public FX fixture 2,816 days, 8 pairs. Unmerged stacked PR bfi-finance-agents#8. Paper/research only; not a trading edge.",
+      "n": 2816,
+      "nTarget": null,
+      "registrationHash": "sha256:04f9187317df5316fdb8719f7080c1ab79f782f61160359381e2ecda93b31df9",
+      "sourceSha": "e855997da058b202c03301d3320928ecac997631",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "registration": "pre_registered",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "2,816",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:04f9187317df…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. 32-hyp regime/sign: Holm/BH/RW 0. Placebo FPR 0.00/0.00 inside [0.00, 0.20]. Abs-move genuine_null 24/24. Smallest raw HAC-DM p USDCAD sign_5d 0.006987 (Holm cutoff 0.05/32=0.0015625). Not a trading edge. Evidence advancement denied. Not a trading edge.",
+      "note": "32-hyp regime/sign: Holm/BH/RW 0. Placebo FPR 0.00/0.00 inside [0.00, 0.20]. Abs-move genuine_null 24/24. Smallest raw HAC-DM p USDCAD sign_5d 0.006987 (Holm cutoff 0.05/32=0.0015625). Not a trading edge.",
+      "predecessorId": "soglia-fx-size-cal-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-regime-sign"
+    },
+    {
+      "id": "soglia-fx-xsection-rv20-v1",
+      "title": "SOGLIA FX cross-section RV20 abs-move (+27.24 bp, vol clustering)",
+      "lab": "bfi-finance-agents",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/9",
+      "prLabel": "bfi-finance-agents#9",
+      "displayStatus": "PASS",
+      "labVerdict": "PASS",
+      "hypothesis": "On the pinned 8-pair ECB fixture, daily HML of lagged RV20 vs abs-move rejects Holm/BH/Romano–Wolf. Family A joint Holm/BH/RW 1/2/2. This is documented vol clustering, not a trading book.",
+      "holdout": "Public FX fixture 2,816 days, 8 pairs. Unmerged stacked PR bfi-finance-agents#9. Paper/research only; not a trading edge.",
+      "n": 2816,
+      "nTarget": null,
+      "registrationHash": "sha256:999fd115f6113f9f71ba60a13b4af145a00a19d7e9ed97a9e6249e764e8a5f6a",
+      "sourceSha": "c2d204864dd8758224e083bb10fa01a1a160d609",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "registration": "pre_registered",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "true",
+          "detail": "replicated_exact"
+        },
+        {
+          "label": "n",
+          "value": "2,816",
+          "detail": "Source: ECB statistics"
+        },
+        {
+          "label": "Registration",
+          "value": "pre_registered",
+          "detail": "sha256:999fd115f611…"
+        }
+      ],
+      "verdict": "PASS of a pre-registered statistical gate only. Family A RV20 HML +27.23517019 bp Holm/BH/RW reject (joint 1/2/2). Family B ensembles Holm/BH/RW 6/10/6. Placebo FPR Family A 0.04/0.12, Family B 0.00/0.00. RV20 is vol clustering, not a trading book. Not a trading edge. Evidence advancement denied. Not a trading edge.",
+      "note": "Family A RV20 HML +27.23517019 bp Holm/BH/RW reject (joint 1/2/2). Family B ensembles Holm/BH/RW 6/10/6. Placebo FPR Family A 0.04/0.12, Family B 0.00/0.00. RV20 is vol clustering, not a trading book. Not a trading edge.",
+      "predecessorId": "soglia-fx-regime-sign-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-xsection"
+    },
+    {
       "id": "kalshi-maker-spread-n556",
       "title": "Kalshi maker-spread confirmatory tape",
       "lab": "bfi-kalshi-mm",
@@ -4130,6 +5096,8 @@
       "n": 556,
       "nTarget": 400,
       "registrationHash": "sha256:e0dac7785aa23f01cf504d3ad4be98e5bd439da03748f52b7b29404c7b14109b",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -4165,6 +5133,8 @@
       "n": 556,
       "nTarget": 400,
       "registrationHash": "sha256:8a9f077a6df7b87a6b827c5a048aa9d1098d4962e662d035dd45754a053e903c",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -4200,6 +5170,8 @@
       "n": 556,
       "nTarget": 400,
       "registrationHash": "sha256:192a288ad30a95205efdf610068db740f299f528fe2d515c2cfa040e867a18fd",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -4235,6 +5207,8 @@
       "n": 556,
       "nTarget": 400,
       "registrationHash": "sha256:6e6d007383e9eb84ebff38e59bb20af2ad07fc5d3ad9bcc542e3683349294d70",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -4270,6 +5244,8 @@
       "n": 556,
       "nTarget": 400,
       "registrationHash": "sha256:b090f1364bd7f620d82cca2403de16983887aee109113d65cc7e9f56fa0364b0",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -4305,6 +5281,8 @@
       "n": 556,
       "nTarget": 400,
       "registrationHash": "sha256:71be1676e7fb49215f62a0b8f958e218f6522d382f115c707f9bd8de8d9d1059",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -4341,6 +5319,8 @@
       "n": 556,
       "nTarget": null,
       "registrationHash": "sha256:4f615ab5f365229180395ce9d24488c55acd1373de3cb3249f8331c4ba6fd0d1",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -4377,6 +5357,8 @@
       "n": 556,
       "nTarget": null,
       "registrationHash": "sha256:2d3952ef376ed71e0d208b6be924eb06c2cf0908835ec32e75cb5637a106ea13",
+      "sourceSha": null,
+      "methods": [],
       "metrics": [
         {
           "label": "Effect",
@@ -4399,6 +5381,82 @@
       "unmergedStacked": true,
       "predecessorId": "kalshi-regime-archetype-bucket-grid-v1",
       "verifyCommand": "make regime-decomp-fixture"
+    },
+    {
+      "id": "kalshi-structural-scanner-v1",
+      "title": "Kalshi structural after-fee taker-arb scanner",
+      "lab": "bfi-kalshi-mm",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/13",
+      "prLabel": "bfi-kalshi-mm#13",
+      "displayStatus": "UNSCORED",
+      "labVerdict": "UNSCORED",
+      "hypothesis": "A fee-exact quadratic taker scanner over complements, partitions, strike ladders, calendar ladders, and parlay Fréchet/Boole bounds finds zero after-fee taker arbs on the locked Dec 22 census. Gross-positive after-fee-negative is not an arb.",
+      "holdout": "Dec 22 census: 136,536 markets, 16,978 quoted parlays, 0 after-fee taker arbs. Verdict NO_ARB. Not a quoting hyp. Published census sha256 prefix ca310e37…d5b5c (full hash not published; not invented). Spec kalshi-structural-scanner-v1 prefix 87a71308…7390a. Unmerged stacked PR #13. Not a trading edge.",
+      "n": 136536,
+      "nTarget": null,
+      "registrationHash": "sha256:fd7d5b22373a6dc6b82d2059ebb9d8bf8e3e73c9",
+      "sourceSha": "fd7d5b22373a6dc6b82d2059ebb9d8bf8e3e73c9",
+      "methods": [],
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "0.00000000",
+          "detail": "after_fee_taker_arbs"
+        },
+        {
+          "label": "n / n_target",
+          "value": "136,536",
+          "detail": "confirmatory tape; second holdout sealed"
+        },
+        {
+          "label": "95% CI",
+          "value": "—",
+          "detail": "after fees per $100 notional"
+        }
+      ],
+      "verdict": "UNSCORED. n=136536 confirmatory tape; after-fee 95% CI — / $100. Second holdout sealed. Not a confirmatory claim. Not a trading edge.",
+      "note": "Dec 22 census: 136,536 markets, 16,978 quoted parlays, 0 after-fee taker arbs. Verdict NO_ARB. Not a quoting hyp. Published census sha256 prefix ca310e37…d5b5c (full hash not published; not invented). Spec kalshi-structural-scanner-v1 prefix 87a71308…7390a. Unmerged stacked PR #13. Not a trading edge.",
+      "unmergedStacked": true,
+      "predecessorId": "kalshi-regime-archetype-bucket-grid-v1",
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\""
+    },
+    {
+      "id": "kalshi-subset-select-bucket-grid-v1",
+      "title": "Kalshi subset-select bucket grid",
+      "lab": "bfi-kalshi-mm",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/14",
+      "prLabel": "bfi-kalshi-mm#14",
+      "displayStatus": "UNSCORED",
+      "labVerdict": "UNSCORED",
+      "hypothesis": "A locked mid_band × session_utc × complementary spread×liquidity subset grid on the DEV split (n=556) yields at least one cell whose two-sided completion CI-low is ≥ 55% before any leftover-marking quoting hyp is scored.",
+      "holdout": "2026-10-01T00:00:00Z → 2027-03-01T00:00:00Z (UTC); 24 pre-declared cells. 0/24 clear two-sided completion CI-low ≥ 55%. Closest powered cell mid_band:favorite|liquidity:thick n_filled=34, 50.0% [34.3%, 66.7%]; local BE 56.3%. Quoting hyp UNSCORED (score_on_this_tape=false). Unmerged stacked PR #14. Sibling of #13; bases on #12. Not a trading edge.",
+      "n": 556,
+      "nTarget": null,
+      "registrationHash": "sha256:27772640870628c8d3d030d9c94f7a6f817416d10f3f0bdea0e912d6ef91e10c",
+      "sourceSha": "9404742ec747371dd54a3fb68ce70fa9ffd75d97",
+      "methods": [],
+      "metrics": [
+        {
+          "label": "Effect",
+          "value": "0.00000000",
+          "detail": "completion_cells"
+        },
+        {
+          "label": "n / n_target",
+          "value": "556",
+          "detail": "confirmatory tape; second holdout sealed"
+        },
+        {
+          "label": "95% CI",
+          "value": "—",
+          "detail": "after fees per $100 notional"
+        }
+      ],
+      "verdict": "UNSCORED. n=556 confirmatory tape; after-fee 95% CI — / $100. Second holdout sealed. Not a confirmatory claim. Not a trading edge.",
+      "note": "24 pre-declared cells. 0/24 clear two-sided completion CI-low ≥ 55%. Closest powered cell mid_band:favorite|liquidity:thick n_filled=34, 50.0% [34.3%, 66.7%]; local BE 56.3%. Quoting hyp UNSCORED (score_on_this_tape=false). Unmerged stacked PR #14. Sibling of #13; bases on #12. Not a trading edge.",
+      "unmergedStacked": true,
+      "predecessorId": "kalshi-regime-archetype-bucket-grid-v1",
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\""
     }
   ]
 }

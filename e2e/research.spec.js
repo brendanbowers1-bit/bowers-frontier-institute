@@ -209,11 +209,11 @@ test("research page counts match pinned hypotheses.json", async ({ page, request
     "href",
     "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/9",
   );
-  await expect(page.getByRole("link", { name: "bfi-kalshi-mm#8" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "bfi-kalshi-mm#8" }).first()).toHaveAttribute(
     "href",
     "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/8",
   );
-  await expect(page.getByRole("link", { name: "bfi-kalshi-mm#7" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "bfi-kalshi-mm#7" }).first()).toHaveAttribute(
     "href",
     "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/7",
   );
@@ -230,23 +230,23 @@ test("research results page publishes falsified holdouts with source PRs", async
   await expect(page.getByRole("heading", { name: /FX realized-vol/i })).toBeVisible();
   await expect(page.getByText("No robust winner")).toBeVisible();
   await expect(page.getByText("every candidate is worse than random walk")).toBeVisible();
-  await expect(page.getByRole("link", { name: "bfi-arbitrage#16" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "bfi-arbitrage#16" }).first()).toHaveAttribute(
     "href",
     "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/16",
   );
-  await expect(page.getByRole("link", { name: "bfi-arbitrage#10" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "bfi-arbitrage#10" }).first()).toHaveAttribute(
     "href",
     "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/10",
   );
-  await expect(page.getByRole("link", { name: "bfi-arbitrage#13" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "bfi-arbitrage#13" }).first()).toHaveAttribute(
     "href",
     "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/13",
   );
-  await expect(page.getByRole("link", { name: "bfi-finance-lab#10" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#10" }).first()).toHaveAttribute(
     "href",
     "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/10",
   );
-  await expect(page.getByRole("link", { name: "bfi-finance-lab#9" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#9" }).first()).toHaveAttribute(
     "href",
     "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/9",
   );
@@ -396,7 +396,7 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByText("PASS", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("No trading edge is claimed")).toBeVisible();
   await expect(page.getByText("−$2.04").first()).toBeVisible();
-  await expect(page.getByRole("link", { name: "bfi-arbitrage#16" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "bfi-arbitrage#16" }).first()).toHaveAttribute(
     "href",
     "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/16",
   );
@@ -434,6 +434,13 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.locator(".research-card")).toHaveCount(kalshiCount);
   await page.getByTestId("falsification-filter-reset").click();
   await expect(page.locator(".research-card")).toHaveCount(expectedTotal);
+  await page.getByTestId("falsification-filter-verdict").selectOption("PRE-REG");
+  await expect(page.locator('[data-hypothesis-id="fx-phase157-2027-prereg-v1"]')).toBeVisible();
+  await page.getByTestId("falsification-filter-reset").click();
+  await page.getByTestId("falsification-filter-method").selectOption("RW");
+  await expect(page.locator(".research-card").first()).toBeVisible();
+  await page.getByTestId("falsification-filter-reset").click();
+  await expect(page.locator(".research-card")).toHaveCount(expectedTotal);
 
   const jsonLd = JSON.parse(
     await page.locator('script[type="application/ld+json"]').evaluate((el) => el.textContent),
@@ -446,7 +453,7 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await page.goto("/methods.html?lang=en", { waitUntil: "domcontentloaded" });
   await expect(page).toHaveTitle(/Methods/i);
   await expect(page.getByRole("heading", { name: /How results are scored/i })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /Pre-registration/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Pre-registration", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Sealed holdouts/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Falsification scoring/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Provenance and reproducibility/i })).toBeVisible();
@@ -464,6 +471,7 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByTestId("romano-wolf-comparison")).toBeVisible();
   await expect(page.getByTestId("weil-obstruction-map")).toBeVisible();
   await expect(page.getByTestId("weil-unrestricted-open")).toContainText("open");
+  await expect(page.getByTestId("weil-type13-cm")).toContainText("64 / 4 / 2500");
   await expect(page.getByTestId("rw-rw5-Expanded discovery")).toHaveText("16");
   await expect(page.getByTestId("weil-member-qsqrt3-schoen")).toBeVisible();
   await expect(page.getByRole("link", { name: /Machine-readable CSV/i })).toHaveAttribute("href", /registry\.csv$/);
@@ -487,4 +495,20 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByText(/unrestricted Hodge remains open/i).first()).toBeVisible();
   await expect(page.getByText(/no live trading/i).first()).toBeVisible();
   await expect(page.getByText(/Family G 0\/20/i).first()).toBeVisible();
+  await expect(page.getByTestId("falsified-highlight-fx-eurchf-ortho-robust")).toBeVisible();
+  await expect(page.getByTestId("falsified-filter")).toBeVisible();
+  await page.getByTestId("falsified-filter-verdict").selectOption("PRE-REG");
+  await expect(page.getByTestId("falsified-open-fx-phase157-2027-prereg-v1")).toBeVisible();
+  await page.getByTestId("falsified-open-fx-phase157-2027-prereg-v1").click();
+  await expect(page.getByTestId("falsified-drawer")).toBeVisible();
+  await expect(page.getByTestId("lineage-sha-fx-phase157-2027-prereg-v1")).toContainText(
+    "12750cce713854665aa46e4ade4d4887d95446ec",
+  );
+  await expect(page.getByTestId("lineage-hash-fx-phase157-2027-prereg-v1")).toContainText(
+    "sha256:307d0a53a51fa4f96a86d4186bba8b5a5bc67c410697cea73cff102ae54506da",
+  );
+  await page.getByTestId("falsified-drawer-close").click();
+  await page.getByTestId("falsified-filter-reset").click();
+  await page.getByTestId("falsified-filter-method").selectOption("RW");
+  await expect(page.locator("[data-testid^='falsified-open-']").first()).toBeVisible();
 });

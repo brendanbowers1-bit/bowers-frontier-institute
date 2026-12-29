@@ -40,6 +40,8 @@ test("Round 12 pins name published predecessors and lab verify commands", () => 
   assert.equal(research["hodge-iter-611-van-geemen"].verifyCommand, "python3 research/scripts/verify_611.py");
   assert.equal(research["hodge-iter-612-type13"].predecessorId, "hodge-iter-611-van-geemen");
   assert.equal(research["hodge-iter-612-type13"].verifyCommand, "python3 research/scripts/verify_612.py");
+  assert.equal(research["hodge-iter-613-type13-cm"].predecessorId, "hodge-iter-612-type13");
+  assert.equal(research["hodge-iter-613-type13-cm"].verifyCommand, "python3 research/scripts/verify_613.py");
   assert.equal(research["fx-phase151-utility-frontier"].predecessorId, "fx-phase150-grand-joint");
   assert.equal(research["soglia-fx-size-cal"].predecessorId, "soglia-fx-real-audit");
   assert.equal(research["kalshi-quoting-paired-flatten"].predecessorId, "kalshi-quoting-onesided-lag-idle");

@@ -214,9 +214,23 @@
   opacity: 0.55;
 }
 
+.falsified-open-row {
+  min-height: 2.5rem;
+  padding: 0.15rem 0.2rem;
+  color: #f4f4ef;
+  background: transparent;
+  border: 0;
+  border-radius: 0.35rem;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
 .falsification-filter select:focus-visible,
 .falsification-filter input:focus-visible,
-.falsification-filter button:focus-visible {
+.falsification-filter button:focus-visible,
+.falsified-open-row:focus-visible {
   outline: 2px solid #f4f4ef;
   outline-offset: 3px;
 }
@@ -420,7 +434,8 @@
   background: #f0d9a0;
 }
 
-.research-status.is-unscored {
+.research-status.is-unscored,
+.research-status.is-pre-reg {
   background: #d7d3c8;
 }
 

@@ -1,0 +1,23 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "kalshi-structural-scanner-v1",
+  "name": "Kalshi structural after-fee taker-arb scanner",
+  "title": "Kalshi structural after-fee taker-arb scanner",
+  "n": 136536,
+  "n_target": null,
+  "n_holdout": 136536,
+  "effect": 0,
+  "ci": null,
+  "verdict": "UNSCORED",
+  "power_badge": "UNSCORED",
+  "effect_unit": "after_fee_taker_arbs",
+  "holdout": {
+    "note": "Dec 22 census: 136,536 markets, 16,978 quoted parlays, 0 after-fee taker arbs. Verdict NO_ARB. Not a quoting hyp. Published census sha256 prefix ca310e37…d5b5c (full hash not published; not invented). Spec kalshi-structural-scanner-v1 prefix 87a71308…7390a. Unmerged stacked PR #13. Not a trading edge."
+  },
+  "pr": 13,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/13",
+  "sha": "fd7d5b22373a6dc6b82d2059ebb9d8bf8e3e73c9",
+  "hypothesis": "A fee-exact quadratic taker scanner over complements, partitions, strike ladders, calendar ladders, and parlay Fréchet/Boole bounds finds zero after-fee taker arbs on the locked Dec 22 census. Gross-positive after-fee-negative is not an arb."
+}

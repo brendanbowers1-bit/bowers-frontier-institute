@@ -16,7 +16,7 @@ const DATA = [
 export function StandardsChart() {
   return (
     <div className="h-36 w-full" aria-hidden="true">
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer width="100%" height={144} minHeight={144}>
         <BarChart data={DATA} margin={{ top: 4, right: 4, left: -24, bottom: 0 }}>
           <XAxis
             dataKey="name"

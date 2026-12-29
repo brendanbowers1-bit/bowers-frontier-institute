@@ -2,6 +2,7 @@ import { appVersion, runtimeLog } from "./lib/runtimeLog.js";
 
 export function registerServiceWorker() {
   if (!("serviceWorker" in navigator) || import.meta.env.DEV) return;
+  if (typeof navigator.webdriver === "boolean" && navigator.webdriver) return;
 
   window.addEventListener("load", () => {
     const baseUrl = import.meta.env.BASE_URL || "/";

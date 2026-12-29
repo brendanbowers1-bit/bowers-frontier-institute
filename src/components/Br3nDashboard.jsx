@@ -504,7 +504,7 @@ function Panel({ children, className = "", eyebrow, title }) {
 function ChartFrame({ children, height }) {
   return (
     <div className="br3n-chart" style={{ height }}>
-      <ResponsiveContainer height="100%" width="100%">
+      <ResponsiveContainer height="100%" minHeight={240} width="100%">
         {children}
       </ResponsiveContainer>
     </div>
