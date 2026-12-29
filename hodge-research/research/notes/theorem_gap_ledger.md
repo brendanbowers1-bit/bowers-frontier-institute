@@ -4,7 +4,7 @@ Date: 29 December 2026 (America/Denver). Research only. The unrestricted
 rational Hodge conjecture is not claimed. No algebraic cycle is constructed
 on a remaining Weil fourfold.
 
-Machine lock: `research/scripts/verify_614.py`.
+Machine lock: `research/scripts/verify_615.py`.
 
 The three remaining members are abelian fourfolds of Weil type
 
@@ -33,14 +33,24 @@ distinct invariants.
 | Type \((1,3)\) half-twist | **verified computational lemma** | Hodge \((1,6,1)\), even discs \(64,4,2500\), unique Nikulin into \(\mathrm{II}_{3,19}\): **K3 type, not Weil type** |
 | Independent genus / Nikulin (stdlib, no sympy) | **verified computational lemma** | third verifier recomputes Hilbert, Smith, even discs, Nikulin 1.12.4 |
 | Hermitian disc constant in polarized families | **formalized** | remaining discs \(5,3,2\) cannot degenerate to disc 1 keeping \(K\) |
-| Picard–Lefschetz \(N\) on one elliptic factor | **verified computational lemma** | \(N^2=0\); \(h^2\in\ker N\); remaining \(W_K\not\subset\ker N\); Abel–Jacobi in Griffiths \(J^2\) |
+| Picard–Lefschetz \(N\) on one elliptic factor | **verified computational lemma** | \(N^2=0\); \(h^2\in\ker N\); remaining \(W_K\not\subset\ker N\); \(N(W_K)\) rank 2 |
 | Schoen: \(W_K\) algebraic for \(K=\mathbb Q(\sqrt{-3})\) | **citation only** | wrong field |
 | Markman: algebraic Weil classes of disc 1 via \(K3^{[2]}\) | **citation only** | discs \(5,3,2\) |
 | Moonen–Zarhin: exceptional Hodge classes on abelian fourfolds are Weil classes | **citation only** | **identifies** remaining \(W_K\); does **not** algebraize them |
 | van Geemen–Voisin on Matsushita / HK fourfolds | **citation only** | IHS, not remaining abelian Weil fourfolds |
 | Kuga–Satake of a projective K3 (Deligne, André) | **citation only** | type \((1,3)\) KS dimension 64 is not a remaining Weil fourfold |
+| Weierstrass \(y^2=x^3+t^6 x+t^5\) | **verified computational lemma** | Kodaira \(\mathrm{II}^*+\mathrm{I}_0^*+8\mathrm{I}_1\), Euler 24, trivial lattice \(U\oplus E_8\oplus D_4\) disc 4; MW=0 **not** proved |
+| MW=0 ADE frames of rank 12 | **verified computational lemma** | disc 4: \(E_8\oplus D_4\) and \(D_{12}\); disc 64 includes \(D_4^3\); **disc 2500: empty** |
+| Griffiths \(J^2\) of a smooth abelian fourfold | **verified computational lemma** | \(\dim_{\mathbb C}=28=h^{3,0}+h^{2,1}\); \(N\) on \(H^4\) has \(\mathrm{im}=20\), \(\ker=50\) |
+| Infinitesimal invariant of remaining \(W_K\) along \(N\) | **verified computational lemma** | topological: \(N(W_K)\) rank 2; interior Hodge-flat; transcendental AJ **not engaged** |
+| Brauer class of \(B=(-d,\det)_{\mathbb Q}\) | **verified computational lemma** | order 2 in \(\mathrm{Br}(\mathbb Q)\); splits over \(K\) and \(\mathbb Q(\sqrt{\det})\); twisted FM / Mukai \(v^2=2\) miss remaining discs |
+| Voisin normal functions (LNM 1594, 1994) | **citation only** | names the infinitesimal invariant; does **not** algebraize remaining \(W_K\) |
+| Huybrechts–Stellari twisted K3 (Math. Ann. 332, 2005) | **citation only** | twisted Mukai lattices; **not** remaining Weil fourfolds |
+| O'Grady moduli of sheaves / EPW sextics (Duke 134, 2006) | **citation only** | IHS fourfolds, not remaining abelian Weil |
 | Algebraicity of remaining \(W_K\) | **open** | no lab cycle |
-| Weierstrass models of even-CM NS lattices of discs \(4,64,2500\) | **open** | `HC-614-ns-weierstrass` / `HC-615-ns-weierstrass` |
+| MW rank of \(y^2=x^3+t^6 x+t^5\) | **open** | `HC-616-disc4-mw-sections` |
+| Explicit Weierstrass for disc 64 (\(D_4^3\)) | **open** | frame exists; equation not in this lab |
+| Non-jacobian / positive-MW model for disc 2500 | **open** | MW=0 Jacobian is impossible |
 | Unrestricted rational Hodge conjecture | **open** | never claimed |
 
 ## Exact open gaps
@@ -52,9 +62,11 @@ distinct invariants.
 2. A twisted Kuga–Satake correspondence defined over \(\mathbb Q\) for
    non-split \(B\) would have to produce a motive of an abelian fourfold
    with \(\mathrm{End}=K\), not \(B\). No such module is in this lab.
-3. Weierstrass models of the three even type-\((1,3)\) NS lattices remain
-   a separate K3 question and do not algebraize remaining Weil type
-   \((2,2)\).
+3. MW rank of \(y^2=x^3+t^6 x+t^5\) is not computed. Extra sections would
+   shrink \(T\) below rank 8 and miss type \((1,3)\). Disc 64 still lacks
+   an explicit equation. Disc 2500 needs MW or a non-jacobian fibration.
+4. A degree-2 cover that splits \(B\) is \(\mathrm{Spec}\,K\), not a
+   geometric Fourier–Mukai cycle on a remaining member.
 
 Zero overclaiming: Moonen–Zarhin says what the remaining classes **are**.
 Schoen, Markman, van Geemen–Voisin, and Kuga–Satake do not cover them.

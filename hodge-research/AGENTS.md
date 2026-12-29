@@ -58,8 +58,15 @@ a published theorem.
   \(B=(-d,\det)_{\mathbb Q}\) non-split at \(2\) and the residue prime;
   twisted Kuga–Satake does not realize \(W_K\). Picard–Lefschetz \(N\)
   on one elliptic factor has \(N^2=0\), preserves \(h^2\), and moves
-  remaining \(W_K\). Schoen, Markman, Moonen–Zarhin, van Geemen–Voisin,
-  and Kuga–Satake are citations and do not cover remaining Weil members.
+  remaining \(W_K\). The disc-4 even NS is realized by
+  \(y^2=x^3+t^6 x+t^5\) with Kodaira \(\mathrm{II}^*+\mathrm{I}_0^*+8\mathrm{I}_1\)
+  (MW=0 not proved). Disc 2500 has no MW=0 ADE frame of rank 12.
+  \(N(W_K)\) rank 2 is topological; Griffiths \(J^2\) of dimension 28
+  is not engaged. \(B\) splits over \(K\), not over \(\mathbb Q\);
+  twisted FM misses remaining \(W_K\). Schoen, Markman, Moonen–Zarhin,
+  van Geemen–Voisin, Voisin normal functions, Huybrechts–Stellari,
+  O'Grady, and Kuga–Satake are citations and do not cover remaining
+  Weil members.
 
 ## Not settled
 
@@ -70,7 +77,8 @@ a published theorem.
   `HC-612-type13-k3-embedding`,
   `HC-613-type13-cm-endomorphism`,
   `HC-614-ns-weierstrass`,
-  `HC-615-ns-weierstrass`). Schoen
+  `HC-615-ns-weierstrass`,
+  `HC-616-disc4-mw-sections`). Schoen
   applies to \(\mathbb Q(\sqrt{-3})\) by citation only. The general
   Weil fourfold remains open
   (`research/registries/preregistration_604.json`).
@@ -93,6 +101,7 @@ python3 research/scripts/verify_611.py
 python3 research/scripts/verify_612.py
 python3 research/scripts/verify_613.py
 python3 research/scripts/verify_614.py
+python3 research/scripts/verify_615.py
 ```
 
 must exit 0. New claims need a new verifier that fails on a false assertion.

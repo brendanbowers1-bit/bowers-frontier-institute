@@ -29,6 +29,24 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 615
+
+Explicit Weierstrass \(y^2=x^3+t^6 x+t^5\) realizes Kodaira
+\(\mathrm{II}^*+\mathrm{I}_0^*+8\mathrm{I}_1\) with Euler 24 and
+trivial lattice \(U\oplus E_8\oplus D_4\) of disc 4, matching the
+\(\mathbb Q(i)\) even type-(1,3) NS when MW=0 (not proved). Disc 64
+admits the MW=0 frame \(D_4^3\). Disc 2500 admits no MW=0 ADE frame of
+rank 12: a Jacobian elliptic K3 with MW=0 cannot realize that NS.
+Griffiths \(J^2\) of a smooth abelian fourfold has dimension 28;
+remaining \(W_K\) has topological monodromy \(N(W_K)\) of rank 2, so
+the transcendental Abel–Jacobi obstruction is not engaged. The Brauer
+class of \(B=(-d,\det)_{\mathbb Q}\) has order 2, splits over \(K\),
+and does not yield a twisted Fourier–Mukai cycle. Pre-registered next
+test `HC-616-disc4-mw-sections`. Details in
+`research/proofs/iteration_615_weierstrass_aj_brauer.md`,
+`research/notes/iteration_615_weierstrass_aj_brauer.md`, and
+`research/notes/theorem_gap_ledger.md`.
+
 ## Computed in iteration 614
 
 Remaining Weil members have generic Mumford–Tate derived group

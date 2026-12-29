@@ -50,3 +50,4 @@ jobs:
           python research/scripts/verify_612.py
           python research/scripts/verify_613.py
           python research/scripts/verify_614.py
+          python research/scripts/verify_615.py

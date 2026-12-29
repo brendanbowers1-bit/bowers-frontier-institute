@@ -1,0 +1,16 @@
+{
+  "id": "HC-616-disc4-mw-sections",
+  "title": "Mordell–Weil of the disc-4 Weierstrass y^2 = x^3 + t^6 x + t^5",
+  "variety": "The elliptic K3 y^2 = x^3 + t^6 x + t^5 with Kodaira fibres II* + I0* + 8 I1",
+  "class": "a proof that MW=0 (so NS = U+E8+D4 and T matches the Q(i) even type-(1,3) model), or an explicit section of infinite order, which would shrink T below rank 8",
+  "in_divisor_span": false,
+  "cycle_constructed": false,
+  "algebraicity": "open",
+  "counterexample_to_HC": false,
+  "status": "open",
+  "attempt": "Pre-registered after iteration 615 exhibited the Weierstrass model and locked Kodaira types, Euler 24, and trivial lattice U+E8+D4. MW rank is not computed. Disc 2500 has no MW=0 ADE frame. Remaining W_K is still not a lab cycle.",
+  "next_methods": [
+    "Search for polynomial/rational sections of bounded degree on y^2 = x^3 + t^6 x + t^5",
+    "Keep N(W_K) rank 2, non-split B, and disc-2500 MW=0 obstruction as negative controls"
+  ]
+}
