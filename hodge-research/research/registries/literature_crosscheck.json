@@ -1,0 +1,69 @@
+{
+  "title": "Literature versus laboratory status",
+  "unrestricted_HC": "open",
+  "lab_cycle_remaining_weil": false,
+  "entries": [
+    {
+      "id": "schoen-qsqrt3",
+      "author": "Schoen",
+      "statement_used": "W_K is algebraic for K=Q(sqrt(-3)) at every Hermitian disc",
+      "secondary_source": "van Geemen survey of the Hodge conjecture for abelian fourfolds, as used in this lab",
+      "lab": "citation_only",
+      "covers_remaining_weil": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "van-geemen-half-twist",
+      "author": "van Geemen",
+      "statement_used": "Half-twist of a weight-1 CM Hodge structure of type (r, 4-r) has h^{2,0}=r",
+      "lab": "definition_verified",
+      "weil_h20": 2,
+      "type13_h20": 1,
+      "covers_remaining_weil_as_k3": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "markman-disc1",
+      "author": "Markman",
+      "statement_used": "Algebraic Weil classes of Hermitian discriminant 1 from K3^{[2]} geometry",
+      "lab": "citation_only",
+      "covers_remaining_weil": false,
+      "covers_hermitian_disc_1_only": true,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "nikulin-1.12.4",
+      "author": "Nikulin",
+      "statement_used": "Primitive embedding of an even lattice into an even unimodular lattice when delta >= ell(A)+2",
+      "reference": "Integer symmetric bilinear forms and some of their applications, Math. USSR Izv. 14 (1980), Theorem 1.12.4",
+      "lab": "length_criterion_verified",
+      "type13_embeds": true,
+      "produces_weil_22_cycle": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "kuga-satake",
+      "author": "Deligne / André",
+      "statement_used": "Kuga-Satake of a projective K3 is algebraic as a motivated cycle",
+      "references": [
+        "Deligne, La conjecture de Weil pour les surfaces K3, Invent. Math. 15 (1972)",
+        "André, Pour une théorie inconditionnelle des motifs, Publ. Math. IHÉS 83 (1996)"
+      ],
+      "lab": "citation_only",
+      "ks_dimension_rank8": 64,
+      "produces_weil_22_cycle": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "hom-cups-disc1-qi",
+      "author": "this lab (iteration 605)",
+      "statement_used": "On A=E^4, K=Q(i), Hermitian disc 1, W_K equals an explicit Hom-divisor cup",
+      "lab": "proved",
+      "covers_remaining_weil": false,
+      "counterexample_to_HC": false
+    }
+  ]
+}

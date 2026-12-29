@@ -29,6 +29,18 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 613
+
+Integral CM on even type-(1,3) models of discs 64, 4, 2500, each with
+a unique Nikulin embedding into \(\mathrm{II}_{3,19}\). \(\mathbb Q(i)\)
+matches the disc-4 lattice of iteration 612. Type (1,3) is not Weil
+type. Literature cross-check: Schoen, Markman, and Kuga–Satake are
+citations and do not cover remaining Weil members. Pre-registered next
+test `HC-614-ns-weierstrass`. Details in
+`research/proofs/iteration_613_type13_cm.md`,
+`research/notes/iteration_613_type13_cm.md`, and
+`research/notes/literature_crosscheck.md`.
+
 ## Computed in iteration 612
 
 Type (1,3) even model \(T=U^2\oplus D_4(-1)\) has disc \(4\) and
@@ -212,9 +224,11 @@ geometric Picard number of this reduction is 14. The interval over
    half-twist of those members is not K3 type
   (`HC-611-van-geemen-half-twist`). The type-\((1,3)\) even
    lattice embeds in \(\mathrm{II}_{3,19}\)
-   (`HC-612-type13-k3-embedding`) and is not Weil type. Test
-   Hodge-compatible CM on that lattice
-   (`HC-613-type13-cm-endomorphism`) or keep it open. Schoen’s
+   (`HC-612-type13-k3-embedding`) and is not Weil type. Integral
+   CM on even models of discs 64, 4, 2500
+   (`HC-613-type13-cm-endomorphism`) is not a \(W_K\) cycle. Test
+   Weierstrass models of those NS lattices
+   (`HC-614-ns-weierstrass`) or keep it open. Schoen’s
   \(\mathbb Q(\sqrt{-3})\) cycle is still not in this lab. Do not
   announce a counterexample.
 3. The unrestricted rational Hodge conjecture remains open.

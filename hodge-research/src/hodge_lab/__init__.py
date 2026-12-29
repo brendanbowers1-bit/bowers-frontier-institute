@@ -7,8 +7,9 @@ decomposition of H^4, `hk_fourfolds` for K3 Mumford–Tate groups
 and BBF lattices of K3^{[2]} / K_2(A), `schoen_qsqrt3` for the
 Schoen field Q(√(-3)), `remaining_weil` for the three Weil members
 outside Schoen, Markman, and Hom-cups, `van_geemen` for the
-half-twist of those members, and `type13_embedding` for the Nikulin
-embedding of the type-(1,3) even model.
+half-twist of those members, `type13_embedding` for the Nikulin
+embedding of the type-(1,3) even model, `type13_cm` for CM on those
+even lattices, and `literature` for the citation-versus-lab registry.
 """
 
 from .product_formula import (

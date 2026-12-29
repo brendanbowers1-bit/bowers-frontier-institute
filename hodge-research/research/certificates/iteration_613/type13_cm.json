@@ -1,0 +1,19 @@
+{
+  "iteration": 613,
+  "construction": "type13_cm_endomorphism",
+  "fields": ["Q(sqrt(-2))", "Q(i)", "Q(sqrt(-5))"],
+  "hermitian_dets": [5, 3, 2],
+  "even_discs": [64, 4, 2500],
+  "even_ell": [6, 2, 4],
+  "signature": [2, 6],
+  "integral_cm": true,
+  "nikulin_embeds": true,
+  "qi_matches_612_disc4": true,
+  "type13_k3_type": true,
+  "produces_weil_22_cycle": false,
+  "schoen_covers_remaining": false,
+  "markman_covers_remaining": false,
+  "lab_cycle": false,
+  "algebraicity_weil_22": "open",
+  "unrestricted_HC": "open"
+}
