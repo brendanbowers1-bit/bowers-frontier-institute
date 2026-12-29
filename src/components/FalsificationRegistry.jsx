@@ -439,7 +439,14 @@ export function FalsificationRegistry() {
                   <dd>{t(STATUS_KEYS[selected.displayStatus], STATUS_FALLBACKS[selected.displayStatus])}</dd>
                 </div>
               </dl>
-              <HypothesisLineage item={selected} byId={byId} t={t} locale={locale} book="falsification" />
+              <HypothesisLineage
+                item={selected}
+                byId={byId}
+                t={t}
+                locale={locale}
+                book="falsification"
+                includeVerify={false}
+              />
               <h3>{t("methods.provenanceVerifyTitle", "Verification commands")}</h3>
               <pre>
                 <code data-testid="falsification-drawer-command">{verifyCommandFor(selected)}</code>

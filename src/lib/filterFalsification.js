@@ -9,12 +9,13 @@ export function isPreReg(item) {
   if (!item) {
     return false;
   }
+  const hay = `${item.labVerdict ?? ""} ${item.registration ?? ""} ${item.note ?? ""} ${item.verdict ?? ""}`;
   return (
     item.displayStatus === "PRE-REG" ||
     item.labVerdict === "pre_registered_unscored" ||
     item.registration === "pre_registered_unscored" ||
-    /pre-?reg/i.test(item.verdict ?? "") ||
-    /pre_registered_unscored/.test(item.note ?? "")
+    /\bPRE-REG\b/.test(item.verdict ?? "") ||
+    /pre_registered_unscored/.test(hay)
   );
 }
 

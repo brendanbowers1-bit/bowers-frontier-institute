@@ -284,7 +284,14 @@ export function WhatWeFalsified() {
                 <dd>{t(STATUS_KEYS[badgeStatus(selected)], STATUS_FALLBACKS[badgeStatus(selected)])}</dd>
               </div>
             </dl>
-            <HypothesisLineage item={selected} byId={byId} t={t} locale={locale} book="falsification" />
+            <HypothesisLineage
+              item={selected}
+              byId={byId}
+              t={t}
+              locale={locale}
+              book="falsification"
+              includeVerify={false}
+            />
             <pre>
               <code data-testid="falsified-drawer-command">{verifyCommandFor(selected)}</code>
             </pre>

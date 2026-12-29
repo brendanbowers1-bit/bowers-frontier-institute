@@ -328,12 +328,19 @@
 
 .falsification-drawer {
   width: min(40rem, calc(100% - 2rem));
+  max-width: calc(100% - 2rem);
   max-height: calc(100% - 2rem);
+  overflow: auto;
   padding: 1.25rem 1.35rem 1.4rem;
   color: #f4f4ef;
   background: #141416;
   border: 1px solid #3a3a3f;
   border-radius: 1rem;
+}
+
+.falsification-drawer code {
+  overflow-wrap: anywhere;
+  word-break: break-all;
 }
 
 .falsification-drawer::backdrop {
