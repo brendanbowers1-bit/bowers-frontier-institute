@@ -25,7 +25,6 @@ import {
   weeklyTradeOutput,
 } from "../data/weeklyTradeDiscovery";
 import { yieldCurve } from "../data/yieldCurve";
-import { useReducedMotion } from "../hooks/useReducedMotion";
 import { researchHref } from "../i18n/messages.js";
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { Br3nCrest } from "./Br3nCrest";
@@ -37,7 +36,10 @@ import "./Br3nDashboard.css";
 
 const DashboardPlot = lazy(() => import("./DashboardPlots.jsx"));
 
-function Plot({ kind, data, height }) {
+function Plot({ kind, data, height, ready }) {
+  if (!ready) {
+    return <div aria-hidden="true" className="br3n-chart" style={{ height }} />;
+  }
   return (
     <Suspense fallback={<div aria-hidden="true" className="br3n-chart" style={{ height }} />}>
       <DashboardPlot data={data} height={height} kind={kind} />
@@ -72,21 +74,15 @@ const metrics = [
 
 export function Br3nDashboard() {
   const { t, locale } = useLocale();
-  const reducedMotion = useReducedMotion();
   const [period, setPeriod] = useState("3M");
   const [assetClass, setAssetClass] = useState("FX");
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [introElapsed, setIntroElapsed] = useState(false);
+  const [plotsReady, setPlotsReady] = useState(false);
 
   useEffect(() => {
-    if (reducedMotion) {
-      return undefined;
-    }
-    const timeout = window.setTimeout(() => setIntroElapsed(true), 720);
+    const timeout = window.setTimeout(() => setPlotsReady(true), 0);
     return () => window.clearTimeout(timeout);
-  }, [reducedMotion]);
-
-  const loading = !reducedMotion && !introElapsed;
+  }, []);
 
   const researchUrl = `${researchHref(import.meta.env.BASE_URL)}?lang=${encodeURIComponent(locale)}`;
 
@@ -105,10 +101,6 @@ export function Br3nDashboard() {
     () => volatilitySeries.slice(-Math.min(periodLengths[period], volatilitySeries.length)),
     [period],
   );
-
-  if (loading) {
-    return <Br3nLoader />;
-  }
 
   return (
     <div className="br3n-shell">
@@ -168,7 +160,7 @@ export function Br3nDashboard() {
         <motion.header
           animate={{ opacity: 1, y: 0 }}
           className="br3n-hero"
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <div>
@@ -282,7 +274,7 @@ export function Br3nDashboard() {
                 key={`${assetClass}-${period}`}
                 transition={{ duration: 0.35 }}
               >
-                <Plot data={performanceData} height={330} kind="performance" />
+                <Plot data={performanceData} height={330} kind="performance" ready={plotsReady} />
               </motion.div>
             </AnimatePresence>
           </Panel>
@@ -309,11 +301,11 @@ export function Br3nDashboard() {
           </Panel>
 
           <Panel eyebrow={t("dashboard.rates", "Rates")} title={t("dashboard.yieldCurve", "Yield curve")}>
-            <Plot data={yieldCurve} height={250} kind="yield" />
+            <Plot data={yieldCurve} height={250} kind="yield" ready={plotsReady} />
           </Panel>
 
           <Panel eyebrow={t("dashboard.volatility", "Volatility")} title={t("dashboard.realizedVsImplied", "Realized vs implied")}>
-            <Plot data={volatilityData} height={250} kind="volatility" />
+            <Plot data={volatilityData} height={250} kind="volatility" ready={plotsReady} />
           </Panel>
         </section>
 
@@ -324,7 +316,7 @@ export function Br3nDashboard() {
               <RiskLine label={t("dashboard.varUtilization", "VaR utilization")} value="63%" width="63%" />
               <RiskLine label={t("dashboard.hedgeRatio", "Hedge ratio")} value="64%" width="64%" />
             </div>
-            <Plot data={pnlCurve.slice(-periodLengths[period])} height={220} kind="pnl" />
+            <Plot data={pnlCurve.slice(-periodLengths[period])} height={220} kind="pnl" ready={plotsReady} />
           </Panel>
 
           <Panel eyebrow={t("dashboard.correlation", "Correlation")} title={t("dashboard.heatmap", "Cross-asset heatmap")}>
@@ -334,7 +326,7 @@ export function Br3nDashboard() {
 
         <section className="br3n-grid br3n-grid--exposure" id="exposure">
           <Panel eyebrow={t("dashboard.exposure", "Exposure")} title={t("dashboard.currencyExposure", "Currency exposure")}>
-            <Plot data={currencyExposure} height={300} kind="exposure" />
+            <Plot data={currencyExposure} height={300} kind="exposure" ready={plotsReady} />
           </Panel>
 
           <Panel eyebrow={t("dashboard.capitalAtWork", "Capital at work")} title={t("dashboard.exposureStructure", "Exposure structure")}>

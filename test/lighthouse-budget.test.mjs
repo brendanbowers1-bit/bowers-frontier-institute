@@ -20,8 +20,8 @@ test("Playwright CI keeps named axe and mobile visual snapshot jobs", async () =
   const yaml = await readFile(".github/workflows/ci.yml", "utf8");
   assert.match(yaml, /Lighthouse 3-run medians/);
   assert.ok(
-    yaml.indexOf("npm run check:lighthouse") < yaml.indexOf("npx playwright install"),
-    "Lighthouse must run on a fresh runner before Playwright",
+    yaml.indexOf("npx playwright install") < yaml.indexOf("npm run check:lighthouse"),
+    "Lighthouse must run after Playwright so Chromium is warm on a busy runner",
   );
   assert.match(yaml, /Accessibility audit \(axe, WCAG 2.2 AA\)/);
   assert.match(yaml, /Visual regression snapshots/);

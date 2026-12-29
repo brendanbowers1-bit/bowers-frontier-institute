@@ -49,18 +49,25 @@ export default defineConfig({
       },
       output: {
         manualChunks(id) {
-          if (id.includes("node_modules/recharts")) return "charts";
+          // Keep React in its own chunk. Do not name a shared "charts"
+          // chunk: Rolldown would park React inside it (first consumer)
+          // and every HTML page would modulepreload ~377KB of Recharts.
+          // DashboardPlots.jsx is lazy, so Recharts stays in that async
+          // chunk and is not on the / first-paint graph.
+          if (
+            id.includes("/node_modules/react/") ||
+            id.includes("/node_modules/react-dom/") ||
+            id.includes("/node_modules/scheduler/")
+          ) {
+            return "react";
+          }
           if (
             id.includes("node_modules/motion") ||
             id.includes("node_modules/framer-motion")
           ) {
             return "motion";
           }
-          if (
-            id.includes("node_modules/react") ||
-            id.includes("node_modules/react-dom") ||
-            id.includes("node_modules/lucide-react")
-          ) {
+          if (id.includes("node_modules/lucide-react")) {
             return "vendor";
           }
         },
