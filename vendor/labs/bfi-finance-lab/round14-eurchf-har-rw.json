@@ -1,0 +1,76 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-lab#36 PR body. Not recomputed. Not a trading edge.",
+  "pr": 36,
+  "sha": "8d8f622067a59929b4a5c092214c13e022498f18",
+  "hypotheses": [
+    {
+      "id": "fx-eurchf-ortho-lowvol-diag-v1",
+      "title": "EURCHF ortho plus low-vol diagnosis",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 36,
+      "registration": "retrospective",
+      "hypothesis": "SNB peg/floor dates restore EURCHF VRP orthogonality after USD+global-vol residualization, and low-vol attenuation holds for the EURUSD and EURGBP fails, jointly.",
+      "holdout": "Confirmation origins 73–108, dates 2017-09-14 to 2026-07-28, n=2268/pair, pooled n=13608. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-vrp-cw-cost-regime-factor-v1",
+      "verifyCommand": "python3 scripts/validate_fx_eurchf_ortho_lowvol.py",
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 2268,
+        "note": "EURCHF ortho p=0.473549. Confirm window has 0 SNB floor-period days and 0 SNB event-dummy days. Floor dummy moves ortho p to 0.475795 (still fail). Low-vol attenuation holds for EURUSD and EURGBP. Joint claim FALSIFIED on the SNB clause.",
+        "verdict": "FALSIFIED"
+      },
+      "spec_hash": "66a9bcead744cb3307f54c0919e12f5ea23d4011bfc67033a53b763826815cde"
+    },
+    {
+      "id": "fx-har-term-slope-dispersion-v1",
+      "title": "HAR-RV term slope plus CS RV dispersion",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 36,
+      "registration": "retrospective",
+      "hypothesis": "Own RV_week − RV_month and six-pair CS std of RV predict ΔRV out of sample under expanding Clark-West, Hansen SPA, studentized Romano-Wolf, and placebo FPR gates.",
+      "holdout": "Confirmation origins 73–108, pooled n=13608. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-har-shrink-factor-v1",
+      "verifyCommand": "python3 scripts/validate_fx_har_term_slope_dispersion.py",
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 13608,
+        "note": "HAR term slope expanding CW 6/6, SPA p=0, RW 6/6, placebo FPR 0.055276 in [0.05, 0.16]. CS RV dispersion expanding CW 6/6, SPA p=0, RW 6/6, placebo FPR 0.107203 in [0.05, 0.16]. Not a trading edge.",
+        "verdict": "PASS"
+      },
+      "spec_hash": "ff5d43e9d7429209a391186bc89d15fde129401428e319087326b327a8ff49ca"
+    },
+    {
+      "id": "fx-rw-survivor-regime-stability-v1",
+      "title": "Romano–Wolf survivor regime stability",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 36,
+      "registration": "retrospective",
+      "hypothesis": "Andrews (1993) sup-Wald on expanding CW f plus calendar-regime CW/DM finds no mean break in the phase148 discovery RW 5% 16/44 survivors.",
+      "holdout": "Confirmation origins 73–108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-rw-block-sensitivity-v1",
+      "verifyCommand": "python3 scripts/validate_fx_rw_survivor_regime.py",
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 16,
+        "note": "Andrews p>0.05 15/16. CW 10% calm 16/16, crisis 15/16, post-2022 hike 16/16. One Andrews rejection idio_pc1_exp_cw_EURCAD p=0.035176. phase148 discovery RW 5% remains 16/44. Not a trading edge.",
+        "verdict": "PASS"
+      },
+      "spec_hash": "3a3352cb09c4d8ab8375e7da320504e912ebb4cbfdbcfd96dedca254f5c1f6ee"
+    }
+  ]
+}

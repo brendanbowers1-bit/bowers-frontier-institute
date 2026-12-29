@@ -66,6 +66,11 @@ export function isMethodsPath(pathname = "") {
   return /(?:^|\/)methods(?:\.html)?$/i.test(cleaned);
 }
 
+export function isFalsifiedPath(pathname = "") {
+  const cleaned = pathname.replace(/\/+$/, "") || "/";
+  return /(?:^|\/)falsified(?:\.html)?$/i.test(cleaned);
+}
+
 export function researchHref(baseUrl = "/") {
   const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
   return `${base}research.html`;
@@ -83,6 +88,11 @@ export function dashboardHref(baseUrl = "/") {
 export function methodsHref(baseUrl = "/") {
   const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
   return `${base}methods.html`;
+}
+
+export function falsifiedHref(baseUrl = "/") {
+  const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+  return `${base}falsified.html`;
 }
 
 export function withLocale(href, locale) {

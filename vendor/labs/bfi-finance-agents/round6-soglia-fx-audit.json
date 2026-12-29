@@ -1,0 +1,33 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-agents#6 PR body. Public FX fixture 512 days. Not recomputed. Not a trading edge.",
+  "pr": 6,
+  "sha": "d553f5d2d201acfa95a128fa90b10c8a85e21928",
+  "metric_hash": "040d41ae0eda80105c1e992a5318720b679bda8d267d9a398514f524f033b218",
+  "hypotheses": [
+    {
+      "id": "soglia-fx-real-audit-v1",
+      "title": "SOGLIA FX public-fixture Ridge audit",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 6,
+      "registration": "retrospective",
+      "hypothesis": "Ridge forecasts on a public 512-day FX fixture reject after-cost edge under Holm/BH/Romano-Wolf on the 20-cell pair×cost family and the 16-cell model-class family, with placebo FPR inside the pre-registered size band.",
+      "holdout": "Public FX fixture 512 days. Unmerged stacked PR bfi-finance-agents#6. Paper/research only; not a trading edge.",
+      "predecessorId": null,
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-512",
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 512,
+        "note": "Ridge 20 Holm/BH/RW 0. Model-class 16 Holm/BH/RW 0. Placebo FPR 1.00/0.76 fails the pre-registered size band (CW oversize). EURUSD/USDJPY labelled genuine_null at 2/5/10 bp on this fixture; GBPUSD/USDMXN underpowered at 2 bp. Size-control gate FALSIFIED. Not a trading edge.",
+        "verdict": "FALSIFIED"
+      },
+      "spec_hash": "040d41ae0eda80105c1e992a5318720b679bda8d267d9a398514f524f033b218"
+    }
+  ]
+}

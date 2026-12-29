@@ -3,13 +3,15 @@
     "dashboardTitle": "Bowers Frontier Institute | Feed de collars de crédito BR3N",
     "researchTitle": "Bowers Frontier Institute | Resultados de investigação",
     "falsificationTitle": "Bowers Frontier Institute | Registo de falsificação",
-    "methodsTitle": "Bowers Frontier Institute | Métodos"
+    "methodsTitle": "Bowers Frontier Institute | Métodos",
+    "falsifiedTitle": "Bowers Frontier Institute | O que falsificámos"
   },
   "skip": {
     "dashboard": "Saltar para o conteúdo principal",
     "research": "Saltar para os resultados de investigação",
     "falsification": "Saltar para o registo de falsificação",
-    "methods": "Saltar para os métodos"
+    "methods": "Saltar para os métodos",
+    "falsified": "Saltar para o que falsificámos"
   },
   "locale": {
     "en": "English",
@@ -26,6 +28,7 @@
     "research": "Investigação",
     "falsification": "Falsificação",
     "methods": "Métodos",
+    "falsified": "Falsificado",
     "dashboard": "Painel",
     "open": "Abrir navegação do painel",
     "close": "Fechar navegação do painel"
@@ -109,7 +112,10 @@
     "lineageAtom": "Feed Atom",
     "lineagePredecessorOf": "predecessor da linha anterior",
     "weilTitle": "Mapa de obstrução de quádruplos de Weil",
-    "weilLede": "Contagens verificadas dos certificados das iterações Hodge 609, 610 e 611. Hom-cups acertam Q(i) disc 1 e falham Q(sqrt(-3)). Os membros restantes ficam fora de Schoen, Markman e Hom-cups. A meia-torção de van Geemen é (2,4,2) e não é tipo K3. A conjectura de Hodge irrestrita permanece aberta. Não é uma prova nem um contraexemplo.",
+    "weilLede": "Contagens verificadas dos certificados das iterações Hodge 609–612. Hom-cups acertam Q(i) disc 1 e falham Q(sqrt(-3)). Os membros restantes ficam fora de Schoen, Markman e Hom-cups. A meia-torção de van Geemen é (2,4,2) e não é tipo K3. O tipo (1,3) é tipo K3 (1,6,1) e não é tipo Weil (2,2). A conjectura de Hodge irrestrita permanece aberta e não é reivindicada. Não é uma prova nem um contraexemplo.",
+    "weilType13": "Embebição de Nikulin tipo (1,3)",
+    "weilRemainingHt": "HT de Weil restante",
+    "weilNotIhs": "não IHS",
     "weilUnrestricted": "Conjectura de Hodge irrestrita",
     "weilLocks": "Fechaduras anteriores",
     "weilField": "Corpo",
@@ -186,7 +192,8 @@
     "blockB10": "b=10",
     "blockB20": "b=20",
     "powerTitle": "Distintivos de potência / MDE",
-    "powerLede": "Os distintivos são copiados só de campos publicados. underpowered significa n abaixo do n80=2854 publicado para limpar 170,5 bps. genuine_null fica reservado a um rótulo publicado; nenhum está afixado. FALSIFIED é uma falha de holdout pontuada. Não é vantagem de negociação.",
+    "powerLede": "Os distintivos são copiados só de campos publicados. underpowered significa n abaixo do n80=2854 publicado para limpar 170,5 bps, ou um rótulo publicado underpowered_for_joint_control. genuine_null fica reservado a um rótulo publicado. FALSIFIED é uma falha de holdout pontuada. Não é vantagem de negociação.",
+    "grandJointAfRow": "Conjunto A–F",
     "genuineNullCount": "Distintivos genuine_null publicados",
     "powerRow": "Linha",
     "powerN": "n",
@@ -202,6 +209,17 @@
     "drawerSealedNo": "Não marcado como selado",
     "copyVerify": "Copiar comando de verificação",
     "copyVerifyDone": "Copiado"
+  },
+  "falsified": {
+    "kicker": "Só papel / investigação",
+    "title": "O que falsificámos",
+    "lede": "Falhas de holdout em linguagem simples. Cada linha abaixo é um resultado FALSIFIED publicado. PASS não aparece aqui. A conjectura de Hodge irrestrita não é reivindicada. Nada aqui é uma ordem ao vivo, um fundo, ou um sinal de negociação.",
+    "countLabel": "Linhas FALSIFIED publicadas",
+    "highlightsTitle": "Falhas de destaque",
+    "openRow": "Abrir linha do registo",
+    "scopeTitle": "Âmbito honesto",
+    "allTitle": "Todas as linhas FALSIFIED publicadas",
+    "allLede": "Quadro completo, incluindo falhas mais antigas de FX, Arb e Kalshi. Filtre e ordene no registo."
   },
   "error": {
     "title": "Painel indisponível. Atualize para tentar de novo.",

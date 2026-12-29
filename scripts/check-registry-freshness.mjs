@@ -123,7 +123,7 @@ function assertPin(pinDoc, syncDoc) {
     throw new Error("Freshness checks may only call https://api.github.com.");
   }
   const labs = new Set(pinDoc.sources.map((source) => source.lab));
-  for (const lab of ["bfi-arbitrage", "bfi-finance-lab", "bfi-kalshi-mm", "hodge-research"]) {
+  for (const lab of ["bfi-arbitrage", "bfi-finance-lab", "bfi-kalshi-mm", "hodge-research", "bfi-finance-agents"]) {
     if (!labs.has(lab)) {
       throw new Error(`PIN.json is missing ${lab}.`);
     }

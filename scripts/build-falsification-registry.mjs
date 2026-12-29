@@ -29,8 +29,13 @@ const kalshiToxicity = await readJson("bfi-kalshi-mm/quoting-toxicity-n556.json"
 const kalshiLowvol = await readJson("bfi-kalshi-mm/quoting-lowvol-n556.json");
 const kalshiOnesided = await readJson("bfi-kalshi-mm/quoting-onesided-lag-idle-n556.json");
 const kalshiPairedFlatten = await readJson("bfi-kalshi-mm/quoting-paired-flatten-n556.json");
+const kalshiRegime = await readJson("bfi-kalshi-mm/regime-archetype-n556.json");
+const kalshiTimestamp = await readJson("bfi-kalshi-mm/quoting-intra-window-timestamp-n556.json");
 const arbHolmDsr = await readJson("bfi-arbitrage/round9-holm-bh-dsr-ledger.json");
 const arbPowerAudit = await readJson("bfi-arbitrage/round9-power-audit.json");
+const arbRound10Holm = await readJson("bfi-arbitrage/round10-holm-bh-dsr-ledger.json");
+const arbLateOracle = await readJson("bfi-arbitrage/round10-late-oracle-family.json");
+const arbCompHarness = await readJson("bfi-arbitrage/round10-comp-harness.json");
 const financeOverlays = [
   await readJson("bfi-finance-lab/round10-vrp-dispersion.json"),
   await readJson("bfi-finance-lab/round10-phase144-prospective.json"),
@@ -47,7 +52,14 @@ const financeOverlays = [
   await readJson("bfi-finance-lab/round13-academic-rw-stress.json"),
   await readJson("bfi-finance-lab/round14-ewma-decomp.json"),
   await readJson("bfi-finance-lab/round15-joint-rw.json"),
+  await readJson("bfi-finance-lab/round14-eurchf-har-rw.json"),
+  await readJson("bfi-finance-lab/round16-phase151.json"),
 ];
+const sogliaOverlays = [
+  await readJson("bfi-finance-agents/round6-soglia-fx-audit.json"),
+  await readJson("bfi-finance-agents/round7-soglia-fx-size.json"),
+];
+const sogliaHypotheses = sogliaOverlays.flatMap((doc) => doc.hypotheses ?? []);
 const overlayHypotheses = financeOverlays.flatMap((doc) => doc.hypotheses ?? []);
 const publishedLedgers = financeOverlays.map((doc) => doc.publishedLedger).filter(Boolean);
 const holmBhLedger = publishedLedgers.find((item) => item.sourcePr === 23);
@@ -56,6 +68,7 @@ const academicLedger = publishedLedgers.find((item) => item.sourcePr === 30);
 const phase148Ledger = publishedLedgers.find((item) => item.sourcePr === 32);
 const phase149Ledger = publishedLedgers.find((item) => item.sourcePr === 34);
 const phase150Ledger = publishedLedgers.find((item) => item.sourcePr === 35);
+const phase151Ledger = publishedLedgers.find((item) => item.sourcePr === 37);
 
 if (arb.version !== "v1" || arb.paper_only !== true || arb.live_orders !== false) {
   throw new Error("Arb registry.v1.json must be paper-only v1 with live_orders false.");
@@ -89,8 +102,11 @@ if (
 if (arbHolmDsr.verdict !== "UNSCORED" || arbHolmDsr.n !== 14 || arbPowerAudit.n_target !== 2854) {
   throw new Error("Arb #39/#40 overlays must pin Holm/DSR ledger n=14 UNSCORED and power-audit n80=2854.");
 }
-if (overlayHypotheses.length !== 38) {
-  throw new Error("Finance #19–#35 overlays must contribute exactly 38 falsification rows.");
+if (overlayHypotheses.length !== 46) {
+  throw new Error("Finance #19–#37 overlays must contribute exactly 46 falsification rows.");
+}
+if (sogliaHypotheses.length !== 2) {
+  throw new Error("SOGLIA FX #6/#7 overlays must contribute exactly 2 falsification rows.");
 }
 if (
   !holmBhLedger ||
@@ -149,19 +165,40 @@ if (
 ) {
   throw new Error("Finance #35 Phase 150 ledger must pin Family F RW 12/12 and grand joint 6/41 at b=10.");
 }
+if (
+  !phase151Ledger ||
+  phase151Ledger.families?.[0]?.rw5 !== 27 ||
+  phase151Ledger.families?.[1]?.rw5 !== 1 ||
+  phase151Ledger.grandJointAF?.rw5?.[10] !== 10 ||
+  phase151Ledger.romanoWolfComputed !== true
+) {
+  throw new Error("Finance #37 Phase 151 ledger must pin Family G RW 27/27, Family H RW 1/6, and A–F joint 10/53.");
+}
+if (arbRound10Holm.verdict !== "UNSCORED" || arbRound10Holm.n !== 18 || arbLateOracle.verdict !== "FAIL-N") {
+  throw new Error("Arb #41/#42 overlays must pin Holm ledger n=18 UNSCORED and late-oracle FAIL-N.");
+}
+if (kalshiRegime.verdict !== "UNSCORED" || kalshiTimestamp.verdict !== "UNSCORED") {
+  throw new Error("Kalshi #12 overlays must stay UNSCORED.");
+}
 
 const hypotheses = [
   ...arb.hypotheses.map(fromArb),
   fromArb(arbHolmDsr),
   fromArb(arbPowerAudit),
+  fromArb(arbRound10Holm),
+  fromArb(arbLateOracle),
+  fromArb(arbCompHarness),
   ...finance.hypotheses.map(fromFinance),
   ...overlayHypotheses.map(fromFinance),
+  ...sogliaHypotheses.map(fromSoglia),
   fromKalshi(kalshi),
   fromKalshi(kalshiInventory),
   fromKalshi(kalshiToxicity),
   fromKalshi(kalshiLowvol),
   fromKalshi(kalshiOnesided),
   fromKalshi(kalshiPairedFlatten),
+  fromKalshi(kalshiRegime),
+  fromKalshi(kalshiTimestamp),
 ].map(attachLineage);
 const ids = new Set();
 for (const item of hypotheses) {
@@ -181,7 +218,7 @@ const multipleTesting = {
   alpha: ALPHA,
   note: ADJUSTMENT_NOTE,
   labs: buildMultipleTesting(hypotheses, ALPHA),
-  publishedLedgers: [holmBhLedger, romanoWolfLedger, academicLedger, phase148Ledger, phase149Ledger, phase150Ledger],
+  publishedLedgers: [holmBhLedger, romanoWolfLedger, academicLedger, phase148Ledger, phase149Ledger, phase150Ledger, phase151Ledger],
 };
 
 const registry = {
@@ -194,7 +231,7 @@ const registry = {
   noTradingSignals: true,
   noLiveFetchAtRuntime: true,
   notATradingEdge: true,
-  updated: "2026-12-22",
+  updated: "2026-12-29",
   pin,
   disclaimer:
     "Pinned falsification book from Arb registry.v1.json, the finance lab registry, and the Kalshi confirmatory tape. Statuses are FALSIFIED, FAIL-N (n below the frozen n_target), UNSCORED, or PASS. PASS is a pre-registered statistical gate only. Not a trading edge. Nothing here is a live order, fund transfer, or advice.",
@@ -335,6 +372,16 @@ function fromArb(item) {
     verdict: arbVerdictCopy(item, displayStatus),
     note: item.holdout?.note ?? "",
     ...(item.unmergedStacked === true ? { unmergedStacked: true } : {}),
+  };
+}
+
+function fromSoglia(item) {
+  const mapped = fromFinance(item);
+  return {
+    ...mapped,
+    lab: "bfi-finance-agents",
+    prUrl: item.pr ? `https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/${item.pr}` : null,
+    prLabel: item.pr ? `bfi-finance-agents#${item.pr}` : null,
   };
 }
 
@@ -547,9 +594,10 @@ function assertPin(doc) {
     !labs.has("bfi-arbitrage") ||
     !labs.has("bfi-finance-lab") ||
     !labs.has("hodge-research") ||
-    !labs.has("bfi-kalshi-mm")
+    !labs.has("bfi-kalshi-mm") ||
+    !labs.has("bfi-finance-agents")
   ) {
-    throw new Error("PIN.json must name pinned arb, finance, Hodge, and Kalshi lab SHAs.");
+    throw new Error("PIN.json must name pinned arb, finance, Hodge, Kalshi, and SOGLIA lab SHAs.");
   }
 }
 

@@ -1,4 +1,4 @@
-import { dashboardHref, falsificationHref, methodsHref, researchHref } from "../i18n/messages.js";
+import { dashboardHref, falsificationHref, falsifiedHref, methodsHref, researchHref } from "../i18n/messages.js";
 
 export function researchNavItems(baseUrl, locale, current) {
   const lang = `?lang=${encodeURIComponent(locale)}`;
@@ -23,6 +23,13 @@ export function researchNavItems(baseUrl, locale, current) {
       key: "nav.falsification",
       fallback: "Falsification",
       current: current === "falsification",
+    },
+    {
+      id: "falsified",
+      href: `${falsifiedHref(baseUrl)}${lang}`,
+      key: "nav.falsified",
+      fallback: "Falsified",
+      current: current === "falsified",
     },
     {
       id: "methods",

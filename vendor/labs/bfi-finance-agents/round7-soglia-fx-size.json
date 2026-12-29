@@ -1,0 +1,35 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-agents#7 PR body. 2,816-day expansion, HAC-DM + RW. Not recomputed. Not a trading edge.",
+  "pr": 7,
+  "sha": "44d1d63b2f5c97f1013265dd7b60211a717c4e52",
+  "metric_hash": "91c15849fb2d106232326035769f5d529b199c66424213e835ae724553bd9f7f",
+  "hypotheses": [
+    {
+      "id": "soglia-fx-size-cal-v1",
+      "title": "SOGLIA FX size-calibrated HAC-DM plus Romano–Wolf",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 7,
+      "registration": "retrospective",
+      "hypothesis": "On the 2,816-day public FX expansion, HAC-DM plus Romano-Wolf keeps placebo block FPR and pair FPR inside [0.00, 0.20], with zero rejections on the 20+16+4 families, and GBPUSD/USDMXN 2 bp cells labelled genuine_null.",
+      "holdout": "Public FX fixture 2,816 days. Unmerged stacked PR bfi-finance-agents#7. Paper/research only; not a trading edge.",
+      "predecessorId": "soglia-fx-real-audit-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816",
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 2816,
+        "note": "Placebo block FPR 0.08, pair FPR 0.16, both inside [0.00, 0.20]. Zero rejections on 20+16+4 families. GBPUSD/USDMXN 2 bp cells genuine_null. Not a trading edge.",
+        "verdict": "PASS",
+        "genuine_null_published": 2,
+        "power_badge": "genuine_null"
+      },
+      "spec_hash": "91c15849fb2d106232326035769f5d529b199c66424213e835ae724553bd9f7f"
+    }
+  ]
+}

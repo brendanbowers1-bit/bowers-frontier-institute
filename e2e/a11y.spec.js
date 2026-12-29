@@ -45,6 +45,14 @@ test("methods page meets WCAG 2.2 AA with zero axe violations", async ({ page })
   await expectNoAxeViolations(page);
 });
 
+test("what we falsified meets WCAG 2.2 AA with zero axe violations", async ({ page }) => {
+  await page.goto("/falsified.html?lang=en", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: /What we falsified/i })).toBeVisible({
+    timeout: 15_000,
+  });
+  await expectNoAxeViolations(page);
+});
+
 test("trades board meets WCAG 2.2 AA with zero axe violations", async ({ page }) => {
   await page.goto("/trades.html?lang=en", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: /Trade board/i })).toBeVisible({
@@ -100,7 +108,7 @@ test("keyboard-only research page can reach a source PR", async ({ page }) => {
   for (let i = 0; i < 240; i += 1) {
     await page.keyboard.press("Tab");
     const href = await page.evaluate(() => document.activeElement?.getAttribute?.("href") ?? "");
-    if (href.includes("github.com/brendanbowers1-bit/bfi-arbitrage/pull/10")) {
+    if (/github\.com\/brendanbowers1-bit\/[^/]+\/pull\/\d+/.test(href)) {
       found = true;
       break;
     }

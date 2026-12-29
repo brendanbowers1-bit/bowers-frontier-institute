@@ -74,6 +74,22 @@ export function GrandJointRwPanel({ t }) {
                 </a>
               </td>
             </tr>
+            <tr data-testid="grand-joint-row-A-F">
+              <th scope="row">{t("falsification.grandJointAfRow", "Grand joint A–F")}</th>
+              <td>{GRAND_JOINT_RW.grandJointAF.m}</td>
+              <td>—</td>
+              <td data-testid="grand-joint-af-primary">
+                {formatJointFraction(GRAND_JOINT_RW.grandJointAF.rw5[10], GRAND_JOINT_RW.grandJointAF.m)}
+              </td>
+              <td>—</td>
+              <td>{formatJointFraction(GRAND_JOINT_RW.grandJointAF.rw5[10], GRAND_JOINT_RW.grandJointAF.m)}</td>
+              <td>—</td>
+              <td>
+                <a href={GRAND_JOINT_RW.grandJointAF.sourcePrUrl} rel="noreferrer noopener" target="_blank">
+                  #{GRAND_JOINT_RW.grandJointAF.sourcePr}
+                </a>
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -84,7 +100,7 @@ export function GrandJointRwPanel({ t }) {
       <p className="multiple-testing-lede">
         {t(
           "falsification.powerLede",
-          "Badges are copied from published lab fields only. underpowered means n is below the published n80=2854 needed to clear 170.5 bps. genuine_null is reserved for a published lab label; none is pinned. FALSIFIED is a scored holdout miss. Not a trading edge.",
+          "Badges are copied from published lab fields only. underpowered means n is below the published n80=2854 needed to clear 170.5 bps, or a published underpowered_for_joint_control label. genuine_null is reserved for a published lab label. FALSIFIED is a scored holdout miss. Not a trading edge.",
         )}
       </p>
       <p data-testid="power-genuine-null-count">

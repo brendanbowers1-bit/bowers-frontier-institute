@@ -10,7 +10,7 @@ export function WeilObstructionMap({ t }) {
       <p className="multiple-testing-lede">
         {t(
           "methods.weilLede",
-          "Verified certificate counts from Hodge iterations 609, 610, and 611. Hom-cups hit Q(i) disc 1 and miss Q(sqrt(-3)). Remaining members sit outside Schoen, Markman, and Hom-cups. The van Geemen half-twist is (2,4,2) and not K3 type. Unrestricted Hodge remains open. Not a proof and not a counterexample.",
+          "Verified certificate counts from Hodge iterations 609–612. Hom-cups hit Q(i) disc 1 and miss Q(sqrt(-3)). Remaining members sit outside Schoen, Markman, and Hom-cups. The van Geemen half-twist is (2,4,2) and not K3 type. Type-(1,3) is K3 type (1,6,1) and is not Weil type (2,2). Unrestricted Hodge remains open and is not claimed. Not a proof and not a counterexample.",
         )}
       </p>
       <p data-testid="weil-unrestricted-open">
@@ -28,6 +28,15 @@ export function WeilObstructionMap({ t }) {
             ? t("methods.weilK3Yes", "K3 type")
             : t("methods.weilK3No", "not K3 type")}
           ; {t("methods.weilCycle", "Lab cycle")}: {t("methods.weilCycleNo", "no")}
+        </p>
+      ) : null}
+      {WEIL_OBSTRUCTION.type13 ? (
+        <p data-testid="weil-type13">
+          {t("methods.weilType13", "Type-(1,3) Nikulin embedding")}: Hodge numbers (
+          {WEIL_OBSTRUCTION.type13.hodgeNumbers.join(", ")}) — {t("methods.weilK3Yes", "K3 type")}.{" "}
+          {t("methods.weilRemainingHt", "Remaining Weil HT")}: (
+          {WEIL_OBSTRUCTION.type13.remainingWeilHodge.join(", ")}) — {t("methods.weilNotIhs", "not IHS")}.{" "}
+          {t("methods.weilUnrestricted", "Unrestricted Hodge conjecture")}: {WEIL_OBSTRUCTION.type13.unrestrictedHodge}
         </p>
       ) : null}
       <div className="multiple-testing-scroll">

@@ -1,0 +1,21 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "pm-comp-collection-harness-v1",
+  "name": "Complement n80 collection harness",
+  "title": "Complement n80 collection harness",
+  "n": 0,
+  "n_target": 2854,
+  "effect": null,
+  "effect_unit": "unscored",
+  "ci": null,
+  "verdict": "UNSCORED",
+  "hypothesis": "Offline/public-tape collection toward freeze-unscored pm-yes-no-complement-lastprint-v1 counts n toward n80=2854 from public YES+NO last prints and does not score P&L.",
+  "holdout": {
+    "note": "n_holdout eligible 0. n80 gap 2854. Tape prints (unscored) 3, all rejected. P&L UNSCORED. Does not freeze xvenue/rule-divergence. Unmerged stacked PR #43. Not a trading edge."
+  },
+  "pr": 43,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/43",
+  "freeze_hash": "905c7bc5a20832ed09f5a948341996bfd40ea585"
+}

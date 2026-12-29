@@ -1,0 +1,22 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "pm-late-oracle-family-v1",
+  "name": "Late-oracle event-boundary family",
+  "title": "Late-oracle event-boundary family",
+  "n": 22,
+  "n_target": 200,
+  "effect": 12.43,
+  "effect_unit": "usd_per_100",
+  "ci": [-9.7, 32.67],
+  "mde": 30.87,
+  "verdict": "FAIL-N",
+  "hypothesis": "A 6-cell late-oracle / event-boundary family (10/15/20 bp × p≤0.82/0.88) clears n≥200, MDE 80% ≤ $1.705/100, Holm m=6, and after-all-in CI entirely positive on the recorded #37 tape.",
+  "holdout": {
+    "note": "Headline cell bp15_p082 n=22 mean +12.43, 95% CI [−9.70, +32.67], p=0.125, MDE 80% 30.87. All six cells FAIL-N. Holm rejects none. n < 200 and MDE ≫ 170.5 bps. Unmerged stacked PR #42. Not a trading edge."
+  },
+  "pr": 42,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/42",
+  "freeze_hash": "1f211b7d1e14f731e7488e663d0312a64ce6c373"
+}
