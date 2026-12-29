@@ -1,0 +1,21 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "pm-btc-funding-spread-monitor-v1",
+  "name": "Deribit–Hyperliquid BTC funding-spread monitor",
+  "title": "Deribit–Hyperliquid BTC funding-spread monitor",
+  "n": 169,
+  "n_target": null,
+  "effect": 0,
+  "effect_unit": "hits",
+  "ci": null,
+  "verdict": "UNSCORED",
+  "hypothesis": "A paper monitor flags Deribit-vs-Hyperliquid BTC perp funding spread when abs(7d annualized) ≥ 10% AND abs(72h annualized) > 5%. Records flags. Does not place orders. Not a scored hypothesis. Not a rerun of hl-funding-carry-after-fee-v1.",
+  "holdout": {
+    "note": "Public tape 2026-12-29. Aligned hours 336. Hits 0/169. 7d abs max 9.27%. 72h abs>5% 98. Latest 7d/72h −5.38%/−4.99% (flag false). Orders placed 0. Funding-carry stays FAIL-N n=16. Unmerged stacked PR #45. Not a trading edge."
+  },
+  "pr": 45,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/45",
+  "sha": "8a7ecc294fa8e6844434af0a8b62f47a3d75a4a6"
+}

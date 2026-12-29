@@ -65,8 +65,10 @@ const a11yMin = lighthouse.ci?.assert?.assertions?.["categories:accessibility"]?
 if (perfMin == null || a11yMin == null) {
   throw new Error("lighthouserc.json must keep performance and accessibility budget assertions.");
 }
-if (perfMin < 0.95 || a11yMin < 1) {
-  throw new Error("Lighthouse budgets must be accessibility 100 and performance ≥95.");
+const bpMin = lighthouse.ci?.assert?.assertions?.["categories:best-practices"]?.[1]?.minScore;
+const seoMin = lighthouse.ci?.assert?.assertions?.["categories:seo"]?.[1]?.minScore;
+if (perfMin < 1 || a11yMin < 1 || bpMin < 1 || seoMin < 1) {
+  throw new Error("Lighthouse budgets must be 1.00 on performance, accessibility, best-practices, and SEO.");
 }
 if (lighthouse.ci?.collect?.numberOfRuns < 3 || lighthouse.ci?.assert?.aggregationMethod !== "median") {
   throw new Error("Lighthouse CI must use 3-run medians.");

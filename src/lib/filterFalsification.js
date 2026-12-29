@@ -1,30 +1,80 @@
 const VERDICT_ORDER = ["FALSIFIED", "FAIL-N", "UNSCORED", "PASS"];
+export const METHOD_OPTIONS = ["Holm", "BH", "RW", "CW"];
 
 export function uniqueLabs(rows) {
   return [...new Set((rows ?? []).map((item) => item.lab).filter(Boolean))].sort();
 }
 
-export function matchesVerdict(displayStatus, selected) {
+export function isPreReg(item) {
+  if (!item) {
+    return false;
+  }
+  const hay = `${item.labVerdict ?? ""} ${item.registration ?? ""} ${item.note ?? ""} ${item.verdict ?? ""}`;
+  return (
+    item.displayStatus === "PRE-REG" ||
+    item.labVerdict === "pre_registered_unscored" ||
+    item.registration === "pre_registered_unscored" ||
+    /\bPRE-REG\b/.test(item.verdict ?? "") ||
+    /pre_registered_unscored/.test(hay)
+  );
+}
+
+export function methodsFor(item) {
+  const declared = (item?.methods ?? []).map((name) => String(name));
+  if (declared.length > 0) {
+    return declared;
+  }
+  const hay = `${item?.note ?? ""} ${item?.verdict ?? ""} ${item?.title ?? ""} ${(item?.metrics ?? [])
+    .map((metric) => `${metric.label} ${metric.value} ${metric.detail ?? ""}`)
+    .join(" ")}`.toLowerCase();
+  const found = [];
+  if (/\bholm\b/.test(hay)) found.push("Holm");
+  if (/\bbh\b|\bfdr\b|\bbenjamini/.test(hay)) found.push("BH");
+  if (/\brw\b|romano[–-]?wolf/.test(hay)) found.push("RW");
+  if (/\bcw\b|clark[–-]?west/.test(hay)) found.push("CW");
+  return found;
+}
+
+export function matchesVerdict(displayStatus, selected, item) {
   if (!selected || selected === "ALL") {
     return true;
   }
   if (selected === "FAIL") {
     return displayStatus === "FALSIFIED";
   }
+  if (selected === "PRE-REG") {
+    return isPreReg(item) || displayStatus === "PRE-REG";
+  }
+  if (selected === "UNSCORED" && item && isPreReg(item)) {
+    return true;
+  }
   return displayStatus === selected;
 }
 
-export function filterFalsificationRows(rows, { lab = "ALL", verdict = "ALL", query = "", sort = "registry" } = {}) {
+export function matchesMethod(item, selected) {
+  if (!selected || selected === "ALL") {
+    return true;
+  }
+  return methodsFor(item).includes(selected);
+}
+
+export function filterFalsificationRows(
+  rows,
+  { lab = "ALL", verdict = "ALL", method = "ALL", query = "", sort = "registry" } = {},
+) {
   const needle = query.trim().toLowerCase();
   let out = (rows ?? []).filter((item) => {
     if (lab !== "ALL" && item.lab !== lab) {
       return false;
     }
-    if (!matchesVerdict(item.displayStatus, verdict)) {
+    if (!matchesVerdict(item.displayStatus, verdict, item)) {
+      return false;
+    }
+    if (!matchesMethod(item, method)) {
       return false;
     }
     if (needle) {
-      const hay = `${item.id} ${item.title ?? ""} ${item.prLabel ?? ""}`.toLowerCase();
+      const hay = `${item.id} ${item.title ?? ""} ${item.prLabel ?? ""} ${item.sourceSha ?? ""} ${item.registrationHash ?? ""}`.toLowerCase();
       if (!hay.includes(needle)) {
         return false;
       }

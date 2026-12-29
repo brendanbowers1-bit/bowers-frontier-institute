@@ -9,8 +9,10 @@ import falsification from "../data/research/falsification.json" with { type: "js
 test("provenance check is wired into CI Frontend and matches published ledger pins", async () => {
   const yaml = await readFile(".github/workflows/ci.yml", "utf8");
   assert.match(yaml, /check:provenance/);
+  assert.match(yaml, /check:registry-schema/);
   const pkg = JSON.parse(await readFile("package.json", "utf8"));
   assert.match(pkg.scripts["check:deploy"], /check:provenance/);
+  assert.match(pkg.scripts["check:deploy"], /check:registry-schema/);
   const finance = pin.sources.find((source) => source.lab === "bfi-finance-lab");
   assert.equal(finance.registryPrUrl, "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23");
   const ledger = falsification.multipleTesting.publishedLedgers[0];

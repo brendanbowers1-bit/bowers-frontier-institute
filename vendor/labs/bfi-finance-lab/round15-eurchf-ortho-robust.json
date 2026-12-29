@@ -1,0 +1,122 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "bfi-finance-lab",
+  "pr": 38,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/38",
+  "sha": "881be6a5283fcf1158675595759c4da7fdbebd83",
+  "pinnedAt": "2026-12-29",
+  "note": "Round 15 EURCHF orthogonality robustness, Bai\u2013Perron rolling, and HAR slope CS residual. Paper/research only. Not a trading edge. No live orders.",
+  "hypotheses": [
+    {
+      "id": "fx-eurchf-ortho-robust-v1",
+      "title": "EURCHF orthogonality robustness (4/6 still fail)",
+      "lab": "bfi-finance-lab",
+      "pr": 38,
+      "sha": "881be6a5283fcf1158675595759c4da7fdbebd83",
+      "spec_hash": "a3bbd814822fd27b73b63d0906f4ac3041f29d8c911b1339f57ff32b97cf85a0",
+      "predecessorId": "fx-eurchf-ortho-lowvol-diag-v1",
+      "verifyCommand": "make replay-eurchf-ortho",
+      "methods": [
+        "CW"
+      ],
+      "n": 2268,
+      "n_target": 2268,
+      "result": {
+        "verdict": "FALSIFIED",
+        "labVerdict": "fail",
+        "note": "Replay EURCHF ortho p=0.473549 still fails. 4/6 pairs fail after USD residualization and train-ex-floor diagnostics. USD-only residualization restores (p=0.025365); train-ex-floor restores (p=0.010246). SNB floor n=0. Pooled n=13608. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "pairsFail": "4/6",
+          "replayP": 0.473549,
+          "usdOnlyP": 0.025365,
+          "trainExFloorP": 0.010246,
+          "snbFloorN": 0,
+          "nPerPair": 2268,
+          "pooledN": 13608
+        },
+        "n": 2268,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "EURCHF orthogonality robustness (4/6 still fail)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "registration": "retrospective"
+    },
+    {
+      "id": "fx-rw-baiperron-rolling-v1",
+      "title": "Bai\u2013Perron rolling Romano\u2013Wolf (16/16 PASS)",
+      "lab": "bfi-finance-lab",
+      "pr": 38,
+      "sha": "881be6a5283fcf1158675595759c4da7fdbebd83",
+      "spec_hash": "5efaea6b14b6e7d97c3915211da6ee7dce7c3485495879bcb4024280e0b5e6d2",
+      "predecessorId": "fx-rw-survivor-regime-stability-v1",
+      "verifyCommand": "make replay-rw-baiperron",
+      "methods": [
+        "RW"
+      ],
+      "n": 2268,
+      "n_target": 2268,
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Bai\u2013Perron rolling Romano\u2013Wolf 16/16 PASS. Paper/research only. Not a trading edge. No live orders.",
+        "metrics": {
+          "rwPass": "16/16"
+        },
+        "n": 2268,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Bai\u2013Perron rolling Romano\u2013Wolf (16/16 PASS)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "registration": "retrospective"
+    },
+    {
+      "id": "fx-har-slope-cs-resid-v1",
+      "title": "HAR slope cross-sectional residual (CW 5/6, SPA p=0, RW 5/6)",
+      "lab": "bfi-finance-lab",
+      "pr": 38,
+      "sha": "881be6a5283fcf1158675595759c4da7fdbebd83",
+      "spec_hash": "2a2fbf0af2b579fb4dbf0044539336bf64d1017419fd87121c3a451c94e70cdd",
+      "predecessorId": "fx-har-term-slope-dispersion-v1",
+      "verifyCommand": "make replay-har-slope-cs",
+      "methods": [
+        "CW",
+        "RW"
+      ],
+      "n": 2268,
+      "n_target": 2268,
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "HAR slope CS residual PASS: Clark\u2013West 5/6, SPA p=0.0, Romano\u2013Wolf 5/6, placebo FPR 0.061977. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "clarkWest": "5/6",
+          "spaP": 0.0,
+          "romanoWolf": "5/6",
+          "placeboFpr": 0.061977
+        },
+        "n": 2268,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "HAR slope cross-sectional residual (CW 5/6, SPA p=0, RW 5/6)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "registration": "retrospective"
+    }
+  ]
+}

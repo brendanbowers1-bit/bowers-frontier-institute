@@ -89,6 +89,8 @@ test("keyboard-only falsification filter is reachable and operable", async ({ pa
   await page.keyboard.press("Tab");
   await expect(page.getByTestId("falsification-filter-verdict")).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.getByTestId("falsification-filter-method")).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByTestId("falsification-filter-query")).toBeFocused();
   await page.keyboard.type("onesided-lag-idle");
   await expect(page.locator(".research-card")).toHaveCount(1);

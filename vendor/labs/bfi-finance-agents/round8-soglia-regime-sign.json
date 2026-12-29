@@ -1,0 +1,43 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-agents#8 PR body. 8-pair regime/sign audit. Not recomputed. Not a trading edge.",
+  "pr": 8,
+  "sha": "e855997da058b202c03301d3320928ecac997631",
+  "metric_hash": "04f9187317df5316fdb8719f7080c1ab79f782f61160359381e2ecda93b31df9",
+  "manifest_hash": "9ef9f7b59504a0b6a55e31dd072dc000ed135827a1f4beb6bfe2383f49e0be91",
+  "hypotheses": [
+    {
+      "id": "soglia-fx-regime-sign-v1",
+      "title": "SOGLIA FX 8-pair regime/sign audit (Holm/BH/RW 0)",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 8,
+      "sha": "e855997da058b202c03301d3320928ecac997631",
+      "registration": "pre_registered",
+      "hypothesis": "On the 2,816-day 8-pair public FX fixture, a 32-hypothesis calm-vs-shock plus sign 1/5/20d family keeps Holm/BH/Romano–Wolf at 0 with placebo FPR inside [0.00, 0.20]. Abs-move vs median-12 at 2/5/10 bp is genuine_null on all 8 pairs (24/24 cells).",
+      "holdout": "Public FX fixture 2,816 days, 8 pairs. Unmerged stacked PR bfi-finance-agents#8. Paper/research only; not a trading edge.",
+      "predecessorId": "soglia-fx-size-cal-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-regime-sign",
+      "methods": ["Holm", "BH", "RW"],
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 2816,
+        "note": "32-hyp regime/sign: Holm/BH/RW 0. Placebo FPR 0.00/0.00 inside [0.00, 0.20]. Abs-move genuine_null 24/24. Smallest raw HAC-DM p USDCAD sign_5d 0.006987 (Holm cutoff 0.05/32=0.0015625). Not a trading edge.",
+        "verdict": "PASS",
+        "genuine_null_published": 24,
+        "power_badge": "genuine_null",
+        "holm": 0,
+        "bh": 0,
+        "romanoWolf": 0,
+        "placeboBlockFpr": 0.0,
+        "placeboPairFpr": 0.0
+      },
+      "spec_hash": "04f9187317df5316fdb8719f7080c1ab79f782f61160359381e2ecda93b31df9"
+    }
+  ]
+}

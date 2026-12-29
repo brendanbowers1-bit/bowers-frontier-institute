@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import registry from "../../data/research/falsification.json";
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { methodsHref } from "../i18n/messages.js";
-import { filterFalsificationRows, uniqueLabs } from "../lib/filterFalsification.js";
+import { filterFalsificationRows, isPreReg, uniqueLabs } from "../lib/filterFalsification.js";
 import { falsificationEntryBibtex } from "../lib/citations.js";
 import { ciValue, isSealedHoldout, verifyCommandFor } from "../lib/verifyCommands.js";
 import { CopyBibtex } from "./CopyBibtex.jsx";
@@ -18,6 +18,7 @@ const STATUS_KEYS = {
   "FAIL-N": "falsification.statusFailN",
   UNSCORED: "falsification.statusUnscored",
   PASS: "falsification.statusPass",
+  "PRE-REG": "falsification.statusPrereg",
 };
 
 const STATUS_FALLBACKS = {
@@ -25,7 +26,12 @@ const STATUS_FALLBACKS = {
   "FAIL-N": "FAIL-N",
   UNSCORED: "UNSCORED",
   PASS: "PASS",
+  "PRE-REG": "PRE-REG",
 };
+
+function badgeStatus(item) {
+  return isPreReg(item) ? "PRE-REG" : item.displayStatus;
+}
 
 function statusClass(status) {
   return `is-${status.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
@@ -40,13 +46,15 @@ export function FalsificationRegistry() {
   const labs = useMemo(() => uniqueLabs(hypotheses), [hypotheses]);
   const [lab, setLab] = useState("ALL");
   const [verdict, setVerdict] = useState("ALL");
+  const [method, setMethod] = useState("ALL");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("registry");
   const visible = useMemo(
-    () => filterFalsificationRows(hypotheses, { lab, verdict, query, sort }),
-    [hypotheses, lab, verdict, query, sort],
+    () => filterFalsificationRows(hypotheses, { lab, verdict, method, query, sort }),
+    [hypotheses, lab, verdict, method, query, sort],
   );
-  const filtersActive = lab !== "ALL" || verdict !== "ALL" || query.trim() !== "" || sort !== "registry";
+  const filtersActive =
+    lab !== "ALL" || verdict !== "ALL" || method !== "ALL" || query.trim() !== "" || sort !== "registry";
   const [selected, setSelected] = useState(null);
   const [copied, setCopied] = useState(false);
   const dialogRef = useRef(null);
@@ -235,6 +243,22 @@ export function FalsificationRegistry() {
                 <option value="FAIL">{t("falsification.statusFail", "FAIL")}</option>
                 <option value="FAIL-N">{t("falsification.statusFailN", "FAIL-N")}</option>
                 <option value="FALSIFIED">{t("falsification.statusFalsified", "FALSIFIED")}</option>
+                <option value="PRE-REG">{t("falsification.statusPrereg", "PRE-REG")}</option>
+                <option value="UNSCORED">{t("falsification.statusUnscored", "UNSCORED")}</option>
+              </select>
+
+              <label htmlFor="falsification-filter-method">{t("falsification.filterMethod", "Statistical method")}</label>
+              <select
+                id="falsification-filter-method"
+                data-testid="falsification-filter-method"
+                value={method}
+                onChange={(event) => setMethod(event.target.value)}
+              >
+                <option value="ALL">{t("falsification.filterAll", "All")}</option>
+                <option value="Holm">{t("falsification.methodHolm", "Holm")}</option>
+                <option value="BH">{t("falsification.methodBh", "BH")}</option>
+                <option value="RW">{t("falsification.methodRw", "RW")}</option>
+                <option value="CW">{t("falsification.methodCw", "CW")}</option>
               </select>
 
               <label htmlFor="falsification-filter-query">{t("falsification.filterSearch", "Search id or title")}</label>
@@ -279,6 +303,7 @@ export function FalsificationRegistry() {
                 onClick={() => {
                   setLab("ALL");
                   setVerdict("ALL");
+                  setMethod("ALL");
                   setQuery("");
                   setSort("registry");
                 }}
@@ -299,8 +324,8 @@ export function FalsificationRegistry() {
               <li className="research-card" key={item.id} data-hypothesis-id={item.id} id={item.id}>
                 <div className="research-card-head">
                   <h2>{item.title}</h2>
-                  <span className={`research-status ${statusClass(item.displayStatus)}`}>
-                    {t(STATUS_KEYS[item.displayStatus], STATUS_FALLBACKS[item.displayStatus])}
+                  <span className={`research-status ${statusClass(badgeStatus(item))}`}>
+                    {t(STATUS_KEYS[badgeStatus(item)], STATUS_FALLBACKS[badgeStatus(item)])}
                   </span>
                 </div>
                 <p className="research-card-actions">
@@ -414,7 +439,14 @@ export function FalsificationRegistry() {
                   <dd>{t(STATUS_KEYS[selected.displayStatus], STATUS_FALLBACKS[selected.displayStatus])}</dd>
                 </div>
               </dl>
-              <HypothesisLineage item={selected} byId={byId} t={t} locale={locale} book="falsification" />
+              <HypothesisLineage
+                item={selected}
+                byId={byId}
+                t={t}
+                locale={locale}
+                book="falsification"
+                includeVerify={false}
+              />
               <h3>{t("methods.provenanceVerifyTitle", "Verification commands")}</h3>
               <pre>
                 <code data-testid="falsification-drawer-command">{verifyCommandFor(selected)}</code>

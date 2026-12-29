@@ -31,11 +31,14 @@ const kalshiOnesided = await readJson("bfi-kalshi-mm/quoting-onesided-lag-idle-n
 const kalshiPairedFlatten = await readJson("bfi-kalshi-mm/quoting-paired-flatten-n556.json");
 const kalshiRegime = await readJson("bfi-kalshi-mm/regime-archetype-n556.json");
 const kalshiTimestamp = await readJson("bfi-kalshi-mm/quoting-intra-window-timestamp-n556.json");
+const kalshiScanner = await readJson("bfi-kalshi-mm/structural-scanner-census.json");
+const kalshiSubset = await readJson("bfi-kalshi-mm/subset-select-bucket-grid.json");
 const arbHolmDsr = await readJson("bfi-arbitrage/round9-holm-bh-dsr-ledger.json");
 const arbPowerAudit = await readJson("bfi-arbitrage/round9-power-audit.json");
 const arbRound10Holm = await readJson("bfi-arbitrage/round10-holm-bh-dsr-ledger.json");
 const arbLateOracle = await readJson("bfi-arbitrage/round10-late-oracle-family.json");
 const arbCompHarness = await readJson("bfi-arbitrage/round10-comp-harness.json");
+const arbFundingMonitor = await readJson("bfi-arbitrage/round11-btc-funding-monitor.json");
 const financeOverlays = [
   await readJson("bfi-finance-lab/round10-vrp-dispersion.json"),
   await readJson("bfi-finance-lab/round10-phase144-prospective.json"),
@@ -54,10 +57,18 @@ const financeOverlays = [
   await readJson("bfi-finance-lab/round15-joint-rw.json"),
   await readJson("bfi-finance-lab/round14-eurchf-har-rw.json"),
   await readJson("bfi-finance-lab/round16-phase151.json"),
+  await readJson("bfi-finance-lab/round15-eurchf-ortho-robust.json"),
+  await readJson("bfi-finance-lab/round18-phase153.json"),
+  await readJson("bfi-finance-lab/round19-phase154.json"),
+  await readJson("bfi-finance-lab/round20-phase155.json"),
+  await readJson("bfi-finance-lab/round21-phase156.json"),
+  await readJson("bfi-finance-lab/round22-phase157.json"),
 ];
 const sogliaOverlays = [
   await readJson("bfi-finance-agents/round6-soglia-fx-audit.json"),
   await readJson("bfi-finance-agents/round7-soglia-fx-size.json"),
+  await readJson("bfi-finance-agents/round8-soglia-regime-sign.json"),
+  await readJson("bfi-finance-agents/round9-soglia-xsection.json"),
 ];
 const sogliaHypotheses = sogliaOverlays.flatMap((doc) => doc.hypotheses ?? []);
 const overlayHypotheses = financeOverlays.flatMap((doc) => doc.hypotheses ?? []);
@@ -102,11 +113,11 @@ if (
 if (arbHolmDsr.verdict !== "UNSCORED" || arbHolmDsr.n !== 14 || arbPowerAudit.n_target !== 2854) {
   throw new Error("Arb #39/#40 overlays must pin Holm/DSR ledger n=14 UNSCORED and power-audit n80=2854.");
 }
-if (overlayHypotheses.length !== 46) {
-  throw new Error("Finance #19–#37 overlays must contribute exactly 46 falsification rows.");
+if (overlayHypotheses.length !== 57) {
+  throw new Error("Finance #19–#45 overlays must contribute exactly 57 falsification rows.");
 }
-if (sogliaHypotheses.length !== 2) {
-  throw new Error("SOGLIA FX #6/#7 overlays must contribute exactly 2 falsification rows.");
+if (sogliaHypotheses.length !== 4) {
+  throw new Error("SOGLIA FX #6–#9 overlays must contribute exactly 4 falsification rows.");
 }
 if (
   !holmBhLedger ||
@@ -180,6 +191,15 @@ if (arbRound10Holm.verdict !== "UNSCORED" || arbRound10Holm.n !== 18 || arbLateO
 if (kalshiRegime.verdict !== "UNSCORED" || kalshiTimestamp.verdict !== "UNSCORED") {
   throw new Error("Kalshi #12 overlays must stay UNSCORED.");
 }
+if (arbFundingMonitor.verdict !== "UNSCORED" || arbFundingMonitor.n !== 169) {
+  throw new Error("Arb #45 funding monitor must stay UNSCORED at n=169.");
+}
+if (kalshiScanner.verdict !== "UNSCORED" || kalshiScanner.n !== 136536) {
+  throw new Error("Kalshi #13 structural scanner must stay UNSCORED at n=136536.");
+}
+if (kalshiSubset.verdict !== "UNSCORED" || kalshiSubset.n !== 556) {
+  throw new Error("Kalshi #14 subset grid must stay UNSCORED at n=556.");
+}
 
 const hypotheses = [
   ...arb.hypotheses.map(fromArb),
@@ -188,6 +208,7 @@ const hypotheses = [
   fromArb(arbRound10Holm),
   fromArb(arbLateOracle),
   fromArb(arbCompHarness),
+  fromArb(arbFundingMonitor),
   ...finance.hypotheses.map(fromFinance),
   ...overlayHypotheses.map(fromFinance),
   ...sogliaHypotheses.map(fromSoglia),
@@ -199,6 +220,8 @@ const hypotheses = [
   fromKalshi(kalshiPairedFlatten),
   fromKalshi(kalshiRegime),
   fromKalshi(kalshiTimestamp),
+  fromKalshi(kalshiScanner),
+  fromKalshi(kalshiSubset),
 ].map(attachLineage);
 const ids = new Set();
 for (const item of hypotheses) {
@@ -311,7 +334,15 @@ function fromKalshi(item) {
     holdout: formatHoldout(item.holdout),
     n: item.n,
     nTarget: item.n_target,
-    registrationHash: item.freeze_hash ? `sha256:${item.freeze_hash}` : null,
+    registrationHash: item.freeze_hash
+      ? `sha256:${item.freeze_hash}`
+      : item.spec_hash
+        ? `sha256:${item.spec_hash}`
+        : item.sha
+          ? `sha256:${item.sha}`
+          : null,
+    sourceSha: item.sha ?? null,
+    methods: item.methods ?? [],
     metrics: [
       {
         label: "Effect",
@@ -367,7 +398,13 @@ function fromArb(item) {
     holdout,
     n: item.n,
     nTarget: item.n_target,
-    registrationHash: item.freeze_hash ? `sha256:${item.freeze_hash}` : null,
+    registrationHash: item.freeze_hash
+      ? `sha256:${item.freeze_hash}`
+      : item.sha
+        ? `sha256:${item.sha}`
+        : null,
+    sourceSha: item.sha ?? null,
+    methods: item.methods ?? [],
     metrics,
     verdict: arbVerdictCopy(item, displayStatus),
     note: item.holdout?.note ?? "",
@@ -387,7 +424,11 @@ function fromSoglia(item) {
 
 function fromFinance(item) {
   const result = item.result ?? {};
-  const displayStatus = displayStatusFromSample(result.verdict, result.n, item.n_target ?? null);
+  const n = result.n ?? item.n ?? null;
+  const displayStatus = displayStatusFromSample(result.verdict, n, item.n_target ?? null);
+  const specHash = item.spec_hash ?? null;
+  const sourceSha = item.sha ?? null;
+  const registrationHash = specHash ? `sha256:${specHash}` : sourceSha ? `sha256:${sourceSha}` : null;
   const metrics = [
     {
       label: "Effect",
@@ -396,13 +437,13 @@ function fromFinance(item) {
     },
     {
       label: "n",
-      value: result.n == null ? "—" : Number(result.n).toLocaleString("en-US"),
+      value: n == null ? "—" : Number(n).toLocaleString("en-US"),
       detail: "Source: ECB statistics",
     },
     {
       label: "Registration",
       value: item.registration ?? "unspecified",
-      detail: item.spec_hash ? `sha256:${item.spec_hash.slice(0, 12)}…` : "no spec hash",
+      detail: specHash ? `sha256:${specHash.slice(0, 12)}…` : sourceSha ? `commit ${sourceSha.slice(0, 12)}` : "no spec hash",
     },
   ];
   return {
@@ -412,12 +453,15 @@ function fromFinance(item) {
     prUrl: item.pr ? `https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/${item.pr}` : null,
     prLabel: item.pr ? `bfi-finance-lab#${item.pr}` : null,
     displayStatus,
-    labVerdict: result.verdict,
+    labVerdict: result.labVerdict ?? result.verdict,
     hypothesis: item.hypothesis,
     holdout: item.holdout ?? "Development origins 1–108; origin 109 frozen. Source: ECB statistics.",
-    n: result.n ?? null,
+    n,
     nTarget: item.n_target ?? null,
-    registrationHash: item.spec_hash ? `sha256:${item.spec_hash}` : null,
+    registrationHash,
+    sourceSha,
+    methods: item.methods ?? [],
+    registration: item.registration ?? null,
     ...(item.unmergedStacked === true ? { unmergedStacked: true } : {}),
     metrics,
     verdict: financeVerdictCopy(item, displayStatus),
@@ -428,7 +472,7 @@ function fromFinance(item) {
 }
 
 function displayStatusFromSample(verdict, n, nTarget) {
-  if (verdict === "UNSCORED") {
+  if (verdict === "UNSCORED" || verdict === "PRE-REG" || verdict === "pre_registered_unscored") {
     return "UNSCORED";
   }
   if (n != null && nTarget != null && n < nTarget) {
@@ -476,6 +520,9 @@ function financeVerdictCopy(item, displayStatus) {
     return `PASS of a pre-registered statistical gate only.${note} Evidence advancement denied. Not a trading edge.`;
   }
   if (displayStatus === "UNSCORED") {
+    if (item.registration === "pre_registered_unscored" || item.result?.labVerdict === "pre_registered_unscored") {
+      return `PRE-REG. Sealed future window; not scored.${note} Not a trading edge.`;
+    }
     return "UNSCORED. No holdout score has been published yet. Not a trading edge.";
   }
   if (displayStatus === "FAIL-N") {

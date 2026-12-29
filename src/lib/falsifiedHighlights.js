@@ -29,6 +29,24 @@ export const FALSIFIED_HIGHLIGHTS = [
       "The confirmation window has zero SNB floor days. Adding a floor dummy still leaves EURCHF orthogonal to USD plus global vol. Low-vol attenuation holds; the joint SNB claim does not.",
   },
   {
+    id: "fx-eurchf-ortho-robust",
+    bookId: "fx-eurchf-ortho-robust-v1",
+    title: "EURCHF orthogonality still fails 4/6 after robustness",
+    lab: "Finance Lab",
+    prLabel: "bfi-finance-lab#38",
+    summary:
+      "Replay p=0.473549. USD-only residualization and train-ex-floor restore some pairs, but 4/6 still fail. The SNB floor window has n=0. Not a trading edge.",
+  },
+  {
+    id: "fx-c11-rate-gap-closed",
+    bookId: "fx-c11-rate-gap-closed-v1",
+    title: "The C11 rate-gap closed after costs",
+    lab: "Finance Lab",
+    prLabel: "bfi-finance-lab#42",
+    summary:
+      "Phase 154 closed the C11 rate-gap claim. Family K Romano–Wolf is 2/8 at a negative 20 bp discovery. Confirmation at 5 bp is −0.0382%. Not a trading edge.",
+  },
+  {
     id: "soglia-fx-real-audit",
     bookId: "soglia-fx-real-audit-v1",
     title: "SOGLIA FX size control failed on 512 days",
@@ -61,7 +79,7 @@ export const SCOPE_NOTES = [
   {
     id: "hodge",
     title: "Hodge conjecture",
-    body: "Unrestricted Hodge remains open and is not claimed. Iteration 612 shows a type-(1,3) K3-type embedding as a negative control against remaining Weil half-twists, which stay (2,4,2) and not IHS. Prior locks 103/123/404/202 still hold. This is not a proof and not a counterexample.",
+    body: "Unrestricted Hodge remains open and is not claimed. Iteration 613 type-(1,3) CM even models have discs 64/4/2500 and Hodge (1,6,1). They are not Weil type (2,2). Prior locks 103/123/404/202 still hold. This is not a proof and not a counterexample.",
   },
   {
     id: "trading",

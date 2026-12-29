@@ -1,0 +1,84 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "bfi-finance-lab",
+  "pr": 40,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/40",
+  "sha": "150d74465f1aed5b61b3ab42c69e0ca1c52cbbc2",
+  "pinnedAt": "2026-12-29",
+  "note": "Phase 153 academic suite. Family J m=6 RW 1/6 (negative 20bp discovery). Confirmation 5bp \u22120.4633%. Experiment PASS of an economic-negative claim. Paper/research only. Not a trading edge.",
+  "hypotheses": [
+    {
+      "id": "fx-c11-cost-robust-v1",
+      "title": "C11 cost-robust confirmation (Family J RW 1/6, 5bp \u22120.4633%)",
+      "lab": "bfi-finance-lab",
+      "pr": 40,
+      "sha": "150d74465f1aed5b61b3ab42c69e0ca1c52cbbc2",
+      "predecessorId": "fx-phase151-academic-ledger-v1",
+      "verifyCommand": "make phase153-ledger",
+      "methods": [
+        "RW",
+        "Holm"
+      ],
+      "n": 2268,
+      "n_target": 2268,
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Phase 153 Family J m=6 Romano\u2013Wolf 1/6 (negative 20bp discovery). Confirmation 5bp \u22120.4633%. Experiment PASS / economic negative. Paper/research only. Not a trading edge. No live orders.",
+        "metrics": {
+          "family": "J",
+          "m": 6,
+          "romanoWolf": "1/6",
+          "confirmation5bp": "-0.4633%"
+        },
+        "n": 2268,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "C11 cost-robust confirmation (Family J RW 1/6, 5bp \u22120.4633%)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "registration": "retrospective"
+    },
+    {
+      "id": "fx-phase153-academic-ledger-v1",
+      "title": "Phase 153 academic ledger (Family J)",
+      "lab": "bfi-finance-lab",
+      "pr": 40,
+      "sha": "150d74465f1aed5b61b3ab42c69e0ca1c52cbbc2",
+      "predecessorId": "fx-c11-cost-robust-v1",
+      "verifyCommand": "make phase153-ledger",
+      "methods": [
+        "RW",
+        "Holm"
+      ],
+      "n": 6,
+      "n_target": 6,
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Pinned Phase 153 academic ledger. Family J RW 1/6. Confirmation 5bp \u22120.4633%. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "family": "J",
+          "m": 6,
+          "romanoWolf": "1/6"
+        },
+        "n": 6,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Phase 153 academic ledger (Family J)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "registration": "retrospective"
+    }
+  ]
+}

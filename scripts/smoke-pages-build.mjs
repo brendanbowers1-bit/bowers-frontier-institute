@@ -224,6 +224,26 @@ try {
   if (hodge612?.metrics?.[0]?.value !== "(1, 6, 1)" || hodge612.unmergedStacked !== true) {
     throw new Error("Published hypotheses.json is missing Hodge #71 type-(1,3) (1, 6, 1).");
   }
+  const orthoRobust = hypotheses.hypotheses.find((item) => item.id === "fx-eurchf-ortho-robust");
+  if (orthoRobust?.status !== "falsified" || !orthoRobust.metrics?.[0]?.value?.includes("4/6")) {
+    throw new Error("Published hypotheses.json is missing Finance #38 EURCHF ortho 4/6 FALSIFIED.");
+  }
+  const prereg = hypotheses.hypotheses.find((item) => item.id === "fx-phase157-2027-prereg");
+  if (prereg?.n !== 3 || !/PRE-REG/.test(prereg.verdict ?? "")) {
+    throw new Error("Published hypotheses.json is missing Finance #45 sealed 2027 PRE-REG.");
+  }
+  const hodge613 = hypotheses.hypotheses.find((item) => item.id === "hodge-iter-613-type13-cm");
+  if (hodge613?.metrics?.[0]?.value !== "64 / 4 / 2500" || hodge613.unmergedStacked !== true) {
+    throw new Error("Published hypotheses.json is missing Hodge #73 type-(1,3) CM discs 64 / 4 / 2500.");
+  }
+  const sogliaRegime = hypotheses.hypotheses.find((item) => item.id === "soglia-fx-regime-sign");
+  if (sogliaRegime?.metrics?.[2]?.value !== "24/24") {
+    throw new Error("Published hypotheses.json is missing SOGLIA #8 abs-move genuine_null 24/24.");
+  }
+  const scanner = hypotheses.hypotheses.find((item) => item.id === "kalshi-structural-scanner");
+  if (scanner?.n !== 136536) {
+    throw new Error("Published hypotheses.json is missing Kalshi #13 136,536-market census.");
+  }
   const hodge611 = hypotheses.hypotheses.find((item) => item.id === "hodge-iter-611-van-geemen");
   if (hodge611?.metrics?.[0]?.value !== "(2, 4, 2)" || hodge611.unmergedStacked !== true) {
     throw new Error("Published hypotheses.json is missing Hodge #69 half-twist (2, 4, 2).");

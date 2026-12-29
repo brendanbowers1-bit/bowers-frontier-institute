@@ -1,0 +1,39 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-agents#9 PR body. Cross-section rank + ensembles. Not recomputed. Not a trading edge.",
+  "pr": 9,
+  "sha": "c2d204864dd8758224e083bb10fa01a1a160d609",
+  "metric_hash": "999fd115f6113f9f71ba60a13b4af145a00a19d7e9ed97a9e6249e764e8a5f6a",
+  "oecd_csv_hash": "25e0ba78aa9e7f05577ade6d174b3549245751090b063af593fb09b527e3f88b",
+  "hypotheses": [
+    {
+      "id": "soglia-fx-xsection-rv20-v1",
+      "title": "SOGLIA FX cross-section RV20 abs-move (+27.24 bp, vol clustering)",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 9,
+      "sha": "c2d204864dd8758224e083bb10fa01a1a160d609",
+      "registration": "pre_registered",
+      "hypothesis": "On the pinned 8-pair ECB fixture, daily HML of lagged RV20 vs abs-move rejects Holm/BH/Romano–Wolf. Family A joint Holm/BH/RW 1/2/2. This is documented vol clustering, not a trading book.",
+      "holdout": "Public FX fixture 2,816 days, 8 pairs. Unmerged stacked PR bfi-finance-agents#9. Paper/research only; not a trading edge.",
+      "predecessorId": "soglia-fx-regime-sign-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-xsection",
+      "methods": ["Holm", "BH", "RW"],
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 2816,
+        "note": "Family A RV20 HML +27.23517019 bp Holm/BH/RW reject (joint 1/2/2). Family B ensembles Holm/BH/RW 6/10/6. Placebo FPR Family A 0.04/0.12, Family B 0.00/0.00. RV20 is vol clustering, not a trading book. Not a trading edge.",
+        "verdict": "PASS",
+        "rv20Bp": 27.23517019,
+        "familyA": "1/2/2",
+        "familyB": "6/10/6"
+      },
+      "spec_hash": "999fd115f6113f9f71ba60a13b4af145a00a19d7e9ed97a9e6249e764e8a5f6a"
+    }
+  ]
+}

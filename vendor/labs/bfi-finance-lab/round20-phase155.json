@@ -1,0 +1,86 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "bfi-finance-lab",
+  "pr": 43,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/43",
+  "sha": "b3b961c3beab832c0ac85bd1ccedb212b2a45e38",
+  "pinnedAt": "2026-12-29",
+  "note": "Phase 155. Family L confirmation 5bp \u22122.4535% FALSIFIED after costs, RW 0/8. Meta A\u2013K m=113 raw p<0.05 63 vs E[FD]=5.65. Paper/research only. Not a trading edge.",
+  "hypotheses": [
+    {
+      "id": "fx-lsv-forward-premium-slope-v1",
+      "title": "LSV forward-premium slope (Family L FALSIFIED after costs)",
+      "lab": "bfi-finance-lab",
+      "pr": 43,
+      "sha": "b3b961c3beab832c0ac85bd1ccedb212b2a45e38",
+      "predecessorId": "fx-rr-realized-skew-v1",
+      "verifyCommand": "make phase155-ledger",
+      "methods": [
+        "RW"
+      ],
+      "n": 2268,
+      "n_target": 2268,
+      "result": {
+        "verdict": "FALSIFIED",
+        "labVerdict": "fail",
+        "note": "Phase 155 Family L confirmation 5bp \u22122.4535% FALSIFIED after costs. Romano\u2013Wolf 0/8. Replication of the experiment is PASS; the economic claim is FALSIFIED. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "family": "L",
+          "m": 8,
+          "romanoWolf": "0/8",
+          "confirmation5bp": "-2.4535%"
+        },
+        "n": 2268,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "LSV forward-premium slope (Family L FALSIFIED after costs)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "registration": "retrospective"
+    },
+    {
+      "id": "fx-phase155-meta-ak-v1",
+      "title": "Phase 155 meta A\u2013K (m=113, Storey \u03c00=0.371681)",
+      "lab": "bfi-finance-lab",
+      "pr": 43,
+      "sha": "b3b961c3beab832c0ac85bd1ccedb212b2a45e38",
+      "predecessorId": "fx-lsv-forward-premium-slope-v1",
+      "verifyCommand": "make phase155-ledger",
+      "methods": [
+        "Holm",
+        "BH"
+      ],
+      "n": 113,
+      "n_target": 113,
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Meta A\u2013K m=113 raw p<0.05 63 vs E[FD]=5.65. Storey \u03c00=0.371681. HLZ |t|\u22653 42 (6 positive, all overlapping C11). Paper/research only. Not a trading edge. No live orders.",
+        "metrics": {
+          "m": 113,
+          "rawP05": 63,
+          "expectedFd": 5.65,
+          "storeyPi0": 0.371681,
+          "hlzT3": 42,
+          "hlzPositive": 6
+        },
+        "n": 113,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Phase 155 meta A\u2013K (m=113, Storey \u03c00=0.371681)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "registration": "retrospective"
+    }
+  ]
+}

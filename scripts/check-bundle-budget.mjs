@@ -58,6 +58,22 @@ if (html && !html.includes('id="root"')) {
   fail("Built HTML is missing the React root.");
 }
 
+if (html && /modulepreload[^>]+charts-/.test(html)) {
+  fail("index.html must not modulepreload a shared Recharts chunk on first paint.");
+}
+
+if (html && /modulepreload[^>]+DashboardPlots-/.test(html)) {
+  fail("index.html must not modulepreload the lazy Recharts plots chunk on first paint.");
+}
+
+const mainSrc = html.match(/src="[^"]*\/(main-[^"]+\.js)"/);
+if (mainSrc) {
+  const mainJs = await readFile(join(DIST, "assets", mainSrc[1]), "utf8").catch(() => "");
+  if (/from"\.\/(?:charts-|DashboardPlots-)/.test(mainJs)) {
+    fail("main must not statically import Recharts; DashboardPlots.jsx is a lazy split.");
+  }
+}
+
 const health = await readFile(join(DIST, "health.json"), "utf8").catch(() => {
   fail("dist/health.json is missing from the static artifact.");
   return "";

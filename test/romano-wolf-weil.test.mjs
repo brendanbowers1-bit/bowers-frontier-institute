@@ -64,6 +64,10 @@ test("Weil obstruction map is scoped to verified certificate counts and keeps un
   assert.deepEqual(WEIL_OBSTRUCTION.type13.hodgeNumbers, [1, 6, 1]);
   assert.equal(WEIL_OBSTRUCTION.type13.k3Type, true);
   assert.equal(WEIL_OBSTRUCTION.type13.remainingWeilIhs, false);
+  assert.deepEqual(WEIL_OBSTRUCTION.type13Cm.evenModelDiscs, [64, 4, 2500]);
+  assert.deepEqual(WEIL_OBSTRUCTION.type13Cm.hodgeNumbers, [1, 6, 1]);
+  assert.equal(WEIL_OBSTRUCTION.type13Cm.weilType22, false);
+  assert.equal(WEIL_OBSTRUCTION.type13Cm.unrestrictedHodge, "open");
 });
 
 test("Grand joint Romano–Wolf panel pins published 6/41, A–F 10/53, and genuine_null from SOGLIA #7 only", () => {

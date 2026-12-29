@@ -7,7 +7,7 @@
   "noRealFunds": true,
   "noExchangeApiKeys": true,
   "noTradingSignals": true,
-  "pinnedAt": "2026-12-29T16:00:00Z",
+  "pinnedAt": "2026-12-29T18:00:00Z",
   "sources": [
     {
       "lab": "bfi-arbitrage",
@@ -27,7 +27,8 @@
         "round9-power-audit.json",
         "round10-holm-bh-dsr-ledger.json",
         "round10-late-oracle-family.json",
-        "round10-comp-harness.json"
+        "round10-comp-harness.json",
+        "round11-btc-funding-monitor.json"
       ],
       "registrySha": "7a347f4e15829fc5135f2e9a0bf7b030748bdd31",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
@@ -110,6 +111,16 @@
             "pm-comp-collection-harness-v1"
           ],
           "note": "Collection harness; no freeze of xvenue/rule-divergence. P&L UNSCORED."
+        },
+        {
+          "sha": "8a7ecc294fa8e6844434af0a8b62f47a3d75a4a6",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/45",
+          "unmergedStacked": true,
+          "ids": [
+            "pm-btc-funding-spread-monitor",
+            "pm-btc-funding-spread-monitor-v1"
+          ],
+          "note": "Paper monitor 0/169 hits. Not a scored hypothesis. Funding-carry stays FAIL-N n=16."
         }
       ]
     },
@@ -140,7 +151,13 @@
         "round14-ewma-decomp.json",
         "round15-joint-rw.json",
         "round14-eurchf-har-rw.json",
-        "round16-phase151.json"
+        "round16-phase151.json",
+        "round15-eurchf-ortho-robust.json",
+        "round18-phase153.json",
+        "round19-phase154.json",
+        "round20-phase155.json",
+        "round21-phase156.json",
+        "round22-phase157.json"
       ],
       "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -332,6 +349,71 @@
             "fx-phase151-academic-ledger",
             "fx-phase151-academic-ledger-v1"
           ]
+        },
+        {
+          "sha": "881be6a5283fcf1158675595759c4da7fdbebd83",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/38",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-eurchf-ortho-robust",
+            "fx-eurchf-ortho-robust-v1",
+            "fx-rw-baiperron-rolling",
+            "fx-rw-baiperron-rolling-v1",
+            "fx-har-slope-cs-resid",
+            "fx-har-slope-cs-resid-v1"
+          ]
+        },
+        {
+          "sha": "150d74465f1aed5b61b3ab42c69e0ca1c52cbbc2",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/40",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-c11-cost-robust",
+            "fx-c11-cost-robust-v1",
+            "fx-phase153-academic-ledger",
+            "fx-phase153-academic-ledger-v1"
+          ]
+        },
+        {
+          "sha": "eff3abb3f64f4415c5861c10f3157ef7b0dcd522",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/42",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-c11-rate-gap-closed",
+            "fx-c11-rate-gap-closed-v1",
+            "fx-rr-realized-skew",
+            "fx-rr-realized-skew-v1"
+          ]
+        },
+        {
+          "sha": "b3b961c3beab832c0ac85bd1ccedb212b2a45e38",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/43",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-lsv-forward-premium-slope",
+            "fx-lsv-forward-premium-slope-v1",
+            "fx-phase155-meta-ak",
+            "fx-phase155-meta-ak-v1"
+          ]
+        },
+        {
+          "sha": "6baadc08ae93a183b0fb66ef0414b60451fb1b57",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/44",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-phase156-decompose-meta",
+            "fx-phase156-decompose-meta-v1"
+          ]
+        },
+        {
+          "sha": "12750cce713854665aa46e4ade4d4887d95446ec",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/45",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-phase157-2027-prereg",
+            "fx-phase157-2027-prereg-v1"
+          ],
+          "note": "Sealed 2027 pre-registration. scored_on_2027=false. PRE-REG, not a PASS."
         }
       ]
     },
@@ -362,7 +444,8 @@
         "iter-609-schoen-qsqrt3.json",
         "iter-610-remaining-weil.json",
         "iter-611-van-geemen.json",
-        "iter-612-type13.json"
+        "iter-612-type13.json",
+        "iter-613-type13-cm.json"
       ],
       "freshness": {
         "headBranchPrefix": "cursor/hodge-",
@@ -432,6 +515,14 @@
           "ids": [
             "hodge-iter-612-type13"
           ]
+        },
+        {
+          "sha": "eb4bc13c1ad92162eb7cd0420584bf9066c2c35f",
+          "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/73",
+          "unmergedStacked": true,
+          "ids": [
+            "hodge-iter-613-type13-cm"
+          ]
         }
       ]
     },
@@ -448,7 +539,9 @@
         "quoting-onesided-lag-idle-n556.json",
         "quoting-paired-flatten-n556.json",
         "regime-archetype-n556.json",
-        "quoting-intra-window-timestamp-n556.json"
+        "quoting-intra-window-timestamp-n556.json",
+        "structural-scanner-census.json",
+        "subset-select-bucket-grid.json"
       ],
       "registrySha": "0fea7451abea067023a727246daf6b45f074d6b5",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
@@ -472,6 +565,26 @@
             "kalshi-quoting-intra-window-timestamp",
             "kalshi-quoting-intra-window-timestamp-v1"
           ]
+        },
+        {
+          "sha": "fd7d5b22373a6dc6b82d2059ebb9d8bf8e3e73c9",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/13",
+          "unmergedStacked": true,
+          "ids": [
+            "kalshi-structural-scanner",
+            "kalshi-structural-scanner-v1"
+          ],
+          "note": "136,536-market census. 0 after-fee taker arbs. NO_ARB UNSCORED. Full census hash not published."
+        },
+        {
+          "sha": "9404742ec747371dd54a3fb68ce70fa9ffd75d97",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/14",
+          "unmergedStacked": true,
+          "ids": [
+            "kalshi-subset-select-bucket-grid",
+            "kalshi-subset-select-bucket-grid-v1"
+          ],
+          "note": "0/24 subset completion cells. Quoting hyp UNSCORED. Sibling of #13; bases on #12."
         }
       ]
     },
@@ -484,7 +597,9 @@
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/6",
       "files": [
         "round6-soglia-fx-audit.json",
-        "round7-soglia-fx-size.json"
+        "round7-soglia-fx-size.json",
+        "round8-soglia-regime-sign.json",
+        "round9-soglia-xsection.json"
       ],
       "overlays": [
         {
@@ -503,6 +618,24 @@
           "ids": [
             "soglia-fx-size-cal",
             "soglia-fx-size-cal-v1"
+          ]
+        },
+        {
+          "sha": "e855997da058b202c03301d3320928ecac997631",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/8",
+          "unmergedStacked": true,
+          "ids": [
+            "soglia-fx-regime-sign",
+            "soglia-fx-regime-sign-v1"
+          ]
+        },
+        {
+          "sha": "c2d204864dd8758224e083bb10fa01a1a160d609",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/9",
+          "unmergedStacked": true,
+          "ids": [
+            "soglia-fx-xsection-rv20",
+            "soglia-fx-xsection-rv20-v1"
           ]
         }
       ]

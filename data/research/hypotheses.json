@@ -17,7 +17,7 @@
     "noRealFunds": true,
     "noExchangeApiKeys": true,
     "noTradingSignals": true,
-    "pinnedAt": "2026-12-29T16:00:00Z",
+    "pinnedAt": "2026-12-29T18:00:00Z",
     "sources": [
       {
         "lab": "bfi-arbitrage",
@@ -37,7 +37,8 @@
           "round9-power-audit.json",
           "round10-holm-bh-dsr-ledger.json",
           "round10-late-oracle-family.json",
-          "round10-comp-harness.json"
+          "round10-comp-harness.json",
+          "round11-btc-funding-monitor.json"
         ],
         "registrySha": "7a347f4e15829fc5135f2e9a0bf7b030748bdd31",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
@@ -120,6 +121,16 @@
               "pm-comp-collection-harness-v1"
             ],
             "note": "Collection harness; no freeze of xvenue/rule-divergence. P&L UNSCORED."
+          },
+          {
+            "sha": "8a7ecc294fa8e6844434af0a8b62f47a3d75a4a6",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/45",
+            "unmergedStacked": true,
+            "ids": [
+              "pm-btc-funding-spread-monitor",
+              "pm-btc-funding-spread-monitor-v1"
+            ],
+            "note": "Paper monitor 0/169 hits. Not a scored hypothesis. Funding-carry stays FAIL-N n=16."
           }
         ]
       },
@@ -150,7 +161,13 @@
           "round14-ewma-decomp.json",
           "round15-joint-rw.json",
           "round14-eurchf-har-rw.json",
-          "round16-phase151.json"
+          "round16-phase151.json",
+          "round15-eurchf-ortho-robust.json",
+          "round18-phase153.json",
+          "round19-phase154.json",
+          "round20-phase155.json",
+          "round21-phase156.json",
+          "round22-phase157.json"
         ],
         "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -342,6 +359,71 @@
               "fx-phase151-academic-ledger",
               "fx-phase151-academic-ledger-v1"
             ]
+          },
+          {
+            "sha": "881be6a5283fcf1158675595759c4da7fdbebd83",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/38",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-eurchf-ortho-robust",
+              "fx-eurchf-ortho-robust-v1",
+              "fx-rw-baiperron-rolling",
+              "fx-rw-baiperron-rolling-v1",
+              "fx-har-slope-cs-resid",
+              "fx-har-slope-cs-resid-v1"
+            ]
+          },
+          {
+            "sha": "150d74465f1aed5b61b3ab42c69e0ca1c52cbbc2",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/40",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-c11-cost-robust",
+              "fx-c11-cost-robust-v1",
+              "fx-phase153-academic-ledger",
+              "fx-phase153-academic-ledger-v1"
+            ]
+          },
+          {
+            "sha": "eff3abb3f64f4415c5861c10f3157ef7b0dcd522",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/42",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-c11-rate-gap-closed",
+              "fx-c11-rate-gap-closed-v1",
+              "fx-rr-realized-skew",
+              "fx-rr-realized-skew-v1"
+            ]
+          },
+          {
+            "sha": "b3b961c3beab832c0ac85bd1ccedb212b2a45e38",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/43",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-lsv-forward-premium-slope",
+              "fx-lsv-forward-premium-slope-v1",
+              "fx-phase155-meta-ak",
+              "fx-phase155-meta-ak-v1"
+            ]
+          },
+          {
+            "sha": "6baadc08ae93a183b0fb66ef0414b60451fb1b57",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/44",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-phase156-decompose-meta",
+              "fx-phase156-decompose-meta-v1"
+            ]
+          },
+          {
+            "sha": "12750cce713854665aa46e4ade4d4887d95446ec",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/45",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-phase157-2027-prereg",
+              "fx-phase157-2027-prereg-v1"
+            ],
+            "note": "Sealed 2027 pre-registration. scored_on_2027=false. PRE-REG, not a PASS."
           }
         ]
       },
@@ -372,7 +454,8 @@
           "iter-609-schoen-qsqrt3.json",
           "iter-610-remaining-weil.json",
           "iter-611-van-geemen.json",
-          "iter-612-type13.json"
+          "iter-612-type13.json",
+          "iter-613-type13-cm.json"
         ],
         "freshness": {
           "headBranchPrefix": "cursor/hodge-",
@@ -442,6 +525,14 @@
             "ids": [
               "hodge-iter-612-type13"
             ]
+          },
+          {
+            "sha": "eb4bc13c1ad92162eb7cd0420584bf9066c2c35f",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/73",
+            "unmergedStacked": true,
+            "ids": [
+              "hodge-iter-613-type13-cm"
+            ]
           }
         ]
       },
@@ -458,7 +549,9 @@
           "quoting-onesided-lag-idle-n556.json",
           "quoting-paired-flatten-n556.json",
           "regime-archetype-n556.json",
-          "quoting-intra-window-timestamp-n556.json"
+          "quoting-intra-window-timestamp-n556.json",
+          "structural-scanner-census.json",
+          "subset-select-bucket-grid.json"
         ],
         "registrySha": "0fea7451abea067023a727246daf6b45f074d6b5",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
@@ -482,6 +575,26 @@
               "kalshi-quoting-intra-window-timestamp",
               "kalshi-quoting-intra-window-timestamp-v1"
             ]
+          },
+          {
+            "sha": "fd7d5b22373a6dc6b82d2059ebb9d8bf8e3e73c9",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/13",
+            "unmergedStacked": true,
+            "ids": [
+              "kalshi-structural-scanner",
+              "kalshi-structural-scanner-v1"
+            ],
+            "note": "136,536-market census. 0 after-fee taker arbs. NO_ARB UNSCORED. Full census hash not published."
+          },
+          {
+            "sha": "9404742ec747371dd54a3fb68ce70fa9ffd75d97",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/14",
+            "unmergedStacked": true,
+            "ids": [
+              "kalshi-subset-select-bucket-grid",
+              "kalshi-subset-select-bucket-grid-v1"
+            ],
+            "note": "0/24 subset completion cells. Quoting hyp UNSCORED. Sibling of #13; bases on #12."
           }
         ]
       },
@@ -494,7 +607,9 @@
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/6",
         "files": [
           "round6-soglia-fx-audit.json",
-          "round7-soglia-fx-size.json"
+          "round7-soglia-fx-size.json",
+          "round8-soglia-regime-sign.json",
+          "round9-soglia-xsection.json"
         ],
         "overlays": [
           {
@@ -513,6 +628,24 @@
             "ids": [
               "soglia-fx-size-cal",
               "soglia-fx-size-cal-v1"
+            ]
+          },
+          {
+            "sha": "e855997da058b202c03301d3320928ecac997631",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/8",
+            "unmergedStacked": true,
+            "ids": [
+              "soglia-fx-regime-sign",
+              "soglia-fx-regime-sign-v1"
+            ]
+          },
+          {
+            "sha": "c2d204864dd8758224e083bb10fa01a1a160d609",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/9",
+            "unmergedStacked": true,
+            "ids": [
+              "soglia-fx-xsection-rv20",
+              "soglia-fx-xsection-rv20-v1"
             ]
           }
         ]
@@ -550,6 +683,7 @@
         }
       ],
       "verdict": "OPEN. Van Luijk still yields 10 ≤ ρ(S_3/ℂ) ≤ 13. Extra Frobenius traces at 19–41 do not exclude 13 or 12. The integer is not identified. The Hodge conjecture remains open. Paper only; not a proof.",
+      "sourceSha": "cf117b0974db64148d41e4f899cbd5e0a314bafb",
       "predecessorId": null,
       "verifyCommand": "cat PIN.json"
     },
@@ -582,6 +716,7 @@
         }
       ],
       "verdict": "OPEN. End_Hdg(T)=Q. Rational Hodge classes on S₃×S₃ have dimension 2+10²+1=103 and are all algebraic. The unrestricted rational Hodge conjecture remains open. Paper only; not a proof.",
+      "sourceSha": "cf117b0974db64148d41e4f899cbd5e0a314bafb",
       "predecessorId": null,
       "verifyCommand": "cat PIN.json"
     },
@@ -614,6 +749,7 @@
         }
       ],
       "verdict": "OPEN. Archived fivefold count 126 is a false degree-4 RM reconstruction. Corrected count is 123. The unrestricted rational Hodge conjecture remains open. Paper only; not a proof.",
+      "sourceSha": "cf117b0974db64148d41e4f899cbd5e0a314bafb",
       "predecessorId": "hodge-picard-bound",
       "verifyCommand": "cat PIN.json"
     },
@@ -646,6 +782,7 @@
         }
       ],
       "verdict": "OPEN. Fermat×Fermat has 404 Hodge classes; extra CM classes are generated by known algebraic cycles. The unrestricted rational Hodge conjecture remains open. Paper only; not a proof.",
+      "sourceSha": "cf117b0974db64148d41e4f899cbd5e0a314bafb",
       "predecessorId": "hodge-picard-bound",
       "verifyCommand": "cat PIN.json"
     },
@@ -678,6 +815,7 @@
         }
       ],
       "verdict": "OPEN. Registered test, not a counterexample. The class is certified not to lie in NS∪NS. No cycle was found. The unrestricted Hodge conjecture remains open. Paper only.",
+      "sourceSha": "cf117b0974db64148d41e4f899cbd5e0a314bafb",
       "predecessorId": "hodge-end-hdg",
       "verifyCommand": "cat PIN.json"
     },
@@ -711,6 +849,7 @@
         }
       ],
       "verdict": "OPEN. Product formula 103/123/404 is preserved. Split disc-1 Weil plane is rank 2 type (2,2). Unrestricted rational Hodge conjecture remains open. Unmerged stacked PR. Paper only; not a proof.",
+      "sourceSha": "760964255034bbb4778747eeaee896e8f789a700",
       "predecessorId": "hodge-fivefold-123",
       "verifyCommand": "python3 research/scripts/verify_608.py"
     },
@@ -744,6 +883,7 @@
         }
       ],
       "verdict": "OPEN. Registered test HC-606-nonsplit, not a counterexample. Three non-split discs (5/2/2) and Q(i) disc 3 stay open. 16 wrong signatures rejected. Unrestricted Hodge remains open. Unmerged stacked PR. Paper only.",
+      "sourceSha": "a2854fa49a8bbe637142318028659a4a743cd25e",
       "predecessorId": "hodge-iter-605-product-formula",
       "verifyCommand": "python3 research/scripts/verify_608.py"
     },
@@ -777,6 +917,7 @@
         }
       ],
       "verdict": "OPEN. SU(2,2) H⁴ decomposition is classified. Split disc-1 is algebraic on E⁴. Non-split algebraicity and the unrestricted rational Hodge conjecture remain open. Unmerged stacked PR. Paper only; not a proof.",
+      "sourceSha": "bab63845797f76ed0f6a825597f886f6e867765f",
       "predecessorId": "hodge-iter-606-nonsplit-weil",
       "verifyCommand": "python3 research/scripts/verify_608.py"
     },
@@ -810,6 +951,7 @@
         }
       ],
       "verdict": "OPEN. dim H^{2,2}(S₃×F)=202, Hom=0, all algebraic. BBF discs 2 and 6. 103/123/404 preserved. Non-split algebraicity and the unrestricted rational Hodge conjecture remain open. Unmerged stacked PR. Paper only; not a proof.",
+      "sourceSha": "417833b18a2525875cc78154ae89a23bf59291be",
       "predecessorId": "hodge-iter-607-mt-decomposition",
       "verifyCommand": "python3 research/scripts/verify_608.py"
     },
@@ -843,6 +985,7 @@
         }
       ],
       "verdict": "OPEN. Hom-cups hit Q(i) and miss Q(sqrt(-3)). No lab cycle. Algebraicity and unrestricted Hodge remain open. Unmerged stacked PR. Paper only; not a proof.",
+      "sourceSha": "46a3287b57792771dfee584fedcc91ef4d9be720",
       "predecessorId": "hodge-iter-608-k3-mt-kummer",
       "verifyCommand": "python3 research/scripts/verify_609.py"
     },
@@ -876,6 +1019,7 @@
         }
       ],
       "verdict": "OPEN. Remaining members Q(sqrt(-2))/Q(i)/Q(sqrt(-5)) with discs 5/3/2. No Schoen, Markman, or Hom-cups cycle. Numerical Poincaré d=2 equals BBF 2 is not a cycle. Unrestricted Hodge remains open. Unmerged stacked PR. Paper only; not a proof.",
+      "sourceSha": "35c3f0565b1c4e16f7af7806be152060e606796b",
       "predecessorId": "hodge-iter-609-schoen-qsqrt3",
       "verifyCommand": "python3 research/scripts/verify_610.py"
     },
@@ -909,6 +1053,7 @@
         }
       ],
       "verdict": "OPEN. Half-twist Hodge numbers (2,4,2) on rank 8 — not K3 type. Signature (4,4), disc class 1, odd, c2=-1. No lab cycle. Unrestricted Hodge remains open. Unmerged stacked PR. Paper only; not a proof.",
+      "sourceSha": "a59540eaba855a634a538f1590e71f73b55f443c",
       "predecessorId": "hodge-iter-610-remaining-weil",
       "verifyCommand": "python3 research/scripts/verify_611.py"
     },
@@ -942,6 +1087,7 @@
         }
       ],
       "verdict": "OPEN as a statistical PASS of Romano–Wolf block-length sensitivity 16/16. Unmerged stacked PR #31. Not a trading edge.",
+      "sourceSha": "486af1663a7735c1525f856a0174e84dbe9e2030",
       "predecessorId": "fx-romano-wolf-ledger",
       "verifyCommand": "python3 scripts/validate_fx_rw_block_sensitivity.py"
     },
@@ -975,6 +1121,7 @@
         }
       ],
       "verdict": "OPEN as a statistical PASS of VRP Clark-West cost/regime/factor stress. OOS 6/6 at 5/10/25 bps, breakeven 50 bps. Unmerged stacked PR #31. Not a trading edge.",
+      "sourceSha": "486af1663a7735c1525f856a0174e84dbe9e2030",
       "predecessorId": "fx-vrp-idiosyncratic-resid",
       "verifyCommand": "python3 scripts/validate_fx_vrp_cw_stress.py"
     },
@@ -1008,6 +1155,7 @@
         }
       ],
       "verdict": "FALSIFIED. Downside RS⁻ expanding/rolling 6/6, SPA p=0, RW 6/6. Upside RS⁺ also expanding 6/6, SPA p=0, RW 6/6. Unmerged stacked PR #31. Not a trading edge.",
+      "sourceSha": "486af1663a7735c1525f856a0174e84dbe9e2030",
       "predecessorId": "fx-vrp-cw-cost-regime-factor",
       "verifyCommand": "python3 scripts/validate_fx_vrp_semivariance_asymm.py"
     },
@@ -1041,6 +1189,7 @@
         }
       ],
       "verdict": "OPEN as a published Romano–Wolf academic ledger pin. Family A RW 0/6, B RW 1/16, C RW 0/6. Unmerged stacked PR #32. Not a trading edge.",
+      "sourceSha": "fb1a1c31658ee72f89f61c332902ddc3877a4441",
       "predecessorId": "fx-phase147-academic-suite",
       "verifyCommand": "python3 scripts/validate_phase148_academic_suite.py"
     },
@@ -1074,6 +1223,7 @@
         }
       ],
       "verdict": "OPEN as a published EWMA decomposition pin. Family D RW 7/7 remain worse than static. Family E RW 1/6. Unmerged stacked PR #34. Not a trading edge.",
+      "sourceSha": "bf373926e20e4a4461df028b52a5bc189b1c1c1c",
       "predecessorId": "fx-phase148-academic-rw",
       "verifyCommand": "python3 scripts/validate_phase149_academic_suite.py"
     },
@@ -1107,6 +1257,7 @@
         }
       ],
       "verdict": "OPEN as a published grand-joint Romano–Wolf pin, not a confirmatory holdout. Primary b=10 RW 6/41. Family F 0/12 beat static 100%. Unmerged stacked PR #35. Not a trading edge.",
+      "sourceSha": "ea699a75bee08cce204a0f1689b54760cd1133f8",
       "predecessorId": "fx-phase149-ewma-decomp",
       "verifyCommand": "python3 scripts/validate_phase150_academic_suite.py"
     },
@@ -1140,6 +1291,7 @@
         }
       ],
       "verdict": "UNSCORED as a published Holm/BH/DSR diagnostic ledger. Holm ∩ PASS-bar none. Confirmed after-fee edge: no. Unmerged stacked PR #39. Not a trading edge.",
+      "sourceSha": "fb9677bc2e9e43c4feeab04066be574906326cf2",
       "predecessorId": null,
       "verifyCommand": "PYTHONPATH=. python3 -m research.falsification.multiple_testing write"
     },
@@ -1173,6 +1325,7 @@
         }
       ],
       "verdict": "UNSCORED. Power/MDE audit pins n80=2854 to clear 170.5 bps. Historical n=80/200/800 are underpowered. Complement hyp frozen unscored. Unmerged stacked PR #40. Not a trading edge.",
+      "sourceSha": "078767532025b82e865d3c631e8e60481e107cd6",
       "predecessorId": "arb-holm-bh-dsr-ledger",
       "verifyCommand": "PYTHONPATH=. python3 -m research.power_audit"
     },
@@ -1206,6 +1359,7 @@
         }
       ],
       "verdict": "FALSIFIED. n=556. After-fee mean −$1.52 / 100. CI [−$2.10, −$1.04]. DSR 0.00. Unmerged stacked PR #11. Not a trading edge.",
+      "sourceSha": "0753bbe4ebc718658f04cd288671a9ca7df9e467",
       "predecessorId": "kalshi-quoting-onesided-lag-idle",
       "verifyCommand": "make paired-flatten-fixture"
     },
@@ -1239,6 +1393,7 @@
         }
       ],
       "verdict": "FALSIFIED. SNB peg/floor does not explain EURCHF orthogonality after 2017. Unmerged stacked PR #36. Not a trading edge.",
+      "sourceSha": "8d8f622067a59929b4a5c092214c13e022498f18",
       "predecessorId": "fx-vrp-cw-cost-regime-factor",
       "verifyCommand": "python3 scripts/validate_fx_eurchf_ortho_lowvol.py"
     },
@@ -1272,6 +1427,7 @@
         }
       ],
       "verdict": "OPEN as a statistical PASS of HAR term-slope plus CS RV dispersion. Unmerged stacked PR #36. Not a trading edge.",
+      "sourceSha": "8d8f622067a59929b4a5c092214c13e022498f18",
       "predecessorId": "fx-har-shrink-factor",
       "verifyCommand": "python3 scripts/validate_fx_har_term_slope_dispersion.py"
     },
@@ -1305,6 +1461,7 @@
         }
       ],
       "verdict": "OPEN as a statistical PASS of RW-survivor regime stability 15/16 Andrews. Unmerged stacked PR #36. Not a trading edge.",
+      "sourceSha": "8d8f622067a59929b4a5c092214c13e022498f18",
       "predecessorId": "fx-rw-block-sensitivity",
       "verifyCommand": "python3 scripts/validate_fx_rw_survivor_regime.py"
     },
@@ -1338,6 +1495,7 @@
         }
       ],
       "verdict": "OPEN as a published impossibility-frontier pin, not a confirmatory holdout. 0/20 cells beat static 100%. Unmerged stacked PR #37. Not a trading edge.",
+      "sourceSha": "621785002441c04799374fbf5fa5f541c3db3782",
       "predecessorId": "fx-phase150-grand-joint",
       "verifyCommand": "python3 scripts/validate_phase151_academic_suite.py"
     },
@@ -1371,6 +1529,7 @@
         }
       ],
       "verdict": "OPEN as a published power/MDE pin. c10 is underpowered for joint control, not a genuine null. Unmerged stacked PR #37. Not a trading edge.",
+      "sourceSha": "621785002441c04799374fbf5fa5f541c3db3782",
       "predecessorId": "fx-phase151-utility-frontier",
       "verifyCommand": "python3 scripts/validate_phase151_academic_suite.py"
     },
@@ -1404,6 +1563,7 @@
         }
       ],
       "verdict": "OPEN as a published Phase 151 ledger pin. Family G 27/27 worse than static. Family H 1/6. A–F joint 10/53. Unmerged stacked PR #37. Not a trading edge.",
+      "sourceSha": "621785002441c04799374fbf5fa5f541c3db3782",
       "predecessorId": "fx-c10-joint-power-mde",
       "verifyCommand": "python3 scripts/validate_phase151_academic_suite.py"
     },
@@ -1437,6 +1597,7 @@
         }
       ],
       "verdict": "OPEN. Type-(1,3) Hodge numbers (1,6,1) on rank 8 — K3 type. Remaining Weil HT (2,4,2) is not IHS. No lab cycle. Unrestricted Hodge remains open. Unmerged stacked PR. Paper only; not a proof.",
+      "sourceSha": "e1ae978dd8fca97e79c846745b5127afbb4b6fd1",
       "predecessorId": "hodge-iter-611-van-geemen",
       "verifyCommand": "python3 research/scripts/verify_612.py"
     },
@@ -1470,6 +1631,7 @@
         }
       ],
       "verdict": "FALSIFIED. Placebo FPR fails the pre-registered size band. Zero after-cost rejections are not an edge. Unmerged stacked PR #6. Not a trading edge.",
+      "sourceSha": "d553f5d2d201acfa95a128fa90b10c8a85e21928",
       "predecessorId": null,
       "verifyCommand": "python3 -m soglia.verify --fixture public-fx-512"
     },
@@ -1503,6 +1665,7 @@
         }
       ],
       "verdict": "OPEN as a published size-calibration PASS. GBPUSD/USDMXN 2 bp genuine_null. Zero rejections is not a trading edge. Unmerged stacked PR #7.",
+      "sourceSha": "44d1d63b2f5c97f1013265dd7b60211a717c4e52",
       "predecessorId": "soglia-fx-real-audit",
       "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816"
     },
@@ -1536,6 +1699,7 @@
         }
       ],
       "verdict": "UNSCORED as a published Holm/BH/DSR diagnostic ledger. Holm ∩ PASS-bar none. Confirmed after-fee edge: no. Unmerged stacked PR #41. Not a trading edge.",
+      "sourceSha": "d9ace5ae72ef8d52bc97e4b4819b0b45de459606",
       "predecessorId": "arb-holm-bh-dsr-ledger",
       "verifyCommand": "PYTHONPATH=. python3 -m research.falsification.multiple_testing write"
     },
@@ -1569,6 +1733,7 @@
         }
       ],
       "verdict": "FAIL-N. n=22 missed n_target=200. Holm rejects none. Unmerged stacked PR #42. Not a trading edge.",
+      "sourceSha": "1f211b7d1e14f731e7488e663d0312a64ce6c373",
       "predecessorId": "arb-power-audit-n2854",
       "verifyCommand": "PYTHONPATH=. python3 run_pm_latefam.py --from-observations pm_latefam/recorded/pin_replay.json"
     },
@@ -1602,6 +1767,7 @@
         }
       ],
       "verdict": "UNSCORED. Collection harness; no freeze. n=0 toward n80=2854. Unmerged stacked PR #43. Not a trading edge.",
+      "sourceSha": "905c7bc5a20832ed09f5a948341996bfd40ea585",
       "predecessorId": "arb-late-oracle-family",
       "verifyCommand": "PYTHONPATH=. python3 -m research.comp_harness"
     },
@@ -1635,6 +1801,7 @@
         }
       ],
       "verdict": "UNSCORED. Diagnostic does not license a leftover-marking hyp. Unmerged stacked PR #12. Not a trading edge.",
+      "sourceSha": "446306886cd1ce163534a4b49a99e09ea3f15134",
       "predecessorId": "kalshi-quoting-paired-flatten",
       "verifyCommand": "make regime-decomp-fixture"
     },
@@ -1668,8 +1835,587 @@
         }
       ],
       "verdict": "UNSCORED. Frozen before any look at this variant's P&L. Unmerged stacked PR #12. Not a trading edge.",
+      "sourceSha": "446306886cd1ce163534a4b49a99e09ea3f15134",
       "predecessorId": "kalshi-regime-archetype",
       "verifyCommand": "make regime-decomp-fixture"
+    },
+    {
+      "id": "fx-eurchf-ortho-robust",
+      "title": "EURCHF orthogonality robustness (4/6 still fail)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/38",
+      "prLabel": "bfi-finance-lab#38",
+      "status": "falsified",
+      "hypothesis": "EURCHF orthogonality robustness (4/6 still fail)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 2268,
+      "registrationHash": "sha256:a3bbd814822fd27b73b63d0906f4ac3041f29d8c911b1339f57ff32b97cf85a0",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Pairs still fail",
+          "value": "4/6",
+          "detail": "replay p=0.473549"
+        },
+        {
+          "label": "USD-only residualization p",
+          "value": "0.025365",
+          "detail": "train-ex-floor p=0.010246"
+        },
+        {
+          "label": "SNB floor n",
+          "value": "0",
+          "detail": "pooled n=13,608"
+        }
+      ],
+      "verdict": "FALSIFIED. 4/6 pairs still fail after orthogonality robustness. Unmerged stacked PR #38. Not a trading edge.",
+      "sourceSha": "881be6a5283fcf1158675595759c4da7fdbebd83",
+      "predecessorId": "fx-eurchf-ortho-lowvol-diag",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
+    },
+    {
+      "id": "fx-rw-baiperron-rolling",
+      "title": "Bai–Perron rolling Romano–Wolf (16/16 PASS)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/38",
+      "prLabel": "bfi-finance-lab#38",
+      "status": "open",
+      "hypothesis": "Bai–Perron rolling Romano–Wolf (16/16 PASS)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 2268,
+      "registrationHash": "sha256:5efaea6b14b6e7d97c3915211da6ee7dce7c3485495879bcb4024280e0b5e6d2",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Bai–Perron RW",
+          "value": "16/16",
+          "detail": "PASS of the rolling gate"
+        },
+        {
+          "label": "n / pair",
+          "value": "2,268",
+          "detail": "origin 109 frozen"
+        },
+        {
+          "label": "Confirmed after-fee edge",
+          "value": "no",
+          "detail": "not a trading edge"
+        }
+      ],
+      "verdict": "OPEN as a statistical PASS of Bai–Perron rolling Romano–Wolf 16/16. Unmerged stacked PR #38. Not a trading edge.",
+      "sourceSha": "881be6a5283fcf1158675595759c4da7fdbebd83",
+      "predecessorId": "fx-rw-survivor-regime-stability",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
+    },
+    {
+      "id": "fx-har-slope-cs-resid",
+      "title": "HAR slope cross-sectional residual (CW 5/6, SPA p=0, RW 5/6)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/38",
+      "prLabel": "bfi-finance-lab#38",
+      "status": "open",
+      "hypothesis": "HAR slope cross-sectional residual (CW 5/6, SPA p=0, RW 5/6)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 2268,
+      "registrationHash": "sha256:2a2fbf0af2b579fb4dbf0044539336bf64d1017419fd87121c3a451c94e70cdd",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Clark–West",
+          "value": "5/6",
+          "detail": "SPA p=0.0"
+        },
+        {
+          "label": "Romano–Wolf",
+          "value": "5/6",
+          "detail": "placebo FPR 0.061977"
+        },
+        {
+          "label": "Pooled n",
+          "value": "13,608",
+          "detail": "origin 109 frozen"
+        }
+      ],
+      "verdict": "OPEN as a statistical PASS of HAR slope CS residual CW 5/6, SPA p=0, RW 5/6. Unmerged stacked PR #38. Not a trading edge.",
+      "sourceSha": "881be6a5283fcf1158675595759c4da7fdbebd83",
+      "predecessorId": "fx-har-term-slope-dispersion",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
+    },
+    {
+      "id": "fx-c11-cost-robust",
+      "title": "C11 cost-robust confirmation (Family J RW 1/6, 5bp −0.4633%)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/40",
+      "prLabel": "bfi-finance-lab#40",
+      "status": "open",
+      "hypothesis": "C11 cost-robust confirmation (Family J RW 1/6, 5bp −0.4633%)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 2268,
+      "registrationHash": "sha256:150d74465f1aed5b61b3ab42c69e0ca1c52cbbc2",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Family J RW",
+          "value": "1/6",
+          "detail": "negative 20bp discovery"
+        },
+        {
+          "label": "Confirmation 5bp",
+          "value": "−0.4633%",
+          "detail": "economic negative"
+        },
+        {
+          "label": "Experiment",
+          "value": "PASS",
+          "detail": "not a trading edge"
+        }
+      ],
+      "verdict": "OPEN as a statistical PASS of an economic-negative C11 cost-robust claim. Family J RW 1/6. Unmerged stacked PR #40. Not a trading edge.",
+      "sourceSha": "150d74465f1aed5b61b3ab42c69e0ca1c52cbbc2",
+      "predecessorId": "fx-phase151-academic-ledger",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
+    },
+    {
+      "id": "fx-phase153-academic-ledger",
+      "title": "Phase 153 academic ledger (Family J)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/40",
+      "prLabel": "bfi-finance-lab#40",
+      "status": "open",
+      "hypothesis": "Phase 153 academic ledger (Family J)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 6,
+      "registrationHash": "sha256:150d74465f1aed5b61b3ab42c69e0ca1c52cbbc2",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Family J m",
+          "value": "6",
+          "detail": "Phase 153 ledger"
+        },
+        {
+          "label": "Romano–Wolf",
+          "value": "1/6",
+          "detail": "confirmation 5bp −0.4633%"
+        },
+        {
+          "label": "Confirmed after-fee edge",
+          "value": "no",
+          "detail": "economic negative"
+        }
+      ],
+      "verdict": "OPEN as a published Phase 153 ledger pin. Family J RW 1/6. Unmerged stacked PR #40. Not a trading edge.",
+      "sourceSha": "150d74465f1aed5b61b3ab42c69e0ca1c52cbbc2",
+      "predecessorId": "fx-c11-cost-robust",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
+    },
+    {
+      "id": "fx-c11-rate-gap-closed",
+      "title": "C11 rate-gap closed (FALSIFIED)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/42",
+      "prLabel": "bfi-finance-lab#42",
+      "status": "falsified",
+      "hypothesis": "C11 rate-gap closed (FALSIFIED)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 2268,
+      "registrationHash": "sha256:eff3abb3f64f4415c5861c10f3157ef7b0dcd522",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Family K RW",
+          "value": "2/8",
+          "detail": "negative 20bp"
+        },
+        {
+          "label": "Confirmation 5bp",
+          "value": "−0.0382%",
+          "detail": "rate-gap closed"
+        },
+        {
+          "label": "Lab verdict",
+          "value": "FALSIFIED",
+          "detail": "unmerged stacked PR"
+        }
+      ],
+      "verdict": "FALSIFIED. C11 rate-gap closed. Family K RW 2/8. Unmerged stacked PR #42. Not a trading edge.",
+      "sourceSha": "eff3abb3f64f4415c5861c10f3157ef7b0dcd522",
+      "predecessorId": "fx-c11-cost-robust",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
+    },
+    {
+      "id": "fx-rr-realized-skew",
+      "title": "Realized-skew residual (Phase 154 Family K)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/42",
+      "prLabel": "bfi-finance-lab#42",
+      "status": "open",
+      "hypothesis": "Realized-skew residual (Phase 154 Family K)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 2268,
+      "registrationHash": "sha256:eff3abb3f64f4415c5861c10f3157ef7b0dcd522",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Family K m",
+          "value": "8",
+          "detail": "Phase 154"
+        },
+        {
+          "label": "Romano–Wolf",
+          "value": "2/8",
+          "detail": "negative 20bp"
+        },
+        {
+          "label": "Confirmed after-fee edge",
+          "value": "no",
+          "detail": "not a trading edge"
+        }
+      ],
+      "verdict": "OPEN as a statistical PASS of the realized-skew residual gate. Unmerged stacked PR #42. Not a trading edge.",
+      "sourceSha": "eff3abb3f64f4415c5861c10f3157ef7b0dcd522",
+      "predecessorId": "fx-c11-rate-gap-closed",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
+    },
+    {
+      "id": "fx-lsv-forward-premium-slope",
+      "title": "LSV forward-premium slope (Family L FALSIFIED after costs)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/43",
+      "prLabel": "bfi-finance-lab#43",
+      "status": "falsified",
+      "hypothesis": "LSV forward-premium slope (Family L FALSIFIED after costs)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 2268,
+      "registrationHash": "sha256:b3b961c3beab832c0ac85bd1ccedb212b2a45e38",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Family L RW",
+          "value": "0/8",
+          "detail": "FALSIFIED after costs"
+        },
+        {
+          "label": "Confirmation 5bp",
+          "value": "−2.4535%",
+          "detail": "economic claim FALSIFIED"
+        },
+        {
+          "label": "Replication",
+          "value": "PASS",
+          "detail": "experiment replicates; claim does not"
+        }
+      ],
+      "verdict": "FALSIFIED after costs. Family L confirmation 5bp −2.4535%. Unmerged stacked PR #43. Not a trading edge.",
+      "sourceSha": "b3b961c3beab832c0ac85bd1ccedb212b2a45e38",
+      "predecessorId": "fx-rr-realized-skew",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
+    },
+    {
+      "id": "fx-phase155-meta-ak",
+      "title": "Phase 155 meta A–K (m=113, Storey π0=0.371681)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/43",
+      "prLabel": "bfi-finance-lab#43",
+      "status": "open",
+      "hypothesis": "Phase 155 meta A–K (m=113, Storey π0=0.371681)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 113,
+      "registrationHash": "sha256:b3b961c3beab832c0ac85bd1ccedb212b2a45e38",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Meta A–K m",
+          "value": "113",
+          "detail": "raw p<0.05 63 vs E[FD]=5.65"
+        },
+        {
+          "label": "Storey π0",
+          "value": "0.371681",
+          "detail": "HLZ |t|≥3 42; 6 positive all C11"
+        },
+        {
+          "label": "Confirmed after-fee edge",
+          "value": "no",
+          "detail": "not a trading edge"
+        }
+      ],
+      "verdict": "OPEN as a published Phase 155 meta A–K pin. Storey π0=0.371681. Unmerged stacked PR #43. Not a trading edge.",
+      "sourceSha": "b3b961c3beab832c0ac85bd1ccedb212b2a45e38",
+      "predecessorId": "fx-lsv-forward-premium-slope",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
+    },
+    {
+      "id": "fx-phase156-decompose-meta",
+      "title": "Phase 156 de-duplicate meta A–K (m_eff=26, HLZ positive-mean 0)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/44",
+      "prLabel": "bfi-finance-lab#44",
+      "status": "open",
+      "hypothesis": "Phase 156 de-duplicate meta A–K (m_eff=26, HLZ positive-mean 0)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 26,
+      "registrationHash": "sha256:6baadc08ae93a183b0fb66ef0414b60451fb1b57",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "m_eff",
+          "value": "26",
+          "detail": "50/63 hits duplicates"
+        },
+        {
+          "label": "De-dup positive m",
+          "value": "20",
+          "detail": "HLZ positive-mean 0"
+        },
+        {
+          "label": "Egger without C11",
+          "value": "p=0",
+          "detail": "not a trading edge"
+        }
+      ],
+      "verdict": "OPEN as a published Phase 156 de-dup pin. m_eff=26. HLZ positive-mean 0. Unmerged stacked PR #44. Not a trading edge.",
+      "sourceSha": "6baadc08ae93a183b0fb66ef0414b60451fb1b57",
+      "predecessorId": "fx-phase155-meta-ak",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
+    },
+    {
+      "id": "fx-phase157-2027-prereg",
+      "title": "Phase 157 sealed 2027 pre-registration (unscored)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/45",
+      "prLabel": "bfi-finance-lab#45",
+      "status": "open",
+      "hypothesis": "Phase 157 sealed 2027 pre-registration (unscored)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "n": 3,
+      "registrationHash": "sha256:307d0a53a51fa4f96a86d4186bba8b5a5bc67c410697cea73cff102ae54506da",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Status",
+          "value": "PRE-REG",
+          "detail": "scored_on_2027=false"
+        },
+        {
+          "label": "Window",
+          "value": "2027-01-01 / 2027-12-31",
+          "detail": "three sealed claims"
+        },
+        {
+          "label": "Spec hash",
+          "value": "307d0a53a51f…",
+          "detail": "not a PASS"
+        }
+      ],
+      "verdict": "PRE-REG. Sealed 2027 pre-registration. scored_on_2027=false. Unmerged stacked PR #45. Not a trading edge.",
+      "sourceSha": "12750cce713854665aa46e4ade4d4887d95446ec",
+      "predecessorId": "fx-phase156-decompose-meta",
+      "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
+    },
+    {
+      "id": "hodge-iter-613-type13-cm",
+      "title": "Iteration 613 type-(1,3) CM endomorphism; even-model discs 64/4/2500",
+      "lab": "hodge-research",
+      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/73",
+      "prLabel": "bowers-frontier-institute#73",
+      "status": "open",
+      "hypothesis": "Each type-(1,3) odd-trace lattice admits an explicit integer iota with iota^2=-d on the even sublattice. Even models have discriminants 64, 4, 2500 for Q(sqrt(-2)), Q(i), Q(sqrt(-5)). Each has signature (2,6) and a unique Nikulin embedding into II_{3,19}. These are K3 type of Hodge (1,6,1). They are not Weil type (2,2) and do not produce a remaining W_K cycle. Schoen, Markman, and Kuga–Satake are citations and do not cover the three remaining members.",
+      "holdout": "SageMath iteration 613; unmerged stacked PR #73. verify_613.py. Prior locks 103/123/404/202 preserved. Unrestricted Hodge remains open.",
+      "n": 3,
+      "registrationHash": "sha256:eb4bc13c1ad92162eb7cd0420584bf9066c2c35f",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Even-model discs",
+          "value": "64 / 4 / 2500",
+          "detail": "Q(√−2), Q(i), Q(√−5)"
+        },
+        {
+          "label": "Hodge numbers",
+          "value": "(1, 6, 1)",
+          "detail": "K3 type; not Weil type (2,2)"
+        },
+        {
+          "label": "Unrestricted Hodge",
+          "value": "open",
+          "detail": "locks 103/123/404/202"
+        }
+      ],
+      "verdict": "OPEN. Type-(1,3) CM even models discs 64/4/2500. Hodge (1,6,1) K3 type, not Weil type (2,2). Locks 103/123/404/202. Unrestricted Hodge remains open. Unmerged stacked PR. Paper only; not a proof.",
+      "sourceSha": "eb4bc13c1ad92162eb7cd0420584bf9066c2c35f",
+      "predecessorId": "hodge-iter-612-type13",
+      "verifyCommand": "python3 research/scripts/verify_613.py"
+    },
+    {
+      "id": "soglia-fx-regime-sign",
+      "title": "SOGLIA FX 8-pair regime/sign audit (Holm/BH/RW 0)",
+      "lab": "bfi-finance-agents",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/8",
+      "prLabel": "bfi-finance-agents#8",
+      "status": "open",
+      "hypothesis": "On the 2,816-day 8-pair public FX fixture, a 32-hypothesis calm-vs-shock plus sign 1/5/20d family keeps Holm/BH/Romano–Wolf at 0 with placebo FPR inside [0.00, 0.20]. Abs-move vs median-12 at 2/5/10 bp is genuine_null on all 8 pairs (24/24 cells).",
+      "holdout": "Public FX fixture 2,816 days, 8 pairs. Unmerged stacked PR bfi-finance-agents#8. Paper/research only; not a trading edge.",
+      "n": 2816,
+      "registrationHash": "sha256:04f9187317df5316fdb8719f7080c1ab79f782f61160359381e2ecda93b31df9",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Holm/BH/RW",
+          "value": "0 / 0 / 0",
+          "detail": "32-hyp regime/sign"
+        },
+        {
+          "label": "Placebo FPR",
+          "value": "0.00 / 0.00",
+          "detail": "inside [0.00, 0.20]"
+        },
+        {
+          "label": "Abs-move genuine_null",
+          "value": "24/24",
+          "detail": "8 pairs × 2/5/10 bp"
+        }
+      ],
+      "verdict": "OPEN as a statistical PASS of the 8-pair regime/sign size audit. Holm/BH/RW 0. Abs-move genuine_null 24/24. Unmerged stacked PR #8. Not a trading edge.",
+      "sourceSha": "e855997da058b202c03301d3320928ecac997631",
+      "predecessorId": "soglia-fx-size-cal",
+      "verifyCommand": "cat PIN.json"
+    },
+    {
+      "id": "soglia-fx-xsection-rv20",
+      "title": "SOGLIA FX cross-section RV20 abs-move (+27.24 bp, vol clustering)",
+      "lab": "bfi-finance-agents",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/9",
+      "prLabel": "bfi-finance-agents#9",
+      "status": "open",
+      "hypothesis": "On the pinned 8-pair ECB fixture, daily HML of lagged RV20 vs abs-move rejects Holm/BH/Romano–Wolf. Family A joint Holm/BH/RW 1/2/2. This is documented vol clustering, not a trading book.",
+      "holdout": "Public FX fixture 2,816 days, 8 pairs. Unmerged stacked PR bfi-finance-agents#9. Paper/research only; not a trading edge.",
+      "n": 2816,
+      "registrationHash": "sha256:999fd115f6113f9f71ba60a13b4af145a00a19d7e9ed97a9e6249e764e8a5f6a",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "RV20 HML abs-move",
+          "value": "+27.24 bp",
+          "detail": "Holm/BH/RW reject; vol clustering"
+        },
+        {
+          "label": "Family A Holm/BH/RW",
+          "value": "1 / 2 / 2",
+          "detail": "not a trading book"
+        },
+        {
+          "label": "Family B ensembles",
+          "value": "6 / 10 / 6",
+          "detail": "log1p MAE ~0.02"
+        }
+      ],
+      "verdict": "OPEN as a statistical PASS of documented RV20 vol clustering, not a trading book. Unmerged stacked PR #9. Not a trading edge.",
+      "sourceSha": "c2d204864dd8758224e083bb10fa01a1a160d609",
+      "predecessorId": "soglia-fx-regime-sign",
+      "verifyCommand": "cat PIN.json"
+    },
+    {
+      "id": "pm-btc-funding-spread-monitor",
+      "title": "Deribit–Hyperliquid BTC funding-spread monitor",
+      "lab": "bfi-arbitrage",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/45",
+      "prLabel": "bfi-arbitrage#45",
+      "status": "open",
+      "hypothesis": "A paper monitor flags Deribit-vs-Hyperliquid BTC perp funding spread when abs(7d annualized) ≥ 10% AND abs(72h annualized) > 5%. Records flags. Does not place orders. Not a scored hypothesis. Not a rerun of hl-funding-carry-after-fee-v1.",
+      "holdout": "Public tape 2026-12-29. Aligned hours 336. Hits 0/169. 7d abs max 9.27%. 72h abs>5% 98. Latest 7d/72h −5.38%/−4.99% (flag false). Orders placed 0. Funding-carry stays FAIL-N n=16. Unmerged stacked PR #45. Not a trading edge.",
+      "n": 169,
+      "registrationHash": "sha256:8a7ecc294fa8e6844434af0a8b62f47a3d75a4a6",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Hits / n",
+          "value": "0 / 169",
+          "detail": "7d abs max 9.27%"
+        },
+        {
+          "label": "Orders placed",
+          "value": "0",
+          "detail": "flags only; not a scored hyp"
+        },
+        {
+          "label": "Funding-carry",
+          "value": "FAIL-N n=16",
+          "detail": "not rerun"
+        }
+      ],
+      "verdict": "UNSCORED. Paper monitor 0/169 hits. Not a scored hypothesis. Unmerged stacked PR #45. Not a trading edge.",
+      "sourceSha": "8a7ecc294fa8e6844434af0a8b62f47a3d75a4a6",
+      "predecessorId": "arb-comp-collection-harness",
+      "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
+    },
+    {
+      "id": "kalshi-structural-scanner",
+      "title": "Kalshi structural after-fee taker-arb scanner",
+      "lab": "bfi-kalshi-mm",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/13",
+      "prLabel": "bfi-kalshi-mm#13",
+      "status": "open",
+      "hypothesis": "A fee-exact quadratic taker scanner over complements, partitions, strike ladders, calendar ladders, and parlay Fréchet/Boole bounds finds zero after-fee taker arbs on the locked Dec 22 census. Gross-positive after-fee-negative is not an arb.",
+      "holdout": "Dec 22 census: 136,536 markets, 16,978 quoted parlays, 0 after-fee taker arbs. Verdict NO_ARB. Not a quoting hyp. Published census sha256 prefix ca310e37…d5b5c (full hash not published; not invented). Spec kalshi-structural-scanner-v1 prefix 87a71308…7390a. Unmerged stacked PR #13. Not a trading edge.",
+      "n": 136536,
+      "registrationHash": "sha256:fd7d5b22373a6dc6b82d2059ebb9d8bf8e3e73c9",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Markets",
+          "value": "136,536",
+          "detail": "quoted parlays 16,978"
+        },
+        {
+          "label": "After-fee taker arbs",
+          "value": "0",
+          "detail": "NO_ARB UNSCORED"
+        },
+        {
+          "label": "Census hash",
+          "value": "ca310e37…d5b5c",
+          "detail": "full hash not published"
+        }
+      ],
+      "verdict": "UNSCORED. NO_ARB. Not a quoting hyp. Unmerged stacked PR #13. Not a trading edge.",
+      "sourceSha": "fd7d5b22373a6dc6b82d2059ebb9d8bf8e3e73c9",
+      "predecessorId": "kalshi-regime-archetype",
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\""
+    },
+    {
+      "id": "kalshi-subset-select-bucket-grid",
+      "title": "Kalshi subset-select bucket grid",
+      "lab": "bfi-kalshi-mm",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/14",
+      "prLabel": "bfi-kalshi-mm#14",
+      "status": "open",
+      "hypothesis": "A locked mid_band × session_utc × complementary spread×liquidity subset grid on the DEV split (n=556) yields at least one cell whose two-sided completion CI-low is ≥ 55% before any leftover-marking quoting hyp is scored.",
+      "holdout": "24 pre-declared cells. 0/24 clear two-sided completion CI-low ≥ 55%. Closest powered cell mid_band:favorite|liquidity:thick n_filled=34, 50.0% [34.3%, 66.7%]; local BE 56.3%. Quoting hyp UNSCORED (score_on_this_tape=false). Unmerged stacked PR #14. Sibling of #13; bases on #12. Not a trading edge.",
+      "n": 556,
+      "registrationHash": "sha256:27772640870628c8d3d030d9c94f7a6f817416d10f3f0bdea0e912d6ef91e10c",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Cells CI-low ≥55%",
+          "value": "0 / 24",
+          "detail": "diagnostic, not a fishing PASS"
+        },
+        {
+          "label": "Best powered completion",
+          "value": "50.0%",
+          "detail": "[34.3%, 66.7%] vs local BE 56.3%"
+        },
+        {
+          "label": "Quoting P&L",
+          "value": "not looked at",
+          "detail": "score_on_this_tape=false"
+        }
+      ],
+      "verdict": "UNSCORED. 0/24 subset completion cells. Quoting hyp unscored. Unmerged stacked PR #14. Not a trading edge.",
+      "sourceSha": "9404742ec747371dd54a3fb68ce70fa9ffd75d97",
+      "predecessorId": "kalshi-regime-archetype",
+      "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\""
     },
     {
       "id": "fx-har-rs-v2",
@@ -1700,6 +2446,7 @@
         }
       ],
       "verdict": "FALSIFIED. HAR-RS v2 is in 2/6 pair MCS sets (gate ≥4/6). QLIKE −9.4716 vs HAR-RV −9.5139. Not a trading edge.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": "fx-har-rs",
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -1732,6 +2479,7 @@
         }
       ],
       "verdict": "OPEN as a statistical PASS of ν≥12 high-vol VaR on 5/6 pairs. EURCHF fails Z2. Not a trading edge.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -1764,6 +2512,7 @@
         }
       ],
       "verdict": "FALSIFIED. EURCHF EVT-POT 55 exceptions pass Kupiec and Z2 but fail Christoffersen CC. Not a trading edge.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -1796,6 +2545,7 @@
         }
       ],
       "verdict": "OPEN as a statistical PASS of GARCH-filtered EVT-POT 99% VaR on EURCHF. 66 exceptions. Not a trading edge.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -1828,6 +2578,7 @@
         }
       ],
       "verdict": "FALSIFIED. Weekend-gap HAR is in 2/6 pair MCS sets (gate ≥4/6). QLIKE −8.719 vs HAR-RV −9.514. Not a trading edge.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -1860,6 +2611,7 @@
         }
       ],
       "verdict": "OPEN as a statistical PASS of MCS-inclusion only. HAR-CF is in 4/6 pair MCS sets. DXY is out of contract. Not a trading edge.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -1892,6 +2644,7 @@
         }
       ],
       "verdict": "OPEN as a statistical PASS of GARCH-EVT robustness 8/15. Expanding 90% snapshot unchanged. Not a trading edge.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -1924,6 +2677,7 @@
         }
       ],
       "verdict": "FALSIFIED. MCS 4/6 holds but pooled DM-HAC does not beat HAR-RV (QLIKE −9.502 vs −9.514). Not a trading edge.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -1956,6 +2710,7 @@
         }
       ],
       "verdict": "OPEN as a provenance pin of versioned PIT identity. phase133 SHA-256 frozen. Not a trading edge.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -1989,6 +2744,7 @@
         }
       ],
       "verdict": "OPEN as a statistical PASS of VRP HAC 6/6. Unmerged stacked PR #19. Not a trading edge.",
+      "sourceSha": "4ab871bb3eda0c93d23ee71aaeb8c171ba7ebfb7",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_fx_vrp_dispersion_proxy.py"
     },
@@ -2022,6 +2778,7 @@
         }
       ],
       "verdict": "OPEN as a statistical PASS of the prospective phase144 lock (underpowered VaR). Unmerged stacked PR #20. Not a trading edge.",
+      "sourceSha": "a4a4a5af7fc25add81eaafb2f5e7b493f511fdd0",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -2055,6 +2812,7 @@
         }
       ],
       "verdict": "OPEN as a statistical PASS of other-five GARCH-EVT 4/5. EURCAD miss is FALSIFIED. Unmerged stacked PR #21. Not a trading edge.",
+      "sourceSha": "1455657c1913074f6b58b0d1f207d46cd44e2fd3",
       "predecessorId": "fx-eurchf-garch-evt",
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -2088,6 +2846,7 @@
         }
       ],
       "verdict": "FALSIFIED. MCS 4/6 holds but pooled DM-HAC does not beat HAR-RV (two-sided p=0.430542). Unmerged stacked PR #22. Not a trading edge.",
+      "sourceSha": "cbc70cf528789e32e24245c1a027fe86fe8138ee",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -2121,6 +2880,7 @@
         }
       ],
       "verdict": "OPEN as a published multiplicity ledger pin, not a confirmatory holdout. Discovery Holm 5% 9 / BH 5% 12. Calibration Holm 5% 4 / BH 5% 6. Unmerged stacked PR #23. Not a trading edge.",
+      "sourceSha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -2154,6 +2914,7 @@
         }
       ],
       "verdict": "FALSIFIED 4/6. CAD ξ is identically 0 and is not a clip artifact. EURCHF 92 exceptions (locked clip was 66). Unmerged stacked PR #24. Not a trading edge.",
+      "sourceSha": "6e1b0a10d89a30ba770ba6f63cef61112dbc73b8",
       "predecessorId": "fx-garch-evt-other-five",
       "verifyCommand": "python3 scripts/validate_fx_garch_evt_xi_bound.py"
     },
@@ -2187,6 +2948,7 @@
         }
       ],
       "verdict": "OPEN as a statistical PASS of VRP robustness plus placebo 6/6. Placebo 116/1,194 = 0.097152. Unmerged stacked PR #25. Not a trading edge.",
+      "sourceSha": "647b7c8a080e1b9c9e8e0501af699681d74a986b",
       "predecessorId": "fx-vrp-dispersion-proxy",
       "verifyCommand": "python3 scripts/validate_fx_vrp_robust_placebo.py"
     },
@@ -2220,6 +2982,7 @@
         }
       ],
       "verdict": "FALSIFIED on the cross-asset placebo. Expanding/rolling/CI/high-vol 6/6, SPA p=0.0, time-shift 0.100503, cross-asset 0.19933. Unmerged stacked PR #27. Not a trading edge.",
+      "sourceSha": "596bb9ea570c69af08b33901ac13f9e10a69f64d",
       "predecessorId": "fx-vrp-robust-placebo",
       "verifyCommand": "python3 scripts/validate_fx_vrp_oos_spa.py"
     },
@@ -2253,6 +3016,7 @@
         }
       ],
       "verdict": "FALSIFIED. CS-mean expanding 5/6, cross-asset 0.175879. PC1 6/6, cross-asset 0.252094. Holm 5% 23/24. Unmerged stacked PR #28. Not a trading edge.",
+      "sourceSha": "13ba97f0a58e31af21b4d9a2d8f3b90de949efe4",
       "predecessorId": "fx-vrp-oos-spa",
       "verifyCommand": "python3 scripts/validate_fx_vrp_idiosyncratic_resid.py"
     },
@@ -2286,6 +3050,7 @@
         }
       ],
       "verdict": "OPEN as a published Romano–Wolf multiplicity ledger pin, not a confirmatory holdout. Discovery RW 5% 16/44. Calibration Kupiec RW 5% 1/15. Unmerged stacked PR #29. Not a trading edge.",
+      "sourceSha": "45e982224355815638bbe6d919fcd31698d74dc0",
       "predecessorId": "fx-rounds-1-10-holm-bh-ledger",
       "verifyCommand": "python3 scripts/validate_fx_romano_wolf_ledger.py"
     },
@@ -2319,6 +3084,7 @@
         }
       ],
       "verdict": "OPEN as an exact-replication academic suite pin. 55 papers, 6 challenges, over-hedging max_abs_diff=0. Family A Holm 0/6. Family B Holm 1/16. Romano–Wolf not computed. Unmerged stacked PR #30. Not a trading edge.",
+      "sourceSha": "3efd3ed0923f9a633ae0039eb30390f3beb09ec8",
       "predecessorId": "fx-vrp-robust-placebo",
       "verifyCommand": "python3 scripts/validate_phase147_academic_suite.py"
     },
@@ -2351,6 +3117,7 @@
         }
       ],
       "verdict": "FALSIFIED (lab FAIL). n=556 inventory-aware quoting. After-fee 95% CI [−$1.39, −$0.25] per $100. Not a trading edge.",
+      "sourceSha": "0fea7451abea067023a727246daf6b45f074d6b5",
       "predecessorId": null,
       "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\""
     },
@@ -2383,6 +3150,7 @@
         }
       ],
       "verdict": "FALSIFIED (lab FAIL). n=556 toxicity-filtered quoting. After-fee 95% CI [−$0.89, −$0.36] per $100. Not a trading edge.",
+      "sourceSha": "0fea7451abea067023a727246daf6b45f074d6b5",
       "predecessorId": null,
       "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\""
     },
@@ -2415,6 +3183,7 @@
         }
       ],
       "verdict": "FALSIFIED (lab FAIL). n=556 low-vol-regime quoting. After-fee 95% CI [−$1.28, −$0.60] per $100. Not a trading edge.",
+      "sourceSha": "0fea7451abea067023a727246daf6b45f074d6b5",
       "predecessorId": null,
       "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\""
     },
@@ -2447,6 +3216,7 @@
         }
       ],
       "verdict": "FALSIFIED (lab FAIL). n=556 onesided-lag-idle quoting. After-fee 95% CI [−$1.59, −$0.62] per $100. Not a trading edge.",
+      "sourceSha": "0fea7451abea067023a727246daf6b45f074d6b5",
       "predecessorId": null,
       "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\""
     },
@@ -2479,6 +3249,7 @@
         }
       ],
       "verdict": "OPEN as a statistical PASS of regime VaR on 4/6 pairs. EURGBP and EURAUD fail. Not a trading edge.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -2511,6 +3282,7 @@
         }
       ],
       "verdict": "FALSIFIED. EURCHF SNB-dummy GARCH over-rejects (122 exceptions). Not a trading edge.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -2543,6 +3315,7 @@
         }
       ],
       "verdict": "OPEN as a statistical PASS of MCS-inclusion only. HAR-RS did not beat HAR-RV (QLIKE 71.26 vs −9.51). Evidence advancement denied. Not a trading edge.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -2575,6 +3348,7 @@
         }
       ],
       "verdict": "UNSCORED. n=556 confirmatory tape. After-fee 95% CI [−$2.04, −$0.94] per $100. Second holdout sealed. Not a confirmatory claim. Not a trading edge.",
+      "sourceSha": "0fea7451abea067023a727246daf6b45f074d6b5",
       "predecessorId": null,
       "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\""
     },
@@ -2607,6 +3381,7 @@
         }
       ],
       "verdict": "FALSIFIED. n=200. Mean +$2.07 / 100. CI [−$3.54, +$8.46]. Cost model #27 reports no confirmed after-fee edge. Not a trading edge.",
+      "sourceSha": "fb287bc0e11bda904c5484c8ca66c3af05dd8356",
       "predecessorId": null,
       "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
@@ -2639,6 +3414,7 @@
         }
       ],
       "verdict": "FAIL-N. n=6 missed the frozen n_target=200. Mean +$14.68 / 100. Not a trading edge.",
+      "sourceSha": "fb287bc0e11bda904c5484c8ca66c3af05dd8356",
       "predecessorId": null,
       "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
@@ -2671,6 +3447,7 @@
         }
       ],
       "verdict": "FALSIFIED. Primary CI was entirely positive; second holdout mean −$5.87 / 100, CI [−$11.55, −$0.16]. Not a trading edge.",
+      "sourceSha": "fb287bc0e11bda904c5484c8ca66c3af05dd8356",
       "predecessorId": null,
       "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
@@ -2703,6 +3480,7 @@
         }
       ],
       "verdict": "FALSIFIED. n=200 / 200. Mean +$2.75 / 100. CI [−$1.09, +$6.17]. Second holdout stayed sealed. Not a trading edge.",
+      "sourceSha": "fb287bc0e11bda904c5484c8ca66c3af05dd8356",
       "predecessorId": null,
       "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
@@ -2735,6 +3513,7 @@
         }
       ],
       "verdict": "FAIL-N. n=22 missed the frozen n_target=200. Mean +$13.43 / 100. CI [−$8.70, +$33.67]. Not a trading edge.",
+      "sourceSha": "fb287bc0e11bda904c5484c8ca66c3af05dd8356",
       "predecessorId": null,
       "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
@@ -2767,6 +3546,7 @@
         }
       ],
       "verdict": "FALSIFIED. Student-t 3/6, FHS 1/6, Gaussian 0/6. Neither candidate reaches ≥4/6. Not a trading edge.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -2799,6 +3579,7 @@
         }
       ],
       "verdict": "OPEN as a statistical PASS of MCS-inclusion only. HAR-X pooled QLIKE is worse than own HAR. Evidence advancement denied. Not a trading edge.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -2831,6 +3612,7 @@
         }
       ],
       "verdict": "FAIL-N. n=16 missed the frozen n_target=200. Mean −12.50 bps. Not a rerun of AVAX/LINK. Not a trading edge.",
+      "sourceSha": "fb287bc0e11bda904c5484c8ca66c3af05dd8356",
       "predecessorId": null,
       "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
@@ -2863,6 +3645,7 @@
         }
       ],
       "verdict": "FALSIFIED. n=327 missed the frozen 400 gate. Mean after-fee EV −111 bps. Second holdout was not opened. Do not promote.",
+      "sourceSha": "fb287bc0e11bda904c5484c8ca66c3af05dd8356",
       "predecessorId": null,
       "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
@@ -2895,6 +3678,7 @@
         }
       ],
       "verdict": "FALSIFIED as a robust finding. Pair-count QLIKE MCS (α=0.10) includes EWMA only. HAR-RV’s pooled lead is a EURCHF composition effect. No robust winner. Not a trading signal.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -2927,6 +3711,7 @@
         }
       ],
       "verdict": "FALSIFIED. Miscalibration exists, but fade-the-favorite loses after fees. Do not promote.",
+      "sourceSha": "fb287bc0e11bda904c5484c8ca66c3af05dd8356",
       "predecessorId": null,
       "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
@@ -2959,6 +3744,7 @@
         }
       ],
       "verdict": "FALSIFIED. Prediction-market lead/lag does not beat costs on this holdout. Do not promote.",
+      "sourceSha": "fb287bc0e11bda904c5484c8ca66c3af05dd8356",
       "predecessorId": null,
       "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json"
     },
@@ -2991,6 +3777,7 @@
         }
       ],
       "verdict": "FALSIFIED. After a 1 bp charge, every candidate is worse than random walk on every pair. Not a trading signal.",
+      "sourceSha": "20887555116efb46629e0859e4d66e6e42e69a0f",
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py"
     },
@@ -3023,6 +3810,7 @@
         }
       ],
       "verdict": "FALSIFIED as a directional edge. Near-50% direction and negative R² mean this baseline has no usable daily skill. Paper/research only; not P&L.",
+      "sourceSha": "5cacb03f6765ba37c13c92d37665e05308cf6cb4",
       "predecessorId": null,
       "verifyCommand": "cat PIN.json"
     }

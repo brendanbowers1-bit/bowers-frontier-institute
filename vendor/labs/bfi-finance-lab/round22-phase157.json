@@ -1,0 +1,53 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "bfi-finance-lab",
+  "pr": 45,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/45",
+  "sha": "12750cce713854665aa46e4ade4d4887d95446ec",
+  "pinnedAt": "2026-12-29",
+  "note": "Phase 157 sealed 2027 pre-registration. status pre_registered_unscored. scored_on_2027=false. Window 2027-01-01 to 2027-12-31. Paper/research only. Not a trading edge.",
+  "hypotheses": [
+    {
+      "id": "fx-phase157-2027-prereg-v1",
+      "title": "Phase 157 sealed 2027 pre-registration (unscored)",
+      "lab": "bfi-finance-lab",
+      "pr": 45,
+      "sha": "12750cce713854665aa46e4ade4d4887d95446ec",
+      "spec_hash": "307d0a53a51fa4f96a86d4186bba8b5a5bc67c410697cea73cff102ae54506da",
+      "predecessorId": "fx-phase156-decompose-meta-v1",
+      "verifyCommand": "make phase157-prereg",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "n": 3,
+      "n_target": null,
+      "registration": "pre_registered_unscored",
+      "result": {
+        "verdict": "UNSCORED",
+        "labVerdict": "pre_registered_unscored",
+        "note": "Sealed 2027 pre-registration SHA 307d0a53a51fa4f96a86d4186bba8b5a5bc67c410697cea73cff102ae54506da. Three claims (EWMA hedge drag t=\u22123.4921, HML_FX net 5bp t=1.7633, C11 confirmation t=1.4357). Window 2027-01-01 to 2027-12-31. scored_on_2027=false. PRE-REG, not a PASS. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "status": "pre_registered_unscored",
+          "scoredOn2027": false,
+          "window": "2027-01-01/2027-12-31",
+          "ewmaDragT": -3.4921,
+          "hmlFxNet5bpT": 1.7633,
+          "c11ConfirmationT": 1.4357
+        },
+        "n": 3,
+        "effect": false,
+        "effect_unit": "pre_registered_unscored",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Phase 157 sealed 2027 pre-registration (unscored)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable."
+    }
+  ]
+}

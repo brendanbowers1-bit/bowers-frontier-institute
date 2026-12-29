@@ -61,6 +61,11 @@ test("CSV and Atom exports stay in parity with registry.json", async () => {
   assert.match(csv, /hodge-iter-611-van-geemen/);
   assert.match(csv, /kalshi-quoting-paired-flatten/);
   assert.match(csv, /pm-yes-no-complement-lastprint-v1/);
+  assert.match(csv, /fx-eurchf-ortho-robust/);
+  assert.match(csv, /fx-phase157-2027-prereg/);
+  assert.match(csv, /hodge-iter-613-type13-cm/);
+  assert.match(csv, /soglia-fx-xsection-rv20/);
+  assert.match(csv, /kalshi-structural-scanner/);
   assert.match(atom, /http:\/\/www\.w3\.org\/2005\/Atom/);
   assert.match(atom, /Not a trading feed/);
   assert.match(atom, /fx-garch-evt-xi-bound/);
@@ -71,6 +76,7 @@ test("public registry check is wired into CI Frontend", async () => {
   const yaml = await readFile(".github/workflows/ci.yml", "utf8");
   assert.match(yaml, /check:public-registry/);
   assert.match(yaml, /check:provenance/);
+  assert.match(yaml, /check:registry-schema/);
   const result = spawnSync("node", ["scripts/build-public-registry.mjs", "--check"], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
 });

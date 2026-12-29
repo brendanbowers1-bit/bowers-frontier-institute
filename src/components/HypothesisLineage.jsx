@@ -1,7 +1,7 @@
 import { FEATURED_LINEAGE_TIPS, lineageChain, predecessorIdFor } from "../lib/lineage.js";
 import { falsificationHref, researchHref } from "../i18n/messages.js";
 
-export function HypothesisLineage({ item, byId, t, locale, book = "research", compact = false }) {
+export function HypothesisLineage({ item, byId, t, locale, book = "research", compact = false, includeVerify = true }) {
   const predecessorId = predecessorIdFor(item);
   const predecessor = predecessorId ? byId[predecessorId] : null;
   const headingId = `lineage-${item.id}`;
@@ -27,13 +27,47 @@ export function HypothesisLineage({ item, byId, t, locale, book = "research", co
           </dd>
         </div>
         <div>
-          <dt>{t("research.verifyCommand", "Verification command")}</dt>
-          <dd>
-            <pre>
-              <code data-testid={`lineage-cmd-${item.id}`}>{command}</code>
-            </pre>
+          <dt>{t("research.sourcePr", "Source PR")}</dt>
+          <dd data-testid={`lineage-pr-${item.id}`}>
+            {item.prUrl ? (
+              <a href={item.prUrl} rel="noreferrer noopener" target="_blank">
+                {item.prLabel ?? item.prUrl}
+              </a>
+            ) : (
+              t("falsification.noPr", "No source PR")
+            )}
           </dd>
         </div>
+        <div>
+          <dt>{t("falsification.lineageSha", "Commit SHA")}</dt>
+          <dd data-testid={`lineage-sha-${item.id}`}>
+            {item.sourceSha ? (
+              <code>{item.sourceSha}</code>
+            ) : (
+              t("falsification.lineageShaMissing", "No published commit SHA")
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>{t("falsification.lineageHash", "Pre-registration hash")}</dt>
+          <dd data-testid={`lineage-hash-${item.id}`}>
+            {item.registrationHash ? (
+              <code>{item.registrationHash}</code>
+            ) : (
+              t("falsification.lineageHashMissing", "No published pre-registration hash")
+            )}
+          </dd>
+        </div>
+        {includeVerify ? (
+          <div>
+            <dt>{t("research.verifyCommand", "Verification command")}</dt>
+            <dd>
+              <pre>
+                <code data-testid={`lineage-cmd-${item.id}`}>{command}</code>
+              </pre>
+            </dd>
+          </div>
+        ) : null}
       </dl>
     </section>
   );

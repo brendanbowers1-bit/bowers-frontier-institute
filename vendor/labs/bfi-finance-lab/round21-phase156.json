@@ -1,0 +1,49 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "bfi-finance-lab",
+  "pr": 44,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/44",
+  "sha": "6baadc08ae93a183b0fb66ef0414b60451fb1b57",
+  "pinnedAt": "2026-12-29",
+  "note": "Phase 156 meta de-dup. m_eff=26. 50/63 hits duplicates. De-dup positive panel m=20 HLZ positive-mean 0. Egger without C11 still p=0. Paper/research only. Not a trading edge.",
+  "hypotheses": [
+    {
+      "id": "fx-phase156-decompose-meta-v1",
+      "title": "Phase 156 de-duplicate meta A\u2013K (m_eff=26, HLZ positive-mean 0)",
+      "lab": "bfi-finance-lab",
+      "pr": 44,
+      "sha": "6baadc08ae93a183b0fb66ef0414b60451fb1b57",
+      "predecessorId": "fx-phase155-meta-ak-v1",
+      "verifyCommand": "make phase156-ledger",
+      "methods": [
+        "Holm",
+        "BH"
+      ],
+      "n": 26,
+      "n_target": 26,
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Phase 156 m_eff=26. 50/63 hits are duplicates. De-dup positive panel m=20 HLZ positive-mean 0. Egger without C11 still p=0. Paper/research only. Not a trading edge. No live orders.",
+        "metrics": {
+          "mEff": 26,
+          "duplicateHits": "50/63",
+          "dedupPositiveM": 20,
+          "hlzPositiveMean": 0
+        },
+        "n": 26,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Phase 156 de-duplicate meta A\u2013K (m_eff=26, HLZ positive-mean 0)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "registration": "retrospective"
+    }
+  ]
+}
