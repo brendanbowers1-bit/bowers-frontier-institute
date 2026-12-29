@@ -7,7 +7,7 @@
   "noRealFunds": true,
   "noExchangeApiKeys": true,
   "noTradingSignals": true,
-  "pinnedAt": "2026-12-22T15:00:00Z",
+  "pinnedAt": "2026-12-22T18:00:00Z",
   "sources": [
     {
       "lab": "bfi-arbitrage",
@@ -22,7 +22,9 @@
         "pm_leadlag/snapshot.summary.json",
         "pm_maker/snapshot.summary.json",
         "research/falsification/registry.v1.json",
-        "research/falsification/registry.v1.schema.json"
+        "research/falsification/registry.v1.schema.json",
+        "round9-holm-bh-dsr-ledger.json",
+        "round9-power-audit.json"
       ],
       "registrySha": "7a347f4e15829fc5135f2e9a0bf7b030748bdd31",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
@@ -59,6 +61,24 @@
           "sha": "96ff1169f1b233aa1abae3e8fadf9549e583275a",
           "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/27",
           "note": "Shared cost model; confirmed_after_fee_edge empty. Could-clear is a cost-bar check, not a pass. Arb #34 is a monitoring dashboard only."
+        },
+        {
+          "sha": "fb9677bc2e9e43c4feeab04066be574906326cf2",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/39",
+          "unmergedStacked": true,
+          "ids": [
+            "arb-holm-bh-dsr-ledger",
+            "arb-holm-bh-dsr-ledger-v1"
+          ]
+        },
+        {
+          "sha": "078767532025b82e865d3c631e8e60481e107cd6",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/40",
+          "unmergedStacked": true,
+          "ids": [
+            "arb-power-audit-n2854",
+            "pm-yes-no-complement-lastprint-v1"
+          ]
         }
       ]
     },
@@ -83,7 +103,11 @@
         "round12-vrp-oos-spa.json",
         "round12-vrp-idio-resid.json",
         "round12-romano-wolf-ledger.json",
-        "round12-phase147-academic.json"
+        "round12-phase147-academic.json",
+        "round13-rw-sensitivity.json",
+        "round13-academic-rw-stress.json",
+        "round14-ewma-decomp.json",
+        "round15-joint-rw.json"
       ],
       "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -196,6 +220,57 @@
             "fx-challenge-meese-rogoff-ml-v1",
             "fx-phase147-academic-ledger-v1"
           ]
+        },
+        {
+          "sha": "486af1663a7735c1525f856a0174e84dbe9e2030",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/31",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-rw-block-sensitivity",
+            "fx-rw-block-sensitivity-v1",
+            "fx-vrp-cw-cost-regime-factor",
+            "fx-vrp-cw-cost-regime-factor-v1",
+            "fx-vrp-semivariance-asymm",
+            "fx-vrp-semivariance-asymm-v1"
+          ]
+        },
+        {
+          "sha": "fb1a1c31658ee72f89f61c332902ddc3877a4441",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/32",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-phase148-academic-rw",
+            "fx-phase148-romano-wolf-ledger-v1",
+            "fx-overhedge-netting-stress-v1",
+            "fx-challenge-ewma-g10-stress-v1",
+            "fx-challenge-carry-crash-skew-v1",
+            "fx-challenge-forward-premium-nonlin-v1"
+          ]
+        },
+        {
+          "sha": "bf373926e20e4a4461df028b52a5bc189b1c1c1c",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/34",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-phase149-ewma-decomp",
+            "fx-ewma-g10-decomp-v1",
+            "fx-lrv-carry-boundary-v1",
+            "fx-challenge-momentum-value-v1",
+            "fx-challenge-dollar-vol-hedge-v1",
+            "fx-phase149-academic-ledger-v1"
+          ]
+        },
+        {
+          "sha": "ea699a75bee08cce204a0f1689b54760cd1133f8",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/35",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-phase150-grand-joint",
+            "fx-carry-preserving-hedge-v1",
+            "fx-c10-hml-dvol-stress-v1",
+            "fx-phase150-joint-rw-synthesis-v1",
+            "fx-phase150-academic-ledger-v1"
+          ]
         }
       ]
     },
@@ -224,7 +299,8 @@
         "iter-607-mt-decomposition.json",
         "iter-608-k3-mt-kummer.json",
         "iter-609-schoen-qsqrt3.json",
-        "iter-610-remaining-weil.json"
+        "iter-610-remaining-weil.json",
+        "iter-611-van-geemen.json"
       ],
       "freshness": {
         "headBranchPrefix": "cursor/hodge-",
@@ -278,6 +354,14 @@
           "ids": [
             "hodge-iter-610-remaining-weil"
           ]
+        },
+        {
+          "sha": "a59540eaba855a634a538f1590e71f73b55f443c",
+          "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/69",
+          "unmergedStacked": true,
+          "ids": [
+            "hodge-iter-611-van-geemen"
+          ]
         }
       ]
     },
@@ -291,10 +375,22 @@
         "inventory-quoting-n556.json",
         "quoting-toxicity-n556.json",
         "quoting-lowvol-n556.json",
-        "quoting-onesided-lag-idle-n556.json"
+        "quoting-onesided-lag-idle-n556.json",
+        "quoting-paired-flatten-n556.json"
       ],
       "registrySha": "0fea7451abea067023a727246daf6b45f074d6b5",
-      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10"
+      "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
+      "overlays": [
+        {
+          "sha": "0753bbe4ebc718658f04cd288671a9ca7df9e467",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/11",
+          "unmergedStacked": true,
+          "ids": [
+            "kalshi-quoting-paired-flatten",
+            "kalshi-quoting-paired-flatten-v1"
+          ]
+        }
+      ]
     }
   ]
 }

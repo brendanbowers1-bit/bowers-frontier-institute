@@ -8,6 +8,7 @@ import { LineageChains } from "./HypothesisLineage.jsx";
 import { MethodsStructuredData } from "./MethodsStructuredData.jsx";
 import { ProvenancePanel } from "./ProvenancePanel.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
+import { GrandJointRwPanel } from "./GrandJointRwPanel.jsx";
 import { RomanoWolfComparison } from "./RomanoWolfComparison.jsx";
 import { WeilObstructionMap } from "./WeilObstructionMap.jsx";
 import "./ResearchResults.css";
@@ -73,6 +74,7 @@ export function MethodsPage() {
           </section>
           <ProvenancePanel t={t} variant="full" />
           <RomanoWolfComparison t={t} />
+          <GrandJointRwPanel t={t} />
           <WeilObstructionMap t={t} />
           <LineageChains
             research={hypothesesDoc.hypotheses}
@@ -92,6 +94,8 @@ export function MethodsPage() {
           <a href={`${methodsHref(base)}${lang}#provenance`}>{t("methods.provenanceTitle", "Provenance and reproducibility")}</a>
           <span aria-hidden="true"> · </span>
           <a href={`${methodsHref(base)}${lang}#romano-wolf-comparison`}>{t("falsification.romanoWolfTitle", "Romano–Wolf versus Holm/BH")}</a>
+          <span aria-hidden="true"> · </span>
+          <a href={`${methodsHref(base)}${lang}#grand-joint-rw`}>{t("falsification.grandJointTitle", "Grand joint Romano–Wolf and power/MDE")}</a>
           <span aria-hidden="true"> · </span>
           <a href={`${methodsHref(base)}${lang}#weil-obstruction`}>{t("methods.weilTitle", "Weil fourfold obstruction map")}</a>
           <span aria-hidden="true"> · </span>

@@ -17,13 +17,13 @@ test("PIN freshness keeps Hodge on hodge- branches so site PRs do not look like 
   const hodge = pin.sources.find((source) => source.lab === "hodge-research");
   assert.equal(hodge.freshness.headBranchPrefix, "cursor/hodge-");
   assert.equal(hodge.freshness.requireMerged, true);
-  assert.equal(pinnedPrNumber(hodge), 67);
+  assert.equal(pinnedPrNumber(hodge), 69);
 });
 
 test("pinned PR number uses the newest overlay, not the base registry PR", () => {
   const arb = pin.sources.find((source) => source.lab === "bfi-arbitrage");
   assert.equal(pullNumberFromUrl(arb.registryPrUrl), 32);
-  assert.equal(pinnedPrNumber(arb), 38);
+  assert.equal(pinnedPrNumber(arb), 40);
 });
 
 test("Hodge filter ignores site-stack branches", () => {
@@ -107,10 +107,10 @@ test("freshness plan skips private labs without a registry token", () => {
   assert.equal(byLab["bfi-arbitrage"].mode, "skip");
   assert.equal(byLab["bfi-finance-lab"].mode, "skip");
   assert.equal(byLab["bfi-kalshi-mm"].mode, "skip");
-  assert.equal(byLab["bfi-arbitrage"].pinnedPr, 38);
-  assert.equal(byLab["bfi-finance-lab"].pinnedPr, 30);
-  assert.equal(byLab["bfi-kalshi-mm"].pinnedPr, 10);
-  assert.equal(byLab["hodge-research"].pinnedPr, 67);
+  assert.equal(byLab["bfi-arbitrage"].pinnedPr, 40);
+  assert.equal(byLab["bfi-finance-lab"].pinnedPr, 35);
+  assert.equal(byLab["bfi-kalshi-mm"].pinnedPr, 11);
+  assert.equal(byLab["hodge-research"].pinnedPr, 69);
 });
 
 test("CI runs the freshness check and never mentions exchange APIs", async () => {

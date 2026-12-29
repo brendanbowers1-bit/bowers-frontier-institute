@@ -36,8 +36,8 @@ export function RomanoWolfComparison({ t }) {
                   </a>
                 </td>
                 <td>{row.m}</td>
-                <td data-testid={`rw-holm5-${row.family}`}>{row.holm5}</td>
-                <td data-testid={`rw-bh5-${row.family}`}>{row.bh5}</td>
+                <td data-testid={`rw-holm5-${row.family}`}>{formatRwCell(row.holm5)}</td>
+                <td data-testid={`rw-bh5-${row.family}`}>{formatRwCell(row.bh5)}</td>
                 <td data-testid={`rw-rw5-${row.family}`}>{formatRwCell(row.rw5)}</td>
                 <td>{formatRwCell(row.rwScored)}</td>
               </tr>

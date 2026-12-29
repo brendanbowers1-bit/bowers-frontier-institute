@@ -1,0 +1,21 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "arb-holm-bh-dsr-ledger-v1",
+  "name": "Paper Holm/BH/DSR ledger",
+  "title": "Paper Holm/BH/DSR ledger",
+  "n": 14,
+  "n_target": null,
+  "effect": 0.35,
+  "effect_unit": "expected_fp",
+  "ci": null,
+  "verdict": "UNSCORED",
+  "hypothesis": "Holm/BH/DSR flags on the 14 scored paper tests (n\u22651 and 95% CI) are multiplicity diagnostics, not a PASS. Holm \u2229 PASS-bar is none. Confirmed after-fee edge: no.",
+  "holdout": {
+    "note": "Paper/research only. tests-run 14; unadjusted expected FP 0.35. Holm/BH survivors FLB (FALSIFIED), momentum (FAIL-N n=6), maker-skew (FAIL-N n=26). DSR>0.95: FLB, maker-skew. Holm \u2229 PASS-bar none. Confirmed after-fee edge: no. Unmerged stacked PR #39."
+  },
+  "pr": 39,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/39",
+  "freeze_hash": "fb9677bc2e9e43c4feeab04066be574906326cf2"
+}

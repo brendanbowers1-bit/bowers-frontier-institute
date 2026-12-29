@@ -7,10 +7,19 @@ import { HypothesisLineage } from "./HypothesisLineage.jsx";
 import { ProvenancePanel } from "./ProvenancePanel.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
 import { ResearchStructuredData } from "./ResearchStructuredData.jsx";
+import { GrandJointRwPanel } from "./GrandJointRwPanel.jsx";
 import { WeilObstructionMap } from "./WeilObstructionMap.jsx";
 import "./ResearchResults.css";
 
 const LATEST_IDS = new Set([
+  "fx-rw-block-sensitivity",
+  "fx-vrp-semivariance-asymm",
+  "fx-phase148-academic-rw",
+  "fx-phase149-ewma-decomp",
+  "fx-phase150-grand-joint",
+  "hodge-iter-611-van-geemen",
+  "arb-power-audit-n2854",
+  "kalshi-quoting-paired-flatten",
   "fx-vrp-oos-spa",
   "fx-vrp-idiosyncratic-resid",
   "fx-romano-wolf-ledger",
@@ -107,6 +116,7 @@ export function ResearchResults() {
         </ul>
 
         <ProvenancePanel t={t} variant="compact" />
+        <GrandJointRwPanel t={t} />
         <WeilObstructionMap t={t} />
 
         <h2 className="research-latest">{t("research.latest", "Latest from the pinned registry")}</h2>

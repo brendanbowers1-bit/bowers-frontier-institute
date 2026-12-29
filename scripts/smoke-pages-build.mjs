@@ -212,6 +212,18 @@ try {
   if (hodge610?.metrics?.[1]?.value !== "5 / 3 / 2" || hodge610.unmergedStacked !== true) {
     throw new Error("Published hypotheses.json is missing Hodge #67 remaining discs 5 / 3 / 2.");
   }
+  const joint = hypotheses.hypotheses.find((item) => item.id === "fx-phase150-grand-joint");
+  if (joint?.n !== 41 || joint.metrics?.[0]?.value !== "6/41") {
+    throw new Error("Published hypotheses.json is missing Finance #35 grand joint RW 6/41.");
+  }
+  const hodge611 = hypotheses.hypotheses.find((item) => item.id === "hodge-iter-611-van-geemen");
+  if (hodge611?.metrics?.[0]?.value !== "(2, 4, 2)" || hodge611.unmergedStacked !== true) {
+    throw new Error("Published hypotheses.json is missing Hodge #69 half-twist (2, 4, 2).");
+  }
+  const power = hypotheses.hypotheses.find((item) => item.id === "arb-power-audit-n2854");
+  if (power?.n !== 2854) {
+    throw new Error("Published hypotheses.json is missing Arb #40 n80=2854.");
+  }
   const kalshiTape = hypotheses.hypotheses.find((item) => item.id === "kalshi-maker-spread-n556");
   if (kalshiTape?.n !== 556 || !kalshiTape.metrics?.[2]?.value?.includes("−$2.04")) {
     throw new Error("Published hypotheses.json is missing Kalshi #7 n=556 CI [−$2.04, −$0.94].");
@@ -252,11 +264,11 @@ try {
   }
 
   const falsification = JSON.parse(await fetchText(origin, `${basePath}/research/falsification.json`));
-  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length < 53) {
-    throw new Error("Published falsification.json must be a pinned 53-row paper registry.");
+  if (falsification.notATradingEdge !== true || falsification.hypotheses?.length < 84) {
+    throw new Error("Published falsification.json must be a pinned 84-row paper registry.");
   }
   const counts = falsification.statusCounts;
-  if (counts.FALSIFIED < 27 || counts["FAIL-N"] < 8 || counts.UNSCORED < 4 || counts.PASS < 14) {
+  if (counts.FALSIFIED < 31 || counts["FAIL-N"] < 8 || counts.UNSCORED < 6 || counts.PASS < 39) {
     throw new Error("Published falsification.json has unexpected status counts.");
   }
   const makerRow = falsification.hypotheses.find((item) => item.id === "kalshi-maker-spread-queue-as-v1");

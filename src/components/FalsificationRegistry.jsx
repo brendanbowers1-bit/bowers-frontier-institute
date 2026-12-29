@@ -9,6 +9,7 @@ import { CopyBibtex } from "./CopyBibtex.jsx";
 import { FalsificationStructuredData } from "./FalsificationStructuredData.jsx";
 import { HypothesisLineage } from "./HypothesisLineage.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
+import { GrandJointRwPanel } from "./GrandJointRwPanel.jsx";
 import { RomanoWolfComparison } from "./RomanoWolfComparison.jsx";
 import "./ResearchResults.css";
 
@@ -196,6 +197,7 @@ export function FalsificationRegistry() {
             </div>
           ) : null}
           <RomanoWolfComparison t={t} />
+          <GrandJointRwPanel t={t} />
         </section>
 
         <form

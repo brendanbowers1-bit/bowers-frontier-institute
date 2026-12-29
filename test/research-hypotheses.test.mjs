@@ -18,7 +18,7 @@ test("research JSON is paper-only with no live trading surface", () => {
 
 test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(hypotheses.noLiveFetchAtRuntime, true);
-  assert.equal(hypotheses.hypotheses.length >= 53, true);
+  assert.equal(hypotheses.hypotheses.length >= 63, true);
   const byId = Object.fromEntries(hypotheses.hypotheses.map((item) => [item.id, item]));
 
   const hodge = byId["hodge-picard-bound"];
@@ -249,4 +249,35 @@ test("falsified holdout verdicts stay published with source PRs", () => {
   assert.equal(hodge610.metrics[1].value, "5 / 3 / 2");
   assert.match(hodge610.verdict, /not a cycle/i);
   assert.equal(hodge610.predecessorId, "hodge-iter-609-schoen-qsqrt3");
+
+  const rwBlock = byId["fx-rw-block-sensitivity"];
+  assert.equal(rwBlock.n, 16);
+  assert.equal(rwBlock.metrics[0].value, "16/16");
+  assert.equal(rwBlock.unmergedStacked, true);
+
+  const asymm = byId["fx-vrp-semivariance-asymm"];
+  assert.equal(asymm.status, "falsified");
+  assert.match(asymm.verdict, /FALSIFIED/);
+  assert.equal(asymm.predecessorId, "fx-vrp-cw-cost-regime-factor");
+
+  const joint = byId["fx-phase150-grand-joint"];
+  assert.equal(joint.n, 41);
+  assert.equal(joint.metrics[0].value, "6/41");
+  assert.match(joint.verdict, /not a trading edge/i);
+
+  const hodge611 = byId["hodge-iter-611-van-geemen"];
+  assert.equal(hodge611.n, 8);
+  assert.equal(hodge611.metrics[0].value, "(2, 4, 2)");
+  assert.match(hodge611.verdict, /unrestricted Hodge remains open/i);
+  assert.equal(hodge611.predecessorId, "hodge-iter-610-remaining-weil");
+
+  const power = byId["arb-power-audit-n2854"];
+  assert.equal(power.n, 2854);
+  assert.equal(power.metrics[0].value, "2,854");
+  assert.match(power.verdict, /underpowered/i);
+
+  const paired = byId["kalshi-quoting-paired-flatten"];
+  assert.equal(paired.status, "falsified");
+  assert.equal(paired.n, 556);
+  assert.match(paired.metrics[0].value, /−\$1\.52/);
 });

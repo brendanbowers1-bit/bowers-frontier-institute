@@ -1,0 +1,60 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "id": "hodge-iter-611-van-geemen",
+  "title": "Iteration 611 van Geemen half-twist is not K3 type",
+  "status": "open",
+  "n": 8,
+  "iteration": 611,
+  "registration": "HC-611-van-geemen-half-twist",
+  "construction": "van_geemen_half_twist",
+  "weil_type": [
+    2,
+    2
+  ],
+  "hodge_numbers": [
+    2,
+    4,
+    2
+  ],
+  "h20": 2,
+  "h11": 4,
+  "h02": 2,
+  "b2": 8,
+  "k3_type": false,
+  "signature": [
+    4,
+    4
+  ],
+  "disc_square_class": 1,
+  "odd": true,
+  "c_2": -1,
+  "lab_cycle": false,
+  "algebraicity": "open",
+  "unrestricted_HC": "open",
+  "residue_primes": [
+    5,
+    3,
+    5
+  ],
+  "not_isometric_over_Q": [
+    "T(S3)",
+    "T(F)",
+    "K3^[2]",
+    "K2"
+  ],
+  "S3xS3": 103,
+  "S3xS3xP1": 123,
+  "FxF": 404,
+  "s3xf": 202,
+  "hypothesis": "The van Geemen half-twist of the three remaining Weil members has Hodge numbers (2,4,2) on rank 8 and is not K3 type (h^{2,0}=1). Trace form signature (4,4), disc square-class 1, odd, Hasse c2=-1. Not isometric over Q to T(S3), T(F), K3^[2], or K2. No lab cycle. Unrestricted Hodge remains open.",
+  "holdout": "SageMath iteration 611; unmerged stacked PR #69. verify_611.py. Prior locks 103/123/404/202 preserved. Unrestricted Hodge remains open.",
+  "verdict": "OPEN. Half-twist Hodge numbers (2,4,2) on rank 8 \u2014 not K3 type. Signature (4,4), disc class 1, odd, c2=-1. No lab cycle. Unrestricted Hodge remains open. Unmerged stacked PR. Paper only; not a proof.",
+  "pr": 69,
+  "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/69",
+  "prLabel": "bowers-frontier-institute#69",
+  "sha": "a59540eaba855a634a538f1590e71f73b55f443c",
+  "unmergedStacked": true,
+  "predecessorId": "hodge-iter-610-remaining-weil",
+  "verifyCommand": "python3 research/scripts/verify_611.py"
+}

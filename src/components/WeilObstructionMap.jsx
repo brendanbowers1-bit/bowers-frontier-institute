@@ -10,7 +10,7 @@ export function WeilObstructionMap({ t }) {
       <p className="multiple-testing-lede">
         {t(
           "methods.weilLede",
-          "Verified certificate counts from Hodge iterations 609 and 610. Hom-cups hit Q(i) disc 1 and miss Q(sqrt(-3)). Remaining members sit outside Schoen, Markman, and Hom-cups. Unrestricted Hodge remains open. Not a proof and not a counterexample.",
+          "Verified certificate counts from Hodge iterations 609, 610, and 611. Hom-cups hit Q(i) disc 1 and miss Q(sqrt(-3)). Remaining members sit outside Schoen, Markman, and Hom-cups. The van Geemen half-twist is (2,4,2) and not K3 type. Unrestricted Hodge remains open. Not a proof and not a counterexample.",
         )}
       </p>
       <p data-testid="weil-unrestricted-open">
@@ -20,6 +20,16 @@ export function WeilObstructionMap({ t }) {
         {t("methods.weilLocks", "Prior locks")}: S₃×S₃ {locks.S3xS3} / S₃×S₃×P¹ {locks.S3xS3xP1} / F×F {locks.FxF} / S₃×F{" "}
         {locks.s3xf}
       </p>
+      {WEIL_OBSTRUCTION.halfTwist ? (
+        <p data-testid="weil-half-twist">
+          {t("methods.weilHalfTwist", "van Geemen half-twist")}: Hodge numbers (
+          {WEIL_OBSTRUCTION.halfTwist.hodgeNumbers.join(", ")}) —{" "}
+          {WEIL_OBSTRUCTION.halfTwist.k3Type
+            ? t("methods.weilK3Yes", "K3 type")
+            : t("methods.weilK3No", "not K3 type")}
+          ; {t("methods.weilCycle", "Lab cycle")}: {t("methods.weilCycleNo", "no")}
+        </p>
+      ) : null}
       <div className="multiple-testing-scroll">
         <table className="multiple-testing-table" data-testid="weil-obstruction-map">
           <caption>{t("methods.weilTitle", "Weil fourfold obstruction map")}</caption>

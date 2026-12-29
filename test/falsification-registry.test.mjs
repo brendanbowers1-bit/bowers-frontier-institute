@@ -14,11 +14,11 @@ test("falsification JSON is paper-only and not a trading edge", () => {
 });
 
 test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
-  assert.equal(registry.hypotheses.length >= 64, true);
-  assert.equal(registry.statusCounts.FALSIFIED >= 29, true);
+  assert.equal(registry.hypotheses.length >= 84, true);
+  assert.equal(registry.statusCounts.FALSIFIED >= 31, true);
   assert.equal(registry.statusCounts["FAIL-N"] >= 8, true);
-  assert.equal(registry.statusCounts.UNSCORED >= 4, true);
-  assert.equal(registry.statusCounts.PASS >= 23, true);
+  assert.equal(registry.statusCounts.UNSCORED >= 6, true);
+  assert.equal(registry.statusCounts.PASS >= 39, true);
   assert.equal(
     registry.hypotheses.length,
     registry.statusCounts.FALSIFIED +
@@ -138,6 +138,24 @@ test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
   assert.equal(onesided.labVerdict, "FAIL");
   assert.equal(onesided.n, 556);
 
+  const paired = byId["kalshi-quoting-paired-flatten-v1"];
+  assert.equal(paired.displayStatus, "FALSIFIED");
+  assert.equal(paired.labVerdict, "FAIL");
+  assert.equal(paired.n, 556);
+  assert.equal(paired.unmergedStacked, true);
+
+  const asymm = byId["fx-vrp-semivariance-asymm-v1"];
+  assert.equal(asymm.displayStatus, "FALSIFIED");
+  assert.equal(asymm.n, 13608);
+
+  const joint = byId["fx-phase150-joint-rw-synthesis-v1"];
+  assert.equal(joint.displayStatus, "PASS");
+  assert.equal(joint.n, 41);
+
+  const complement = byId["pm-yes-no-complement-lastprint-v1"];
+  assert.equal(complement.displayStatus, "UNSCORED");
+  assert.equal(complement.nTarget, 2854);
+
   const vrp = byId["fx-vrp-dispersion-proxy-v1"];
   assert.equal(vrp.displayStatus, "PASS");
   assert.equal(vrp.n, 40824);
@@ -218,9 +236,9 @@ test("multiple-testing panel reports tests, PASS count, and expected false posit
   assert.match(panel.note, /not a trading edge/i);
   const byLab = Object.fromEntries(panel.labs.map((lab) => [lab.lab, lab]));
   const finance = byLab["bfi-finance-lab"];
-  assert.equal(finance.testsRun >= 42, true);
-  assert.equal(finance.passCount >= 23, true);
-  assert.equal(finance.expectedFalsePositives, 2.1);
+  assert.equal(finance.testsRun >= 59, true);
+  assert.equal(finance.passCount >= 39, true);
+  assert.equal(finance.expectedFalsePositives, 2.95);
   assert.equal(finance.holmPassCount, 0);
   assert.equal(finance.bhFdrPassCount, 0);
   const published = panel.publishedLedgers.find((item) => item.sourcePr === 23);
@@ -241,14 +259,17 @@ test("multiple-testing panel reports tests, PASS count, and expected false posit
   assert.equal(academicLedger.nChallenges, 6);
   assert.equal(academicLedger.families[0].holm5, 0);
   assert.equal(academicLedger.families[1].holm5, 1);
+  const phase150 = panel.publishedLedgers.find((item) => item.sourcePr === 35);
+  assert.equal(phase150.grandJoint.rw5[10], 6);
+  assert.equal(phase150.grandJoint.m, 41);
   const arb = byLab["bfi-arbitrage"];
-  assert.equal(arb.testsRun, 17);
+  assert.equal(arb.testsRun, 19);
   assert.equal(arb.passCount, 0);
-  assert.equal(arb.expectedFalsePositives, 0.85);
+  assert.equal(arb.expectedFalsePositives, 0.95);
   const kalshi = byLab["bfi-kalshi-mm"];
-  assert.equal(kalshi.testsRun, 5);
+  assert.equal(kalshi.testsRun, 6);
   assert.equal(kalshi.passCount, 0);
-  assert.equal(kalshi.expectedFalsePositives, 0.25);
+  assert.equal(kalshi.expectedFalsePositives, 0.3);
   const passSum = panel.labs.reduce((sum, lab) => sum + lab.passCount, 0);
   assert.equal(passSum, registry.statusCounts.PASS);
 });

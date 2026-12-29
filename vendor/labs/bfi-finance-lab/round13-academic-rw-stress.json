@@ -1,0 +1,182 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-lab#32 registry.json and PR body. Romano-Wolf transcribed, never recomputed.",
+  "pr": 32,
+  "sha": "fb1a1c31658ee72f89f61c332902ddc3877a4441",
+  "publishedLedger": {
+    "lab": "bfi-finance-lab",
+    "sourcePr": 32,
+    "sourcePrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/32",
+    "sourceSha": "fb1a1c31658ee72f89f61c332902ddc3877a4441",
+    "unmergedStacked": true,
+    "romanoWolfComputed": true,
+    "m": 28,
+    "families": [
+      {
+        "name": "Academic Family A (over-hedging OOS)",
+        "m": 6,
+        "holm5": 0,
+        "bh5": 0,
+        "rw5": 0,
+        "rwScored": 6,
+        "blockSensitivity": {
+          "5": 0,
+          "10": 0,
+          "20": 0
+        },
+        "note": "raw 1/6. RW 0/6 at b=5/10/20."
+      },
+      {
+        "name": "Academic Family B (literature challenges)",
+        "m": 16,
+        "holm5": 1,
+        "bh5": 4,
+        "rw5": 1,
+        "rwScored": 16,
+        "blockSensitivity": {
+          "5": 1,
+          "10": 1,
+          "20": 2
+        },
+        "note": "RW 1/16 at b=5 and 10 (c4_ewma_dynamic_g10_5bp p=0.0117); 2/16 at b=20."
+      },
+      {
+        "name": "Academic Family C (C7/C8)",
+        "m": 6,
+        "holm5": 0,
+        "bh5": 0,
+        "rw5": 0,
+        "rwScored": 6,
+        "blockSensitivity": {
+          "5": 0,
+          "10": 0,
+          "20": 0
+        },
+        "note": "Holm/BH/RW 0/6 at all block lengths."
+      }
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "fx-phase148-romano-wolf-ledger-v1",
+      "title": "Phase 148 studentized Romano-Wolf academic ledger",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 32,
+      "registration": "retrospective",
+      "hypothesis": "Append-only Phase 148 multiple-testing ledger that computes studentized Romano-Wolf stepdown p-values (Politis-Romano stationary bootstrap, B>=1000, seed 20261222, primary block length 10 with sensitivity b in {5,10,20}) for Family A (Over-hedging OOS, m=6) and Family B (Literature challenges, m=16), plus Holm/BH/RW scoring of Family C (Round 13 C7/C8, m=6). Phase 147 ledger, phase145, phase133, and frozen holdouts are not mutated.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-phase147-academic-ledger-v1",
+      "verifyCommand": "python3 scripts/validate_phase148_academic_suite.py",
+      "result": {
+        "effect": 3,
+        "effect_unit": "families_scored",
+        "holdout_touched": false,
+        "n": 28,
+        "note": "Family A m=6: RW<0.05 0/6 (oh_m2_netting_twoway_all10 RW p=0.1100). Family B m=16: RW<0.05 1/16 (c4_ewma_dynamic_g10_5bp RW p=0.0117). Family C m=6: RW<0.05 0/6. Block-length sensitivity A 0/6 at b={5,10,20}; B 1/16 at b=5 and b=10, 2/16 at b=20; C 0/6 all b. phase147 ledger untouched. Origin 109 frozen.",
+        "verdict": "PASS",
+        "prior_verdicts_restated": false,
+        "families_scored": 3,
+        "romano_wolf_computed": true
+      },
+      "spec_hash": "772a1a7a39058a76a75ef7c1108a90bc518e1fb98953c1d6d2e94dc0c1b53fb6"
+    },
+    {
+      "id": "fx-overhedge-netting-stress-v1",
+      "title": "Over-hedging twoway-all10 netting stress test",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 32,
+      "registration": "retrospective",
+      "hypothesis": "Deep stress-test of the lone raw-significant over-hedging variant oh_m2_netting_twoway_all10 (Phase 147 CE diff +104.7 bps/yr, raw p=0.0420, Holm p=0.2520) via subperiod stability (pre-2015, 2015-2019, 2020-2026), transaction-cost ladders {0,2,5,10,20} bp, leave-one-pair-out jackknife across 10 pairs, and hedge-ratio block-permutation placebos (B>=1000) to distinguish a structural netting effect from a sample artifact. Paper/research only; frozen holdouts untouched.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-overhedge-replication-v1",
+      "verifyCommand": "python3 scripts/validate_phase148_academic_suite.py",
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 135,
+        "note": "oh_m2_netting_twoway_all10 CE +104.6916 bps/yr. Subperiods all positive but 2015-2019 only +5.9 bps; cost ladder 42.7 to 277.5 bps; LOPO all positive (min 52.3 drop JPY, max 119.7 drop EUR). Hedge-ratio block-permutation placebo p=0.6475 (obs inside placebo 95% CI) \u2014 not a structural contemporaneous-h effect. Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0,
+        "n_lopo": 10
+      },
+      "spec_hash": "2af621b63be2a12d45c02c470a67fb0d0c9570864dda375675ce65c85855026d"
+    },
+    {
+      "id": "fx-challenge-ewma-g10-stress-v1",
+      "title": "EWMA G10 Holm-survivor stress test",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 32,
+      "registration": "retrospective",
+      "hypothesis": "Deep stress-test of the Family B Holm survivor c4_ewma_dynamic_g10_5bp (Phase 147 EWMA dynamic CE vs static 100% on G10, raw p=0.0010, Holm/BH=0.0160) via subperiod stability (pre-2015, 2015-2019, 2020-2026), transaction-cost ladders, leave-one-G10-pair-out jackknife, and hedge-ratio block-permutation placebos (B>=1000). Paper/research only; frozen holdouts untouched.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-challenge-meese-rogoff-ml-v1",
+      "verifyCommand": "python3 scripts/validate_phase148_academic_suite.py",
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 135,
+        "note": "c4_ewma_dynamic_g10_5bp CE -182.8763 bps/yr. Sign-stable across pre-2015/2015-2019/2020-2026 and all 6 G10 LOPO drops. Cost ladder remains negative. Hedge-ratio block-permutation placebo p=0.0100, obs outside placebo 95% CI \u2014 underperformance is h-sequence specific. Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0,
+        "n_subperiods": 3
+      },
+      "spec_hash": "93f0a7f6127cfc2c44073618747f1e5bc8f62eac2f22432d0b0a8704d7fc47aa"
+    },
+    {
+      "id": "fx-challenge-carry-crash-skew-v1",
+      "title": "EM vs G10 carry-crash skewness challenge",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 32,
+      "registration": "retrospective",
+      "hypothesis": "Retrospective empirical challenge to Brunnermeier, Nagel & Pedersen (2008) carry-crash risk and Menkhoff et al. (2012) on pinned 2010-2026 ECB/BIS fixtures: tests whether EM HML_FX (k=2 of MXN, BRL, INR, PHP) exhibits more negative skewness, worse 5% expected shortfall, and worse bottom-decile crash-month returns than G10 HML_FX (k=2), scored with Holm/BH and studentized Romano-Wolf in Family C.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-challenge-ewma-g10-stress-v1",
+      "verifyCommand": "python3 scripts/validate_phase148_academic_suite.py",
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 35,
+        "note": "C7 EM vs G10 HML_FX: EM skew +0.049 vs G10 -0.638 (EM less crash-skewed on 2010-2026 sample); ES5 EM better; crash-month EM-G10 +0.0116. Family C Holm/RW none survive 5%. Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0
+      },
+      "spec_hash": "65af6115e5c02e314bcac952f546c5aad63bcfe9cc36734304b1298e0667a907"
+    },
+    {
+      "id": "fx-challenge-forward-premium-nonlin-v1",
+      "title": "Forward-premium |i*-i| nonlinearity challenge",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 32,
+      "registration": "retrospective",
+      "hypothesis": "Retrospective empirical challenge to Bansal (1997) and Baillie & Kilic (2006) forward-premium nonlinearity on pinned ECB/BIS fixtures: splits the Fama (1984) pooled FE regression into high vs low |i*-i| regimes (median absolute CIP log-forward across 10 pairs) and tests beta_high - beta_low plus each regime versus UIP (beta=1), scored with Holm/BH and studentized Romano-Wolf in Family C.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-challenge-carry-crash-skew-v1",
+      "verifyCommand": "python3 scripts/validate_phase148_academic_suite.py",
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 35,
+        "note": "C8 Fama beta high |i*-i|=0.305 vs low=0.073 (diff 0.232, raw p=0.8695). Neither regime recovers UIP. Family C Holm/RW none survive 5%. Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0
+      },
+      "spec_hash": "b40941558984cdf95e0a8f64a9c6d25656b78a60a9264600e22cdbfd4f320b72"
+    }
+  ]
+}

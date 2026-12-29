@@ -1,0 +1,93 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-lab#31 registry.json. Counts match the PR body exactly. Not recomputed.",
+  "pr": 31,
+  "sha": "486af1663a7735c1525f856a0174e84dbe9e2030",
+  "hypotheses": [
+    {
+      "id": "fx-rw-block-sensitivity-v1",
+      "title": "Romano-Wolf B=1000 block-length sensitivity",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 31,
+      "registration": "pre_registered",
+      "hypothesis": "The 16 confirm-window discovery tests that survive Romano-Wolf 5% in fx-romano-wolf-ledger-v1 (B=199, block=10) remain Romano-Wolf 5% rejections under a precision audit: stationary bootstrap B=1000, seed 20261222, on the same reconstructed 24-test confirm-window score matrix, for every block length in {5, 10, 20} and for the Politis-White automatic stationary-bootstrap block length (median across columns). At least 4 of those 16 remain invariant across all four settings. The phase148 snapshot is not mutated. Origin 109 stays frozen.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-romano-wolf-ledger-v1",
+      "verifyCommand": "python3 scripts/validate_fx_rw_block_sensitivity.py",
+      "result": {
+        "effect": true,
+        "effect_unit": "rw_block_sensitivity_pass",
+        "holdout_touched": false,
+        "n": 16,
+        "n_invariant_survivors": 16,
+        "n_locked_survivors": 16,
+        "n_settings_scored": 4,
+        "note": "B=1000 seed 20261222. All 16/16 confirm-window RW 5% survivors remain invariant across blocks 5, 10, 20 and Politis-White (median block 20). phase148 unmutated.",
+        "politis_white_block": 20,
+        "rw_block_sensitivity_pass": true,
+        "verdict": "PASS"
+      },
+      "spec_hash": "171325143cf0ead3b88a37e80cf3620cd50dceb2860625806d4e2d3fc1bf76d9"
+    },
+    {
+      "id": "fx-vrp-cw-cost-regime-factor-v1",
+      "title": "VRP Clark-West cost, regime, and factor stress",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 31,
+      "registration": "pre_registered",
+      "hypothesis": "Confirm-window expanding Clark-West skill of the locked LOO VRP proxy, the CS-mean idiosyncratic residual, and the train-only PC1 idiosyncratic residual survives a research-only stress battery on origins 73-108: (i) net-of-cost dead-zone Clark-West at 5 bps (variance-unit cost \u03ba=(bps/1e4)^2 zeroes |pred|<\u03ba) on at least 4 of 6 pairs for each of the three expanding schemes; (ii) high-vol tercile (train-only lagged-RV cuts) Clark-West/HAC 10% on at least 4 of 6 for the locked proxy, and at least one of low or mid tercile also \u22654/6; (iii) after train-only residualization of the predictor on lagged EURUSD returns (USD factor) and the six-pair cross-sectional mean RV (global vol proxy), expanding Clark-West 10% still holds on at least 4 of 6 for the locked proxy. Breakeven bps is the largest integer in 0..50 with \u22654/6 OOS dead-zone CW 10%. Locked RW 16/44 and OOS/idio FALSIFIED verdicts are not restated. Origin 109 frozen.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-vrp-idiosyncratic-resid-v1",
+      "verifyCommand": "python3 scripts/validate_fx_vrp_cw_stress.py",
+      "result": {
+        "effect": true,
+        "effect_unit": "vrp_cw_stress_pass",
+        "holdout_touched": false,
+        "mean_cost_5bps_pairs_cw_10pct": 5,
+        "n": 13608,
+        "note": "OOS dead-zone CW 6/6 at 5/10/25 bps, breakeven 50 bps (scan ceiling). CS-mean 5/6 at 5 bps, PC1 6/6. High-vol 6/6, low 4/6, mid 6/6. USD+global-vol ortho 5/6 (EURCHF p=0.473549). PASS.",
+        "oos_breakeven_bps": 50,
+        "oos_cost_5bps_pairs_cw_10pct": 6,
+        "oos_high_vol_pairs_cw_10pct": 6,
+        "oos_ortho_pairs_cw_10pct": 5,
+        "pc1_cost_5bps_pairs_cw_10pct": 6,
+        "verdict": "PASS",
+        "vrp_cw_stress_pass": true
+      },
+      "spec_hash": "19acf42c16803222629a1ce89dd7d4774e1008593bca97aac902e68974b66840"
+    },
+    {
+      "id": "fx-vrp-semivariance-asymm-v1",
+      "title": "Asymmetric downside vs upside semivariance VRP",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 31,
+      "registration": "pre_registered",
+      "hypothesis": "An asymmetric VRP decomposition using realized semivariance is pair-predictive on confirmation origins 73-108: the downside leave-one-out RS^- proxy (loo mean of other-five downside semivariance minus own RS^-) forecasts own \u0394RV under expanding and 12-origin rolling Clark-West at one-sided 10% on at least 4 of 6 pairs, Hansen SPA p<0.10 on the six expanding CW series, and Romano-Wolf 5% (stationary bootstrap B=1000, block 10, seed 20261222) on at least 4 of 6 downside tests. The upside RS^+ proxy fails the expanding Clark-West 4/6 gate (asymmetric). Origin 109 stays frozen. Locked VRP 6/6, OOS/idio FALSIFIED, and RW 16/44 are not restated.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-vrp-cw-cost-regime-factor-v1",
+      "verifyCommand": "python3 scripts/validate_fx_vrp_semivariance_asymm.py",
+      "result": {
+        "down_pairs_expanding_cw_10pct": 6,
+        "down_rw_rejections_0p05": 6,
+        "down_spa_p_value": 0.0,
+        "effect": false,
+        "effect_unit": "vrp_semivariance_asymm_pass",
+        "holdout_touched": false,
+        "n": 13608,
+        "note": "Downside RS^- expanding/rolling 6/6, SPA p=0.0, RW 5% 6/6 (EURGBP RW p=0.047). Upside RS^+ expanding 6/6, rolling 5/6, SPA p=0.0, RW 6/6. Asymmetric claim FALSIFIED because upside also clears 4/6.",
+        "up_pairs_expanding_cw_10pct": 6,
+        "verdict": "FALSIFIED",
+        "vrp_semivariance_asymm_pass": false
+      },
+      "spec_hash": "4bfd2af6355d9c1c2e260fff4b3040d9f052f068540b21857939acaef04c9ec0"
+    }
+  ]
+}

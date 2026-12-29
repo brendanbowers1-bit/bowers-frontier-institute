@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { ROMANO_WOLF_COMPARISON, formatRwCell } from "../src/lib/romanoWolfComparison.js";
+import { GRAND_JOINT_RW } from "../src/lib/grandJointRw.js";
 import { WEIL_OBSTRUCTION } from "../src/lib/weilObstruction.js";
 import schoen609 from "../vendor/labs/hodge-research/certificates/iteration_609_schoen_qsqrt3.json" with { type: "json" };
 import remaining610 from "../vendor/labs/hodge-research/certificates/iteration_610_remaining_weil.json" with { type: "json" };
@@ -22,6 +23,13 @@ test("Romano–Wolf comparison pins published family counts and never recomputes
   assert.equal(byFamily["Expanded calibration (Kupiec)"].rwScored, 15);
   assert.equal(byFamily["Academic Family A (over-hedging OOS)"].holm5, 0);
   assert.equal(byFamily["Academic Family B (literature challenges)"].holm5, 1);
+  assert.equal(byFamily["Academic Family A (Phase 148 RW)"].rw5, 0);
+  assert.equal(byFamily["Academic Family B (Phase 148 RW)"].rw5, 1);
+  assert.equal(byFamily["Academic Family D (EWMA G10 alternatives)"].rw5, 7);
+  assert.equal(byFamily["Academic Family E (C9/C10)"].rw5, 1);
+  assert.equal(byFamily["Academic Family F (carry-preserving hedges)"].rw5, 12);
+  assert.equal(byFamily["Grand joint A–E"].rw5, 6);
+  assert.equal(byFamily["Grand joint A–E"].m, 41);
   assert.equal(formatRwCell(null), "not computed");
   assert.equal(formatRwCell(16), "16");
   assert.equal(romanoWolf.publishedLedger.families[0].rw5, 16);
@@ -50,4 +58,22 @@ test("Weil obstruction map is scoped to verified certificate counts and keeps un
   assert.equal(remaining610.negative.that_numerical_match_is_a_cycle, false);
   assert.equal(remaining610.unrestricted_HC, "open");
   assert.match(WEIL_OBSTRUCTION.note, /Unrestricted Hodge remains open/);
+  assert.deepEqual(WEIL_OBSTRUCTION.halfTwist.hodgeNumbers, [2, 4, 2]);
+  assert.equal(WEIL_OBSTRUCTION.halfTwist.k3Type, false);
+  assert.equal(WEIL_OBSTRUCTION.halfTwist.labCycle, false);
+});
+
+test("Grand joint Romano–Wolf panel pins published 6/41 and power badges without inventing genuine_null", () => {
+  assert.equal(GRAND_JOINT_RW.paperOnly, true);
+  assert.equal(GRAND_JOINT_RW.notATradingEdge, true);
+  assert.equal(GRAND_JOINT_RW.grandJoint.m, 41);
+  assert.equal(GRAND_JOINT_RW.grandJoint.rw5[5], 7);
+  assert.equal(GRAND_JOINT_RW.grandJoint.rw5[10], 6);
+  assert.equal(GRAND_JOINT_RW.grandJoint.rw5[20], 10);
+  assert.equal(GRAND_JOINT_RW.power.n80, 2854);
+  assert.equal(GRAND_JOINT_RW.power.genuineNullPublished, 0);
+  const byId = Object.fromEntries(GRAND_JOINT_RW.power.rows.map((row) => [row.id, row]));
+  assert.equal(byId["historical-n80"].badge, "underpowered");
+  assert.equal(byId["fx-vrp-semivariance-asymm-v1"].badge, "FALSIFIED");
+  assert.equal(byId["kalshi-quoting-paired-flatten-v1"].badge, "FALSIFIED");
 });

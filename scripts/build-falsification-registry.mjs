@@ -28,6 +28,9 @@ const kalshiInventory = await readJson("bfi-kalshi-mm/inventory-quoting-n556.jso
 const kalshiToxicity = await readJson("bfi-kalshi-mm/quoting-toxicity-n556.json");
 const kalshiLowvol = await readJson("bfi-kalshi-mm/quoting-lowvol-n556.json");
 const kalshiOnesided = await readJson("bfi-kalshi-mm/quoting-onesided-lag-idle-n556.json");
+const kalshiPairedFlatten = await readJson("bfi-kalshi-mm/quoting-paired-flatten-n556.json");
+const arbHolmDsr = await readJson("bfi-arbitrage/round9-holm-bh-dsr-ledger.json");
+const arbPowerAudit = await readJson("bfi-arbitrage/round9-power-audit.json");
 const financeOverlays = [
   await readJson("bfi-finance-lab/round10-vrp-dispersion.json"),
   await readJson("bfi-finance-lab/round10-phase144-prospective.json"),
@@ -40,12 +43,19 @@ const financeOverlays = [
   await readJson("bfi-finance-lab/round12-vrp-idio-resid.json"),
   await readJson("bfi-finance-lab/round12-romano-wolf-ledger.json"),
   await readJson("bfi-finance-lab/round12-phase147-academic.json"),
+  await readJson("bfi-finance-lab/round13-rw-sensitivity.json"),
+  await readJson("bfi-finance-lab/round13-academic-rw-stress.json"),
+  await readJson("bfi-finance-lab/round14-ewma-decomp.json"),
+  await readJson("bfi-finance-lab/round15-joint-rw.json"),
 ];
 const overlayHypotheses = financeOverlays.flatMap((doc) => doc.hypotheses ?? []);
 const publishedLedgers = financeOverlays.map((doc) => doc.publishedLedger).filter(Boolean);
 const holmBhLedger = publishedLedgers.find((item) => item.sourcePr === 23);
 const romanoWolfLedger = publishedLedgers.find((item) => item.sourcePr === 29);
 const academicLedger = publishedLedgers.find((item) => item.sourcePr === 30);
+const phase148Ledger = publishedLedgers.find((item) => item.sourcePr === 32);
+const phase149Ledger = publishedLedgers.find((item) => item.sourcePr === 34);
+const phase150Ledger = publishedLedgers.find((item) => item.sourcePr === 35);
 
 if (arb.version !== "v1" || arb.paper_only !== true || arb.live_orders !== false) {
   throw new Error("Arb registry.v1.json must be paper-only v1 with live_orders false.");
@@ -68,8 +78,19 @@ if (kalshiLowvol.paper_only !== true || kalshiLowvol.live_orders !== false || ka
 if (kalshiOnesided.paper_only !== true || kalshiOnesided.live_orders !== false || kalshiOnesided.verdict !== "FAIL") {
   throw new Error("Kalshi onesided-lag-idle quoting must be paper-only with lab verdict FAIL.");
 }
-if (overlayHypotheses.length !== 21) {
-  throw new Error("Finance #19–#30 overlays must contribute exactly 21 falsification rows.");
+if (
+  kalshiPairedFlatten.paper_only !== true ||
+  kalshiPairedFlatten.live_orders !== false ||
+  kalshiPairedFlatten.verdict !== "FAIL" ||
+  kalshiPairedFlatten.n !== 556
+) {
+  throw new Error("Kalshi paired-flatten quoting must be paper-only with lab verdict FAIL at n=556.");
+}
+if (arbHolmDsr.verdict !== "UNSCORED" || arbHolmDsr.n !== 14 || arbPowerAudit.n_target !== 2854) {
+  throw new Error("Arb #39/#40 overlays must pin Holm/DSR ledger n=14 UNSCORED and power-audit n80=2854.");
+}
+if (overlayHypotheses.length !== 38) {
+  throw new Error("Finance #19–#35 overlays must contribute exactly 38 falsification rows.");
 }
 if (
   !holmBhLedger ||
@@ -102,9 +123,37 @@ if (
 ) {
   throw new Error("Finance #30 academic ledger must pin 55 papers, 6 challenges, Family A Holm 0, Family B Holm 1, no Romano–Wolf.");
 }
+if (
+  !phase148Ledger ||
+  phase148Ledger.families?.[0]?.rw5 !== 0 ||
+  phase148Ledger.families?.[1]?.rw5 !== 1 ||
+  phase148Ledger.families?.[2]?.rw5 !== 0 ||
+  phase148Ledger.romanoWolfComputed !== true
+) {
+  throw new Error("Finance #32 Phase 148 ledger must pin Family A RW 0/6, B RW 1/16, C RW 0/6.");
+}
+if (
+  !phase149Ledger ||
+  phase149Ledger.families?.[0]?.rw5 !== 7 ||
+  phase149Ledger.families?.[1]?.rw5 !== 1 ||
+  phase149Ledger.romanoWolfComputed !== true
+) {
+  throw new Error("Finance #34 Phase 149 ledger must pin Family D RW 7/7 and Family E RW 1/6.");
+}
+if (
+  !phase150Ledger ||
+  phase150Ledger.grandJoint?.rw5?.[10] !== 6 ||
+  phase150Ledger.grandJoint?.m !== 41 ||
+  phase150Ledger.families?.[0]?.rw5 !== 12 ||
+  phase150Ledger.romanoWolfComputed !== true
+) {
+  throw new Error("Finance #35 Phase 150 ledger must pin Family F RW 12/12 and grand joint 6/41 at b=10.");
+}
 
 const hypotheses = [
   ...arb.hypotheses.map(fromArb),
+  fromArb(arbHolmDsr),
+  fromArb(arbPowerAudit),
   ...finance.hypotheses.map(fromFinance),
   ...overlayHypotheses.map(fromFinance),
   fromKalshi(kalshi),
@@ -112,6 +161,7 @@ const hypotheses = [
   fromKalshi(kalshiToxicity),
   fromKalshi(kalshiLowvol),
   fromKalshi(kalshiOnesided),
+  fromKalshi(kalshiPairedFlatten),
 ].map(attachLineage);
 const ids = new Set();
 for (const item of hypotheses) {
@@ -131,7 +181,7 @@ const multipleTesting = {
   alpha: ALPHA,
   note: ADJUSTMENT_NOTE,
   labs: buildMultipleTesting(hypotheses, ALPHA),
-  publishedLedgers: [holmBhLedger, romanoWolfLedger, academicLedger],
+  publishedLedgers: [holmBhLedger, romanoWolfLedger, academicLedger, phase148Ledger, phase149Ledger, phase150Ledger],
 };
 
 const registry = {
@@ -244,6 +294,7 @@ function fromKalshi(item) {
     ],
     verdict: kalshiVerdictCopy(item, displayStatus),
     note: item.holdout?.note ?? "",
+    ...(item.unmergedStacked === true ? { unmergedStacked: true } : {}),
   };
 }
 
@@ -283,6 +334,7 @@ function fromArb(item) {
     metrics,
     verdict: arbVerdictCopy(item, displayStatus),
     note: item.holdout?.note ?? "",
+    ...(item.unmergedStacked === true ? { unmergedStacked: true } : {}),
   };
 }
 
@@ -388,6 +440,12 @@ function financeVerdictCopy(item, displayStatus) {
 function formatHoldout(holdout) {
   if (!holdout) {
     return "No holdout window published.";
+  }
+  if (typeof holdout === "string") {
+    return holdout;
+  }
+  if (!holdout.start && !holdout.end && holdout.note) {
+    return holdout.note;
   }
   const start = holdout.start ?? "unspecified";
   const end = holdout.end ?? "unspecified";

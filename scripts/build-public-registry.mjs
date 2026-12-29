@@ -34,6 +34,16 @@ const ARTIFACTS = {
   "fx-phase147-academic-suite": "vendor/labs/bfi-finance-lab/round12-phase147-academic.json",
   "hodge-iter-609-schoen-qsqrt3": "vendor/labs/hodge-research/iter-609-schoen-qsqrt3.json",
   "hodge-iter-610-remaining-weil": "vendor/labs/hodge-research/iter-610-remaining-weil.json",
+  "fx-rw-block-sensitivity": "vendor/labs/bfi-finance-lab/round13-rw-sensitivity.json",
+  "fx-vrp-cw-cost-regime-factor": "vendor/labs/bfi-finance-lab/round13-rw-sensitivity.json",
+  "fx-vrp-semivariance-asymm": "vendor/labs/bfi-finance-lab/round13-rw-sensitivity.json",
+  "fx-phase148-academic-rw": "vendor/labs/bfi-finance-lab/round13-academic-rw-stress.json",
+  "fx-phase149-ewma-decomp": "vendor/labs/bfi-finance-lab/round14-ewma-decomp.json",
+  "fx-phase150-grand-joint": "vendor/labs/bfi-finance-lab/round15-joint-rw.json",
+  "hodge-iter-611-van-geemen": "vendor/labs/hodge-research/iter-611-van-geemen.json",
+  "arb-holm-bh-dsr-ledger": "vendor/labs/bfi-arbitrage/round9-holm-bh-dsr-ledger.json",
+  "arb-power-audit-n2854": "vendor/labs/bfi-arbitrage/round9-power-audit.json",
+  "kalshi-quoting-paired-flatten": "vendor/labs/bfi-kalshi-mm/quoting-paired-flatten-n556.json",
 };
 
 const FALSIFICATION_ARTIFACTS = {
@@ -58,6 +68,26 @@ const FALSIFICATION_ARTIFACTS = {
   "fx-challenge-siloed-vs-netted-v1": "vendor/labs/bfi-finance-lab/round12-phase147-academic.json",
   "fx-challenge-meese-rogoff-ml-v1": "vendor/labs/bfi-finance-lab/round12-phase147-academic.json",
   "fx-phase147-academic-ledger-v1": "vendor/labs/bfi-finance-lab/round12-phase147-academic.json",
+  "fx-rw-block-sensitivity-v1": "vendor/labs/bfi-finance-lab/round13-rw-sensitivity.json",
+  "fx-vrp-cw-cost-regime-factor-v1": "vendor/labs/bfi-finance-lab/round13-rw-sensitivity.json",
+  "fx-vrp-semivariance-asymm-v1": "vendor/labs/bfi-finance-lab/round13-rw-sensitivity.json",
+  "fx-phase148-romano-wolf-ledger-v1": "vendor/labs/bfi-finance-lab/round13-academic-rw-stress.json",
+  "fx-overhedge-netting-stress-v1": "vendor/labs/bfi-finance-lab/round13-academic-rw-stress.json",
+  "fx-challenge-ewma-g10-stress-v1": "vendor/labs/bfi-finance-lab/round13-academic-rw-stress.json",
+  "fx-challenge-carry-crash-skew-v1": "vendor/labs/bfi-finance-lab/round13-academic-rw-stress.json",
+  "fx-challenge-forward-premium-nonlin-v1": "vendor/labs/bfi-finance-lab/round13-academic-rw-stress.json",
+  "fx-ewma-g10-decomp-v1": "vendor/labs/bfi-finance-lab/round14-ewma-decomp.json",
+  "fx-lrv-carry-boundary-v1": "vendor/labs/bfi-finance-lab/round14-ewma-decomp.json",
+  "fx-challenge-momentum-value-v1": "vendor/labs/bfi-finance-lab/round14-ewma-decomp.json",
+  "fx-challenge-dollar-vol-hedge-v1": "vendor/labs/bfi-finance-lab/round14-ewma-decomp.json",
+  "fx-phase149-academic-ledger-v1": "vendor/labs/bfi-finance-lab/round14-ewma-decomp.json",
+  "fx-carry-preserving-hedge-v1": "vendor/labs/bfi-finance-lab/round15-joint-rw.json",
+  "fx-c10-hml-dvol-stress-v1": "vendor/labs/bfi-finance-lab/round15-joint-rw.json",
+  "fx-phase150-joint-rw-synthesis-v1": "vendor/labs/bfi-finance-lab/round15-joint-rw.json",
+  "fx-phase150-academic-ledger-v1": "vendor/labs/bfi-finance-lab/round15-joint-rw.json",
+  "arb-holm-bh-dsr-ledger-v1": "vendor/labs/bfi-arbitrage/round9-holm-bh-dsr-ledger.json",
+  "pm-yes-no-complement-lastprint-v1": "vendor/labs/bfi-arbitrage/round9-power-audit.json",
+  "kalshi-quoting-paired-flatten-v1": "vendor/labs/bfi-kalshi-mm/quoting-paired-flatten-n556.json",
 };
 
 const hypotheses = JSON.parse(await readFile(join(root, "data/research/hypotheses.json"), "utf8"));

@@ -126,6 +126,14 @@ test("research page counts match pinned hypotheses.json", async ({ page, request
     "href",
     "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/30",
   );
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#31" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/31",
+  );
+  await expect(page.getByRole("link", { name: "bfi-finance-lab#35" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/35",
+  );
   await expect(page.getByRole("link", { name: "bowers-frontier-institute#57" }).first()).toHaveAttribute(
     "href",
     "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/57",
@@ -146,6 +154,10 @@ test("research page counts match pinned hypotheses.json", async ({ page, request
     "href",
     "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/67",
   );
+  await expect(page.getByRole("link", { name: "bowers-frontier-institute#69" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/69",
+  );
   await expect(page.getByTestId("unmerged-fx-vrp-dispersion-proxy")).toBeVisible();
   await expect(page.getByTestId("unmerged-fx-har-shrink-factor")).toBeVisible();
   await expect(page.getByTestId("unmerged-fx-garch-evt-xi-bound")).toBeVisible();
@@ -153,8 +165,14 @@ test("research page counts match pinned hypotheses.json", async ({ page, request
   await expect(page.getByTestId("unmerged-fx-vrp-oos-spa")).toBeVisible();
   await expect(page.getByTestId("unmerged-fx-romano-wolf-ledger")).toBeVisible();
   await expect(page.getByTestId("unmerged-hodge-iter-610-remaining-weil")).toBeVisible();
+  await expect(page.getByTestId("unmerged-fx-phase150-grand-joint")).toBeVisible();
+  await expect(page.getByTestId("unmerged-hodge-iter-611-van-geemen")).toBeVisible();
+  await expect(page.getByTestId("grand-joint-rw")).toBeVisible();
+  await expect(page.getByTestId("grand-joint-primary")).toHaveText("6/41");
+  await expect(page.getByTestId("power-badge-historical-n80")).toHaveText("underpowered");
   await expect(page.getByTestId("weil-obstruction-map")).toBeVisible();
   await expect(page.getByTestId("weil-unrestricted-open")).toContainText("open");
+  await expect(page.getByTestId("weil-half-twist")).toContainText("not K3 type");
   await expect(page.getByTestId("lineage-cmd-fx-garch-evt-xi-bound")).toContainText(
     "python3 scripts/validate_fx_garch_evt_xi_bound.py",
   );
@@ -339,6 +357,13 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByTestId("rw-rw5-Expanded calibration (Kupiec)")).toHaveText("1");
   await expect(page.getByTestId("rw-holm5-Academic Family A (over-hedging OOS)")).toHaveText("0");
   await expect(page.getByTestId("rw-holm5-Academic Family B (literature challenges)")).toHaveText("1");
+  await expect(page.getByTestId("rw-rw5-Grand joint A–E")).toHaveText("6");
+  await expect(page.getByTestId("grand-joint-rw")).toBeVisible();
+  await expect(page.getByTestId("grand-joint-primary")).toHaveText("6/41");
+  await expect(page.getByTestId("grand-joint-b5")).toHaveText("7/41");
+  await expect(page.getByTestId("grand-joint-b20")).toHaveText("10/41");
+  await expect(page.getByTestId("power-genuine-null-count")).toContainText("0");
+  await expect(page.getByTestId("power-badge-kalshi-quoting-paired-flatten-v1")).toHaveText("FALSIFIED");
   await expect(page.getByRole("link", { name: "bfi-finance-lab#23" }).first()).toHaveAttribute(
     "href",
     "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -414,6 +439,7 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByTestId("provenance-cmd-bfi-finance-lab")).toHaveText(
     "python3 scripts/validate_pit_capture_replay_identity.py",
   );
+  await expect(page.getByRole("heading", { name: /Grand joint Romano–Wolf and power\/MDE/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Falsification chains/i })).toBeVisible();
   await expect(page.getByTestId("lineage-chain-fx-garch-evt-xi-bound")).toBeVisible();
   await expect(page.getByTestId("lineage-chain-fx-vrp-robust-placebo")).toBeVisible();

@@ -34,6 +34,13 @@ test("Round 12 pins name published predecessors and lab verify commands", () => 
   assert.equal(research["hodge-iter-609-schoen-qsqrt3"].predecessorId, "hodge-iter-608-k3-mt-kummer");
   assert.equal(research["hodge-iter-610-remaining-weil"].predecessorId, "hodge-iter-609-schoen-qsqrt3");
   assert.equal(research["hodge-iter-610-remaining-weil"].verifyCommand, "python3 research/scripts/verify_610.py");
+  assert.equal(research["fx-phase150-grand-joint"].predecessorId, "fx-phase149-ewma-decomp");
+  assert.equal(research["fx-phase150-grand-joint"].verifyCommand, "python3 scripts/validate_phase150_academic_suite.py");
+  assert.equal(research["hodge-iter-611-van-geemen"].predecessorId, "hodge-iter-610-remaining-weil");
+  assert.equal(research["hodge-iter-611-van-geemen"].verifyCommand, "python3 research/scripts/verify_611.py");
+  assert.equal(research["kalshi-quoting-paired-flatten"].predecessorId, "kalshi-quoting-onesided-lag-idle");
+  assert.equal(falsif["fx-vrp-semivariance-asymm-v1"].predecessorId, "fx-vrp-cw-cost-regime-factor-v1");
+  assert.equal(falsif["fx-phase150-joint-rw-synthesis-v1"].verifyCommand, "python3 scripts/validate_phase150_academic_suite.py");
 });
 
 test("lineage chains walk published predecessors without inventing unpublished links", () => {

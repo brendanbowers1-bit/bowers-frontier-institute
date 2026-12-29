@@ -4,7 +4,16 @@ export const WEIL_OBSTRUCTION = {
   paperOnly: true,
   unrestrictedHodge: "open",
   notACounterexample: true,
-  note: "Verified certificate counts only. Hom-cups hit Q(i) disc 1 and miss Q(sqrt(-3)). Remaining members sit outside Schoen, Markman, and Hom-cups. A numerical Poincaré d=2 match with BBF disc 2 is not a cycle. Unrestricted Hodge remains open.",
+  note: "Verified certificate counts only. Hom-cups hit Q(i) disc 1 and miss Q(sqrt(-3)). Remaining members sit outside Schoen, Markman, and Hom-cups. A numerical Poincaré d=2 match with BBF disc 2 is not a cycle. The van Geemen half-twist has Hodge numbers (2,4,2) and is not K3 type. Unrestricted Hodge remains open.",
+  halfTwist: {
+    construction: "van Geemen half-twist",
+    hodgeNumbers: [2, 4, 2],
+    k3Type: false,
+    signature: [4, 4],
+    labCycle: false,
+    unrestrictedHodge: "open",
+    source: "Hodge #69 certificate",
+  },
   members: [
     {
       id: "qi-hom-cups",

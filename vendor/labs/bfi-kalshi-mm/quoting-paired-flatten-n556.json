@@ -1,0 +1,29 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "kalshi-quoting-paired-flatten-v1",
+  "name": "Kalshi paired-flatten quoting",
+  "title": "Kalshi paired-flatten quoting",
+  "freeze_hash": "71be1676e7fb49215f62a0b8f958e218f6522d382f115c707f9bd8de8d9d1059",
+  "n": 556,
+  "n_target": 400,
+  "n_holdout": 556,
+  "effect": -1.52,
+  "ci": [
+    -2.1,
+    -1.04
+  ],
+  "verdict": "FAIL",
+  "power_badge": "FALSIFIED",
+  "effect_unit": "usd_per_100_contracts",
+  "holdout": {
+    "start": "2026-10-01T00:00:00Z",
+    "end": "2027-03-01T00:00:00Z",
+    "timezone": "UTC",
+    "note": "Paper tape n=556. Lab verdict FAIL: after-fee mean \u2212$1.52 / 100, 95% CI [\u2212$2.10, \u2212$1.04] entirely below zero. DSR 0.00. Min two-sided completion for +EV 63.3% vs observed 18.7%. Second holdout sealed. Distinct from onesided-lag-idle FAIL."
+  },
+  "pr": 11,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/11",
+  "hypothesis": "Paired-flatten quoting (skew-to-flatten after lagged yes_only; idle after lagged no_only; time-boxed taker flatten of leftover) on the frozen Kalshi paper tape reaches n\u2265400 with a strictly positive after-fee mean EV and a 95% CI entirely above zero."
+}
