@@ -29,6 +29,22 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 614
+
+Remaining Weil members have generic Mumford–Tate derived group
+\(\mathrm{SU}(2,2)\) and Hodge tensors \(\langle h^2\rangle\oplus W_K\).
+Quaternion algebras \(B=(-d,\det)_{\mathbb Q}\) are non-split; twisted
+Kuga–Satake does not realize \(W_K\). Picard–Lefschetz \(N\) on one
+elliptic factor preserves \(h^2\) and moves remaining \(W_K\); the
+lifting obstruction is Abel–Jacobi in Griffiths \(J^2\). An independent
+stdlib genus / Nikulin verifier recomputes discs \(64,4,2500\).
+Moonen–Zarhin, van Geemen–Voisin, and Markman’s Torelli/monodromy
+survey are citations and do not algebraize remaining members.
+Pre-registered next test `HC-615-ns-weierstrass`. Details in
+`research/proofs/iteration_614_remaining_mt_ks_cs.md`,
+`research/notes/iteration_614_remaining_mt_ks_cs.md`, and
+`research/notes/theorem_gap_ledger.md`.
+
 ## Computed in iteration 613
 
 Integral CM on even type-(1,3) models of discs 64, 4, 2500, each with

@@ -64,6 +64,15 @@ def literature_locks() -> dict:
         "nikulin_lab": by_id["nikulin-1.12.4"]["lab"],
         "ks_produces_weil": by_id["kuga-satake"]["produces_weil_22_cycle"],
         "hom_cups_covers_remaining": by_id["hom-cups-disc1-qi"]["covers_remaining_weil"],
+        "moonen_zarhin_lab": by_id["moonen-zarhin-weil-exceptional"]["lab"],
+        "moonen_zarhin_covers_remaining": by_id["moonen-zarhin-weil-exceptional"]["covers_remaining_weil"],
+        "moonen_zarhin_algebraizes": by_id["moonen-zarhin-weil-exceptional"]["algebraizes_remaining_weil"],
+        "vg_voisin_lab": by_id["van-geemen-voisin-matsushita"]["lab"],
+        "vg_voisin_covers_remaining": by_id["van-geemen-voisin-matsushita"]["covers_remaining_weil"],
+        "vg_voisin_applies_to_remaining_abelian": by_id["van-geemen-voisin-matsushita"]["applies_to_remaining_weil_abelian_fourfolds"],
+        "markman_survey_lab": by_id["markman-torelli-monodromy"]["lab"],
+        "markman_survey_covers_remaining": by_id["markman-torelli-monodromy"]["covers_remaining_weil"],
+        "markman_survey_kummer_is_remaining": by_id["markman-torelli-monodromy"]["covers_generalized_kummer_as_remaining_weil"],
         "remaining": rem,
         "vg_none_k3": vg["none_k3_type"],
         "nikulin_embeds": emb["nikulin_embeds"],
@@ -86,6 +95,16 @@ def registry_consistent() -> bool:
         return False
     if locks["schoen_lab"] != "citation_only" or locks["markman_lab"] != "citation_only":
         return False
+    if locks["moonen_zarhin_covers_remaining"] or locks["moonen_zarhin_algebraizes"]:
+        return False
+    if locks["vg_voisin_covers_remaining"] or locks["vg_voisin_applies_to_remaining_abelian"]:
+        return False
+    if locks["markman_survey_covers_remaining"] or locks["markman_survey_kummer_is_remaining"]:
+        return False
+    if locks["moonen_zarhin_lab"] != "citation_only" or locks["vg_voisin_lab"] != "citation_only":
+        return False
+    if locks["markman_survey_lab"] != "citation_only":
+        return False
     if not locks["vg_none_k3"] or not locks["nikulin_embeds"] or not locks["cm_none_weil"]:
         return False
     if locks["remaining"]["schoen_applies"] or locks["remaining"]["markman_disc1_applies"]:
@@ -99,6 +118,9 @@ def registry_consistent() -> bool:
         "nikulin-1.12.4",
         "kuga-satake",
         "hom-cups-disc1-qi",
+        "moonen-zarhin-weil-exceptional",
+        "van-geemen-voisin-matsushita",
+        "markman-torelli-monodromy",
     }
     if set(locks["required_ids"]) < required:
         return False

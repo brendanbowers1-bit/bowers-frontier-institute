@@ -9,7 +9,10 @@ Schoen field Q(√(-3)), `remaining_weil` for the three Weil members
 outside Schoen, Markman, and Hom-cups, `van_geemen` for the
 half-twist of those members, `type13_embedding` for the Nikulin
 embedding of the type-(1,3) even model, `type13_cm` for CM on those
-even lattices, and `literature` for the citation-versus-lab registry.
+even lattices, `literature` for the citation-versus-lab registry,
+`remaining_mt` for Mumford–Tate / quaternion KS of remaining members,
+`clemens_schmid` for Picard–Lefschetz monodromy, and `nikulin_genus`
+for the independent discriminant-form verifier.
 """
 
 from .product_formula import (
