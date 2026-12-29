@@ -101,6 +101,46 @@
       "still_works_for": "Markman disc 1 and the split Hom-cup member, where B splits over Q",
       "consequence": "twisted FM / Huybrechts–Stellari / O'Grady moduli do not algebraize remaining W_K",
       "counterexample_to_HC": false
+    },
+    {
+      "id": "disc4-mw-zero-not-weil",
+      "iteration": 616,
+      "claimed_analogue": "MW rank of y^2=x^3+t^6 x+t^5 is positive, so T shrinks below rank 8, or the surface realises remaining W_K",
+      "tested_on": "Shioda–Tate, 2-torsion over C(t), Lefschetz traces at p=5 (n=1..4) and p=13 (n=1,2)",
+      "result": "MW=0, ρ=14, T rank 8 of disc 4 matching the Q(i) even type-(1,3) NS; the surface is not a remaining Weil fourfold",
+      "still_works_for": "the Q(i) even type-(1,3) K3 Hodge structure of disc 4",
+      "consequence": "disc-4 Weierstrass is a K3 with the predicted NS, not a W_K cycle",
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "si-rank8-not-classical",
+      "iteration": 616,
+      "claimed_analogue": "The disc-64 D4^3 K3 is a Shioda–Inose sandwich of a product of CM elliptic curves, matching the Q(i) remaining-Weil target",
+      "tested_on": "y^2=x^3+t^4(t-1)^2 x+t^3(t-1)^3; Kodaira I0*^3+6I1; T rank 8 if MW=0",
+      "result": "classical SI wants two E8's and T of rank ≤4; Kummer T≤6; disc 64 is Q(sqrt(-2)) even NS, not Q(i) Hermitian disc 3",
+      "still_works_for": "the MW=0 ADE frame D4^3 of disc 64",
+      "consequence": "explicit D4^3 Weierstrass does not algebraize remaining W_K and is not classical SI",
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "disc2500-positive-mw-not-si",
+      "iteration": 616,
+      "claimed_analogue": "A 5-isogeny or Shioda–Inose sandwich realises the disc-2500 even NS from the remaining Weil fourfold Q(sqrt(-5))",
+      "tested_on": "ADE of rank 11..8 with det dividing 2500=4*5^4; residue prime 5; T rank 8",
+      "result": "positive-MW frames exist (E8+A3 and D11 with height 625, among others); a 5-isogeny of an abelian fourfold is not a K3; SI/Kummer T ranks ≤4/6 miss type-(1,3) T of rank 8",
+      "still_works_for": "lattice-theoretic NS of rank 14 disc 2500 with r≥1",
+      "consequence": "no geometric SI/5-isogeny model of disc 2500 is in this lab",
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "kerr-pearlstein-nonadmissible",
+      "iteration": 616,
+      "claimed_analogue": "Remaining W_K extends as an admissible normal function across the Picard–Lefschetz boundary of the SU(2,2) Shimura variety, so a special-fiber cycle could lift",
+      "tested_on": "LMHS of N^2=0 on H^4: Gr 20/30/20; N(W_K) rank 2",
+      "result": "W_K is not in ker N, so the NF is not admissible; Kerr–Pearlstein singularity invariant in Gr_6 has rank 2; degeneration is blocked along this N",
+      "still_works_for": "interior Hodge-flatness of W_K (infinitesimal invariant 0) and Griffiths J^2 of dimension 28, which remains unengaged",
+      "consequence": "boundary obstruction along this N does not algebraize remaining W_K and does not prove it is non-algebraic on the interior",
+      "counterexample_to_HC": false
     }
   ]
 }

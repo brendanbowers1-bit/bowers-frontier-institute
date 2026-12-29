@@ -1,3 +1,30 @@
+# Checkpoint 616
+
+Date: 29 December 2026 (America/Denver).
+
+## Disc-4 MW / \(D_4^3\) Weierstrass / disc-2500 frames / LMHS
+
+Mordell–Weil of \(y^2=x^3+t^6 x+t^5\) is **0**: torsion-free (no
+2-torsion over \(\mathbb C(t)\), \(\Phi(\mathrm{II}^*)=1\)), and
+Lefschetz traces at \(p=5\) give the transcendental Weil polynomial
+\(T^8-750T^4+5^8\) with no cyclotomic Tate classes, so
+\(\rho_{\mathrm{geom}}=14=\rho_{\mathbb C}\). The second good prime
+\(p=13\) has traces \(t_1=14p\), \(t_2=14p^2\). Explicit disc-64 model
+\(y^2=x^3+t^4(t-1)^2 x+t^3(t-1)^3\) is \(\mathrm{I}_0^{*3}+6\mathrm{I}_1\),
+not classical Shioda–Inose, not \(\mathbb Q(i)\) remaining Weil.
+Disc 2500 has positive-MW ADE frames (including \(E_8\oplus A_3\) and
+\(D_{11}\) with height 625); 5-isogeny / SI sandwiches fail for \(T\)
+of rank 8. LMHS of \(N\) on \(H^4\) is graded \(20/30/20\); remaining
+\(W_K\) is a Kerr–Pearlstein non-admissible singularity of rank 2.
+Locks 103 / 123 / 404 / 202. Unrestricted Hodge open. Next:
+`HC-617-disc64-mw-disc2500-geometry`.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_616.py
+```
+
 # Checkpoint 615
 
 Date: 29 December 2026 (America/Denver).

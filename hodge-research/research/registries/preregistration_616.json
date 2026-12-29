@@ -8,9 +8,9 @@
   "algebraicity": "open",
   "counterexample_to_HC": false,
   "status": "open",
-  "attempt": "Pre-registered after iteration 615 exhibited the Weierstrass model and locked Kodaira types, Euler 24, and trivial lattice U+E8+D4. MW rank is not computed. Disc 2500 has no MW=0 ADE frame. Remaining W_K is still not a lab cycle.",
+  "attempt": "Iteration 616 proved MW=0 for y^2=x^3+t^6 x+t^5: torsion-free by Φ(II*)=1 and no 2-torsion over C(t); Lefschetz traces at p=5 give T^8-750 T^4+5^8 with no cyclotomic Tate classes, so ρ_geom=14=ρ_C; p=13 has t1=14p, t2=14p^2. Status stays open because remaining W_K is still not a cycle (615 CI lock). Disc-64 D4^3 Weierstrass is explicit; its MW is not proved 0. Disc 2500 has positive-MW ADE frames but no SI/5-isogeny sandwich.",
   "next_methods": [
-    "Search for polynomial/rational sections of bounded degree on y^2 = x^3 + t^6 x + t^5",
-    "Keep N(W_K) rank 2, non-split B, and disc-2500 MW=0 obstruction as negative controls"
+    "Keep MW=0 of the disc-4 model as a negative control on extra sections shrinking T",
+    "Attack HC-617-disc64-mw-disc2500-geometry; remaining W_K still has no lab cycle"
   ]
 }

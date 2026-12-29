@@ -1,0 +1,17 @@
+{
+  "id": "HC-617-disc64-mw-disc2500-geometry",
+  "title": "MW of the disc-64 D4^3 Weierstrass, and a geometric model of disc 2500",
+  "variety": "The elliptic K3 y^2 = x^3 + t^4 (t-1)^2 x + t^3 (t-1)^3, and any Jacobian or non-jacobian model of the even type-(1,3) NS of disc 2500",
+  "class": "a proof that MW of the D4^3 model is 0 (so T matches the Q(sqrt(-2)) even type-(1,3) lattice), or an explicit section; and/or an explicit elliptic K3 with positive-MW ADE+height of discriminant 2500",
+  "in_divisor_span": false,
+  "cycle_constructed": false,
+  "algebraicity": "open",
+  "counterexample_to_HC": false,
+  "status": "open",
+  "attempt": "Pre-registered after iteration 616 proved MW=0 for y^2=x^3+t^6 x+t^5 (disc 4), exhibited the D4^3 Weierstrass without a Lefschetz MW=0 proof, classified positive-MW ADE frames for disc 2500, and locked a Kerr–Pearlstein non-admissible singularity of remaining W_K along N. Remaining W_K is still not a lab cycle. Classical SI and 5-isogeny sandwiches fail for T of rank 8.",
+  "next_methods": [
+    "Lefschetz traces of the D4^3 model at two good primes, accounting for possibly nonsplit I0*",
+    "Search a Weierstrass of ADE rank 11 (E8+A3 or D11) with a section of height 625, or a non-jacobian polarised K3 of NS disc 2500",
+    "Keep remaining W_K non-admissible along N, MW=0 of the disc-4 model, and Schoen/Markman/SI non-coverage as negative controls"
+  ]
+}

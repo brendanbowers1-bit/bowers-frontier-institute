@@ -13,9 +13,12 @@ even lattices, `literature` for the citation-versus-lab registry,
 `remaining_mt` for Mumford–Tate / quaternion KS of remaining members,
 `clemens_schmid` for Picard–Lefschetz monodromy, `nikulin_genus`
 for the independent discriminant-form verifier, `weierstrass` for
-Kodaira models of even type-(1,3) NS, `griffiths_aj` for \(J^2\)
-infinitesimal invariants, and `brauer_mukai` for the Brauer class of
-\(B=(-d,\det)\).
+Kodaira models of even type-(1,3) NS, `griffiths_aj` for J^2
+infinitesimal invariants, `brauer_mukai` for the Brauer class of
+B=(-d, det), `mw_disc4` for the Mordell-Weil rank of the disc-4
+Weierstrass, `disc64_si` for the D4^3 model, `disc2500_mw` for
+positive-MW frames of disc 2500, and `lmhs_boundary` for the
+Kerr-Pearlstein LMHS along N(W_K).
 """
 
 from .product_formula import (

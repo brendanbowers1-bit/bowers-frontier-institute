@@ -146,6 +146,59 @@
       "covers_Q_i_disc_3": false,
       "covers_Q_sqrt_minus_5_disc_2": false,
       "counterexample_to_HC": false
+    },
+    {
+      "id": "shioda-tate",
+      "author": "Shioda",
+      "statement_used": "On an elliptic surface, ρ = 2 + Σ(m_v−1) + rank MW; MW torsion injects into the product of component groups Φ_v",
+      "reference": "T. Shioda, On elliptic modular surfaces, J. Math. Soc. Japan 24 (1972), 20–59; On the Mordell–Weil lattices, Comment. Math. Univ. St. Pauli 39 (1990), 211–240",
+      "lab": "used_for_disc4_MW",
+      "covers_remaining_weil": false,
+      "algebraizes_remaining_weil": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "artin-tate-lefschetz",
+      "author": "Artin–Tate / Lefschetz trace formula",
+      "statement_used": "For a smooth projective surface over a finite field, #X(F_q)=1+q^2+Tr(Frob|H^2); ρ_geom is the multiplicity of q as a Weil eigenvalue, and ρ_C ≤ ρ_geom of any good reduction",
+      "reference": "S. Lefschetz, L’analysis situs et la géométrie algébrique, Gauthier-Villars, 1924; M. Artin, J. Tate, unpublished notes on the Tate conjecture for surfaces; van Luijk, K3 surfaces with Picard number 1 and infinitely many rational points, Algebra Number Theory 1 (2007)",
+      "lab": "used_for_disc4_reduction_p5_p13",
+      "covers_remaining_weil": false,
+      "algebraizes_remaining_weil": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "shioda-inose",
+      "author": "Shioda–Inose",
+      "statement_used": "A K3 with two E8's in NS (ρ≥18, T of rank ≤4) is geometrically a double cover of a Kummer surface attached to a product of elliptic curves",
+      "reference": "T. Shioda, H. Inose, On singular K3 surfaces, Complex analysis and algebraic geometry, Iwanami, 1977, 119–136",
+      "lab": "citation_only",
+      "applies_to_rank8_type13_T": false,
+      "covers_remaining_weil": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "kerr-pearlstein-admissible-nf",
+      "author": "Kerr–Pearlstein",
+      "statement_used": "An admissible normal function on a degeneration has a well-defined singularity invariant in the graded pieces of the limiting mixed Hodge structure; a class not in ker N is not admissible",
+      "reference": "M. Kerr, G. Pearlstein, An exponential history of functions with logarithmic growth, Topology of Stratified Spaces, MSRI Publ. 58, 2011, 281–374; M. Kerr, G. Pearlstein, Boundary components of Mumford–Tate domains, Duke Math. J. 165 (2016), 661–736",
+      "lab": "citation_only",
+      "remaining_NF_admissible": false,
+      "covers_remaining_weil": false,
+      "algebraizes_remaining_weil": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
     }
   ]
 }

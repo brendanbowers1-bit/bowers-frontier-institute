@@ -60,13 +60,18 @@ a published theorem.
   on one elliptic factor has \(N^2=0\), preserves \(h^2\), and moves
   remaining \(W_K\). The disc-4 even NS is realized by
   \(y^2=x^3+t^6 x+t^5\) with Kodaira \(\mathrm{II}^*+\mathrm{I}_0^*+8\mathrm{I}_1\)
-  (MW=0 not proved). Disc 2500 has no MW=0 ADE frame of rank 12.
-  \(N(W_K)\) rank 2 is topological; Griffiths \(J^2\) of dimension 28
-  is not engaged. \(B\) splits over \(K\), not over \(\mathbb Q\);
-  twisted FM misses remaining \(W_K\). Schoen, Markman, Moonen–Zarhin,
-  van Geemen–Voisin, Voisin normal functions, Huybrechts–Stellari,
-  O'Grady, and Kuga–Satake are citations and do not cover remaining
-  Weil members.
+  (MW=0 proved in iteration 616: \(\rho_{\mathrm{geom}}(\mathbb F_5)=14\)).
+  Disc 64 has an explicit \(D_4^3\) Weierstrass
+  \(y^2=x^3+t^4(t-1)^2 x+t^3(t-1)^3\) (MW not proved 0; not classical
+  SI; not \(\mathbb Q(i)\) remaining Weil). Disc 2500 has no MW=0 ADE
+  frame of rank 12; positive-MW frames exist and are not SI / 5-isogeny
+  sandwiches. \(N(W_K)\) rank 2 is topological; Griffiths \(J^2\) of
+  dimension 28 is not engaged; the LMHS along \(N\) is graded \(20/30/20\)
+  and the Kerr–Pearlstein NF is not admissible. \(B\) splits over \(K\),
+  not over \(\mathbb Q\); twisted FM misses remaining \(W_K\). Schoen,
+  Markman, Moonen–Zarhin, van Geemen–Voisin, Voisin normal functions,
+  Huybrechts–Stellari, O'Grady, Shioda–Inose, Kerr–Pearlstein, and
+  Kuga–Satake are citations and do not cover remaining Weil members.
 
 ## Not settled
 
@@ -78,7 +83,8 @@ a published theorem.
   `HC-613-type13-cm-endomorphism`,
   `HC-614-ns-weierstrass`,
   `HC-615-ns-weierstrass`,
-  `HC-616-disc4-mw-sections`). Schoen
+  `HC-616-disc4-mw-sections`,
+  `HC-617-disc64-mw-disc2500-geometry`). Schoen
   applies to \(\mathbb Q(\sqrt{-3})\) by citation only. The general
   Weil fourfold remains open
   (`research/registries/preregistration_604.json`).
@@ -102,6 +108,7 @@ python3 research/scripts/verify_612.py
 python3 research/scripts/verify_613.py
 python3 research/scripts/verify_614.py
 python3 research/scripts/verify_615.py
+python3 research/scripts/verify_616.py
 ```
 
 must exit 0. New claims need a new verifier that fails on a false assertion.
