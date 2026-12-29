@@ -77,11 +77,11 @@
       "properties": {
         "research": {
           "type": "integer",
-          "minimum": 36
+          "minimum": 63
         },
         "falsification": {
           "type": "integer",
-          "minimum": 43
+          "minimum": 84
         },
         "statusCounts": {
           "type": "object",
@@ -115,14 +115,14 @@
     },
     "research": {
       "type": "array",
-      "minItems": 36,
+      "minItems": 63,
       "items": {
         "$ref": "#/$defs/row"
       }
     },
     "falsification": {
       "type": "array",
-      "minItems": 43,
+      "minItems": 84,
       "items": {
         "$ref": "#/$defs/row"
       }

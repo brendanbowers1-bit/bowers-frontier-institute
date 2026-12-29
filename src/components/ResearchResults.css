@@ -378,6 +378,35 @@
   clip: rect(0 0 0 0);
 }
 
+.power-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.power-badge-underpowered {
+  color: #050506;
+  background: #ddd8cc;
+}
+
+.power-badge-genuine_null {
+  color: #050506;
+  background: #c9c4b8;
+}
+
+.power-badge-FALSIFIED {
+  color: #f4f4ef;
+  background: #8a2f2f;
+}
+
+.multiple-testing h3 {
+  margin: 1.25rem 0 0.55rem;
+  color: #f4f4ef;
+}
+
 .research-status {
   padding: 0.25rem 0.65rem;
   font-size: 0.8rem;

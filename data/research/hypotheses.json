@@ -17,7 +17,7 @@
     "noRealFunds": true,
     "noExchangeApiKeys": true,
     "noTradingSignals": true,
-    "pinnedAt": "2026-12-22T15:00:00Z",
+    "pinnedAt": "2026-12-22T18:00:00Z",
     "sources": [
       {
         "lab": "bfi-arbitrage",
@@ -32,7 +32,9 @@
           "pm_leadlag/snapshot.summary.json",
           "pm_maker/snapshot.summary.json",
           "research/falsification/registry.v1.json",
-          "research/falsification/registry.v1.schema.json"
+          "research/falsification/registry.v1.schema.json",
+          "round9-holm-bh-dsr-ledger.json",
+          "round9-power-audit.json"
         ],
         "registrySha": "7a347f4e15829fc5135f2e9a0bf7b030748bdd31",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
@@ -69,6 +71,24 @@
             "sha": "96ff1169f1b233aa1abae3e8fadf9549e583275a",
             "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/27",
             "note": "Shared cost model; confirmed_after_fee_edge empty. Could-clear is a cost-bar check, not a pass. Arb #34 is a monitoring dashboard only."
+          },
+          {
+            "sha": "fb9677bc2e9e43c4feeab04066be574906326cf2",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/39",
+            "unmergedStacked": true,
+            "ids": [
+              "arb-holm-bh-dsr-ledger",
+              "arb-holm-bh-dsr-ledger-v1"
+            ]
+          },
+          {
+            "sha": "078767532025b82e865d3c631e8e60481e107cd6",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/40",
+            "unmergedStacked": true,
+            "ids": [
+              "arb-power-audit-n2854",
+              "pm-yes-no-complement-lastprint-v1"
+            ]
           }
         ]
       },
@@ -93,7 +113,11 @@
           "round12-vrp-oos-spa.json",
           "round12-vrp-idio-resid.json",
           "round12-romano-wolf-ledger.json",
-          "round12-phase147-academic.json"
+          "round12-phase147-academic.json",
+          "round13-rw-sensitivity.json",
+          "round13-academic-rw-stress.json",
+          "round14-ewma-decomp.json",
+          "round15-joint-rw.json"
         ],
         "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -206,6 +230,57 @@
               "fx-challenge-meese-rogoff-ml-v1",
               "fx-phase147-academic-ledger-v1"
             ]
+          },
+          {
+            "sha": "486af1663a7735c1525f856a0174e84dbe9e2030",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/31",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-rw-block-sensitivity",
+              "fx-rw-block-sensitivity-v1",
+              "fx-vrp-cw-cost-regime-factor",
+              "fx-vrp-cw-cost-regime-factor-v1",
+              "fx-vrp-semivariance-asymm",
+              "fx-vrp-semivariance-asymm-v1"
+            ]
+          },
+          {
+            "sha": "fb1a1c31658ee72f89f61c332902ddc3877a4441",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/32",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-phase148-academic-rw",
+              "fx-phase148-romano-wolf-ledger-v1",
+              "fx-overhedge-netting-stress-v1",
+              "fx-challenge-ewma-g10-stress-v1",
+              "fx-challenge-carry-crash-skew-v1",
+              "fx-challenge-forward-premium-nonlin-v1"
+            ]
+          },
+          {
+            "sha": "bf373926e20e4a4461df028b52a5bc189b1c1c1c",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/34",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-phase149-ewma-decomp",
+              "fx-ewma-g10-decomp-v1",
+              "fx-lrv-carry-boundary-v1",
+              "fx-challenge-momentum-value-v1",
+              "fx-challenge-dollar-vol-hedge-v1",
+              "fx-phase149-academic-ledger-v1"
+            ]
+          },
+          {
+            "sha": "ea699a75bee08cce204a0f1689b54760cd1133f8",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/35",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-phase150-grand-joint",
+              "fx-carry-preserving-hedge-v1",
+              "fx-c10-hml-dvol-stress-v1",
+              "fx-phase150-joint-rw-synthesis-v1",
+              "fx-phase150-academic-ledger-v1"
+            ]
           }
         ]
       },
@@ -234,7 +309,8 @@
           "iter-607-mt-decomposition.json",
           "iter-608-k3-mt-kummer.json",
           "iter-609-schoen-qsqrt3.json",
-          "iter-610-remaining-weil.json"
+          "iter-610-remaining-weil.json",
+          "iter-611-van-geemen.json"
         ],
         "freshness": {
           "headBranchPrefix": "cursor/hodge-",
@@ -288,6 +364,14 @@
             "ids": [
               "hodge-iter-610-remaining-weil"
             ]
+          },
+          {
+            "sha": "a59540eaba855a634a538f1590e71f73b55f443c",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/69",
+            "unmergedStacked": true,
+            "ids": [
+              "hodge-iter-611-van-geemen"
+            ]
           }
         ]
       },
@@ -301,10 +385,22 @@
           "inventory-quoting-n556.json",
           "quoting-toxicity-n556.json",
           "quoting-lowvol-n556.json",
-          "quoting-onesided-lag-idle-n556.json"
+          "quoting-onesided-lag-idle-n556.json",
+          "quoting-paired-flatten-n556.json"
         ],
         "registrySha": "0fea7451abea067023a727246daf6b45f074d6b5",
-        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10"
+        "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
+        "overlays": [
+          {
+            "sha": "0753bbe4ebc718658f04cd288671a9ca7df9e467",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/11",
+            "unmergedStacked": true,
+            "ids": [
+              "kalshi-quoting-paired-flatten",
+              "kalshi-quoting-paired-flatten-v1"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -667,6 +763,336 @@
       "verdict": "OPEN. Remaining members Q(sqrt(-2))/Q(i)/Q(sqrt(-5)) with discs 5/3/2. No Schoen, Markman, or Hom-cups cycle. Numerical Poincaré d=2 equals BBF 2 is not a cycle. Unrestricted Hodge remains open. Unmerged stacked PR. Paper only; not a proof.",
       "predecessorId": "hodge-iter-609-schoen-qsqrt3",
       "verifyCommand": "python3 research/scripts/verify_610.py"
+    },
+    {
+      "id": "hodge-iter-611-van-geemen",
+      "title": "Iteration 611 van Geemen half-twist is not K3 type",
+      "lab": "hodge-research",
+      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/69",
+      "prLabel": "bowers-frontier-institute#69",
+      "status": "open",
+      "hypothesis": "The van Geemen half-twist of the three remaining Weil members has Hodge numbers (2,4,2) on rank 8 and is not K3 type (h^{2,0}=1). Trace form signature (4,4), disc square-class 1, odd, Hasse c2=-1. Not isometric over Q to T(S3), T(F), K3^[2], or K2. No lab cycle. Unrestricted Hodge remains open.",
+      "holdout": "SageMath iteration 611; unmerged stacked PR #69. verify_611.py. Prior locks 103/123/404/202 preserved. Unrestricted Hodge remains open.",
+      "n": 8,
+      "registrationHash": "sha256:a59540eaba855a634a538f1590e71f73b55f443c",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Hodge numbers",
+          "value": "(2, 4, 2)",
+          "detail": "rank 8; not K3 type (h^{2,0}=1)"
+        },
+        {
+          "label": "Trace form",
+          "value": "(4, 4)",
+          "detail": "disc class 1, odd, c₂=−1"
+        },
+        {
+          "label": "Unrestricted Hodge",
+          "value": "open",
+          "detail": "no lab cycle; locks 103/123/404/202"
+        }
+      ],
+      "verdict": "OPEN. Half-twist Hodge numbers (2,4,2) on rank 8 — not K3 type. Signature (4,4), disc class 1, odd, c2=-1. No lab cycle. Unrestricted Hodge remains open. Unmerged stacked PR. Paper only; not a proof.",
+      "predecessorId": "hodge-iter-610-remaining-weil",
+      "verifyCommand": "python3 research/scripts/verify_611.py"
+    },
+    {
+      "id": "fx-rw-block-sensitivity",
+      "title": "Romano-Wolf B=1000 block-length sensitivity",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/31",
+      "prLabel": "bfi-finance-lab#31",
+      "status": "open",
+      "hypothesis": "The 16 confirm-window discovery tests that survive Romano-Wolf 5% in fx-romano-wolf-ledger-v1 (B=199, block=10) remain Romano-Wolf 5% rejections under a precision audit: stationary bootstrap B=1000, seed 20261222, on the same reconstructed 24-test confirm-window score matrix, for every block length in {5, 10, 20} and for the Politis-White automatic stationary-bootstrap block length (median across columns). At least 4 of those 16 remain invariant across all four settings. The phase148 snapshot is not mutated. Origin 109 stays frozen.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "n": 16,
+      "registrationHash": "sha256:171325143cf0ead3b88a37e80cf3620cd50dceb2860625806d4e2d3fc1bf76d9",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Invariant RW 5% survivors",
+          "value": "16/16",
+          "detail": "b=5/10/20 and Politis–White block 20"
+        },
+        {
+          "label": "Dropped",
+          "value": "0",
+          "detail": "B=1000 seed 20261222"
+        },
+        {
+          "label": "Settings scored",
+          "value": "4",
+          "detail": "origin 109 frozen; unmerged stacked PR"
+        }
+      ],
+      "verdict": "OPEN as a statistical PASS of Romano–Wolf block-length sensitivity 16/16. Unmerged stacked PR #31. Not a trading edge.",
+      "predecessorId": "fx-romano-wolf-ledger",
+      "verifyCommand": "python3 scripts/validate_fx_rw_block_sensitivity.py"
+    },
+    {
+      "id": "fx-vrp-cw-cost-regime-factor",
+      "title": "VRP Clark-West cost, regime, and factor stress",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/31",
+      "prLabel": "bfi-finance-lab#31",
+      "status": "open",
+      "hypothesis": "Confirm-window expanding Clark-West skill of the locked LOO VRP proxy, the CS-mean idiosyncratic residual, and the train-only PC1 idiosyncratic residual survives a research-only stress battery on origins 73-108: (i) net-of-cost dead-zone Clark-West at 5 bps (variance-unit cost κ=(bps/1e4)^2 zeroes |pred|<κ) on at least 4 of 6 pairs for each of the three expanding schemes; (ii) high-vol tercile (train-only lagged-RV cuts) Clark-West/HAC 10% on at least 4 of 6 for the locked proxy, and at least one of low or mid tercile also ≥4/6; (iii) after train-only residualization of the predictor on lagged EURUSD returns (USD factor) and the six-pair cross-sectional mean RV (global vol proxy), expanding Clark-West 10% still holds on at least 4 of 6 for the locked proxy. Breakeven bps is the largest integer in 0..50 with ≥4/6 OOS dead-zone CW 10%. Locked RW 16/44 and OOS/idio FALSIFIED verdicts are not restated. Origin 109 frozen.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "n": 13608,
+      "registrationHash": "sha256:19acf42c16803222629a1ce89dd7d4774e1008593bca97aac902e68974b66840",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "OOS dead-zone CW 5/10/25 bps",
+          "value": "6/6",
+          "detail": "breakeven 50 bps scan ceiling"
+        },
+        {
+          "label": "High-vol / ortho",
+          "value": "6/6 / 5/6",
+          "detail": "CS-mean 5/6; PC1 6/6"
+        },
+        {
+          "label": "Pooled n",
+          "value": "13,608",
+          "detail": "origin 109 frozen; unmerged stacked PR"
+        }
+      ],
+      "verdict": "OPEN as a statistical PASS of VRP Clark-West cost/regime/factor stress. OOS 6/6 at 5/10/25 bps, breakeven 50 bps. Unmerged stacked PR #31. Not a trading edge.",
+      "predecessorId": "fx-vrp-idiosyncratic-resid",
+      "verifyCommand": "python3 scripts/validate_fx_vrp_cw_stress.py"
+    },
+    {
+      "id": "fx-vrp-semivariance-asymm",
+      "title": "Asymmetric downside vs upside semivariance VRP",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/31",
+      "prLabel": "bfi-finance-lab#31",
+      "status": "falsified",
+      "hypothesis": "An asymmetric VRP decomposition using realized semivariance is pair-predictive on confirmation origins 73-108: the downside leave-one-out RS^- proxy (loo mean of other-five downside semivariance minus own RS^-) forecasts own ΔRV under expanding and 12-origin rolling Clark-West at one-sided 10% on at least 4 of 6 pairs, Hansen SPA p<0.10 on the six expanding CW series, and Romano-Wolf 5% (stationary bootstrap B=1000, block 10, seed 20261222) on at least 4 of 6 downside tests. The upside RS^+ proxy fails the expanding Clark-West 4/6 gate (asymmetric). Origin 109 stays frozen. Locked VRP 6/6, OOS/idio FALSIFIED, and RW 16/44 are not restated.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "n": 13608,
+      "registrationHash": "sha256:4bfd2af6355d9c1c2e260fff4b3040d9f052f068540b21857939acaef04c9ec0",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Downside RS⁻ expanding",
+          "value": "6/6",
+          "detail": "SPA p=0; RW 6/6"
+        },
+        {
+          "label": "Upside RS⁺ expanding",
+          "value": "6/6",
+          "detail": "also clears ≥4/6"
+        },
+        {
+          "label": "Pooled n",
+          "value": "13,608",
+          "detail": "asymmetric claim FALSIFIED"
+        }
+      ],
+      "verdict": "FALSIFIED. Downside RS⁻ expanding/rolling 6/6, SPA p=0, RW 6/6. Upside RS⁺ also expanding 6/6, SPA p=0, RW 6/6. Unmerged stacked PR #31. Not a trading edge.",
+      "predecessorId": "fx-vrp-cw-cost-regime-factor",
+      "verifyCommand": "python3 scripts/validate_fx_vrp_semivariance_asymm.py"
+    },
+    {
+      "id": "fx-phase148-academic-rw",
+      "title": "Phase 148 studentized Romano–Wolf academic ledger",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/32",
+      "prLabel": "bfi-finance-lab#32",
+      "status": "open",
+      "hypothesis": "Append-only Phase 148 multiple-testing ledger that computes studentized Romano-Wolf stepdown p-values (Politis-Romano stationary bootstrap, B>=1000, seed 20261222, primary block length 10 with sensitivity b in {5,10,20}) for Family A (Over-hedging OOS, m=6) and Family B (Literature challenges, m=16), plus Holm/BH/RW scoring of Family C (Round 13 C7/C8, m=6). Phase 147 ledger, phase145, phase133, and frozen holdouts are not mutated.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "n": 28,
+      "registrationHash": "sha256:772a1a7a39058a76a75ef7c1108a90bc518e1fb98953c1d6d2e94dc0c1b53fb6",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Family A RW 5%",
+          "value": "0/6",
+          "detail": "b=5/10/20 all 0/6"
+        },
+        {
+          "label": "Family B RW 5%",
+          "value": "1/16",
+          "detail": "c4_ewma_dynamic_g10_5bp p=0.0117; 2/16 at b=20"
+        },
+        {
+          "label": "Family C RW 5%",
+          "value": "0/6",
+          "detail": "C7/C8 Holm/BH/RW 0/6"
+        }
+      ],
+      "verdict": "OPEN as a published Romano–Wolf academic ledger pin. Family A RW 0/6, B RW 1/16, C RW 0/6. Unmerged stacked PR #32. Not a trading edge.",
+      "predecessorId": "fx-phase147-academic-suite",
+      "verifyCommand": "python3 scripts/validate_phase148_academic_suite.py"
+    },
+    {
+      "id": "fx-phase149-ewma-decomp",
+      "title": "Phase 149 EWMA G10 decomposition and C9/C10",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/34",
+      "prLabel": "bfi-finance-lab#34",
+      "status": "open",
+      "hypothesis": "Append-only Phase 149 multiple-testing ledger that scores Family D (EWMA G10 alternatives, m=7) and Family E (Round 14 C9/C10 challenges, m=6) with Holm, Benjamini-Hochberg, and studentized Romano-Wolf stepdown p-values (Politis-Romano stationary bootstrap, B>=1000, seed 20261222, primary block length 10 with sensitivity b in {5,10,20}). Phase 147 ledger, Phase 148 ledger, phase145, phase133, and frozen holdouts are not mutated.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "n": 13,
+      "registrationHash": "sha256:53f8b1a3060347b142c8161117344dab2fa86249b94aac1116694a25f0aba4a2",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Family D RW 5%",
+          "value": "7/7",
+          "detail": "all worse than static 100%; CE −182.8763"
+        },
+        {
+          "label": "Family E RW 5%",
+          "value": "1/6",
+          "detail": "c10_hml_beta_dvol; 0/6 at b=5"
+        },
+        {
+          "label": "Carry forfeiture",
+          "value": "−186.3851",
+          "detail": "LRV carry fails at 5 bp"
+        }
+      ],
+      "verdict": "OPEN as a published EWMA decomposition pin. Family D RW 7/7 remain worse than static. Family E RW 1/6. Unmerged stacked PR #34. Not a trading edge.",
+      "predecessorId": "fx-phase148-academic-rw",
+      "verifyCommand": "python3 scripts/validate_phase149_academic_suite.py"
+    },
+    {
+      "id": "fx-phase150-grand-joint",
+      "title": "Grand joint Romano–Wolf synthesis of Families A–E",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/35",
+      "prLabel": "bfi-finance-lab#35",
+      "status": "open",
+      "hypothesis": "Append-only grand joint studentized Romano-Wolf synthesis pooling all Phase 147-149 Families A-E (m=41) under one Holm/BH/RW stepdown (Politis-Romano stationary bootstrap, B>=1000, seed 20261222, primary block length 10 with sensitivity b in {5, 10, 20}) to report which findings survive global multiple-testing control. Phase 147/148/149 ledgers, phase145, phase133, and frozen holdouts are not mutated.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "n": 41,
+      "registrationHash": "sha256:f44c7b4a2ec24dcb590c7e68e78b6070886a596f39fb61367424716880da11c5",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Grand joint RW b=10",
+          "value": "6/41",
+          "detail": "b=5 7/41; b=20 10/41"
+        },
+        {
+          "label": "Family F vs static 100%",
+          "value": "0/12",
+          "detail": "RW 12/12 remain worse"
+        },
+        {
+          "label": "Joint by family at b=10",
+          "value": "A 0/6 · B 1/16 · C 0/6 · D 5/7 · E 0/6",
+          "detail": "c10 does not survive jointly"
+        }
+      ],
+      "verdict": "OPEN as a published grand-joint Romano–Wolf pin, not a confirmatory holdout. Primary b=10 RW 6/41. Family F 0/12 beat static 100%. Unmerged stacked PR #35. Not a trading edge.",
+      "predecessorId": "fx-phase149-ewma-decomp",
+      "verifyCommand": "python3 scripts/validate_phase150_academic_suite.py"
+    },
+    {
+      "id": "arb-holm-bh-dsr-ledger",
+      "title": "Paper Holm/BH/DSR ledger",
+      "lab": "bfi-arbitrage",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/39",
+      "prLabel": "bfi-arbitrage#39",
+      "status": "open",
+      "hypothesis": "Holm/BH/DSR flags on the 14 scored paper tests (n≥1 and 95% CI) are multiplicity diagnostics, not a PASS. Holm ∩ PASS-bar is none. Confirmed after-fee edge: no.",
+      "holdout": "Paper/research only. tests-run 14; unadjusted expected FP 0.35. Holm/BH survivors FLB (FALSIFIED), momentum (FAIL-N n=6), maker-skew (FAIL-N n=26). DSR>0.95: FLB, maker-skew. Holm ∩ PASS-bar none. Confirmed after-fee edge: no. Unmerged stacked PR #39.",
+      "n": 14,
+      "registrationHash": "sha256:fb9677bc2e9e43c4feeab04066be574906326cf2",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "tests-run",
+          "value": "14",
+          "detail": "unadjusted expected FP 0.35"
+        },
+        {
+          "label": "Holm ∩ PASS-bar",
+          "value": "none",
+          "detail": "DSR>0.95: FLB, maker-skew"
+        },
+        {
+          "label": "Confirmed after-fee edge",
+          "value": "no",
+          "detail": "multiplicity diagnostics, not a PASS"
+        }
+      ],
+      "verdict": "UNSCORED as a published Holm/BH/DSR diagnostic ledger. Holm ∩ PASS-bar none. Confirmed after-fee edge: no. Unmerged stacked PR #39. Not a trading edge.",
+      "predecessorId": null,
+      "verifyCommand": "PYTHONPATH=. python3 -m research.falsification.multiple_testing write"
+    },
+    {
+      "id": "arb-power-audit-n2854",
+      "title": "Polymarket YES+NO last-print complement power audit",
+      "lab": "bfi-arbitrage",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/40",
+      "prLabel": "bfi-arbitrage#40",
+      "status": "open",
+      "hypothesis": "Same-venue Polymarket YES+NO last-print complement after all-in leftover ≥ 170.5 bps. Frozen unscored. n_required_power_80 = 2854. Max binary last-print holdout n on this branch = 800. No family is sufficient.",
+      "holdout": "Not collected. Freeze hash b2d714fea5a7becdfbc5eb97d0733a5cf927f482ccb05d5b8590796849259655. Power/MDE vs PR #27 170.5 bps all-in break-even locked before any new holdout look. n80=2854; historical n=80 MDE $10.18/100. Sealed seconds stay sealed. Unmerged stacked PR #40. Paper only; not a trading edge.",
+      "n": 2854,
+      "registrationHash": "sha256:b2d714fea5a7becdfbc5eb97d0733a5cf927f482ccb05d5b8590796849259655",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "n80 at 170.5 bps",
+          "value": "2,854",
+          "detail": "MDE 80% $1.7048 / 100"
+        },
+        {
+          "label": "Historical n=80 MDE",
+          "value": "$10.18 / 100",
+          "detail": "underpowered; no family is sufficient"
+        },
+        {
+          "label": "Complement hyp",
+          "value": "UNSCORED",
+          "detail": "n=0 / n_target=2,854; not collected"
+        }
+      ],
+      "verdict": "UNSCORED. Power/MDE audit pins n80=2854 to clear 170.5 bps. Historical n=80/200/800 are underpowered. Complement hyp frozen unscored. Unmerged stacked PR #40. Not a trading edge.",
+      "predecessorId": "arb-holm-bh-dsr-ledger",
+      "verifyCommand": "PYTHONPATH=. python3 -m research.power_audit"
+    },
+    {
+      "id": "kalshi-quoting-paired-flatten",
+      "title": "Kalshi paired-flatten quoting",
+      "lab": "bfi-kalshi-mm",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/11",
+      "prLabel": "bfi-kalshi-mm#11",
+      "status": "falsified",
+      "hypothesis": "Paired-flatten quoting (skew-to-flatten after lagged yes_only; idle after lagged no_only; time-boxed taker flatten of leftover) on the frozen Kalshi paper tape reaches n≥400 with a strictly positive after-fee mean EV and a 95% CI entirely above zero.",
+      "holdout": "Paper tape n=556; second holdout sealed. Distinct from onesided-lag-idle FAIL.",
+      "n": 556,
+      "registrationHash": "sha256:71be1676e7fb49215f62a0b8f958e218f6522d382f115c707f9bd8de8d9d1059",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Mean after-fee EV",
+          "value": "−$1.52 / $100",
+          "detail": "lab verdict FAIL"
+        },
+        {
+          "label": "n / n_target",
+          "value": "556 / 400",
+          "detail": "n met; CI entirely negative"
+        },
+        {
+          "label": "95% CI after fees",
+          "value": "[−$2.10, −$1.04]",
+          "detail": "per $100 notional"
+        }
+      ],
+      "verdict": "FALSIFIED. n=556. After-fee mean −$1.52 / 100. CI [−$2.10, −$1.04]. DSR 0.00. Unmerged stacked PR #11. Not a trading edge.",
+      "predecessorId": "kalshi-quoting-onesided-lag-idle",
+      "verifyCommand": "make paired-flatten-fixture"
     },
     {
       "id": "fx-har-rs-v2",

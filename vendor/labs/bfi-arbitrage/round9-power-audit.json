@@ -1,0 +1,41 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "pm-yes-no-complement-lastprint-v1",
+  "name": "Polymarket YES+NO last-print complement power audit",
+  "title": "Polymarket YES+NO last-print complement power audit",
+  "n": 0,
+  "n_target": 2854,
+  "effect": null,
+  "ci": null,
+  "mde": 1.7048,
+  "verdict": "UNSCORED",
+  "power_badge": "underpowered",
+  "n80": 2854,
+  "mde80": 1.7048,
+  "historical": [
+    {
+      "n": 80,
+      "mde": 10.18,
+      "badge": "underpowered"
+    },
+    {
+      "n": 200,
+      "mde": 6.44,
+      "badge": "underpowered"
+    },
+    {
+      "n": 800,
+      "mde": 3.22,
+      "badge": "underpowered"
+    }
+  ],
+  "hypothesis": "Same-venue Polymarket YES+NO last-print complement after all-in leftover \u2265 170.5 bps. Frozen unscored. n_required_power_80 = 2854. Max binary last-print holdout n on this branch = 800. No family is sufficient.",
+  "holdout": {
+    "note": "Not collected. Freeze hash b2d714fea5a7becdfbc5eb97d0733a5cf927f482ccb05d5b8590796849259655. Power/MDE vs PR #27 170.5 bps all-in break-even locked before any new holdout look. n80=2854; historical n=80 MDE $10.18/100. Sealed seconds stay sealed. Unmerged stacked PR #40. Paper only; not a trading edge."
+  },
+  "pr": 40,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/40",
+  "freeze_hash": "b2d714fea5a7becdfbc5eb97d0733a5cf927f482ccb05d5b8590796849259655"
+}

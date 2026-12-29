@@ -1,0 +1,164 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-lab#35 registry.json and PR body. Grand joint RW 6/41 at b=10. Not recomputed. Not a trading edge.",
+  "pr": 35,
+  "sha": "ea699a75bee08cce204a0f1689b54760cd1133f8",
+  "publishedLedger": {
+    "lab": "bfi-finance-lab",
+    "sourcePr": 35,
+    "sourcePrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/35",
+    "sourceSha": "ea699a75bee08cce204a0f1689b54760cd1133f8",
+    "unmergedStacked": true,
+    "romanoWolfComputed": true,
+    "m": 53,
+    "grandJoint": {
+      "families": "A-E",
+      "m": 41,
+      "primaryBlock": 10,
+      "rw5": {
+        "5": 7,
+        "10": 6,
+        "20": 10
+      },
+      "byFamilyAtB10": {
+        "A": "0/6",
+        "B": "1/16",
+        "C": "0/6",
+        "D": "5/7",
+        "E": "0/6"
+      },
+      "note": "Primary b=10 survivors are EWMA G10 drag tests. c10_hml_beta_dvol does not survive grand joint at b=10 (joint RW p=0.0917)."
+    },
+    "families": [
+      {
+        "name": "Academic Family F (carry-preserving G10 hedges)",
+        "m": 12,
+        "holm5": 12,
+        "bh5": 12,
+        "rw5": 12,
+        "rwScored": 12,
+        "blockSensitivity": {
+          "5": 12,
+          "10": 12,
+          "20": 12
+        },
+        "note": "0/12 beat static 100%. RW 12/12 remain worse. Least-bad fd_band 0bp CE \u221295.8 vs EWMA \u2212182.9."
+      },
+      {
+        "name": "Grand joint A\u2013E",
+        "m": 41,
+        "holm5": null,
+        "bh5": null,
+        "rw5": 6,
+        "rwScored": 41,
+        "blockSensitivity": {
+          "5": 7,
+          "10": 6,
+          "20": 10
+        },
+        "note": "Primary b=10 RW 6/41. Family-level D 7/7 collapses to 5/7 jointly; E 1/6 collapses to 0/6."
+      }
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "fx-carry-preserving-hedge-v1",
+      "title": "Carry-preserving G10 dynamic hedges vs static 100%",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 35,
+      "registration": "retrospective",
+      "hypothesis": "Carry-preserving G10 dynamic hedge rules (forward-discount-conditioned bands, carry-tilt mean-variance, and asymmetric vol-scaling that keeps h=1 when hedge-carry is positive or vol is high) beat or match static 100% on CE (gamma=4) across roll costs {0,2,5,10} bp under B=1200 studentized Romano-Wolf and hedge-ratio block-permutation placebos. Paper/research only; frozen holdouts untouched.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-ewma-g10-decomp-v1",
+      "verifyCommand": "python3 scripts/validate_phase150_academic_suite.py",
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 201,
+        "note": "0/12 beat static 100%. Least-bad fd_band at 0bp CE -95.8 vs EWMA -182.9. All 12 reduce carry forfeiture vs EWMA (-92.8 to -152.1 vs -186.4). Family F RW 12/12 at b={5,10,20}. Hedge-ratio placebos p in 0.0125-0.0267 (11/12 outside placebo 95% CI). Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0,
+        "n_alternatives": 12
+      },
+      "spec_hash": "dffd2f854a4a83f992b5eaa79dfc1828678f58c95bd083fa6cf46cfe602aa5d7"
+    },
+    {
+      "id": "fx-c10-hml-dvol-stress-v1",
+      "title": "C10 HML-dVOL beta stress test",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 35,
+      "registration": "retrospective",
+      "hypothesis": "Deep stress-test of the Family E Romano-Wolf survivor c10_hml_beta_dvol (HML_FX beta on global FX-vol innovations = -0.873, RW p=0.0233) via subperiod stability (pre-2015, 2015-2019, 2020-2026), leave-one-pair-out across 10 pairs, alternative vol-innovation definitions (AR(1) residual, realized-vol jump, downside-only shock), and a vol-innovation block-permutation placebo (B=1200). Paper/research only; frozen holdouts untouched.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-challenge-dollar-vol-hedge-v1",
+      "verifyCommand": "python3 scripts/validate_phase150_academic_suite.py",
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 50,
+        "note": "Baseline HML beta on AR(1) dVOL -0.872895 (HAC t=-3.12, p=0.0021). Sign-stable across pre-2015/2015-2019/2020-2026 and all 10 LOPO drops (range -0.882 to -0.566). Alt defs remain negative: rv_jump -0.396 (HAC p=0.072), downside -20.22 (HAC p=0.073). Vol-innovation block-permutation placebo p=0.000, obs outside 95% CI. Origin 109 frozen.",
+        "verdict": "PASS",
+        "max_abs_diff": 0.0,
+        "n_subperiods": 3
+      },
+      "spec_hash": "b72023dcef357a204cc3fbcd7c268d9f5e4c6e58a0d971fbbc44d60e3d3cf246"
+    },
+    {
+      "id": "fx-phase150-joint-rw-synthesis-v1",
+      "title": "Grand joint Romano-Wolf synthesis of Families A-E",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 35,
+      "registration": "retrospective",
+      "hypothesis": "Append-only grand joint studentized Romano-Wolf synthesis pooling all Phase 147-149 Families A-E (m=41) under one Holm/BH/RW stepdown (Politis-Romano stationary bootstrap, B>=1000, seed 20261222, primary block length 10 with sensitivity b in {5, 10, 20}) to report which findings survive global multiple-testing control. Phase 147/148/149 ledgers, phase145, phase133, and frozen holdouts are not mutated.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-phase149-academic-ledger-v1",
+      "verifyCommand": "python3 scripts/validate_phase150_academic_suite.py",
+      "result": {
+        "effect": 41,
+        "effect_unit": "n_tests",
+        "holdout_touched": false,
+        "n": 41,
+        "note": "m=41 pooled A-E. Primary b=10 RW 6/41: c4_ewma_dynamic_g10_5bp plus 5 Family D EWMA-drag alts (HAR-RV and GARCH drop). Family A 0/6, C 0/6, E 0/6 at b=10 (c10_hml_beta_dvol joint RW p=0.0917). b=5: 7/41 (adds GARCH). b=20: 10/41 (adds c2_lrv_carry_all10_gross, HAR-RV, GARCH, c10_hml_beta_dvol). Origin 109 frozen.",
+        "verdict": "PASS",
+        "n_tests": 41,
+        "romano_wolf_computed": true
+      },
+      "spec_hash": "f44c7b4a2ec24dcb590c7e68e78b6070886a596f39fb61367424716880da11c5"
+    },
+    {
+      "id": "fx-phase150-academic-ledger-v1",
+      "title": "Phase 150 Holm/BH/Romano-Wolf academic ledger",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 35,
+      "registration": "retrospective",
+      "hypothesis": "Append-only Phase 150 multiple-testing ledger that scores Family F (carry-preserving G10 hedges, m=12) and the joint Families A-E synthesis (m=41) with Holm, Benjamini-Hochberg, and studentized Romano-Wolf (B>=1000, seed 20261222, primary block length 10). Phase 147/148/149 ledgers, phase145, phase133, and frozen holdouts are not mutated.",
+      "holdout": "Confirmation origins through 108. Origin 109 frozen. Unmerged stacked PR. Paper/research only; not a trading edge.",
+      "predecessorId": "fx-phase150-joint-rw-synthesis-v1",
+      "verifyCommand": "python3 scripts/validate_phase150_academic_suite.py",
+      "result": {
+        "effect": 2,
+        "effect_unit": "families_scored",
+        "holdout_touched": false,
+        "n": 53,
+        "note": "Family F m=12: RW<0.05 12/12 at b={5,10,20} (all worse than static 100%). Families A-E joint m=41: RW<0.05 6/41 at b=10 (7 at b=5, 10 at b=20). phase147/148/149 ledgers untouched. Origin 109 frozen.",
+        "verdict": "PASS",
+        "prior_verdicts_restated": false,
+        "families_scored": 2,
+        "romano_wolf_computed": true
+      },
+      "spec_hash": "13be22f1de2d70ea67878f1086d8784ed37557e37dadb4063058ddd139eb0ee2"
+    }
+  ]
+}
