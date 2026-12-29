@@ -1,0 +1,166 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "bfi-finance-lab",
+  "pr": 47,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/47",
+  "sha": "eca8482143e81c3bf02eb892b25f8a0866d5567a",
+  "pinnedAt": "2026-12-29",
+  "note": "Phase 158 unified LaTeX manuscript and replication bundle. 27-entry manifest. Not a trading edge. Do not re-run locked 113-test RW.",
+  "hypotheses": [
+    {
+      "id": "fx-phase158-latex-manuscript-v1",
+      "title": "Phase 158 unified LaTeX manuscript",
+      "lab": "bfi-finance-lab",
+      "pr": 47,
+      "sha": "eca8482143e81c3bf02eb892b25f8a0866d5567a",
+      "spec_hash": "4ab03a7a8f2d9c4ed06c5b001df02652c203d89b9966e4f40129130600a22b54",
+      "predecessorId": "fx-phase157-2027-prereg-v1",
+      "verifyCommand": "make phase158-latex",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "n": 27,
+      "n_target": null,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Unified LaTeX manuscript PASS of a publication package, not a trading edge. Unmerged stacked PR #47.",
+        "metrics": {
+          "manifestEntries": 27
+        },
+        "n": 27,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Phase 158 unified LaTeX manuscript",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "fx-phase158-replication-package-v1",
+      "title": "Phase 158 replication bundle (27 entries)",
+      "lab": "bfi-finance-lab",
+      "pr": 47,
+      "sha": "eca8482143e81c3bf02eb892b25f8a0866d5567a",
+      "spec_hash": "4ab03a7a8f2d9c4ed06c5b001df02652c203d89b9966e4f40129130600a22b54",
+      "predecessorId": "fx-phase158-latex-manuscript-v1",
+      "verifyCommand": "make phase158-replication",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "n": 27,
+      "n_target": null,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Replication bundle 27 entries PASS of a publication package. Not a trading edge.",
+        "metrics": {
+          "manifestEntries": 27
+        },
+        "n": 27,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Phase 158 replication bundle (27 entries)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "fx-phase158-referee2-appendix-v1",
+      "title": "Phase 158 referee-2 appendix",
+      "lab": "bfi-finance-lab",
+      "pr": 47,
+      "sha": "eca8482143e81c3bf02eb892b25f8a0866d5567a",
+      "spec_hash": "4ab03a7a8f2d9c4ed06c5b001df02652c203d89b9966e4f40129130600a22b54",
+      "predecessorId": "fx-phase158-replication-package-v1",
+      "verifyCommand": "make phase158-referee2",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "n": 27,
+      "n_target": null,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Referee-2 appendix PASS of a publication package. Locked 113-test RW is not re-run. Not a trading edge.",
+        "metrics": {
+          "lockedRwTests": 113,
+          "rerun": false
+        },
+        "n": 27,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Phase 158 referee-2 appendix",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "fx-phase158-crosslab-synthesis-v1",
+      "title": "Phase 158 cross-lab synthesis",
+      "lab": "bfi-finance-lab",
+      "pr": 47,
+      "sha": "eca8482143e81c3bf02eb892b25f8a0866d5567a",
+      "spec_hash": "4ab03a7a8f2d9c4ed06c5b001df02652c203d89b9966e4f40129130600a22b54",
+      "predecessorId": "fx-phase158-referee2-appendix-v1",
+      "verifyCommand": "make phase158-synthesis",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "n": 27,
+      "n_target": null,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Cross-lab synthesis PASS of a publication package. Not a trading edge.",
+        "metrics": {
+          "manifestEntries": 27
+        },
+        "n": 27,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Phase 158 cross-lab synthesis",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    }
+  ]
+}

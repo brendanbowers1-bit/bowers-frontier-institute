@@ -339,4 +339,43 @@ test("falsified holdout verdicts stay published with source PRs", () => {
   const subset = byId["kalshi-subset-select-bucket-grid"];
   assert.equal(subset.n, 556);
   assert.match(subset.metrics[0].value, /0 \/ 24/);
+
+  const flip = byId["fx-eurchf-flip-decomp"];
+  assert.equal(flip.n, 2268);
+  assert.match(flip.metrics[0].value, /2\/6/);
+
+  const c11Reconcile = byId["fx-phase159-c11-reconcile"];
+  assert.equal(c11Reconcile.status, "falsified");
+  assert.match(c11Reconcile.verdict, /claim_upgraded=false/);
+
+  const ewmaRegime = byId["fx-ewma-hedge-drag-regime"];
+  assert.equal(ewmaRegime.status, "falsified");
+  assert.match(ewmaRegime.metrics[1].value, /false/);
+
+  const hmlStitch = byId["fx-hml-fx-stitch"];
+  assert.match(hmlStitch.metrics[0].value, /5\.51/);
+  assert.match(hmlStitch.verdict, /not a new factor/i);
+
+  const hodge614 = byId["hodge-iter-614-remaining-mt"];
+  assert.equal(hodge614.n, 3);
+  assert.equal(hodge614.metrics[0].value, "SU(2,2)");
+  assert.match(hodge614.verdict, /unrestricted Hodge remains open/i);
+
+  const mcs = byId["soglia-fx-mcs-median12"];
+  assert.match(mcs.metrics[0].value, /median-12/);
+
+  const emHoldout = byId["soglia-fx-em-pre2015-holdout"];
+  assert.match(emHoldout.metrics[0].value, /34\.70/);
+
+  const ethSol = byId["pm-eth-sol-funding-spread-monitor"];
+  assert.equal(ethSol.n, 169);
+  assert.match(ethSol.verdict, /UNSCORED/);
+
+  const complement = byId["pm-complement-n80-replay"];
+  assert.equal(complement.n, 3);
+  assert.match(complement.metrics[0].value, /3 \/ 2,854/);
+
+  const immediateCross = byId["kalshi-quoting-immediate-cross-complete"];
+  assert.equal(immediateCross.n, 2016);
+  assert.equal(immediateCross.status, "falsified");
 });

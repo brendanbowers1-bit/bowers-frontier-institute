@@ -16,9 +16,31 @@ test("Lighthouse locks 3-run medians at 1.00 on every category and every page", 
   }
 });
 
+test("Mobile Lighthouse locks 3-run medians on every page without relaxing desktop 1.00", async () => {
+  const desktop = JSON.parse(await readFile("lighthouserc.json", "utf8"));
+  const mobile = JSON.parse(await readFile("lighthouserc.mobile.json", "utf8"));
+  assert.equal(desktop.ci.assert.assertions["categories:performance"][1].minScore, 1);
+  assert.equal(mobile.ci.collect.numberOfRuns, 3);
+  assert.equal(mobile.ci.collect.settings.formFactor, "mobile");
+  assert.equal(mobile.ci.assert.aggregationMethod, "median");
+  assert.equal(mobile.ci.assert.assertions["categories:performance"][1].minScore, 0.85);
+  assert.equal(desktop.ci.assert.assertions["categories:performance"][1].minScore, 1);
+  assert.equal(mobile.ci.assert.assertions["categories:accessibility"][1].minScore, 1);
+  assert.equal(mobile.ci.assert.assertions["categories:best-practices"][1].minScore, 1);
+  assert.equal(mobile.ci.assert.assertions["categories:seo"][1].minScore, 1);
+  const urls = mobile.ci.collect.url;
+  for (const path of ["/", "/research.html", "/falsification.html", "/methods.html", "/falsified.html", "/trades.html"]) {
+    assert.equal(urls.includes(path), true, `mobile missing ${path}`);
+  }
+  const script = await readFile("scripts/check-lighthouse.mjs", "utf8");
+  assert.match(script, /lighthouserc\.json/);
+  assert.match(script, /lighthouserc\.mobile\.json/);
+  assert.ok(script.indexOf("lighthouserc.json") < script.indexOf("lighthouserc.mobile.json"));
+});
+
 test("Playwright CI keeps named axe and mobile visual snapshot jobs", async () => {
   const yaml = await readFile(".github/workflows/ci.yml", "utf8");
-  assert.match(yaml, /Lighthouse 3-run medians/);
+  assert.match(yaml, /Lighthouse 3-run medians \(desktop then mobile\)/);
   assert.ok(
     yaml.indexOf("npx playwright install") < yaml.indexOf("npm run check:lighthouse"),
     "Lighthouse must run after Playwright so Chromium is warm on a busy runner",

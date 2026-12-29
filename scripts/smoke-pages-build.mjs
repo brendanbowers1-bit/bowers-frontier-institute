@@ -244,6 +244,18 @@ try {
   if (scanner?.n !== 136536) {
     throw new Error("Published hypotheses.json is missing Kalshi #13 136,536-market census.");
   }
+  const hodge614 = hypotheses.hypotheses.find((item) => item.id === "hodge-iter-614-remaining-mt");
+  if (hodge614?.metrics?.[0]?.value !== "SU(2,2)" || hodge614.unmergedStacked !== true) {
+    throw new Error("Published hypotheses.json is missing Hodge #75 remaining Weil MT SU(2,2).");
+  }
+  const c11Reconcile = hypotheses.hypotheses.find((item) => item.id === "fx-phase159-c11-reconcile");
+  if (c11Reconcile?.status !== "falsified" || !/claim_upgraded=false/.test(c11Reconcile.verdict ?? "")) {
+    throw new Error("Published hypotheses.json is missing Finance #48 C11 stay-FALSIFIED reconcile.");
+  }
+  const kalshiCross = hypotheses.hypotheses.find((item) => item.id === "kalshi-quoting-immediate-cross-complete");
+  if (kalshiCross?.n !== 2016 || kalshiCross.status !== "falsified") {
+    throw new Error("Published hypotheses.json is missing Kalshi #16 immediate-cross OOS FAIL.");
+  }
   const hodge611 = hypotheses.hypotheses.find((item) => item.id === "hodge-iter-611-van-geemen");
   if (hodge611?.metrics?.[0]?.value !== "(2, 4, 2)" || hodge611.unmergedStacked !== true) {
     throw new Error("Published hypotheses.json is missing Hodge #69 half-twist (2, 4, 2).");
@@ -336,6 +348,18 @@ try {
   const csv = await fetchText(origin, `${basePath}/registry.csv`);
   if (!csv.startsWith("id,book,lab,title") || !csv.includes("fx-garch-evt-xi-bound")) {
     throw new Error("Published registry.csv must match the public registry schema.");
+  }
+  const replication = JSON.parse(await fetchText(origin, `${basePath}/replication-manifest.json`));
+  if (!Array.isArray(replication.entries) || replication.count !== replication.entries.length) {
+    throw new Error("Published replication-manifest.json must list audit entries.");
+  }
+  const hashChainPass = replication.entries.some((item) => item.hashChainStatus === "pass");
+  if (!hashChainPass) {
+    throw new Error("Published replication-manifest.json must include a hash-chain PASS row.");
+  }
+  const survival = JSON.parse(await fetchText(origin, `${basePath}/survival-summary.json`));
+  if (survival.tested !== falsification.hypotheses.length || survival.genuineNullPublished !== 2) {
+    throw new Error("Published survival-summary.json must match the falsification book and genuine_null=2.");
   }
   const atom = await fetchText(origin, `${basePath}/feed.xml`);
   if (!atom.includes("http://www.w3.org/2005/Atom") || !atom.includes("Not a trading feed")) {

@@ -703,6 +703,14 @@
   margin-top: 0.55rem;
 }
 
+.survival-svg {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  margin: 0.75rem 0 0;
+}
+
 .research-nav a:focus-visible,
 .research-brand:focus-visible,
 .research-meta a:focus-visible,

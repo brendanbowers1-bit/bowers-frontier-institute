@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "paperResearchOnly": true,
+  "notATradingEdge": true,
+  "updated": "2026-12-29",
+  "tested": 134,
+  "scored": 118,
+  "statusCounts": {
+    "FALSIFIED": 42,
+    "FAIL-N": 9,
+    "UNSCORED": 16,
+    "PASS": 67
+  },
+  "conservativeHolm": 0,
+  "conservativeBh": 0,
+  "publishedRwGrandJointAE": {
+    "survivors": 6,
+    "m": 41
+  },
+  "publishedRwGrandJointAF": {
+    "survivors": 10,
+    "m": 53
+  },
+  "genuineNullPublished": 2,
+  "genuineNullNote": "SOGLIA FX #7 only (2 cells). Family C 24/24 and 36/36 genuine_null labels stay out of grand-joint."
+}

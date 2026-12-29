@@ -11,6 +11,7 @@ import { ResearchChrome } from "./ResearchChrome.jsx";
 import { GrandJointRwPanel } from "./GrandJointRwPanel.jsx";
 import { RomanoWolfComparison } from "./RomanoWolfComparison.jsx";
 import { WeilObstructionMap } from "./WeilObstructionMap.jsx";
+import { ReplicationAudit } from "./ReplicationAudit.jsx";
 import "./ResearchResults.css";
 
 export function MethodsPage() {
@@ -72,6 +73,7 @@ export function MethodsPage() {
             <h2>{t("methods.paperTitle", "Paper / research only")}</h2>
             <p>{t("methods.paperBody")}</p>
           </section>
+          <ReplicationAudit t={t} locale={locale} />
           <ProvenancePanel t={t} variant="full" />
           <RomanoWolfComparison t={t} />
           <GrandJointRwPanel t={t} />
@@ -90,6 +92,8 @@ export function MethodsPage() {
           <a href={`${falsificationHref(base)}${lang}`}>{t("nav.falsification", "Falsification")}</a>
           <span aria-hidden="true"> · </span>
           <a href={`${methodsHref(base)}${lang}#scoring`}>{t("methods.scoreTitle", "Falsification scoring")}</a>
+          <span aria-hidden="true"> · </span>
+          <a href={`${methodsHref(base)}${lang}#replication-audit`}>{t("methods.replicationTitle", "Replication and pre-registration audit")}</a>
           <span aria-hidden="true"> · </span>
           <a href={`${methodsHref(base)}${lang}#provenance`}>{t("methods.provenanceTitle", "Provenance and reproducibility")}</a>
           <span aria-hidden="true"> · </span>

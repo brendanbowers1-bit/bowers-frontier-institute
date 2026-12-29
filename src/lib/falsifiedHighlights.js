@@ -47,6 +47,42 @@ export const FALSIFIED_HIGHLIGHTS = [
       "Phase 154 closed the C11 rate-gap claim. Family K Romano–Wolf is 2/8 at a negative 20 bp discovery. Confirmation at 5 bp is −0.0382%. Not a trading edge.",
   },
   {
+    id: "fx-phase159-c11-reconcile",
+    bookId: "fx-phase159-c11-reconcile-v1",
+    title: "C11 stayed FALSIFIED after the Phase 159 reconcile",
+    lab: "Finance Lab",
+    prLabel: "bfi-finance-lab#48",
+    summary:
+      "Confirmation HAC p=0.147561. claim_upgraded=false. The Phase 154 miss is not overturned. Not a trading edge.",
+  },
+  {
+    id: "fx-harx-tar-lstar",
+    bookId: "fx-harx-tar-lstar-v1",
+    title: "TAR/LSTAR HAR-X missed every pair",
+    lab: "Finance Lab",
+    prLabel: "bfi-finance-lab#46",
+    summary:
+      "A threshold HAR-X family scored Holm/BH/Romano–Wolf 0/6. The nonlinear HAR story did not survive. Not a trading edge.",
+  },
+  {
+    id: "kalshi-quoting-immediate-cross-complete",
+    bookId: "kalshi-quoting-immediate-cross-complete-v1",
+    title: "Immediate-cross quoting lost money out of sample",
+    lab: "Kalshi MM",
+    prLabel: "bfi-kalshi-mm#16",
+    summary:
+      "On 2,016 paper windows the rule completed 27.8% of quotes, mean P&L was −$0.33 per $100, and DSR was 0.00. No live orders.",
+  },
+  {
+    id: "soglia-fx-vol-targeted-basket",
+    bookId: "soglia-fx-vol-targeted-basket-v1",
+    title: "A paper vol-targeted basket did not beat 1/N",
+    lab: "SOGLIA FX",
+    prLabel: "bfi-finance-agents#11",
+    summary:
+      "Twelve Holm/Romano–Wolf tests against equal weight all missed. This is a size audit of a paper basket, not a trading book.",
+  },
+  {
     id: "soglia-fx-real-audit",
     bookId: "soglia-fx-real-audit-v1",
     title: "SOGLIA FX size control failed on 512 days",
@@ -79,7 +115,7 @@ export const SCOPE_NOTES = [
   {
     id: "hodge",
     title: "Hodge conjecture",
-    body: "Unrestricted Hodge remains open and is not claimed. Iteration 613 type-(1,3) CM even models have discs 64/4/2500 and Hodge (1,6,1). They are not Weil type (2,2). Prior locks 103/123/404/202 still hold. This is not a proof and not a counterexample.",
+    body: "Unrestricted Hodge remains open and is not claimed. Iteration 614 remaining Weil members have MT group SU(2,2), a non-split quaternion Kuga–Satake algebra, and Clemens–Schmid N(W_K) of rank 2. Stdlib is a third verifier. Iteration 613 even-model discs 64/4/2500 still hold. This is not a proof and not a counterexample.",
   },
   {
     id: "trading",

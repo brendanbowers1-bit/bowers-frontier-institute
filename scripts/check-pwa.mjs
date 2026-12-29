@@ -68,6 +68,12 @@ if (!vercelRewrites.includes("registry.csv") && !vercelRewrites.includes("regist
 if (!vercelRewrites.includes("feed.xml") && !vercelRewrites.includes("feed\\.xml")) {
   fail("Vercel rewrites must keep feed.xml as a static route.");
 }
+if (!vercelRewrites.includes("replication-manifest") ) {
+  fail("Vercel rewrites must keep replication-manifest.json as a static route.");
+}
+if (!vercelRewrites.includes("survival-summary")) {
+  fail("Vercel rewrites must keep survival-summary.json as a static route.");
+}
 
 if (
   !sitemap.includes("research.html") ||
@@ -80,6 +86,12 @@ if (
 
 if (!sitemap.includes("registry.csv") || !sitemap.includes("feed.xml")) {
   fail("sitemap.xml must list registry.csv and feed.xml.");
+}
+if (!sitemap.includes("replication-manifest.json") || !sitemap.includes("replication-manifest.csv")) {
+  fail("sitemap.xml must list replication-manifest.json and replication-manifest.csv.");
+}
+if (!sitemap.includes("survival-summary.json")) {
+  fail("sitemap.xml must list survival-summary.json.");
 }
 
 if (!robots.includes("Sitemap:")) {

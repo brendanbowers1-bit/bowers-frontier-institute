@@ -12,6 +12,17 @@ import { WeilObstructionMap } from "./WeilObstructionMap.jsx";
 import "./ResearchResults.css";
 
 const LATEST_IDS = new Set([
+  "fx-hml-fx-stitch",
+  "fx-ewma-hedge-drag-regime",
+  "fx-phase159-c11-reconcile",
+  "fx-phase158-latex-manuscript",
+  "fx-eurchf-flip-decomp",
+  "hodge-iter-614-remaining-mt",
+  "soglia-fx-em-pre2015-holdout",
+  "soglia-fx-mcs-median12",
+  "pm-eth-sol-funding-spread-monitor",
+  "pm-complement-n80-replay",
+  "kalshi-quoting-immediate-cross-complete",
   "fx-phase157-2027-prereg",
   "fx-c11-rate-gap-closed",
   "fx-eurchf-ortho-robust",

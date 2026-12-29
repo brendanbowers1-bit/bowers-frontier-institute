@@ -9,6 +9,7 @@ import {
   rate,
 } from "../src/lib/multipleTesting.js";
 import { attachLineage } from "../src/lib/lineage.js";
+import { GRAND_JOINT_RW } from "../src/lib/grandJointRw.js";
 
 const DISPLAY_STATUSES = ["FALSIFIED", "FAIL-N", "UNSCORED", "PASS"];
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -33,12 +34,15 @@ const kalshiRegime = await readJson("bfi-kalshi-mm/regime-archetype-n556.json");
 const kalshiTimestamp = await readJson("bfi-kalshi-mm/quoting-intra-window-timestamp-n556.json");
 const kalshiScanner = await readJson("bfi-kalshi-mm/structural-scanner-census.json");
 const kalshiSubset = await readJson("bfi-kalshi-mm/subset-select-bucket-grid.json");
+const kalshiImmediateCross = await readJson("bfi-kalshi-mm/quoting-immediate-cross-n2016.json");
 const arbHolmDsr = await readJson("bfi-arbitrage/round9-holm-bh-dsr-ledger.json");
 const arbPowerAudit = await readJson("bfi-arbitrage/round9-power-audit.json");
 const arbRound10Holm = await readJson("bfi-arbitrage/round10-holm-bh-dsr-ledger.json");
 const arbLateOracle = await readJson("bfi-arbitrage/round10-late-oracle-family.json");
 const arbCompHarness = await readJson("bfi-arbitrage/round10-comp-harness.json");
 const arbFundingMonitor = await readJson("bfi-arbitrage/round11-btc-funding-monitor.json");
+const arbEthSolMonitor = await readJson("bfi-arbitrage/round12-eth-sol-funding-monitor.json");
+const arbComplementReplay = await readJson("bfi-arbitrage/round12-complement-n80-replay.json");
 const financeOverlays = [
   await readJson("bfi-finance-lab/round10-vrp-dispersion.json"),
   await readJson("bfi-finance-lab/round10-phase144-prospective.json"),
@@ -63,12 +67,18 @@ const financeOverlays = [
   await readJson("bfi-finance-lab/round20-phase155.json"),
   await readJson("bfi-finance-lab/round21-phase156.json"),
   await readJson("bfi-finance-lab/round22-phase157.json"),
+  await readJson("bfi-finance-lab/round16-eurchf-flip-decomp.json"),
+  await readJson("bfi-finance-lab/round23-phase158.json"),
+  await readJson("bfi-finance-lab/round24-phase159.json"),
+  await readJson("bfi-finance-lab/round25-phase160.json"),
 ];
 const sogliaOverlays = [
   await readJson("bfi-finance-agents/round6-soglia-fx-audit.json"),
   await readJson("bfi-finance-agents/round7-soglia-fx-size.json"),
   await readJson("bfi-finance-agents/round8-soglia-regime-sign.json"),
   await readJson("bfi-finance-agents/round9-soglia-xsection.json"),
+  await readJson("bfi-finance-agents/round10-soglia-mcs.json"),
+  await readJson("bfi-finance-agents/round11-soglia-garch-holdout.json"),
 ];
 const sogliaHypotheses = sogliaOverlays.flatMap((doc) => doc.hypotheses ?? []);
 const overlayHypotheses = financeOverlays.flatMap((doc) => doc.hypotheses ?? []);
@@ -113,11 +123,11 @@ if (
 if (arbHolmDsr.verdict !== "UNSCORED" || arbHolmDsr.n !== 14 || arbPowerAudit.n_target !== 2854) {
   throw new Error("Arb #39/#40 overlays must pin Holm/DSR ledger n=14 UNSCORED and power-audit n80=2854.");
 }
-if (overlayHypotheses.length !== 57) {
-  throw new Error("Finance #19–#45 overlays must contribute exactly 57 falsification rows.");
+if (overlayHypotheses.length !== 68) {
+  throw new Error("Finance #19–#49 overlays must contribute exactly 68 falsification rows.");
 }
-if (sogliaHypotheses.length !== 4) {
-  throw new Error("SOGLIA FX #6–#9 overlays must contribute exactly 4 falsification rows.");
+if (sogliaHypotheses.length !== 9) {
+  throw new Error("SOGLIA FX #6–#11 overlays must contribute exactly 9 falsification rows.");
 }
 if (
   !holmBhLedger ||
@@ -200,6 +210,15 @@ if (kalshiScanner.verdict !== "UNSCORED" || kalshiScanner.n !== 136536) {
 if (kalshiSubset.verdict !== "UNSCORED" || kalshiSubset.n !== 556) {
   throw new Error("Kalshi #14 subset grid must stay UNSCORED at n=556.");
 }
+if (arbEthSolMonitor.verdict !== "UNSCORED" || arbEthSolMonitor.n !== 169) {
+  throw new Error("Arb #47 ETH/SOL monitor must stay UNSCORED at n=169.");
+}
+if (arbComplementReplay.verdict !== "UNSCORED" || arbComplementReplay.n !== 3 || arbComplementReplay.n_target !== 2854) {
+  throw new Error("Arb #48 complement n80 replay must stay UNSCORED at n=3/2854.");
+}
+if (kalshiImmediateCross.verdict !== "FAIL" || kalshiImmediateCross.n !== 2016) {
+  throw new Error("Kalshi #16 immediate-cross must be paper-only FAIL at n=2016.");
+}
 
 const hypotheses = [
   ...arb.hypotheses.map(fromArb),
@@ -209,6 +228,8 @@ const hypotheses = [
   fromArb(arbLateOracle),
   fromArb(arbCompHarness),
   fromArb(arbFundingMonitor),
+  fromArb(arbEthSolMonitor),
+  fromArb(arbComplementReplay),
   ...finance.hypotheses.map(fromFinance),
   ...overlayHypotheses.map(fromFinance),
   ...sogliaHypotheses.map(fromSoglia),
@@ -222,6 +243,7 @@ const hypotheses = [
   fromKalshi(kalshiTimestamp),
   fromKalshi(kalshiScanner),
   fromKalshi(kalshiSubset),
+  fromKalshi(kalshiImmediateCross),
 ].map(attachLineage);
 const ids = new Set();
 for (const item of hypotheses) {
@@ -294,17 +316,48 @@ const health = {
   },
 };
 
+const survivalPath = join(root, "data/research/survival-summary.json");
+const publicSurvivalPath = join(root, "public/survival-summary.json");
+const survival = {
+  schemaVersion: "1.0.0",
+  paperResearchOnly: true,
+  notATradingEdge: true,
+  updated: registry.updated,
+  tested: hypotheses.length,
+  scored: hypotheses.length - statusCounts.UNSCORED,
+  statusCounts: { ...statusCounts },
+  conservativeHolm: 0,
+  conservativeBh: 0,
+  publishedRwGrandJointAE: {
+    survivors: GRAND_JOINT_RW.grandJoint.rw5[10],
+    m: GRAND_JOINT_RW.grandJoint.m,
+  },
+  publishedRwGrandJointAF: {
+    survivors: GRAND_JOINT_RW.grandJointAF.rw5[10],
+    m: GRAND_JOINT_RW.grandJointAF.m,
+  },
+  genuineNullPublished: GRAND_JOINT_RW.power.genuineNullPublished,
+  genuineNullNote:
+    "SOGLIA FX #7 only (2 cells). Family C 24/24 and 36/36 genuine_null labels stay out of grand-joint.",
+};
+
 const serialized = `${JSON.stringify(registry, null, 2)}\n`;
 const healthSerialized = `${JSON.stringify(health, null, 2)}\n`;
+const survivalSerialized = `${JSON.stringify(survival, null, 2)}\n`;
 
 if (check) {
   const existing = await readFile(outPath, "utf8");
   const existingHealth = await readFile(healthPath, "utf8");
+  const existingSurvival = await readFile(survivalPath, "utf8");
+  const existingPublicSurvival = await readFile(publicSurvivalPath, "utf8");
   if (existing !== serialized) {
     throw new Error("data/research/falsification.json is out of date. Run: node scripts/build-falsification-registry.mjs");
   }
   if (existingHealth !== healthSerialized) {
     throw new Error("public/health.json is out of date. Run: node scripts/build-falsification-registry.mjs");
+  }
+  if (existingSurvival !== survivalSerialized || existingPublicSurvival !== survivalSerialized) {
+    throw new Error("survival-summary.json is out of date. Run: node scripts/build-falsification-registry.mjs");
   }
   console.log(
     `Falsification registry check passed (${hypotheses.length} hypotheses: ${formatCounts(statusCounts)}).`,
@@ -312,8 +365,11 @@ if (check) {
 } else {
   await writeFile(outPath, serialized);
   await writeFile(healthPath, healthSerialized);
+  await writeFile(survivalPath, survivalSerialized);
+  await writeFile(publicSurvivalPath, survivalSerialized);
   console.log(`Wrote ${outPath} (${hypotheses.length} hypotheses: ${formatCounts(statusCounts)}).`);
   console.log(`Wrote ${healthPath} (DSN-free registry health).`);
+  console.log(`Wrote ${survivalPath} (cross-lab survival counts).`);
 }
 
 async function readJson(relativePath) {
@@ -363,6 +419,7 @@ function fromKalshi(item) {
     verdict: kalshiVerdictCopy(item, displayStatus),
     note: item.holdout?.note ?? "",
     ...(item.unmergedStacked === true ? { unmergedStacked: true } : {}),
+    ...auditFields(item),
   };
 }
 
@@ -409,6 +466,7 @@ function fromArb(item) {
     verdict: arbVerdictCopy(item, displayStatus),
     note: item.holdout?.note ?? "",
     ...(item.unmergedStacked === true ? { unmergedStacked: true } : {}),
+    ...auditFields(item),
   };
 }
 
@@ -468,6 +526,15 @@ function fromFinance(item) {
     note: result.note ?? "",
     predecessorId: item.predecessorId ?? null,
     verifyCommand: item.verifyCommand ?? null,
+    ...auditFields(item),
+  };
+}
+
+function auditFields(item) {
+  return {
+    hashChainStatus: item.hash_chain ?? "n/a",
+    independentVerifierCount: item.independent_verifier_count ?? 1,
+    sealedHoldout: item.sealed_holdout === true,
   };
 }
 

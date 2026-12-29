@@ -65,6 +65,9 @@ test("CSV and Atom exports stay in parity with registry.json", async () => {
   assert.match(csv, /fx-phase157-2027-prereg/);
   assert.match(csv, /hodge-iter-613-type13-cm/);
   assert.match(csv, /soglia-fx-xsection-rv20/);
+  assert.match(csv, /hodge-iter-614-remaining-mt/);
+  assert.match(csv, /fx-phase159-c11-reconcile/);
+  assert.match(csv, /kalshi-quoting-immediate-cross-complete/);
   assert.match(csv, /kalshi-structural-scanner/);
   assert.match(atom, /http:\/\/www\.w3\.org\/2005\/Atom/);
   assert.match(atom, /Not a trading feed/);

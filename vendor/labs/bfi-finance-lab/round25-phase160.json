@@ -1,0 +1,92 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "bfi-finance-lab",
+  "pr": 49,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/49",
+  "sha": "c0b35dd9276295d34b195421b76de61871e546e5",
+  "pinnedAt": "2026-12-29",
+  "note": "Phase 160. EWMA hedge-drag Holm 0/3; hedge_drag_is_regime_conditional=false. Stitched HML_FX 5.512648%/yr HAC p=0.003853; is_just_dollar_factor=false. C11 remains FALSIFIED. claim_upgraded=false. Not a trading edge.",
+  "hypotheses": [
+    {
+      "id": "fx-ewma-hedge-drag-regime-v1",
+      "title": "EWMA hedge-drag is not regime-conditional (Holm 0/3)",
+      "lab": "bfi-finance-lab",
+      "pr": 49,
+      "sha": "c0b35dd9276295d34b195421b76de61871e546e5",
+      "spec_hash": "d87a65f7a7771bc35334bc656cacb171fb5ba05b1b1b6e622dd28532920aa298",
+      "predecessorId": "fx-phase159-c11-reconcile-v1",
+      "verifyCommand": "make phase160-ewma-regime",
+      "methods": [
+        "Holm"
+      ],
+      "n": 3,
+      "n_target": 3,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "FALSIFIED",
+        "labVerdict": "fail",
+        "note": "EWMA hedge-drag sign-flip family Holm 0/3. hedge_drag_is_regime_conditional=false. Spec committed before scoring. C11 remains FALSIFIED. claim_upgraded=false. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "holm": "0/3",
+          "hedge_drag_is_regime_conditional": false,
+          "claim_upgraded": false
+        },
+        "n": 3,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "EWMA hedge-drag is not regime-conditional (Holm 0/3)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "fx-hml-fx-stitch-v1",
+      "title": "Stitched HML_FX 5.51%/yr (not just dollar factor)",
+      "lab": "bfi-finance-lab",
+      "pr": 49,
+      "sha": "c0b35dd9276295d34b195421b76de61871e546e5",
+      "spec_hash": "d87a65f7a7771bc35334bc656cacb171fb5ba05b1b1b6e622dd28532920aa298",
+      "predecessorId": "fx-ewma-hedge-drag-regime-v1",
+      "verifyCommand": "make phase160-hml-stitch",
+      "methods": [
+        "RW"
+      ],
+      "n": 313,
+      "n_target": 313,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Stitched HML_FX 5.512648%/yr HAC p=0.003853 t=2.9117 n=313. is_just_dollar_factor=false. claim_upgraded=false. Descriptive/HAC result, not a new factor and not a trading edge.",
+        "metrics": {
+          "annualized": 5.512648,
+          "hacP": 0.003853,
+          "t": 2.9117,
+          "n": 313,
+          "is_just_dollar_factor": false,
+          "claim_upgraded": false
+        },
+        "n": 313,
+        "effect": true,
+        "effect_unit": "percent_per_year",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Stitched HML_FX 5.51%/yr (not just dollar factor)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    }
+  ]
+}

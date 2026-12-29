@@ -1,0 +1,31 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "kalshi-quoting-immediate-cross-complete-v1",
+  "name": "Kalshi immediate-cross quoting OOS",
+  "title": "Kalshi immediate-cross quoting OOS (FAIL)",
+  "freeze_hash": "c113c11db95dadd5572b3d246f9bc21b844d3db5cf1ab5ed184691b0891f7969",
+  "spec_hash": "77c68cf8419d76eaa5b75926e2fd830ddddb02784ae33ef466cca6d83e73905f",
+  "n": 2016,
+  "n_target": null,
+  "n_holdout": 2016,
+  "effect": -0.33,
+  "ci": null,
+  "verdict": "FAIL",
+  "power_badge": "FALSIFIED",
+  "effect_unit": "usd_per_100",
+  "hash_chain": "n/a",
+  "independent_verifier_count": 1,
+  "sealed_holdout": true,
+  "holdout": {
+    "start": "2026-10-01T00:00:00Z",
+    "end": "2027-03-01T00:00:00Z",
+    "timezone": "UTC",
+    "note": "Round 12 immediate-cross OOS FAIL. 27.8% completion. Mean P&L −$0.33/100. DSR 0.00. n=2016 windows. Tape identity c113c11d…. Unmerged stacked PR #16. Not a trading edge."
+  },
+  "pr": 16,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/16",
+  "sha": "8acea4d1e3b0c4b756a8135c654e5a1785b21564",
+  "hypothesis": "Immediate-cross quoting on the confirmatory tape completes enough to clear after-fee P&L and DSR gates."
+}

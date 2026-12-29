@@ -1,0 +1,46 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-agents#10 PR body. MCS {median-12}. Not recomputed. Not a trading edge.",
+  "pr": 10,
+  "sha": "5dd282fffb86e84c42fb5617fcca71baf3ee05ed",
+  "metric_hash": "05b51ef4dafe8df10bc861142111450941338f37cd210487c117008e5ed59ee9",
+  "hypotheses": [
+    {
+      "id": "soglia-fx-mcs-median12-v1",
+      "title": "SOGLIA FX MCS 1d = {median-12}",
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "pr": 10,
+      "sha": "5dd282fffb86e84c42fb5617fcca71baf3ee05ed",
+      "registration": "pre_registered",
+      "hypothesis": "On the pinned 8-pair ECB fixture, 1-day MCS has sole member median-12. Family A Holm/BH/RW 5/5/5. Family B EM RV20 +35.15 bp. Family C Holm/BH/RW 6/6/3. This is documented vol clustering, not a trading book.",
+      "holdout": "Public FX fixture 2,816 days, 8 pairs. Unmerged stacked PR bfi-finance-agents#10. Paper/research only; not a trading edge.",
+      "predecessorId": "soglia-fx-xsection-rv20-v1",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-mcs",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "result": {
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false,
+        "n": 2816,
+        "note": "MCS 1d = {median-12}. Family A Holm/BH/RW 5/5/5. Family B EM RV20 +35.15 bp. Family C Holm/BH/RW 6/6/3. RV20 is vol clustering, not a trading book. Not a trading edge.",
+        "verdict": "PASS",
+        "mcs1d": "median-12",
+        "familyA": "5/5/5",
+        "familyBBp": 35.15,
+        "familyC": "6/6/3"
+      },
+      "spec_hash": "05b51ef4dafe8df10bc861142111450941338f37cd210487c117008e5ed59ee9",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    }
+  ]
+}

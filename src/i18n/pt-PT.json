@@ -131,7 +131,18 @@
     "weilAlgebraicity": "Algebricidade",
     "weilHalfTwist": "meia-torção de van Geemen",
     "weilK3Yes": "tipo K3",
-    "weilK3No": "não é tipo K3"
+    "weilK3No": "não é tipo K3",
+    "weilVerifiers": "Verificadores",
+    "replicationTitle": "Auditoria de replicação e pré-registo",
+    "replicationLede": "SHA-256 de especificação, proveniência da cadeia de hashes, contagem de verificadores independentes e flags de holdout selado para cada linha afixada, em formato legível por máquina. Só papel/investigação. Não é vantagem de negociação.",
+    "replicationRows": "Linhas de auditoria",
+    "replicationHashChain": "Cadeia de hashes PASS",
+    "replicationSealed": "Holdouts selados",
+    "replicationJson": "replication-manifest.json",
+    "replicationCsv": "replication-manifest.csv",
+    "replicationCaption": "Laboratórios afixados mais recentes",
+    "replicationId": "Id",
+    "replicationDrawerLink": "Hash de especificação, cadeia de hashes, verificadores, holdout selado"
   },
   "falsification": {
     "kicker": "Papel / só investigação",
@@ -233,7 +244,12 @@
     "explorerTitle": "Explorador de linhagem entre laboratórios",
     "explorerLede": "Filtro sem dependências do livro afixado. O padrão é FALSIFIED. Mude o veredicto, o método ou o laboratório e abra uma linha para a linhagem: PR, SHA do commit e hash de pré-registo.",
     "allTitle": "Todas as linhas FALSIFIED publicadas",
-    "allLede": "Quadro completo, incluindo falhas mais antigas de FX, Arb e Kalshi. Filtre e ordene no registo."
+    "allLede": "Quadro completo, incluindo falhas mais antigas de FX, Arb e Kalshi. Filtre e ordene no registo.",
+    "survivalTitle": "Sobrevivência de falsificação entre laboratórios",
+    "survivalLede": "Hipóteses cumulativas no livro afixado versus Holm/BH conservadores (sempre 0 neste sítio) versus sobreviventes Romano–Wolf conjuntos publicados versus distintivos genuine_null. As células 24/24 e 36/36 da Família C SOGLIA ficam fora do conjunto. As contagens são controladas pelo esquema. Não é vantagem de negociação.",
+    "survivalTested": "Hipóteses testadas",
+    "survivalHolm": "Holm/BH conservadores",
+    "survivalRw": "RW conjunto"
   },
   "error": {
     "title": "Painel indisponível. Atualize para tentar de novo.",

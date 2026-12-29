@@ -27,4 +27,13 @@
   <url>
     <loc>https://brendanbowers1-bit.github.io/bowers-frontier-institute/feed.xml</loc>
   </url>
+  <url>
+    <loc>https://brendanbowers1-bit.github.io/bowers-frontier-institute/replication-manifest.json</loc>
+  </url>
+  <url>
+    <loc>https://brendanbowers1-bit.github.io/bowers-frontier-institute/replication-manifest.csv</loc>
+  </url>
+  <url>
+    <loc>https://brendanbowers1-bit.github.io/bowers-frontier-institute/survival-summary.json</loc>
+  </url>
 </urlset>

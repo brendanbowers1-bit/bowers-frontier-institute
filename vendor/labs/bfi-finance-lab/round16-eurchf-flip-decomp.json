@@ -1,0 +1,168 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "bfi-finance-lab",
+  "pr": 46,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/46",
+  "sha": "e510a37e30ba8d2a62cb08eb5ce5a277dc9acb28",
+  "pinnedAt": "2026-12-29",
+  "note": "Round 16 Finance Lab #46. EURCHF flip decomp PASS 2/6; BIS rate-dispersion low-vol restoration RW 6/6 PASS; TAR/LSTAR HAR-X FALSIFIED 0/6 Holm/RW; hash-chain provenance 16/16. Paper/research only. Not a trading edge.",
+  "hypotheses": [
+    {
+      "id": "fx-eurchf-flip-decomp-v1",
+      "title": "EURCHF 2/6 flip decomposition (PASS)",
+      "lab": "bfi-finance-lab",
+      "pr": 46,
+      "sha": "e510a37e30ba8d2a62cb08eb5ce5a277dc9acb28",
+      "spec_hash": "ca35ab9d92b2242cb00f8387534c532ff25340038730785f12e8be263ce4efd2",
+      "predecessorId": "fx-eurchf-ortho-robust-v1",
+      "verifyCommand": "make replay-eurchf-flip-decomp",
+      "methods": [
+        "CW"
+      ],
+      "n": 2268,
+      "n_target": 2268,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "EURCHF 2/6 flip decomp PASS. Confirmation n=2268/pair, pooled 13608. Seed 20261222. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "pairsPass": "2/6",
+          "nPerPair": 2268,
+          "pooledN": 13608,
+          "seed": 20261222
+        },
+        "n": 2268,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "EURCHF 2/6 flip decomposition (PASS)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "fx-lowvol-rate-disp-v1",
+      "title": "BIS rate-dispersion low-vol restoration (RW 6/6 PASS)",
+      "lab": "bfi-finance-lab",
+      "pr": 46,
+      "sha": "e510a37e30ba8d2a62cb08eb5ce5a277dc9acb28",
+      "spec_hash": "bb07e81912c507da59e1a3219726b43411cd004b267d596ff2bf2c3d217abb5d",
+      "predecessorId": "fx-eurchf-flip-decomp-v1",
+      "verifyCommand": "make replay-lowvol-rate-disp",
+      "methods": [
+        "RW"
+      ],
+      "n": 2268,
+      "n_target": 2268,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "BIS rate-dispersion low-vol restoration Romano–Wolf 6/6 PASS. Confirmation n=2268/pair, pooled 13608. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "romanoWolf": "6/6",
+          "nPerPair": 2268,
+          "pooledN": 13608
+        },
+        "n": 2268,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "BIS rate-dispersion low-vol restoration (RW 6/6 PASS)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "fx-harx-tar-lstar-v1",
+      "title": "TAR/LSTAR HAR-X (FALSIFIED 0/6 Holm/RW)",
+      "lab": "bfi-finance-lab",
+      "pr": 46,
+      "sha": "e510a37e30ba8d2a62cb08eb5ce5a277dc9acb28",
+      "spec_hash": "280f589d3bf28087f5b7bdf75e3fc4e6aedd0e2430fb0f7d64291284dc59c71c",
+      "predecessorId": "fx-lowvol-rate-disp-v1",
+      "verifyCommand": "make replay-harx-tar-lstar",
+      "methods": [
+        "Holm",
+        "BH",
+        "RW"
+      ],
+      "n": 2268,
+      "n_target": 2268,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "FALSIFIED",
+        "labVerdict": "fail",
+        "note": "TAR/LSTAR HAR-X FALSIFIED. Holm/BH/RW 0/0/0 of 6. Confirmation n=2268/pair. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "holm": 0,
+          "bh": 0,
+          "rw": 0,
+          "m": 6
+        },
+        "n": 2268,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "TAR/LSTAR HAR-X (FALSIFIED 0/6 Holm/RW)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "fx-hash-chain-provenance-v1",
+      "title": "Hash-chain provenance CI (16/16 PASS)",
+      "lab": "bfi-finance-lab",
+      "pr": 46,
+      "sha": "e510a37e30ba8d2a62cb08eb5ce5a277dc9acb28",
+      "spec_hash": "9e106b5b62a1e00913ccd7c692b2091f721b0b7cd0087a2c77c28c7f72490c17",
+      "predecessorId": "fx-harx-tar-lstar-v1",
+      "verifyCommand": "make hash-chain-provenance",
+      "methods": [
+        "CW"
+      ],
+      "n": 16,
+      "n_target": 16,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Hash-chain provenance CI 16/16 PASS. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "links": "16/16",
+          "hashChain": "pass"
+        },
+        "n": 16,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Hash-chain provenance CI (16/16 PASS)",
+      "holdout": "Unmerged stacked PR. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "hash_chain": "pass",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    }
+  ]
+}

@@ -288,7 +288,7 @@ test("Portuguese locale translates dashboard and research chrome", async ({ page
 
   await page.goto("/methods.html?lang=pt-PT", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: /Como os resultados são pontuados/i })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /Pré-registo/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Pré-registo", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Proveniência e reprodutibilidade/i })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-PT");
 });
@@ -463,6 +463,10 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByTestId("provenance-cmd-bfi-finance-lab")).toHaveText(
     "python3 scripts/validate_pit_capture_replay_identity.py",
   );
+  await expect(page.getByTestId("replication-audit")).toBeVisible();
+  await expect(page.getByTestId("replication-json")).toHaveAttribute("href", /replication-manifest\.json$/);
+  await expect(page.getByTestId("replication-row-fx-hash-chain-provenance-v1")).toContainText("pass");
+  await expect(page.getByTestId("replication-row-hodge-iter-614-remaining-mt")).toContainText("3");
   await expect(page.getByRole("heading", { name: /Grand joint Romano–Wolf and power\/MDE/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Falsification chains/i })).toBeVisible();
   await expect(page.getByTestId("lineage-chain-fx-garch-evt-xi-bound")).toBeVisible();
@@ -495,7 +499,11 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByText(/unrestricted Hodge remains open/i).first()).toBeVisible();
   await expect(page.getByText(/no live trading/i).first()).toBeVisible();
   await expect(page.getByText(/Family G 0\/20/i).first()).toBeVisible();
+  await expect(page.getByTestId("survival-summary")).toBeVisible();
+  await expect(page.getByTestId("survival-summary-svg")).toBeVisible();
+  await expect(page.getByTestId("survival-summary-counts")).toContainText("genuine_null");
   await expect(page.getByTestId("falsified-highlight-fx-eurchf-ortho-robust")).toBeVisible();
+  await expect(page.getByTestId("falsified-highlight-kalshi-quoting-immediate-cross-complete")).toBeVisible();
   await expect(page.getByTestId("falsified-filter")).toBeVisible();
   await page.getByTestId("falsified-filter-verdict").selectOption("PRE-REG");
   await expect(page.getByTestId("falsified-open-fx-phase157-2027-prereg-v1")).toBeVisible();
@@ -507,6 +515,7 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByTestId("lineage-hash-fx-phase157-2027-prereg-v1")).toContainText(
     "sha256:307d0a53a51fa4f96a86d4186bba8b5a5bc67c410697cea73cff102ae54506da",
   );
+  await expect(page.getByTestId("lineage-audit-fx-phase157-2027-prereg-v1")).toBeVisible();
   await page.getByTestId("falsified-drawer-close").click();
   await page.getByTestId("falsified-filter-reset").click();
   await page.getByTestId("falsified-filter-method").selectOption("RW");
