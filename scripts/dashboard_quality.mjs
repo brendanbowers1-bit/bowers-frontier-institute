@@ -11,7 +11,7 @@ const checks = [
   phraseCheck("Uploaded logo lockup", "src/components/Br3nCrest.jsx", "Macro Labs", 8),
   phraseCheck("Research regime risk brand line", "src/components/Br3nCrest.jsx", "Research · Regime · Risk", 6),
   phraseCheck("Framer Motion transitions", "src/components/Br3nDashboard.jsx", "framer-motion", 8),
-  phraseCheck("Recharts charting", "src/components/Br3nDashboard.jsx", "AreaChart", 6),
+  phraseCheck("Recharts charting", "src/components/DashboardPlots.jsx", "AreaChart", 6),
   phraseCheck("OHLC candles", "src/components/Br3nDashboard.jsx", "CandleChart", 6),
   phraseCheck("Correlation heatmap", "src/components/Br3nDashboard.jsx", "CorrelationHeatmap", 6),
   phraseCheck("Period filters", "src/data/portfolioPerformance.js", "YTD", 5),

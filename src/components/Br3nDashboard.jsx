@@ -1,20 +1,5 @@
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  ComposedChart,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
 import {
   Activity,
   ArrowUpRight,
@@ -40,6 +25,7 @@ import {
   weeklyTradeOutput,
 } from "../data/weeklyTradeDiscovery";
 import { yieldCurve } from "../data/yieldCurve";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 import { researchHref } from "../i18n/messages.js";
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { Br3nCrest } from "./Br3nCrest";
@@ -48,6 +34,16 @@ import { CreditCollarFeed } from "./CreditCollarFeed";
 import { LocaleSwitcher } from "./LocaleSwitcher.jsx";
 import { PwaInstallPrompt } from "./PwaInstallPrompt";
 import "./Br3nDashboard.css";
+
+const DashboardPlot = lazy(() => import("./DashboardPlots.jsx"));
+
+function Plot({ kind, data, height }) {
+  return (
+    <Suspense fallback={<div aria-hidden="true" className="br3n-chart" style={{ height }} />}>
+      <DashboardPlot data={data} height={height} kind={kind} />
+    </Suspense>
+  );
+}
 
 const periodLengths = {
   "1D": 24,
@@ -76,9 +72,21 @@ const metrics = [
 
 export function Br3nDashboard() {
   const { t, locale } = useLocale();
+  const reducedMotion = useReducedMotion();
   const [period, setPeriod] = useState("3M");
   const [assetClass, setAssetClass] = useState("FX");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [introElapsed, setIntroElapsed] = useState(false);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      return undefined;
+    }
+    const timeout = window.setTimeout(() => setIntroElapsed(true), 720);
+    return () => window.clearTimeout(timeout);
+  }, [reducedMotion]);
+
+  const loading = !reducedMotion && !introElapsed;
 
   const researchUrl = `${researchHref(import.meta.env.BASE_URL)}?lang=${encodeURIComponent(locale)}`;
 
@@ -97,6 +105,10 @@ export function Br3nDashboard() {
     () => volatilitySeries.slice(-Math.min(periodLengths[period], volatilitySeries.length)),
     [period],
   );
+
+  if (loading) {
+    return <Br3nLoader />;
+  }
 
   return (
     <div className="br3n-shell">
@@ -270,22 +282,7 @@ export function Br3nDashboard() {
                 key={`${assetClass}-${period}`}
                 transition={{ duration: 0.35 }}
               >
-                <ChartFrame height={330}>
-                  <AreaChart data={performanceData}>
-                    <defs>
-                      <linearGradient id="br3nArea" x1="0" x2="0" y1="0" y2="1">
-                        <stop offset="0%" stopColor="rgba(255,255,255,0.34)" />
-                        <stop offset="100%" stopColor="rgba(255,255,255,0.02)" />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
-                    <XAxis dataKey="label" hide />
-                    <YAxis domain={["dataMin - 4", "dataMax + 4"]} hide />
-                    <Tooltip content={<PremiumTooltip />} />
-                    <Area dataKey="value" fill="url(#br3nArea)" stroke="#f8f8f2" strokeWidth={2.4} type="monotone" />
-                    <Line dataKey="benchmark" dot={false} stroke="rgba(255,255,255,0.28)" strokeDasharray="4 6" strokeWidth={1.4} type="monotone" />
-                  </AreaChart>
-                </ChartFrame>
+                <Plot data={performanceData} height={330} kind="performance" />
               </motion.div>
             </AnimatePresence>
           </Panel>
@@ -312,30 +309,11 @@ export function Br3nDashboard() {
           </Panel>
 
           <Panel eyebrow={t("dashboard.rates", "Rates")} title={t("dashboard.yieldCurve", "Yield curve")}>
-            <ChartFrame height={250}>
-              <LineChart data={yieldCurve}>
-                <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
-                <XAxis dataKey="tenor" stroke="rgba(255,255,255,0.34)" tickLine={false} />
-                <YAxis hide />
-                <Tooltip content={<PremiumTooltip />} />
-                <Line dataKey="usd" dot={false} stroke="#f7f7f2" strokeWidth={2} type="monotone" />
-                <Line dataKey="eur" dot={false} stroke="rgba(255,255,255,0.46)" strokeWidth={1.6} type="monotone" />
-                <Line dataKey="gbp" dot={false} stroke="rgba(180,180,180,0.34)" strokeWidth={1.3} type="monotone" />
-              </LineChart>
-            </ChartFrame>
+            <Plot data={yieldCurve} height={250} kind="yield" />
           </Panel>
 
           <Panel eyebrow={t("dashboard.volatility", "Volatility")} title={t("dashboard.realizedVsImplied", "Realized vs implied")}>
-            <ChartFrame height={250}>
-              <ComposedChart data={volatilityData}>
-                <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
-                <XAxis dataKey="day" hide />
-                <YAxis hide />
-                <Tooltip content={<PremiumTooltip />} />
-                <Bar dataKey="realized" fill="rgba(255,255,255,0.12)" radius={[3, 3, 0, 0]} />
-                <Line dataKey="implied" dot={false} stroke="#f8f8f2" strokeWidth={2} type="monotone" />
-              </ComposedChart>
-            </ChartFrame>
+            <Plot data={volatilityData} height={250} kind="volatility" />
           </Panel>
         </section>
 
@@ -346,20 +324,7 @@ export function Br3nDashboard() {
               <RiskLine label={t("dashboard.varUtilization", "VaR utilization")} value="63%" width="63%" />
               <RiskLine label={t("dashboard.hedgeRatio", "Hedge ratio")} value="64%" width="64%" />
             </div>
-            <ChartFrame height={220}>
-              <AreaChart data={pnlCurve.slice(-periodLengths[period])}>
-                <defs>
-                  <linearGradient id="pnlGlow" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0%" stopColor="rgba(255,255,255,0.28)" />
-                    <stop offset="100%" stopColor="rgba(255,255,255,0.03)" />
-                  </linearGradient>
-                </defs>
-                <XAxis dataKey="label" hide />
-                <YAxis hide />
-                <Tooltip content={<PremiumTooltip />} />
-                <Area dataKey="pnl" fill="url(#pnlGlow)" stroke="#f8f8f2" strokeWidth={2} type="monotone" />
-              </AreaChart>
-            </ChartFrame>
+            <Plot data={pnlCurve.slice(-periodLengths[period])} height={220} kind="pnl" />
           </Panel>
 
           <Panel eyebrow={t("dashboard.correlation", "Correlation")} title={t("dashboard.heatmap", "Cross-asset heatmap")}>
@@ -369,19 +334,7 @@ export function Br3nDashboard() {
 
         <section className="br3n-grid br3n-grid--exposure" id="exposure">
           <Panel eyebrow={t("dashboard.exposure", "Exposure")} title={t("dashboard.currencyExposure", "Currency exposure")}>
-            <ChartFrame height={300}>
-              <BarChart data={currencyExposure} layout="vertical">
-                <CartesianGrid horizontal={false} stroke="rgba(255,255,255,0.06)" />
-                <XAxis hide type="number" />
-                <YAxis axisLine={false} dataKey="currency" stroke="rgba(255,255,255,0.52)" tickLine={false} type="category" />
-                <Tooltip content={<PremiumTooltip />} />
-                <Bar dataKey="exposure" radius={[0, 5, 5, 0]}>
-                  {currencyExposure.map((entry) => (
-                    <Cell fill={entry.exposure > 20 ? "rgba(255,255,255,0.82)" : "rgba(255,255,255,0.34)"} key={entry.currency} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ChartFrame>
+            <Plot data={currencyExposure} height={300} kind="exposure" />
           </Panel>
 
           <Panel eyebrow={t("dashboard.capitalAtWork", "Capital at work")} title={t("dashboard.exposureStructure", "Exposure structure")}>
@@ -481,30 +434,6 @@ function Panel({ children, className = "", eyebrow, title }) {
       </div>
       {children}
     </motion.article>
-  );
-}
-
-function ChartFrame({ children, height }) {
-  return (
-    <div className="br3n-chart" style={{ height }}>
-      <ResponsiveContainer height="100%" minHeight={height} width="100%">
-        {children}
-      </ResponsiveContainer>
-    </div>
-  );
-}
-
-function PremiumTooltip({ active, label, payload }) {
-  if (!active || !payload?.length) return null;
-  return (
-    <div className="br3n-tooltip">
-      <span>{label}</span>
-      {payload.map((item) => (
-        <strong key={item.dataKey}>
-          {item.name || item.dataKey}: {typeof item.value === "number" ? item.value.toLocaleString() : item.value}
-        </strong>
-      ))}
-    </div>
   );
 }
 
