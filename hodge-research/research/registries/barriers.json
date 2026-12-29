@@ -81,6 +81,26 @@
       "still_works_for": "polarization squares, which are monodromy-invariant",
       "consequence": "specialization/normal-function lifting of remaining W_K fails for this explicit N",
       "counterexample_to_HC": false
+    },
+    {
+      "id": "disc2500-mw0-no-ade",
+      "iteration": 615,
+      "claimed_analogue": "A Jacobian elliptic K3 with MW=0 realizes the even type-(1,3) NS lattice of disc 2500",
+      "tested_on": "ADE tuples of total rank 12; Weierstrass degree bounds deg A<=8, deg B<=12",
+      "result": "no product of A/D/E discriminants of rank 12 equals 2500=4*5^4; Jacobian MW=0 is impossible",
+      "still_works_for": "disc 4 (E8+D4 = II*+I0*) and disc 64 (including D4^3)",
+      "consequence": "low-degree Jacobian Weierstrass cannot realize the Q(sqrt(-5)) even NS without MW or a non-jacobian fibration",
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "brauer-cover-not-cycle",
+      "iteration": 615,
+      "claimed_analogue": "The 2-torsion Brauer class of B=(-d,det)_Q is split by a degree-2 étale/ramified cover, after which a twisted Fourier–Mukai / Markman correspondence algebraizes remaining W_K",
+      "tested_on": "Q(sqrt(-2)) det 5, Q(i) det 3, Q(sqrt(-5)) det 2; Mukai v^2=2",
+      "result": "B has order 2 in Br(Q) and splits over Q(sqrt(-d)) and Q(sqrt(det)); that cover is Spec K (base change), not a geometric cycle; v^2=2 is the disc-1 spherical setup",
+      "still_works_for": "Markman disc 1 and the split Hom-cup member, where B splits over Q",
+      "consequence": "twisted FM / Huybrechts–Stellari / O'Grady moduli do not algebraize remaining W_K",
+      "counterexample_to_HC": false
     }
   ]
 }

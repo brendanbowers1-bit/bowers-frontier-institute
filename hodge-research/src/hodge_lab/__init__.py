@@ -11,8 +11,11 @@ half-twist of those members, `type13_embedding` for the Nikulin
 embedding of the type-(1,3) even model, `type13_cm` for CM on those
 even lattices, `literature` for the citation-versus-lab registry,
 `remaining_mt` for Mumford–Tate / quaternion KS of remaining members,
-`clemens_schmid` for Picard–Lefschetz monodromy, and `nikulin_genus`
-for the independent discriminant-form verifier.
+`clemens_schmid` for Picard–Lefschetz monodromy, `nikulin_genus`
+for the independent discriminant-form verifier, `weierstrass` for
+Kodaira models of even type-(1,3) NS, `griffiths_aj` for \(J^2\)
+infinitesimal invariants, and `brauer_mukai` for the Brauer class of
+\(B=(-d,\det)\).
 """
 
 from .product_formula import (

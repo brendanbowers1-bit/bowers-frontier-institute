@@ -1,3 +1,25 @@
+# Checkpoint 615
+
+Date: 29 December 2026 (America/Denver).
+
+## Weierstrass / Griffiths \(J^2\) / Brauer–Mukai
+
+Explicit \(y^2=x^3+t^6 x+t^5\) has Kodaira \(\mathrm{II}^*+\mathrm{I}_0^*+8\mathrm{I}_1\),
+Euler 24, trivial lattice \(U\oplus E_8\oplus D_4\) of disc 4. Disc 64
+has MW=0 frame \(D_4^3\); no explicit Weierstrass in this lab. Disc 2500
+has no MW=0 ADE frame of rank 12. Remaining \(W_K\): \(N(W_K)\) rank 2
+is topological monodromy; Griffiths \(J^2\) has dimension 28 and is not
+engaged. \(B=(-d,\det)_{\mathbb Q}\) has order 2 in \(\mathrm{Br}(\mathbb Q)\),
+splits over \(K\), and twisted FM misses \(W_K\). Voisin / Huybrechts–Stellari
+/ O'Grady are citations. Locks 103 / 123 / 404 / 202. Unrestricted Hodge
+open. Next: `HC-616-disc4-mw-sections`.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_615.py
+```
+
 # Checkpoint 614
 
 Date: 29 December 2026 (America/Denver).

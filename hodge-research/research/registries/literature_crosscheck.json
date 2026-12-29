@@ -106,6 +106,46 @@
       "covers_Q_i_disc_3": false,
       "covers_Q_sqrt_minus_5_disc_2": false,
       "counterexample_to_HC": false
+    },
+    {
+      "id": "voisin-normal-functions",
+      "author": "Voisin",
+      "statement_used": "The Griffiths infinitesimal invariant of a normal function associated to a Hodge class can obstruct algebraicity; a class that is not monodromy-invariant does not define a holomorphic normal function on the nearby intermediate Jacobian",
+      "reference": "C. Voisin, Transcendental methods in the study of algebraic cycles, Algebraic Cycles and Hodge Theory, Lecture Notes in Math. 1594, Springer 1994, 153–222",
+      "lab": "citation_only",
+      "infinitesimal_of_remaining_is_topological": true,
+      "covers_remaining_weil": false,
+      "algebraizes_remaining_weil": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "huybrechts-stellari-twisted-k3",
+      "author": "Huybrechts–Stellari",
+      "statement_used": "Derived equivalences of twisted K3 surfaces are governed by Hodge isometries of the twisted Mukai lattices; a 2-torsion Brauer class α ∈ Br(S)[2] modifies the Mukai pairing but does not produce remaining Weil fourfolds of discs 5, 3, 2",
+      "reference": "D. Huybrechts, P. Stellari, Equivalences of twisted K3 surfaces, Math. Ann. 332 (2005), 901–936",
+      "lab": "citation_only",
+      "applies_to_twisted_k3": true,
+      "covers_remaining_weil": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "ogrady-moduli-sheaves",
+      "author": "O'Grady",
+      "statement_used": "Moduli of sheaves on K3s (and related EPW/sextic constructions) produce IHS fourfolds of K3^{[2]} or OG10 type; they do not algebraize abelian fourfolds of Weil type with Hermitian discs 5, 3, 2",
+      "reference": "K. G. O'Grady, Irreducible symplectic 4-folds and Eisenbud–Popescu–Walter sextics, Duke Math. J. 134 (2006), 99–137",
+      "lab": "citation_only",
+      "applies_to_ihs_moduli": true,
+      "covers_remaining_weil": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
     }
   ]
 }

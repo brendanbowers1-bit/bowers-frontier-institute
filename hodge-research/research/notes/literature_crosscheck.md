@@ -4,7 +4,7 @@ Date: 29 December 2026 (America/Denver). Research only. The unrestricted
 rational Hodge conjecture is not claimed.
 
 Machine lock: `research/registries/literature_crosscheck.json`, checked
-by `verify_614.py` (and still by `verify_613.py`).
+by `verify_615.py` (and still by `verify_613.py` / `verify_614.py`).
 
 ## How to read this table
 
@@ -27,6 +27,9 @@ by `verify_614.py` (and still by `verify_613.py`).
 | Moonen–Zarhin: exceptional Hodge classes on abelian fourfolds are Weil classes (Math. Ann. 315, 1999) | citation only | **identifies** remaining \(W_K\); does **not** algebraize discs 5, 3, 2 |
 | van Geemen–Voisin: Matsushita conjecture for hyperkähler fourfolds (IMRN 2016) | citation only | IHS Lagrangian fibrations; **not** remaining abelian Weil fourfolds |
 | Markman: Torelli/monodromy of IHS, including generalized Kummers (2011 survey) | citation only | disc-1 and BBF of \(K_n\); **not** remaining discs 5, 3, 2 |
+| Voisin: infinitesimal invariant of normal functions (LNM 1594, 1994) | citation only | remaining \(N(W_K)\) is topological; **not** an algebraicity theorem |
+| Huybrechts–Stellari: equivalences of twisted K3s (Math. Ann. 332, 2005) | citation only | twisted Mukai lattices; **not** remaining abelian Weil fourfolds |
+| O'Grady: moduli of sheaves / EPW sextics (Duke 134, 2006) | citation only | IHS fourfolds; **not** remaining Weil |
 
 ## Remaining members, honest verdicts
 
@@ -48,6 +51,9 @@ discs \(5,3,2\).
 - B. Moonen, Yu. G. Zarhin, *Hodge classes on abelian varieties of low dimension*, Math. Ann. **315** (1999), 711–733.
 - B. van Geemen, C. Voisin, *On a conjecture of Matsushita*, Int. Math. Res. Not. IMRN 2016, no. 10, 3111–3123.
 - E. Markman, *A survey of Torelli and monodromy results for holomorphic-symplectic varieties*, Complex and Differential Geometry, Springer Proc. Math. **8** (2011), 257–322; arXiv:1101.4606.
+- C. Voisin, *Transcendental methods in the study of algebraic cycles*, Algebraic Cycles and Hodge Theory, Lecture Notes in Math. **1594**, Springer 1994, 153–222.
+- D. Huybrechts, P. Stellari, *Equivalences of twisted K3 surfaces*, Math. Ann. **332** (2005), 901–936.
+- K. G. O'Grady, *Irreducible symplectic 4-folds and Eisenbud–Popescu–Walter sextics*, Duke Math. J. **134** (2006), 99–137.
 - Bayer-Fluckiger–van Geemen–Schütt, arXiv:2401.04072 (degree-4 RM; not used for remaining Weil).
 - van Geemen–Schütt, Forum of Mathematics, Sigma **13** (2025), e2 (dihedral families; \(n=16\) not quoted unless the statement includes it).
 
