@@ -1,5 +1,13 @@
 const VERDICT_ORDER = ["FALSIFIED", "FAIL-N", "UNSCORED", "PASS"];
 export const METHOD_OPTIONS = ["Holm", "BH", "RW", "CW"];
+export const DOMAIN_OPTIONS = [
+  { id: "ALL", labs: null },
+  { id: "FX", labs: ["bfi-finance-lab"] },
+  { id: "SOGLIA", labs: ["bfi-finance-agents"] },
+  { id: "Hodge", labs: ["hodge-research"] },
+  { id: "Kalshi", labs: ["bfi-kalshi-mm"] },
+  { id: "Arbitrage", labs: ["bfi-arbitrage"] },
+];
 
 export function uniqueLabs(rows) {
   return [...new Set((rows ?? []).map((item) => item.lab).filter(Boolean))].sort();
@@ -55,16 +63,49 @@ export function matchesMethod(item, selected) {
   if (!selected || selected === "ALL") {
     return true;
   }
+  if (selected === "none") {
+    return methodsFor(item).length === 0;
+  }
   return methodsFor(item).includes(selected);
+}
+
+export function matchesDomain(item, selected) {
+  if (!selected || selected === "ALL") {
+    return true;
+  }
+  const option = DOMAIN_OPTIONS.find((entry) => entry.id === selected);
+  return option?.labs?.includes(item.lab) ?? false;
+}
+
+export function researchBadge(item) {
+  if (!item) {
+    return "OPEN";
+  }
+  if (/FAIL-N/.test(item.verdict ?? "") || item.displayStatus === "FAIL-N") {
+    return "FAIL-N";
+  }
+  if (item.status === "falsified" || item.displayStatus === "FALSIFIED") {
+    return "FALSIFIED";
+  }
+  if (/\bUNSCORED\b/.test(item.verdict ?? "") || item.displayStatus === "UNSCORED") {
+    return "UNSCORED";
+  }
+  if (item.displayStatus === "PASS" || /\bPASS\b/.test(item.verdict ?? "")) {
+    return "PASS";
+  }
+  return "OPEN";
 }
 
 export function filterFalsificationRows(
   rows,
-  { lab = "ALL", verdict = "ALL", method = "ALL", query = "", sort = "registry" } = {},
+  { lab = "ALL", domain = "ALL", verdict = "ALL", method = "ALL", query = "", sort = "registry" } = {},
 ) {
   const needle = query.trim().toLowerCase();
   let out = (rows ?? []).filter((item) => {
     if (lab !== "ALL" && item.lab !== lab) {
+      return false;
+    }
+    if (!matchesDomain(item, domain)) {
       return false;
     }
     if (!matchesVerdict(item.displayStatus, verdict, item)) {
@@ -94,4 +135,12 @@ export function filterFalsificationRows(
     out = [...out].sort((a, b) => a.id.localeCompare(b.id));
   }
   return out;
+}
+
+export function filterResearchRows(rows, opts = {}) {
+  const withStatus = (rows ?? []).map((item) => ({
+    ...item,
+    displayStatus: researchBadge(item),
+  }));
+  return filterFalsificationRows(withStatus, { ...opts, verdict: opts.verdict === "OPEN" ? "OPEN" : opts.verdict });
 }

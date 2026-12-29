@@ -51,6 +51,20 @@ test("what we falsified meets WCAG 2.2 AA with zero axe violations", async ({ pa
     timeout: 15_000,
   });
   await expectNoAxeViolations(page);
+  await page.getByTestId("falsified-filter-domain").selectOption("FX");
+  await page.getByTestId("falsified-filter-verdict").selectOption("PASS");
+  await page.getByTestId("falsified-filter-method").selectOption("Holm");
+  await expectNoAxeViolations(page);
+});
+
+test("research filters meet WCAG 2.2 AA after domain and export controls", async ({ page }) => {
+  await page.goto("/research.html?lang=en", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: /Pre-registered hypotheses/i })).toBeVisible({
+    timeout: 15_000,
+  });
+  await page.getByTestId("research-filter-domain").selectOption("Hodge");
+  await page.getByTestId("research-filter-verdict").selectOption("OPEN");
+  await expectNoAxeViolations(page);
 });
 
 test("trades board meets WCAG 2.2 AA with zero axe violations", async ({ page }) => {

@@ -1,0 +1,155 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "bfi-finance-lab",
+  "pr": 51,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/51",
+  "sha": "a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+  "pinnedAt": "2026-12-29",
+  "note": "Round 17 lab stack on #46. Rate-disp ablation PASS (LOO 6/7, CS-std restores both, placebo FPR 0.11474). G10 HAR-X RW 3/6. HAR-Q 4/6. Hash-chain 20/20. Spec hashes were not published in the PR body; registration uses commit SHA. Holdouts remain closed. C11 stays FALSIFIED. Not a trading edge.",
+  "hypotheses": [
+    {
+      "id": "fx-ratedisp-ablation-v1",
+      "title": "Rate-disp ablation PASS (LOO 6/7, CS-std restores, placebo FPR 0.11)",
+      "lab": "bfi-finance-lab",
+      "pr": 51,
+      "sha": "a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      "predecessorId": "fx-lowvol-rate-disp-v1",
+      "verifyCommand": "make replay-ratedisp-ablation",
+      "methods": [
+        "RW"
+      ],
+      "n": 7,
+      "n_target": 7,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Rate-disp ablation PASS. LOO 6/7. CS-std restores both. Placebo FPR 0.11474. Unmerged stacked PR #51 on #46. Spec hash not published in the PR body. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "loo": "6/7",
+          "placebo_fpr": 0.11474,
+          "cs_std_restores": true
+        },
+        "n": 7,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Leave-one-out and CS-std ablation of the rate-disp family survives placebo FPR.",
+      "holdout": "Unmerged stacked PR #51 on #46. Holdouts remain closed. Paper/research only; not a trading edge.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": true
+    },
+    {
+      "id": "fx-harx-ratedisp-g10-v1",
+      "title": "G10 HAR-X rate-disp RW 3/6",
+      "lab": "bfi-finance-lab",
+      "pr": 51,
+      "sha": "a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      "predecessorId": "fx-ratedisp-ablation-v1",
+      "verifyCommand": "make replay-harx-ratedisp-g10",
+      "methods": [
+        "RW"
+      ],
+      "n": 6,
+      "n_target": 6,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "G10 HAR-X rate-disp Romano–Wolf 3/6. Unmerged stacked PR #51 on #46. Spec hash not published in the PR body. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "rw": "3/6"
+        },
+        "n": 6,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "G10 HAR-X with rate-disp survives Romano–Wolf on at least half the pairs.",
+      "holdout": "Unmerged stacked PR #51 on #46. Holdouts remain closed. Paper/research only; not a trading edge.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": true
+    },
+    {
+      "id": "fx-harx-dist-tail-v1",
+      "title": "HAR-Q dist-tail 4/6",
+      "lab": "bfi-finance-lab",
+      "pr": 51,
+      "sha": "a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      "predecessorId": "fx-harx-ratedisp-g10-v1",
+      "verifyCommand": "make replay-harx-dist-tail",
+      "methods": [
+        "RW"
+      ],
+      "n": 6,
+      "n_target": 6,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "HAR-Q dist-tail 4/6. Unmerged stacked PR #51 on #46. Spec hash not published in the PR body. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "har_q": "4/6"
+        },
+        "n": 6,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "HAR-Q dist-tail inclusion meets the 4/6 pair gate.",
+      "holdout": "Unmerged stacked PR #51 on #46. Holdouts remain closed. Paper/research only; not a trading edge.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": true
+    },
+    {
+      "id": "fx-hash-chain-provenance-r17-v1",
+      "title": "Hash-chain provenance CI (20/20 PASS)",
+      "lab": "bfi-finance-lab",
+      "pr": 51,
+      "sha": "a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      "predecessorId": "fx-hash-chain-provenance-v1",
+      "verifyCommand": "make hash-chain-provenance",
+      "methods": [],
+      "n": 20,
+      "n_target": 20,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Hash-chain provenance CI 20/20 PASS. Unmerged stacked PR #51 on #46. Spec hash not published in the PR body. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "links": "20/20",
+          "hashChain": "pass"
+        },
+        "n": 20,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Hash-chain provenance CI (20/20 PASS)",
+      "holdout": "Unmerged stacked PR #51 on #46. Paper/research only; not a trading edge.",
+      "hash_chain": "pass",
+      "hash_chain_artifacts": 20,
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    }
+  ]
+}

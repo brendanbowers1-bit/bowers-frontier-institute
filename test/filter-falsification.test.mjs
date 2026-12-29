@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import registry from "../data/research/falsification.json" with { type: "json" };
-import { filterFalsificationRows, matchesVerdict, uniqueLabs } from "../src/lib/filterFalsification.js";
+import {
+  filterFalsificationRows,
+  filterResearchRows,
+  matchesDomain,
+  matchesVerdict,
+  uniqueLabs,
+} from "../src/lib/filterFalsification.js";
+import research from "../data/research/hypotheses.json" with { type: "json" };
 
 test("FAIL verdict filter maps to FALSIFIED display rows", () => {
   assert.equal(matchesVerdict("FALSIFIED", "FAIL"), true);
@@ -42,4 +49,16 @@ test("explorer filters PRE-REG and statistical methods without new dependencies"
   assert.equal(rw.length >= 1, true);
   const holm = filterFalsificationRows(rows, { method: "Holm" });
   assert.equal(holm.length >= 1, true);
+});
+
+test("explorer filters by domain and exports the filtered book", () => {
+  const rows = registry.hypotheses;
+  assert.equal(matchesDomain({ lab: "bfi-finance-lab" }, "FX"), true);
+  assert.equal(matchesDomain({ lab: "hodge-research" }, "FX"), false);
+  const fx = filterFalsificationRows(rows, { domain: "FX", verdict: "ALL" });
+  assert.equal(fx.every((item) => item.lab === "bfi-finance-lab"), true);
+  const kalshi = filterFalsificationRows(rows, { domain: "Kalshi", verdict: "ALL" });
+  assert.equal(kalshi.every((item) => item.lab === "bfi-kalshi-mm"), true);
+  const researchFx = filterResearchRows(research.hypotheses, { domain: "Hodge", verdict: "ALL" });
+  assert.equal(researchFx.every((item) => item.lab === "hodge-research"), true);
 });

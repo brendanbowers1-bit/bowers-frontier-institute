@@ -1,8 +1,11 @@
+import { useMemo, useState } from "react";
 import hypothesesDoc from "../../data/research/hypotheses.json";
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { methodsHref } from "../i18n/messages.js";
 import { researchEntryBibtex } from "../lib/citations.js";
+import { DOMAIN_OPTIONS, filterResearchRows, uniqueLabs } from "../lib/filterFalsification.js";
 import { CopyBibtex } from "./CopyBibtex.jsx";
+import { RegistryExportButtons } from "./RegistryExportButtons.jsx";
 import { HypothesisLineage } from "./HypothesisLineage.jsx";
 import { ProvenancePanel } from "./ProvenancePanel.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
@@ -12,6 +15,12 @@ import { WeilObstructionMap } from "./WeilObstructionMap.jsx";
 import "./ResearchResults.css";
 
 const LATEST_IDS = new Set([
+  "fx-hash-chain-provenance-r17",
+  "fx-hml-fx-nested-span",
+  "fx-hml-fx-phase161",
+  "hodge-iter-615-weierstrass",
+  "soglia-fx-crisis-invariance",
+  "kalshi-no-arb-frontier",
   "fx-hml-fx-stitch",
   "fx-ewma-hedge-drag-regime",
   "fx-phase159-c11-reconcile",
@@ -102,7 +111,18 @@ function statusClass(item) {
 export function ResearchResults() {
   const { t, locale } = useLocale();
   const methodsScoringHref = `${methodsHref(import.meta.env.BASE_URL)}?lang=${encodeURIComponent(locale)}#scoring`;
-  const hypotheses = hypothesesDoc.hypotheses ?? [];
+  const hypotheses = useMemo(() => hypothesesDoc.hypotheses ?? [], []);
+  const labs = useMemo(() => uniqueLabs(hypotheses), [hypotheses]);
+  const [lab, setLab] = useState("ALL");
+  const [domain, setDomain] = useState("ALL");
+  const [verdict, setVerdict] = useState("ALL");
+  const [method, setMethod] = useState("ALL");
+  const [query, setQuery] = useState("");
+  const visible = useMemo(
+    () => filterResearchRows(hypotheses, { lab, domain, verdict, method, query }),
+    [hypotheses, lab, domain, verdict, method, query],
+  );
+  const filtersActive = lab !== "ALL" || domain !== "ALL" || verdict !== "ALL" || method !== "ALL" || query.trim() !== "";
   const byId = Object.fromEntries(hypotheses.map((item) => [item.id, item]));
   const counts = hypotheses.reduce(
     (acc, item) => {
@@ -151,11 +171,115 @@ export function ResearchResults() {
 
         <h2 className="research-latest">{t("research.latest", "Latest from the pinned registry")}</h2>
 
-        {hypotheses.length === 0 ? (
-          <p>{t("research.empty", "No hypotheses published.")}</p>
+        <form
+          className="falsification-filter"
+          data-testid="research-filter"
+          onSubmit={(event) => event.preventDefault()}
+        >
+          <fieldset>
+            <legend>{t("falsification.filterLegend", "Filter and sort")}</legend>
+            <div className="falsification-filter-grid">
+              <label htmlFor="research-filter-lab">{t("falsification.filterLab", "Lab")}</label>
+              <select
+                id="research-filter-lab"
+                data-testid="research-filter-lab"
+                value={lab}
+                onChange={(event) => setLab(event.target.value)}
+              >
+                <option value="ALL">{t("falsification.filterAll", "All")}</option>
+                {labs.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+
+              <label htmlFor="research-filter-domain">{t("falsification.filterDomain", "Domain")}</label>
+              <select
+                id="research-filter-domain"
+                data-testid="research-filter-domain"
+                value={domain}
+                onChange={(event) => setDomain(event.target.value)}
+              >
+                {DOMAIN_OPTIONS.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {option.id === "ALL" ? t("falsification.filterAll", "All") : option.id}
+                  </option>
+                ))}
+              </select>
+
+              <label htmlFor="research-filter-verdict">{t("falsification.filterVerdict", "Verdict")}</label>
+              <select
+                id="research-filter-verdict"
+                data-testid="research-filter-verdict"
+                value={verdict}
+                onChange={(event) => setVerdict(event.target.value)}
+              >
+                <option value="ALL">{t("falsification.filterAll", "All")}</option>
+                <option value="FALSIFIED">{t("falsification.statusFalsified", "FALSIFIED")}</option>
+                <option value="FAIL-N">{t("falsification.statusFailN", "FAIL-N")}</option>
+                <option value="PASS">{t("falsification.statusPass", "PASS")}</option>
+                <option value="UNSCORED">{t("falsification.statusUnscored", "UNSCORED")}</option>
+                <option value="OPEN">{t("research.statusOpen", "Open")}</option>
+              </select>
+
+              <label htmlFor="research-filter-method">{t("falsification.filterMethod", "Multiple testing")}</label>
+              <select
+                id="research-filter-method"
+                data-testid="research-filter-method"
+                value={method}
+                onChange={(event) => setMethod(event.target.value)}
+              >
+                <option value="ALL">{t("falsification.filterAll", "All")}</option>
+                <option value="Holm">{t("falsification.methodHolm", "Holm")}</option>
+                <option value="BH">{t("falsification.methodBh", "BH")}</option>
+                <option value="RW">{t("falsification.methodRw", "RW")}</option>
+                <option value="CW">{t("falsification.methodCw", "CW")}</option>
+                <option value="none">{t("falsification.methodNone", "None")}</option>
+              </select>
+
+              <label htmlFor="research-filter-query">{t("falsification.filterSearch", "Search id or title")}</label>
+              <input
+                id="research-filter-query"
+                data-testid="research-filter-query"
+                type="search"
+                autoComplete="off"
+                spellCheck="false"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={t("falsification.filterSearchPlaceholder", "id, title, or PR")}
+              />
+            </div>
+            <div className="falsification-filter-actions">
+              <p className="falsification-filter-count" data-testid="research-filter-count" aria-live="polite">
+                {t("falsification.filterShowing", "Showing {shown} of {total}")
+                  .replace("{shown}", String(visible.length))
+                  .replace("{total}", String(hypotheses.length))}
+              </p>
+              <button
+                type="button"
+                data-testid="research-filter-reset"
+                disabled={!filtersActive}
+                onClick={() => {
+                  setLab("ALL");
+                  setDomain("ALL");
+                  setVerdict("ALL");
+                  setMethod("ALL");
+                  setQuery("");
+                }}
+              >
+                {t("falsification.filterReset", "Reset filters")}
+              </button>
+              <RegistryExportButtons book="research" rows={visible} t={t} />
+            </div>
+          </fieldset>
+        </form>
+
+        {visible.length === 0 ? (
+          <p data-testid="research-filter-empty">{t("research.empty", "No hypotheses published.")}</p>
         ) : (
           <ol className="research-list">
-            {hypotheses.map((item) => (
+            {visible.map((item) => (
               <li
                 className="research-card"
                 data-latest={LATEST_IDS.has(item.id) ? "true" : "false"}

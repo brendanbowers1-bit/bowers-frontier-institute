@@ -1,0 +1,167 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "bfi-finance-lab",
+  "pr": 50,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/50",
+  "sha": "3557bfaf4c568b63b549d18600b636b39cc61f07",
+  "pinnedAt": "2026-12-29",
+  "note": "Phase 161. GFC window n=7 not_tested_n_lt_12. HML_FX 4.848750%/yr n=337 HAC p=0.012326 t=2.5163. Nested spanning Holm 0/4 RW 1/4 (DOL nest) full_nest_spanned_at_05=true. EWMA mechanism Holm-with-sign 0/3 mechanism_explains_sign_flip=false. Linter 73/73. C11 stays FALSIFIED. claim_upgraded=false. Spec 916345e74645a605bc95a3f2c005ae49f9d1d2f9e967411622e8141d7d8ff811. Not a trading edge.",
+  "hypotheses": [
+    {
+      "id": "fx-hml-fx-phase161-v1",
+      "title": "HML_FX 4.85%/yr (descriptive HAC; not a new factor)",
+      "lab": "bfi-finance-lab",
+      "pr": 50,
+      "sha": "3557bfaf4c568b63b549d18600b636b39cc61f07",
+      "spec_hash": "916345e74645a605bc95a3f2c005ae49f9d1d2f9e967411622e8141d7d8ff811",
+      "predecessorId": "fx-hml-fx-stitch-v1",
+      "verifyCommand": "make phase161-hml-fx",
+      "methods": [
+        "RW"
+      ],
+      "n": 337,
+      "n_target": 337,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "HML_FX 4.848750%/yr HAC p=0.012326 t=2.5163 n=337. Descriptive HAC PASS. Not a new factor. C11 stays FALSIFIED. claim_upgraded=false. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "annualized": 4.84875,
+          "hacP": 0.012326,
+          "t": 2.5163,
+          "n": 337,
+          "claim_upgraded": false,
+          "linter": "73/73"
+        },
+        "n": 337,
+        "effect": true,
+        "effect_unit": "percent_per_year",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Stitched HML_FX remains a 4.85%/yr descriptive HAC result and is not promoted as a new factor.",
+      "holdout": "Unmerged stacked PR #50 on #49. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "fx-hml-fx-nested-span-v1",
+      "title": "HML_FX spanned by full nest (Holm 0/4, RW 1/4 DOL)",
+      "lab": "bfi-finance-lab",
+      "pr": 50,
+      "sha": "3557bfaf4c568b63b549d18600b636b39cc61f07",
+      "spec_hash": "916345e74645a605bc95a3f2c005ae49f9d1d2f9e967411622e8141d7d8ff811",
+      "predecessorId": "fx-hml-fx-phase161-v1",
+      "verifyCommand": "make phase161-nested-span",
+      "methods": [
+        "Holm",
+        "RW"
+      ],
+      "n": 4,
+      "n_target": 4,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Nested spanning Holm 0/4, RW 1/4 (DOL nest). full_nest_spanned_at_05=true. HML is spanned by DOL+dVOL+MOM+value. Not an independent factor. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "holm": "0/4",
+          "rw": "1/4",
+          "full_nest_spanned_at_05": true
+        },
+        "n": 4,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "HML_FX is spanned by the full nest (DOL+dVOL+MOM+value) at 5%.",
+      "holdout": "Unmerged stacked PR #50 on #49. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "fx-ewma-mechanism-holm-sign-v1",
+      "title": "EWMA mechanism Holm-with-sign 0/3 (does not explain sign flip)",
+      "lab": "bfi-finance-lab",
+      "pr": 50,
+      "sha": "3557bfaf4c568b63b549d18600b636b39cc61f07",
+      "spec_hash": "916345e74645a605bc95a3f2c005ae49f9d1d2f9e967411622e8141d7d8ff811",
+      "predecessorId": "fx-hml-fx-nested-span-v1",
+      "verifyCommand": "make phase161-ewma-mechanism",
+      "methods": [
+        "Holm"
+      ],
+      "n": 3,
+      "n_target": 3,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "FALSIFIED",
+        "labVerdict": "fail",
+        "note": "EWMA mechanism Holm-with-sign 0/3. mechanism_explains_sign_flip=false. C11 stays FALSIFIED. claim_upgraded=false. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "holm": "0/3",
+          "mechanism_explains_sign_flip": false,
+          "claim_upgraded": false
+        },
+        "n": 3,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "EWMA mechanism explains the EURCHF sign flip after Holm-with-sign.",
+      "holdout": "Unmerged stacked PR #50 on #49. Paper/research only; not a trading edge. Origin 109 frozen where applicable.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "fx-gfc-n7-not-tested-v1",
+      "title": "GFC window n=7 not_tested_n_lt_12",
+      "lab": "bfi-finance-lab",
+      "pr": 50,
+      "sha": "3557bfaf4c568b63b549d18600b636b39cc61f07",
+      "spec_hash": "916345e74645a605bc95a3f2c005ae49f9d1d2f9e967411622e8141d7d8ff811",
+      "predecessorId": "fx-ewma-mechanism-holm-sign-v1",
+      "verifyCommand": "make phase161-gfc-window",
+      "methods": [],
+      "n": 7,
+      "n_target": 12,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "UNSCORED",
+        "labVerdict": "not_tested_n_lt_12",
+        "note": "GFC window n=7 is below the n=12 test floor (not_tested_n_lt_12). Gap closed as documentation, not a scored holdout. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "n": 7,
+          "n_target": 12,
+          "not_tested_n_lt_12": true
+        },
+        "n": 7,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "The GFC window can be scored once n meets the n=12 floor.",
+      "holdout": "Unmerged stacked PR #50 on #49. n=7 below n_target=12. Paper/research only; not a trading edge.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    }
+  ]
+}

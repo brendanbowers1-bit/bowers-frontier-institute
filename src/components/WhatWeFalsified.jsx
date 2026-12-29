@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import falsificationDoc from "../../data/research/falsification.json";
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { falsificationHref, methodsHref, researchHref } from "../i18n/messages.js";
-import { filterFalsificationRows, isPreReg, uniqueLabs } from "../lib/filterFalsification.js";
+import { DOMAIN_OPTIONS, filterFalsificationRows, isPreReg, uniqueLabs } from "../lib/filterFalsification.js";
+import { RegistryExportButtons } from "./RegistryExportButtons.jsx";
 import { FALSIFIED_HIGHLIGHTS, SCOPE_NOTES } from "../lib/falsifiedHighlights.js";
 import { ciValue, isSealedHoldout, verifyCommandFor } from "../lib/verifyCommands.js";
 import { GrandJointRwPanel } from "./GrandJointRwPanel.jsx";
@@ -45,16 +46,22 @@ export function WhatWeFalsified() {
   const labs = useMemo(() => uniqueLabs(hypotheses), [hypotheses]);
   const count = falsificationDoc.statusCounts?.FALSIFIED ?? 0;
   const [lab, setLab] = useState("ALL");
+  const [domain, setDomain] = useState("ALL");
   const [verdict, setVerdict] = useState("FALSIFIED");
   const [method, setMethod] = useState("ALL");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("registry");
   const visible = useMemo(
-    () => filterFalsificationRows(hypotheses, { lab, verdict, method, query, sort }),
-    [hypotheses, lab, verdict, method, query, sort],
+    () => filterFalsificationRows(hypotheses, { lab, domain, verdict, method, query, sort }),
+    [hypotheses, lab, domain, verdict, method, query, sort],
   );
   const filtersActive =
-    lab !== "ALL" || verdict !== "FALSIFIED" || method !== "ALL" || query.trim() !== "" || sort !== "registry";
+    lab !== "ALL" ||
+    domain !== "ALL" ||
+    verdict !== "FALSIFIED" ||
+    method !== "ALL" ||
+    query.trim() !== "" ||
+    sort !== "registry";
   const [selected, setSelected] = useState(null);
   const dialogRef = useRef(null);
 
@@ -159,6 +166,20 @@ export function WhatWeFalsified() {
                   ))}
                 </select>
 
+                <label htmlFor="falsified-filter-domain">{t("falsification.filterDomain", "Domain")}</label>
+                <select
+                  id="falsified-filter-domain"
+                  data-testid="falsified-filter-domain"
+                  value={domain}
+                  onChange={(event) => setDomain(event.target.value)}
+                >
+                  {DOMAIN_OPTIONS.map((option) => (
+                    <option key={option.id} value={option.id}>
+                      {option.id === "ALL" ? t("falsification.filterAll", "All") : option.id}
+                    </option>
+                  ))}
+                </select>
+
                 <label htmlFor="falsified-filter-verdict">{t("falsification.filterVerdict", "Verdict")}</label>
                 <select
                   id="falsified-filter-verdict"
@@ -174,7 +195,7 @@ export function WhatWeFalsified() {
                   <option value="UNSCORED">{t("falsification.statusUnscored", "UNSCORED")}</option>
                 </select>
 
-                <label htmlFor="falsified-filter-method">{t("falsification.filterMethod", "Statistical method")}</label>
+                <label htmlFor="falsified-filter-method">{t("falsification.filterMethod", "Multiple testing")}</label>
                 <select
                   id="falsified-filter-method"
                   data-testid="falsified-filter-method"
@@ -186,6 +207,7 @@ export function WhatWeFalsified() {
                   <option value="BH">{t("falsification.methodBh", "BH")}</option>
                   <option value="RW">{t("falsification.methodRw", "RW")}</option>
                   <option value="CW">{t("falsification.methodCw", "CW")}</option>
+                  <option value="none">{t("falsification.methodNone", "None")}</option>
                 </select>
 
                 <label htmlFor="falsified-filter-query">{t("falsification.filterSearch", "Search id or title")}</label>
@@ -212,6 +234,7 @@ export function WhatWeFalsified() {
                   disabled={!filtersActive}
                   onClick={() => {
                     setLab("ALL");
+                    setDomain("ALL");
                     setVerdict("FALSIFIED");
                     setMethod("ALL");
                     setQuery("");
@@ -220,6 +243,7 @@ export function WhatWeFalsified() {
                 >
                   {t("falsification.filterReset", "Reset filters")}
                 </button>
+                <RegistryExportButtons book="falsified" rows={visible} t={t} />
               </div>
             </fieldset>
           </form>

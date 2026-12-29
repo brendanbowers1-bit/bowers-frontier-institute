@@ -201,6 +201,12 @@
   color: #ddd8cc;
 }
 
+.falsification-filter-exports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .falsification-filter button {
   min-height: 2.5rem;
   padding: 0.4rem 0.9rem;

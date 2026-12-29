@@ -298,6 +298,51 @@ test("display statuses cover FALSIFIED, FAIL-N, UNSCORED, and PASS", () => {
   assert.equal(immediateCross.displayStatus, "FALSIFIED");
   assert.equal(immediateCross.n, 2016);
 
+  const hmlPhase161 = byId["fx-hml-fx-phase161-v1"];
+  assert.equal(hmlPhase161.displayStatus, "PASS");
+  assert.equal(hmlPhase161.sourceSha, "3557bfaf4c568b63b549d18600b636b39cc61f07");
+  assert.match(hmlPhase161.note, /4\.848750/);
+
+  const nestedSpan = byId["fx-hml-fx-nested-span-v1"];
+  assert.equal(nestedSpan.displayStatus, "PASS");
+  assert.match(nestedSpan.note, /full_nest_spanned_at_05=true/);
+
+  const ewmaMechanism = byId["fx-ewma-mechanism-holm-sign-v1"];
+  assert.equal(ewmaMechanism.displayStatus, "FALSIFIED");
+  assert.match(ewmaMechanism.note, /mechanism_explains_sign_flip=false/);
+
+  const gfcN7 = byId["fx-gfc-n7-not-tested-v1"];
+  assert.equal(gfcN7.displayStatus, "UNSCORED");
+  assert.equal(gfcN7.n, 7);
+
+  const ratedisp = byId["fx-ratedisp-ablation-v1"];
+  assert.equal(ratedisp.displayStatus, "PASS");
+  assert.equal(ratedisp.sourceSha, "a86c967b5e1ebd222e8c7eb85b108a52f920111e");
+
+  const harxG10 = byId["fx-harx-ratedisp-g10-v1"];
+  assert.equal(harxG10.displayStatus, "PASS");
+  assert.match(harxG10.note, /3\/6/);
+
+  const hashChainR17 = byId["fx-hash-chain-provenance-r17-v1"];
+  assert.equal(hashChainR17.displayStatus, "PASS");
+  assert.equal(hashChainR17.hashChainStatus, "pass");
+  assert.equal(hashChainR17.hashChainArtifacts, 20);
+
+  const asCaviar = byId["soglia-fx-as-caviar-v1"];
+  assert.equal(asCaviar.displayStatus, "FALSIFIED");
+  assert.match(asCaviar.note, /17\/18/);
+
+  const turnover = byId["soglia-fx-turnover-genuine-null-v1"];
+  assert.equal(turnover.displayStatus, "FALSIFIED");
+  assert.match(turnover.note, /72\/72/);
+
+  const crisis = byId["soglia-fx-crisis-invariance-v1"];
+  assert.equal(crisis.displayStatus, "PASS");
+
+  const noArb = byId["kalshi-no-arb-frontier-v1"];
+  assert.equal(noArb.displayStatus, "PASS");
+  assert.equal(noArb.n, 3);
+
   for (const item of registry.hypotheses) {
     assert.match(item.verdict, /not a trading edge/i);
     assert.equal(["FALSIFIED", "FAIL-N", "UNSCORED", "PASS"].includes(item.displayStatus), true);
@@ -341,12 +386,12 @@ test("multiple-testing panel reports tests, PASS count, and expected false posit
   assert.equal(arb.passCount, 0);
   assert.equal(arb.expectedFalsePositives, 1.25);
   const kalshi = byLab["bfi-kalshi-mm"];
-  assert.equal(kalshi.testsRun, 11);
-  assert.equal(kalshi.passCount, 0);
-  assert.equal(kalshi.expectedFalsePositives, 0.55);
+  assert.equal(kalshi.testsRun, 12);
+  assert.equal(kalshi.passCount, 1);
+  assert.equal(kalshi.expectedFalsePositives, 0.6);
   const soglia = byLab["bfi-finance-agents"];
-  assert.equal(soglia.testsRun, 9);
-  assert.equal(soglia.passCount, 6);
+  assert.equal(soglia.testsRun, 13);
+  assert.equal(soglia.passCount, 8);
   const passSum = panel.labs.reduce((sum, lab) => sum + lab.passCount, 0);
   assert.equal(passSum, registry.statusCounts.PASS);
 });

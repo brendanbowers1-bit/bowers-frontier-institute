@@ -378,4 +378,28 @@ test("falsified holdout verdicts stay published with source PRs", () => {
   const immediateCross = byId["kalshi-quoting-immediate-cross-complete"];
   assert.equal(immediateCross.n, 2016);
   assert.equal(immediateCross.status, "falsified");
+
+  const hmlPhase161 = byId["fx-hml-fx-phase161"];
+  assert.equal(hmlPhase161.n, 337);
+  assert.match(hmlPhase161.metrics[0].value, /4\.85/);
+
+  const nestedSpan = byId["fx-hml-fx-nested-span"];
+  assert.equal(nestedSpan.metrics[2].value, "true");
+
+  const hashChainR17 = byId["fx-hash-chain-provenance-r17"];
+  assert.equal(hashChainR17.n, 20);
+  assert.match(hashChainR17.metrics[0].value, /20\/20/);
+
+  const hodge615 = byId["hodge-iter-615-weierstrass"];
+  assert.equal(hodge615.n, 2);
+  assert.equal(hodge615.metrics[0].value, "II*+I0*+8I1");
+  assert.match(hodge615.verdict, /unrestricted Hodge remains open/i);
+
+  const asCaviar = byId["soglia-fx-as-caviar"];
+  assert.equal(asCaviar.status, "falsified");
+  assert.match(asCaviar.metrics[1].value, /17\/18/);
+
+  const noArb = byId["kalshi-no-arb-frontier"];
+  assert.equal(noArb.n, 3);
+  assert.match(noArb.verdict, /NO_ARB/);
 });

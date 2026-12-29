@@ -1,0 +1,27 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "kalshi-no-arb-frontier-v1",
+  "name": "Kalshi 3-snapshot NO_ARB frontier",
+  "title": "Kalshi 3-snapshot NO_ARB frontier (0 after-fee taker arbs)",
+  "n": 3,
+  "n_target": 3,
+  "n_holdout": 3,
+  "effect": 0,
+  "ci": null,
+  "verdict": "PASS",
+  "power_badge": "PASS",
+  "effect_unit": "after_fee_taker_arbs",
+  "methods": [],
+  "hash_chain": "n/a",
+  "independent_verifier_count": 1,
+  "sealed_holdout": false,
+  "holdout": {
+    "note": "3-snapshot NO_ARB frontier stacked on #13. Complements 0 after-fee taker arbs on all 3 snaps (max leftover −0.06 cents). Unique markets 161393/161410/161913. Near-miss 22/24/20. Maker clears-if-filled 341711/342986/342237 (not assumed fills). Spec hash not published in the PR body. Unmerged stacked PR #18. Not a trading edge."
+  },
+  "pr": 18,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/18",
+  "sha": "530d0e5707d2219c7bf7ed846f7b56458eca3d35",
+  "hypothesis": "A fee-exact taker scanner finds zero after-fee complement arbs on three locked snapshots. Maker clears-if-filled counts are not assumed fills. Not a quoting edge."
+}
