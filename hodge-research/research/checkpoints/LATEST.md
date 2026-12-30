@@ -1,3 +1,25 @@
+# Checkpoint 621
+
+Date: 29 December 2026 (America/Denver).
+
+## Magma-free Hilbert-norm and rank cross-check
+
+Exhaustive `is_q_norm` agrees with the Hilbert-symbol product
+\((-d,n)_p=1\) for all places on **15** pairs \((d,n)\), including
+remaining discs, new CM fields, split controls, and the even-kernel
+pair \((2,10)\) where `residue_obstruction` returns no prime but both
+methods correctly report non-split. Stdlib `integer_rank` agrees with
+sympy `Matrix.rank` (=2) on \(W_K\) for \(d=1,2,3,5,7,11\). No Sage,
+PARI, or Magma. No lab cycle. Disc-64 MW=0 not proved. Locks 103 /
+123 / 404 / 202. Unrestricted Hodge open. `HC-619`–`HC-621` stay open.
+Next: `HC-622-hodge-gap-map`.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_621.py
+```
+
 # Checkpoint 620
 
 Date: 29 December 2026 (America/Denver).

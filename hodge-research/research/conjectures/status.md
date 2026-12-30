@@ -29,6 +29,16 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 621
+
+Magma-free dual-method CI: exhaustive `is_q_norm` agrees with the
+Hilbert-symbol product on 15 pairs \((d,n)\); `integer_rank` agrees
+with sympy `Matrix.rank` on \(W_K\). Residue obstruction misses
+\((d,n)=(2,10)\) (even kernel) while both methods report non-split.
+`HC-619`, `HC-620`, and `HC-621-hilbert-norm-crosscheck` stay **open**.
+Pre-registered next test `HC-622-hodge-gap-map`. Details in
+`research/proofs/iteration_621_hilbert_norm_crosscheck.md`.
+
 ## Computed in iteration 620
 
 Künneth four-factor support lemma for \(W_K\): \(d=1,2,3,5,7,11\),

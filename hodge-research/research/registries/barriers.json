@@ -251,6 +251,16 @@
       "still_works_for": "ruling out a naive product class pulled back from a proper factor of E^4",
       "consequence": "the lemma is not a remaining W_K cycle and does not prove unrestricted Hodge or disc-64 MW=0",
       "counterexample_to_HC": false
+    },
+    {
+      "id": "hilbert-norm-crosscheck-not-a-cycle",
+      "iteration": 621,
+      "claimed_analogue": "Agreement of Hilbert symbols with exhaustive Q-norm search, or of integer_rank with sympy Matrix.rank, algebraizes remaining W_K",
+      "tested_on": "15 (d,n) pairs including remaining discs, new CM fields, split controls, and even-kernel (2,10); W_K for d=1,2,3,5,7,11",
+      "result": "15/15 norms agree; ranks agree at 2; residue_obstruction misses (2,10) while both methods correctly report non-split; no Sage/PARI/Magma",
+      "still_works_for": "independent certification of the lab's split/non-split table and of rank(W_K)=2",
+      "consequence": "the cross-check is not a remaining W_K cycle and does not prove unrestricted Hodge or disc-64 MW=0",
+      "counterexample_to_HC": false
     }
   ]
 }

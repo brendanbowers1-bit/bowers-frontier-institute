@@ -1,0 +1,17 @@
+{
+  "id": "HC-622-hodge-gap-map",
+  "title": "Literature-grounded gap map of known Hodge cases, lab reproductions, and the three most tractable unsolved targets",
+  "variety": "The Hodge conjecture for abelian fourfolds of Weil type, K3 products, and even type-(1,3) elliptic K3s in this lab",
+  "class": "a markdown gap map with ranked open targets, not a cycle",
+  "in_divisor_span": false,
+  "cycle_constructed": false,
+  "algebraicity": "open",
+  "counterexample_to_HC": false,
+  "status": "open",
+  "attempt": "Pre-registered after iteration 621 locked a Magma-free dual-method CI: exhaustive is_q_norm agrees with the Hilbert-symbol product on 15 (d,n) pairs, including the even-kernel (2,10) where residue_obstruction misses a prime; stdlib integer_rank agrees with sympy Matrix.rank (=2) on W_K for d=1,2,3,5,7,11. Remaining W_K is still not a lab cycle. Disc-64 MW=0 is not proved. HC-619, HC-620, and HC-621 stay open.",
+  "next_methods": [
+    "Write research/notes/hodge_gap_map.md listing known Hodge cases, which the lab has reproduced, and three unsolved targets ranked by tractability",
+    "Cite Moonen–Zarhin, Schoen, Markman, van Geemen, Lefschetz (1,1), and the lab's own 103/123/404/202 / Hom-cups disc 1 / disc-4 MW=0",
+    "Do not claim unrestricted rational Hodge or disc-64 MW=0"
+  ]
+}
