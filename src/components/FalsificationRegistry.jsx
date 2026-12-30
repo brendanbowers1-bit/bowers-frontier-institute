@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import registry from "../../data/research/falsification.json";
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { methodsHref } from "../i18n/messages.js";
-import { filterFalsificationRows, isPreReg, uniqueLabs } from "../lib/filterFalsification.js";
+import { filterFalsificationRows, isPreReg, isRetired, uniqueLabs } from "../lib/filterFalsification.js";
+import { SpecBeforeScoreBadge } from "./SpecBeforeScoreBadge.jsx";
 import { falsificationEntryBibtex } from "../lib/citations.js";
 import { ciValue, isSealedHoldout, verifyCommandFor } from "../lib/verifyCommands.js";
 import { CopyBibtex } from "./CopyBibtex.jsx";
@@ -19,6 +20,7 @@ const STATUS_KEYS = {
   UNSCORED: "falsification.statusUnscored",
   PASS: "falsification.statusPass",
   "PRE-REG": "falsification.statusPrereg",
+  RETIRED: "falsification.statusRetired",
 };
 
 const STATUS_FALLBACKS = {
@@ -27,9 +29,13 @@ const STATUS_FALLBACKS = {
   UNSCORED: "UNSCORED",
   PASS: "PASS",
   "PRE-REG": "PRE-REG",
+  RETIRED: "RETIRED",
 };
 
 function badgeStatus(item) {
+  if (isRetired(item)) {
+    return "RETIRED";
+  }
   return isPreReg(item) ? "PRE-REG" : item.displayStatus;
 }
 
@@ -243,6 +249,7 @@ export function FalsificationRegistry() {
                 <option value="FAIL">{t("falsification.statusFail", "FAIL")}</option>
                 <option value="FAIL-N">{t("falsification.statusFailN", "FAIL-N")}</option>
                 <option value="FALSIFIED">{t("falsification.statusFalsified", "FALSIFIED")}</option>
+                <option value="RETIRED">{t("falsification.statusRetired", "RETIRED")}</option>
                 <option value="PRE-REG">{t("falsification.statusPrereg", "PRE-REG")}</option>
                 <option value="UNSCORED">{t("falsification.statusUnscored", "UNSCORED")}</option>
               </select>
@@ -385,6 +392,7 @@ export function FalsificationRegistry() {
                   ))}
                 </ul>
                 <HypothesisLineage item={item} byId={byId} t={t} locale={locale} book="falsification" compact />
+                <SpecBeforeScoreBadge item={item} t={t} />
                 <h3>{t("research.verdict", "Verdict")}</h3>
                 <p className="research-verdict">{item.verdict}</p>
                 <p className="research-methods-link">
@@ -447,6 +455,7 @@ export function FalsificationRegistry() {
                 book="falsification"
                 includeVerify={false}
               />
+              <SpecBeforeScoreBadge item={selected} t={t} />
               <h3>{t("methods.provenanceVerifyTitle", "Verification commands")}</h3>
               <pre>
                 <code data-testid="falsification-drawer-command">{verifyCommandFor(selected)}</code>

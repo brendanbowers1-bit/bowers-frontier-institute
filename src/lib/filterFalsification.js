@@ -13,6 +13,20 @@ export function uniqueLabs(rows) {
   return [...new Set((rows ?? []).map((item) => item.lab).filter(Boolean))].sort();
 }
 
+const RETIRED_ID_RE =
+  /pm-complement-closed-window|pm-complement-n80-replay|pm-yes-no-complement|pm-structural-identity-rate10x/;
+
+export function isRetired(item) {
+  if (!item) {
+    return false;
+  }
+  if (item.retired === true) {
+    return true;
+  }
+  const hay = `${item.id ?? ""} ${item.note ?? ""} ${item.verdict ?? ""} ${item.highlight ?? ""}`;
+  return item.displayStatus === "RETIRED" || /\bRETIRED\b/.test(hay) || RETIRED_ID_RE.test(item.id ?? "");
+}
+
 export function isPreReg(item) {
   if (!item) {
     return false;
@@ -53,6 +67,9 @@ export function matchesVerdict(displayStatus, selected, item) {
   if (selected === "UNDERPOWERED") {
     const hay = `${item?.powerVerdict ?? ""} ${item?.verdict ?? ""} ${item?.note ?? ""} ${item?.badge ?? ""}`;
     return /UNDERPOWERED/.test(hay);
+  }
+  if (selected === "RETIRED") {
+    return isRetired(item);
   }
   if (selected === "PRE-REG") {
     return isPreReg(item) || displayStatus === "PRE-REG";

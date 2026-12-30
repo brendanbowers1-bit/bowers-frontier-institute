@@ -42,7 +42,9 @@
           "round12-eth-sol-funding-monitor.json",
           "round12-complement-n80-replay.json",
           "round13-complement-closed-window.json",
-          "round13-carry-basis.json"
+          "round13-carry-basis.json",
+          "round14-carry-lookback.json",
+          "round14-rate10x-retired.json"
         ],
         "registrySha": "7a347f4e15829fc5135f2e9a0bf7b030748bdd31",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
@@ -175,6 +177,26 @@
               "deribit-hl-carry-basis-after-cost-v1"
             ],
             "note": "UNSCORED n=63/80. Spec 59eacdc9…. P&L not looked at. Does not reopen FAIL-N n=16."
+          },
+          {
+            "sha": "6614d3899f21a6a6ce82427b337c58c9bd88e693",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/52",
+            "unmergedStacked": true,
+            "ids": [
+              "deribit-hl-carry-basis-lookback-2024",
+              "deribit-hl-carry-basis-lookback-2024-v1"
+            ],
+            "note": "FALSIFIED n=166 ≥ 80. Mean −5.56 bps/7d. CI [−10.42, −0.34]. Parent spec 59eacdc9…. Amendment bb61c4e3… hashed before P&L."
+          },
+          {
+            "sha": "97db89f73661a0e755c9f4cf7bfd70bc49177299",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/53",
+            "unmergedStacked": true,
+            "ids": [
+              "pm-structural-identity-rate10x",
+              "pm-structural-identity-rate10x-v1"
+            ],
+            "note": "FAIL-N. Rate 11.04×. n=265 vs n80=2854. Complement-arb RETIRED. Spec 25add35b…. P&L not scored."
           }
         ]
       },
@@ -219,7 +241,9 @@
           "round26-phase161.json",
           "round17-ratedisp-g10.json",
           "round27-phase162.json",
-          "round18-audloo-distutil.json"
+          "round18-audloo-distutil.json",
+          "round28-phase163.json",
+          "round19-crps-mad-sov.json"
         ],
         "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -596,6 +620,39 @@
               "fx-hash-chain-provenance-r18-v1"
             ],
             "note": "Round 18 lab stack on #51. AUD LOO 3/4 PASS. GBPUSD gilt CW PASS. HAR-Q CRPS 0/6 FALSIFIED. Vol-managed MV 0/6 FALSIFIED. Hash-chain 25/25. Spec hashes not published in the PR body."
+          },
+          {
+            "sha": "c83b32fa5789e6b38e17da3caabab69005163648",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/54",
+            "unmergedStacked": true,
+            "ids": [
+              "fx-lmw-fm-gmm",
+              "fx-lmw-fm-gmm-v1",
+              "fx-gfc-split-span",
+              "fx-gfc-split-span-v1",
+              "fx-cip-proxy-audit",
+              "fx-cip-proxy-audit-v1"
+            ],
+            "note": "Phase 163. Spec 206bbc4e… hashed unscored (45d7126) before scoring (85b5df3). LMW Holm 4/6 full-sample; post-GFC FALSIFIED. Spanning Holm 0/10 post_2008_hml_fully_spanned=true. CIP paid_feed_not_in_lab. C11 stays FALSIFIED."
+          },
+          {
+            "sha": "19fa888c66c580558dca2c6ddb89d495e73f2d03",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/55",
+            "unmergedStacked": true,
+            "specHashFallback": "commit-sha",
+            "ids": [
+              "fx-crps-placebo-repair",
+              "fx-crps-placebo-repair-v1",
+              "fx-robust-disp-g10",
+              "fx-robust-disp-g10-v1",
+              "fx-te-utility-decomp",
+              "fx-te-utility-decomp-v1",
+              "fx-gilt-sov-spillover",
+              "fx-gilt-sov-spillover-v1",
+              "fx-hash-chain-provenance-r19",
+              "fx-hash-chain-provenance-r19-v1"
+            ],
+            "note": "Round 19 lab stack on #53. CRPS/placebo repair PASS 6/6. Robust CS-disp 3/3 PASS. TE/MV-utility FALSIFIED. Gilt spillover FALSIFIED. Hash-chain 31/31. Spec hash not published in the PR body."
           }
         ]
       },
@@ -630,7 +687,8 @@
           "iter-613-type13-cm.json",
           "iter-614-remaining-mt.json",
           "iter-615-weierstrass.json",
-          "iter-616-lmhs.json"
+          "iter-616-lmhs.json",
+          "iter-617-lefschetz.json"
         ],
         "freshness": {
           "headBranchPrefix": "cursor/hodge-",
@@ -735,6 +793,16 @@
               "hodge-iter-616-lmhs"
             ],
             "note": "Iteration 616 disc-4 MW=0, D4³ Weierstrass disc 64, disc-2500 past MW=0. Remaining W_K not in ker N; associated normal function not admissible. HC-616 stays open. Unrestricted Hodge open. Two verifiers."
+          },
+          {
+            "sha": "335f60a5b2103eee055217c9c22fc9a5abea0f32",
+            "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/81",
+            "unmergedStacked": true,
+            "specHashFallback": "commit-sha",
+            "ids": [
+              "hodge-iter-617-lefschetz"
+            ],
+            "note": "Iteration 617 D4³ Lefschetz, disc-2500 r=1 height 625, KS/5-isogeny, SU(2,2) boundary. W_K not a lab cycle. Disc-64 MW=0 not claimed. Unrestricted Hodge open. Three verifiers."
           }
         ]
       },
@@ -757,7 +825,8 @@
           "quoting-immediate-cross-n2016.json",
           "round18-no-arb-frontier.json",
           "round19-near-miss-event.json",
-          "round20-maker-fill-sim.json"
+          "round20-maker-fill-sim.json",
+          "round22-matched-binary.json"
         ],
         "registrySha": "0fea7451abea067023a727246daf6b45f074d6b5",
         "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
@@ -841,6 +910,16 @@
               "kalshi-maker-queue-adverse-fill-sim-v1"
             ],
             "note": "FAIL. n=586 ≥ 400. Two-sided fills 0/12. After-fee mean −$0.0135/100. Spec ea9d84c4…."
+          },
+          {
+            "sha": "7e23e292ea86f31ec11ae7bd66bd0fbebe1915e2",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/22",
+            "unmergedStacked": true,
+            "ids": [
+              "kalshi-poly-matched-binary-cross-venue",
+              "kalshi-poly-matched-binary-cross-venue-v1"
+            ],
+            "note": "FAIL-N. Identity n=0. Max Jaccard 0.1429 below 0.55. Spec 275808ab…. No fee-adjusted gap to score."
           }
         ]
       },
@@ -859,7 +938,8 @@
           "round10-soglia-mcs.json",
           "round11-soglia-garch-holdout.json",
           "round12-soglia-dyn-tail.json",
-          "round13-soglia-median-fhs.json"
+          "round13-soglia-median-fhs.json",
+          "round14-soglia-loc-cc.json"
         ],
         "overlays": [
           {
@@ -953,6 +1033,20 @@
               "soglia-fx-rv20-hml-volnorm-v1"
             ],
             "note": "Round 13. Family A MCS 5d={median-60} 20d={median-12} Holm 3/5/0. Family B GJR-FHS 0/0/0 FALSIFIED 18/18 genuine_null out of grand-joint. Family C RV20 Holm 12/12 clustering present. SPEC ce151198…. Metric 5bdcc8c3…."
+          },
+          {
+            "sha": "598e3fc7eb0bbdf4346648dfa4706da0007ac589",
+            "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/14",
+            "unmergedStacked": true,
+            "ids": [
+              "soglia-fx-horizon-median-curve",
+              "soglia-fx-horizon-median-curve-v1",
+              "soglia-fx-caviar-cc-cluster",
+              "soglia-fx-caviar-cc-cluster-v1",
+              "soglia-fx-hml-vol-persistence",
+              "soglia-fx-hml-vol-persistence-v1"
+            ],
+            "note": "Round 14. Family A horizon-adaptive MCS. Family B Holm 0/0/0 FALSIFIED out of grand-joint. Family C locked VOL_PERSISTENCE_ONLY. SPEC 79c9b208…. Metric 9fa9a085…."
           }
         ]
       }
@@ -4456,6 +4550,529 @@
       "sourceSha": "455c179ef5da1ce040f1768048ce8b2933628e48",
       "predecessorId": "soglia-fx-crisis-invariance",
       "verifyCommand": "python3 -m soglia.verify --fixture public-fx-rv20-volnorm"
+    },
+    {
+      "id": "fx-lmw-fm-gmm",
+      "title": "LMW FM/GMM λ⁻ is not a post-GFC priced carry factor",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/54",
+      "prLabel": "bfi-finance-lab#54",
+      "status": "falsified",
+      "hypothesis": "Downside-beta λ⁻ prices HML_FX after the 2008-07-07 GFC break.",
+      "holdout": "Unmerged stacked PR #54 on #52. Break date locked from Phase 162. Origin 109 frozen. Not a trading edge.",
+      "n": 6,
+      "registrationHash": "sha256:206bbc4e613fd3b53a98c567f15ef2edab2fdeb7504571cbb73b68971dc40800",
+      "unmergedStacked": true,
+      "specCommit": "45d7126",
+      "scoringCommit": "85b5df3",
+      "metrics": [
+        {
+          "label": "Holm/BH/RW",
+          "value": "4/6/4",
+          "detail": "full sample"
+        },
+        {
+          "label": "Post-GFC",
+          "value": "FALSIFIED",
+          "detail": "downside_pricing_survived_post_gfc=false"
+        },
+        {
+          "label": "C11",
+          "value": "FALSIFIED",
+          "detail": "claim_upgraded=false"
+        }
+      ],
+      "verdict": "FALSIFIED of post-GFC priced carry. Holm 4/6 on the full sample; neither subsample survives Holm. C11 stays FALSIFIED. Unmerged stacked PR #54. Not a trading edge.",
+      "sourceSha": "c83b32fa5789e6b38e17da3caabab69005163648",
+      "predecessorId": "fx-lmw-downside-capm",
+      "verifyCommand": "python3 scripts/validate_phase163_academic_suite.py"
+    },
+    {
+      "id": "fx-gfc-split-span",
+      "title": "Post-2008 HML_FX is fully spanned (Holm 0/10)",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/54",
+      "prLabel": "bfi-finance-lab#54",
+      "status": "open",
+      "hypothesis": "Post-2008 HML_FX alphas are spanned by the five nests plus global FX vol.",
+      "holdout": "Unmerged stacked PR #54 on #52. Break date locked from Phase 162 Andrews/Bai–Perron 2008-07-07. Not a trading edge.",
+      "n": 10,
+      "registrationHash": "sha256:206bbc4e613fd3b53a98c567f15ef2edab2fdeb7504571cbb73b68971dc40800",
+      "unmergedStacked": true,
+      "specCommit": "45d7126",
+      "scoringCommit": "85b5df3",
+      "metrics": [
+        {
+          "label": "Holm/BH/RW",
+          "value": "0/10/0",
+          "detail": "GFC-split spanning"
+        },
+        {
+          "label": "post_2008_hml_fully_spanned",
+          "value": "true",
+          "detail": "not a new factor"
+        },
+        {
+          "label": "Status",
+          "value": "PASS",
+          "detail": "spanning gate"
+        }
+      ],
+      "verdict": "OPEN as a PASS of GFC-split spanning (Holm 0/10, post_2008_hml_fully_spanned=true). Not a new factor. Unmerged stacked PR #54. Not a trading edge.",
+      "sourceSha": "c83b32fa5789e6b38e17da3caabab69005163648",
+      "predecessorId": "fx-bai-perron-gfc-break",
+      "verifyCommand": "python3 scripts/validate_phase163_academic_suite.py"
+    },
+    {
+      "id": "fx-cip-proxy-audit",
+      "title": "CIP / forward-discount proxy is paid_feed_not_in_lab",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/54",
+      "prLabel": "bfi-finance-lab#54",
+      "status": "open",
+      "hypothesis": "A paid CIP / outright-forward feed prices post-2008 HML_FX.",
+      "holdout": "Unmerged stacked PR #54 on #52. Unscored: the paid feed is not in the lab. Not a trading edge.",
+      "n": 1,
+      "registrationHash": "sha256:206bbc4e613fd3b53a98c567f15ef2edab2fdeb7504571cbb73b68971dc40800",
+      "unmergedStacked": true,
+      "specCommit": "45d7126",
+      "scoringCommit": "85b5df3",
+      "metrics": [
+        {
+          "label": "CIP",
+          "value": "UNSCORED",
+          "detail": "paid_feed_not_in_lab"
+        },
+        {
+          "label": "Status",
+          "value": "UNSCORED",
+          "detail": "not a trading edge"
+        },
+        {
+          "label": "C11",
+          "value": "FALSIFIED",
+          "detail": "unchanged"
+        }
+      ],
+      "verdict": "UNSCORED. CIP paid_feed_not_in_lab. Spec hashed unscored before scoring. Unmerged stacked PR #54. Not a trading edge.",
+      "sourceSha": "c83b32fa5789e6b38e17da3caabab69005163648",
+      "predecessorId": "fx-gfc-split-span",
+      "verifyCommand": "python3 scripts/validate_phase163_academic_suite.py"
+    },
+    {
+      "id": "fx-crps-placebo-repair",
+      "title": "Student-t CRPS/placebo repair PASS 6/6",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/55",
+      "prLabel": "bfi-finance-lab#55",
+      "status": "open",
+      "hypothesis": "A quantile CRPS and causal train-only ν repair the Round 18 Student-t CRPS 0/6 construction failure.",
+      "holdout": "Unmerged stacked PR #55 on #53. Origin 109 frozen. Spec hash not in the PR body. Not a trading edge.",
+      "n": 6,
+      "registrationHash": "sha256:19fa888c66c580558dca2c6ddb89d495e73f2d03",
+      "unmergedStacked": true,
+      "specHashFallback": "commit-sha",
+      "metrics": [
+        {
+          "label": "CRPS",
+          "value": "6/6",
+          "detail": "Student-t repair"
+        },
+        {
+          "label": "Holm/BH/RW",
+          "value": "6/6/6",
+          "detail": "placebo 0.095477"
+        },
+        {
+          "label": "Status",
+          "value": "PASS",
+          "detail": "not a trading edge"
+        }
+      ],
+      "verdict": "OPEN as a PASS of Student-t CRPS/placebo repair 6/6. Round 18 CRPS 0/6 was a scoring-construction failure. Unmerged stacked PR #55. Not a trading edge.",
+      "sourceSha": "19fa888c66c580558dca2c6ddb89d495e73f2d03",
+      "predecessorId": "fx-harq-dist-horizon",
+      "verifyCommand": "python3 -m pytest -q tests/test_fx_crps_placebo_repair.py"
+    },
+    {
+      "id": "fx-robust-disp-g10",
+      "title": "Robust CS-dispersion G10 + EUR restores AUD LOO 3/3",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/55",
+      "prLabel": "bfi-finance-lab#55",
+      "status": "open",
+      "hypothesis": "Robust CS-dispersion estimators restore AUD leave-one-out and G10 nested Clark–West.",
+      "holdout": "Unmerged stacked PR #55 on #53. Origin 109 frozen. Not a trading edge.",
+      "n": 3,
+      "registrationHash": "sha256:19fa888c66c580558dca2c6ddb89d495e73f2d03",
+      "unmergedStacked": true,
+      "specHashFallback": "commit-sha",
+      "metrics": [
+        {
+          "label": "G10+EUR",
+          "value": "3/3",
+          "detail": "robust CS-disp"
+        },
+        {
+          "label": "Status",
+          "value": "PASS",
+          "detail": "not a trading edge"
+        },
+        {
+          "label": "Spec",
+          "value": "commit-sha",
+          "detail": "not published in PR body"
+        }
+      ],
+      "verdict": "OPEN as a PASS of robust CS-disp G10+EUR 3/3. Unmerged stacked PR #55. Not a trading edge.",
+      "sourceSha": "19fa888c66c580558dca2c6ddb89d495e73f2d03",
+      "predecessorId": "fx-aud-loo-robust-disp",
+      "verifyCommand": "python3 -m pytest -q tests/test_fx_robust_disp_g10.py"
+    },
+    {
+      "id": "fx-te-utility-decomp",
+      "title": "TE vs MV-utility decomposition FALSIFIED",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/55",
+      "prLabel": "bfi-finance-lab#55",
+      "status": "falsified",
+      "hypothesis": "HAR-X+MAD vol-targeting dominates HAR-RV on joint realized-risk and 1 bp mean-variance utility.",
+      "holdout": "Unmerged stacked PR #55 on #53. Paper-only TE/MV decomp. Not a trading edge.",
+      "n": 6,
+      "registrationHash": "sha256:19fa888c66c580558dca2c6ddb89d495e73f2d03",
+      "unmergedStacked": true,
+      "specHashFallback": "commit-sha",
+      "metrics": [
+        {
+          "label": "Risk-dom",
+          "value": "1/6",
+          "detail": "TE"
+        },
+        {
+          "label": "MV utility",
+          "value": "0/6",
+          "detail": "FALSIFIED"
+        },
+        {
+          "label": "Status",
+          "value": "FALSIFIED",
+          "detail": "not a trading edge"
+        }
+      ],
+      "verdict": "FALSIFIED. Tracking-error / mean-variance utility does not survive. Risk-dom 1/6, MV utility 0/6. Unmerged stacked PR #55. Not a trading edge.",
+      "sourceSha": "19fa888c66c580558dca2c6ddb89d495e73f2d03",
+      "predecessorId": "fx-vol-managed-utility",
+      "verifyCommand": "python3 -m pytest -q tests/test_fx_te_utility_decomp.py"
+    },
+    {
+      "id": "fx-gilt-sov-spillover",
+      "title": "GBPUSD gilt sovereign-yield spillover FALSIFIED",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/55",
+      "prLabel": "bfi-finance-lab#55",
+      "status": "falsified",
+      "hypothesis": "UK 10y gilt spillover restores GBPUSD confirm-sample Clark–West without excluding 2022-09.",
+      "holdout": "Unmerged stacked PR #55 on #53. Keyless public FRED. Not a trading edge.",
+      "n": 1,
+      "registrationHash": "sha256:19fa888c66c580558dca2c6ddb89d495e73f2d03",
+      "unmergedStacked": true,
+      "specHashFallback": "commit-sha",
+      "metrics": [
+        {
+          "label": "CW p",
+          "value": "0.16898",
+          "detail": "does not restore without dropping gilt"
+        },
+        {
+          "label": "Status",
+          "value": "FALSIFIED",
+          "detail": "GBPUSD gilt spillover"
+        },
+        {
+          "label": "Spec",
+          "value": "commit-sha",
+          "detail": "not published in PR body"
+        }
+      ],
+      "verdict": "FALSIFIED. GBPUSD gilt sovereign spillover does not restore without dropping gilt (CW p=0.16898). Unmerged stacked PR #55. Not a trading edge.",
+      "sourceSha": "19fa888c66c580558dca2c6ddb89d495e73f2d03",
+      "predecessorId": "fx-gbpusd-cw-diag",
+      "verifyCommand": "python3 -m pytest -q tests/test_fx_gilt_sov_spillover.py"
+    },
+    {
+      "id": "fx-hash-chain-provenance-r19",
+      "title": "Hash-chain provenance r19 31/31 PASS",
+      "lab": "bfi-finance-lab",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/55",
+      "prLabel": "bfi-finance-lab#55",
+      "status": "open",
+      "hypothesis": "The Round 19 hash-chain of locked phase artifacts is bit-identical.",
+      "holdout": "Unmerged stacked PR #55 on #53. Hash-chain CI. Not a trading edge.",
+      "n": 31,
+      "registrationHash": "sha256:19fa888c66c580558dca2c6ddb89d495e73f2d03",
+      "unmergedStacked": true,
+      "specHashFallback": "commit-sha",
+      "metrics": [
+        {
+          "label": "Links",
+          "value": "31/31",
+          "detail": "hash-chain r19"
+        },
+        {
+          "label": "Status",
+          "value": "PASS",
+          "detail": "CI provenance"
+        },
+        {
+          "label": "Artifacts",
+          "value": "31",
+          "detail": "not a trading edge"
+        }
+      ],
+      "verdict": "OPEN as a PASS of hash-chain provenance 31/31. Unmerged stacked PR #55. Not a trading edge.",
+      "sourceSha": "19fa888c66c580558dca2c6ddb89d495e73f2d03",
+      "predecessorId": "fx-hash-chain-provenance-r18",
+      "verifyCommand": "python3 -m pytest -q tests/test_hash_chain_provenance.py"
+    },
+    {
+      "id": "hodge-iter-617-lefschetz",
+      "title": "Iteration 617 D4³ Lefschetz, disc-2500 r=1, KS/5-isogeny, SU(2,2) boundary",
+      "lab": "hodge-research",
+      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/81",
+      "prLabel": "bowers-frontier-institute#81",
+      "status": "open",
+      "hypothesis": "Disc-64 D4³ Lefschetz traces, disc-2500 r=1 height 625, a KS/5-isogeny pathway, and SU(2,2) Baily–Borel N_r produce a lab cycle for remaining W_K. They do not. cycle_constructed=false. Disc-64 MW=0 is not claimed. HC-617 stays open. Unrestricted Hodge remains open. Not a proof.",
+      "holdout": "SageMath iteration 617; unmerged stacked PR #81 on #79. verify_617.py plus independent stdlib plus sympy. Prior locks 103/123/404/202 preserved. W_K is not a lab cycle. Unrestricted Hodge remains open.",
+      "n": 3,
+      "registrationHash": "sha256:335f60a5b2103eee055217c9c22fc9a5abea0f32",
+      "unmergedStacked": true,
+      "specHashFallback": "commit-sha",
+      "metrics": [
+        {
+          "label": "Disc-2500",
+          "value": "r=1",
+          "detail": "height 625; no section"
+        },
+        {
+          "label": "W_K",
+          "value": "not a lab cycle",
+          "detail": "disc-64 MW=0 not claimed"
+        },
+        {
+          "label": "Verifiers",
+          "value": "3",
+          "detail": "verify_617.py + stdlib + sympy; unrestricted Hodge open"
+        }
+      ],
+      "verdict": "OPEN. D4³ Lefschetz traces do not sit at 14p^n. Disc-2500 r=1 height 625; no section constructed. KS 5-isogeny preserves W_K; required input is a cycle on the abelian fourfold. Remaining W_K is Kerr–Pearlstein non-admissible on the scanned SU(2,2) boundary. Disc-64 MW=0 is not claimed. Unrestricted Hodge remains open. Unmerged stacked PR. Paper only; not a proof.",
+      "sourceSha": "335f60a5b2103eee055217c9c22fc9a5abea0f32",
+      "predecessorId": "hodge-iter-616-lmhs",
+      "verifyCommand": "python3 research/scripts/verify_617.py"
+    },
+    {
+      "id": "deribit-hl-carry-basis-lookback-2024",
+      "title": "Carry/basis after-cost FALSIFIED (−5.56 bps/7d, n=166)",
+      "lab": "bfi-arbitrage",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/52",
+      "prLabel": "bfi-arbitrage#52",
+      "status": "falsified",
+      "hypothesis": "A pre-registered Deribit–Hyperliquid carry/basis backtest scores a positive after-all-in mean once n≥80 non-overlapping 7d flag trades.",
+      "holdout": "FALSIFIED. n=166 ≥ 80. Mean net −5.56 bps/7d. Bootstrap 95% CI [−10.42, −0.34]. Holm 0/3. Romano–Wolf 0. Orders 0. Parent spec sha256:59eacdc9… unchanged. Amendment sha256:bb61c4e3… hashed before any P&L look. Window 2024-01-01T00:00:00Z ≤ t < 2026-12-15T19:00:00Z. Closes the #51 n=63/80 power gap without reopening FAIL-N n=16. Unmerged stacked PR #52 on #51. Not a trading edge.",
+      "n": 166,
+      "registrationHash": "sha256:59eacdc99c8b4ca9057e24fecc903eb1a9959b95075dc13035f97a9cb12ad230",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Mean net",
+          "value": "−5.56 bps/7d",
+          "detail": "n=166 ≥ 80"
+        },
+        {
+          "label": "95% CI",
+          "value": "[−10.42, −0.34]",
+          "detail": "Holm 0/3"
+        },
+        {
+          "label": "Status",
+          "value": "FALSIFIED",
+          "detail": "not a trading edge"
+        }
+      ],
+      "verdict": "FALSIFIED. Deribit–HL carry/basis after-cost mean −5.56 bps/7d, CI [−10.42, −0.34]. n=166 ≥ 80. Unmerged stacked PR #52. Not a trading edge.",
+      "sourceSha": "6614d3899f21a6a6ce82427b337c58c9bd88e693",
+      "predecessorId": "deribit-hl-carry-basis-after-cost",
+      "verifyCommand": "PYTHONPATH=. python3 -m research.carry_basis"
+    },
+    {
+      "id": "pm-structural-identity-rate10x",
+      "title": "10× rate look 11.04× FAIL-N; complement-arb RETIRED",
+      "lab": "bfi-arbitrage",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/53",
+      "prLabel": "bfi-arbitrage#53",
+      "status": "open",
+      "hypothesis": "A 10× arrival-rate lift on the closed 16-day window meets n80=2854 so complement-arb P&L can be scored.",
+      "holdout": "FAIL-N. Rate 11.04× clears 10× (n_holdout=265, 16.5625/hit-day vs locked 1.5) but implied n80=265 vs target 2854 (gap 2589). P&L not scored. Outcomes not fetched. power_verdict=UNDERPOWERED_CLOSED_WINDOW. Complement-arb line RETIRED (pm-yes-no-complement-lastprint-v1 and this 10× successor). Spec sha256:25add35b… hashed before count. Kalshi holdout sealed. Unmerged stacked PR #53 on #49. Not a trading edge.",
+      "n": 265,
+      "registrationHash": "sha256:25add35b8fa5f71b453d428299b6a848f7cc8693907549a54a6759149387ee61",
+      "unmergedStacked": true,
+      "retired": true,
+      "metrics": [
+        {
+          "label": "Rate",
+          "value": "11.04×",
+          "detail": "n=265 vs n80=2854"
+        },
+        {
+          "label": "Status",
+          "value": "FAIL-N",
+          "detail": "RETIRED"
+        },
+        {
+          "label": "Power",
+          "value": "UNDERPOWERED_CLOSED_WINDOW",
+          "detail": "P&L not scored"
+        }
+      ],
+      "verdict": "FAIL-N. Rate 11.04×. n=265 vs n80=2854. Complement-arb RETIRED. Unmerged stacked PR #53. Not a trading edge.",
+      "sourceSha": "97db89f73661a0e755c9f4cf7bfd70bc49177299",
+      "predecessorId": "pm-complement-closed-window",
+      "verifyCommand": "PYTHONPATH=. python3 -m research.power_audit"
+    },
+    {
+      "id": "kalshi-poly-matched-binary-cross-venue",
+      "title": "Kalshi vs Polymarket matched-binary FAIL-N (max Jaccard 0.1429)",
+      "lab": "bfi-kalshi-mm",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/22",
+      "prLabel": "bfi-kalshi-mm#22",
+      "status": "open",
+      "hypothesis": "Volume-ranked Kalshi and Polymarket binaries match on resolution rules above Jaccard 0.55 so an after-fee taker/taker gap can be scored.",
+      "holdout": "FAIL-N. Frozen spec sha256:275808ab… sealed before any gap-size look. Keyless snapshot 2026-12-29 6:12 PM MT: Kalshi 400 / Polymarket 400 / candidates 0 / identity n=0 / survive 0. Max Jaccard 0.1429 below the frozen 0.55 floor. No fee-adjusted gap to score. Mini replay n=3 identity, 0 survive, NO_GAP unscored. Frozen 556 DEV untouched. Sealed holdout 2026-11-10 ≤ t < 2026-11-24 UTC untouched. Unmerged stacked PR #22 on #20. Not a trading edge.",
+      "n": 1,
+      "registrationHash": "sha256:275808ab81bea81f7e42afe6b000b1457cbfa05614cba2cc1004729ac466cd79",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Identity n",
+          "value": "0 / 1",
+          "detail": "max Jaccard 0.1429"
+        },
+        {
+          "label": "Floor",
+          "value": "0.55",
+          "detail": "no fee-adjusted gap"
+        },
+        {
+          "label": "Status",
+          "value": "FAIL-N",
+          "detail": "not a trading edge"
+        }
+      ],
+      "verdict": "FAIL-N. Identity n=0. Max Jaccard 0.1429 below 0.55. No fee-adjusted gap to score. Unmerged stacked PR #22. Not a trading edge.",
+      "sourceSha": "7e23e292ea86f31ec11ae7bd66bd0fbebe1915e2",
+      "predecessorId": "kalshi-maker-queue-adverse-fill-sim",
+      "verifyCommand": "python3 -m kalshi.verify --fixture matched-binary-cross-venue"
+    },
+    {
+      "id": "soglia-fx-horizon-median-curve",
+      "title": "Horizon-adaptive robust-location curve MCS (shortest window at 10d/20d)",
+      "lab": "bfi-finance-agents",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/14",
+      "prLabel": "bfi-finance-agents#14",
+      "status": "open",
+      "hypothesis": "A horizon-adaptive robust-location curve explains which rolling median sits in MCS.",
+      "holdout": "Unmerged stacked PR #14 on #13. SPEC hashed before scoring. Paper/research only; not a trading edge.",
+      "n": 84,
+      "registrationHash": "sha256:79c9b208ee0c23fe389d1ef7b3ff9057674917b6212921d6f3984d223988a2a0",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "MCS 20d",
+          "value": "median-5",
+          "detail": "horizon-adaptive"
+        },
+        {
+          "label": "Holm/BH/RW",
+          "value": "22/36/11",
+          "detail": "Family A"
+        },
+        {
+          "label": "Status",
+          "value": "PASS",
+          "detail": "not a trading edge"
+        }
+      ],
+      "verdict": "OPEN as a PASS of horizon-adaptive median-curve MCS. Shortest window still wins at 10d/20d. Unmerged stacked PR #14. Not a trading edge.",
+      "sourceSha": "598e3fc7eb0bbdf4346648dfa4706da0007ac589",
+      "predecessorId": "soglia-fx-median60-har",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-horizon-median"
+    },
+    {
+      "id": "soglia-fx-caviar-cc-cluster",
+      "title": "RV-CAViaR clustered-tail pinball 0/0/0 (q90 first joint diagnostic pass)",
+      "lab": "bfi-finance-agents",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/14",
+      "prLabel": "bfi-finance-agents#14",
+      "status": "falsified",
+      "hypothesis": "RV-CAViaR or EVT-POT pinball beats expanding uncond after Holm on clustered FX tails.",
+      "holdout": "Unmerged stacked PR #14 on #13. Family B genuine_null stays out of grand-joint. genuine_null published stays 2. Not a trading edge.",
+      "n": 8,
+      "registrationHash": "sha256:79c9b208ee0c23fe389d1ef7b3ff9057674917b6212921d6f3984d223988a2a0",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Holm/BH/RW",
+          "value": "0/0/0",
+          "detail": "Family B out of grand-joint"
+        },
+        {
+          "label": "Status",
+          "value": "FALSIFIED",
+          "detail": "genuine_null stays 2"
+        },
+        {
+          "label": "C11",
+          "value": "untouched",
+          "detail": "not a trading edge"
+        }
+      ],
+      "verdict": "FALSIFIED. Family B Holm 0/0/0. genuine_null cells stay out of grand-joint. Unmerged stacked PR #14. Not a trading edge.",
+      "sourceSha": "598e3fc7eb0bbdf4346648dfa4706da0007ac589",
+      "predecessorId": "soglia-fx-gjr-fhs-msgarch",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-caviar-cc"
+    },
+    {
+      "id": "soglia-fx-hml-vol-persistence",
+      "title": "Adversarial HML locked VOL_PERSISTENCE_ONLY",
+      "lab": "bfi-finance-agents",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/14",
+      "prLabel": "bfi-finance-agents#14",
+      "status": "open",
+      "hypothesis": "Adversarial HML lookahead and tradability survive as a directional book after costs.",
+      "holdout": "Unmerged stacked PR #14 on #13. VOL_PERSISTENCE_ONLY. Not a trading edge.",
+      "n": 14,
+      "registrationHash": "sha256:79c9b208ee0c23fe389d1ef7b3ff9057674917b6212921d6f3984d223988a2a0",
+      "unmergedStacked": true,
+      "metrics": [
+        {
+          "label": "Lock",
+          "value": "VOL_PERSISTENCE_ONLY",
+          "detail": "Family C"
+        },
+        {
+          "label": "Status",
+          "value": "PASS",
+          "detail": "clustering present"
+        },
+        {
+          "label": "genuine_null",
+          "value": "2",
+          "detail": "SOGLIA #7 only"
+        }
+      ],
+      "verdict": "OPEN as a PASS of clustering present under locked VOL_PERSISTENCE_ONLY. Unmerged stacked PR #14. Not a trading edge.",
+      "sourceSha": "598e3fc7eb0bbdf4346648dfa4706da0007ac589",
+      "predecessorId": "soglia-fx-rv20-hml-volnorm",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-vol-persistence"
     },
     {
       "id": "fx-har-rs-v2",

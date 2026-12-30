@@ -10,21 +10,23 @@ const failures = [];
 const fail = (message) => failures.push(message);
 
 const EXPECTED_TIPS = {
-  "bfi-finance-lab": { pr: 53, sha: "86937d49c4b2277e4a2d183ec84bb3147d823276" },
-  "hodge-research": { pr: 79, sha: "0a41b3d1a7b54b9a2ad4798659c00ddf1c5c0762" },
-  "bfi-kalshi-mm": { pr: 20, sha: "d72b9083125a80013ac42e96360b82ddb7e199c9" },
-  "bfi-arbitrage": { pr: 51, sha: "daf854accf2d55eaf3062209799c6c9a1d5d82f3" },
-  "bfi-finance-agents": { pr: 13, sha: "455c179ef5da1ce040f1768048ce8b2933628e48" },
+  "bfi-finance-lab": { pr: 55, sha: "19fa888c66c580558dca2c6ddb89d495e73f2d03" },
+  "hodge-research": { pr: 81, sha: "335f60a5b2103eee055217c9c22fc9a5abea0f32" },
+  "bfi-kalshi-mm": { pr: 22, sha: "7e23e292ea86f31ec11ae7bd66bd0fbebe1915e2" },
+  "bfi-arbitrage": { pr: 53, sha: "97db89f73661a0e755c9f4cf7bfd70bc49177299" },
+  "bfi-finance-agents": { pr: 14, sha: "598e3fc7eb0bbdf4346648dfa4706da0007ac589" },
 };
 
 const EXPECTED_SPECS = {
-  "fx-ppp-nfci-span-v1": "sha256:f865426d78821723b3850252e2eb204cd29420719449a1a3812b186a4b267474",
-  "kalshi-near-miss-event-time-v1": "sha256:5d64ecc0f82f3dd5e9ceed7941ea4b017342bbb704ea6715a041ef87066c5cac",
-  "kalshi-maker-queue-adverse-fill-sim-v1": "sha256:ea9d84c4d83be216a868b97282a9910aad728613e50fce401834c885011452c4",
-  "pm-complement-closed-window-v1": "sha256:25add35b8fa5f71b453d428299b6a848f7cc8693907549a54a6759149387ee61",
-  "deribit-hl-carry-basis-after-cost-v1": "sha256:59eacdc99c8b4ca9057e24fecc903eb1a9959b95075dc13035f97a9cb12ad230",
-  "soglia-fx-median60-har-v1": "sha256:ce15119826daedf88ae5076da40119fdb9260251ab55f4e6c1973e95a357b46d",
+  "fx-lmw-fm-gmm-v1": "sha256:206bbc4e613fd3b53a98c567f15ef2edab2fdeb7504571cbb73b68971dc40800",
+  "kalshi-poly-matched-binary-cross-venue-v1": "sha256:275808ab81bea81f7e42afe6b000b1457cbfa05614cba2cc1004729ac466cd79",
+  "pm-structural-identity-rate10x-v1": "sha256:25add35b8fa5f71b453d428299b6a848f7cc8693907549a54a6759149387ee61",
+  "deribit-hl-carry-basis-lookback-2024-v1": "sha256:59eacdc99c8b4ca9057e24fecc903eb1a9959b95075dc13035f97a9cb12ad230",
+  "soglia-fx-horizon-median-curve-v1": "sha256:79c9b208ee0c23fe389d1ef7b3ff9057674917b6212921d6f3984d223988a2a0",
 };
+
+const FALLBACK_ALLOWED = new Set(["commit-sha"]);
+const VERDICT_ENUM = new Set(["PASS", "FALSIFIED", "FAIL-N", "UNSCORED"]);
 
 const pin = JSON.parse(await readFile(join(root, "vendor/labs/PIN.json"), "utf8"));
 const falsification = JSON.parse(await readFile(join(root, "data/research/falsification.json"), "utf8"));
@@ -52,9 +54,18 @@ for (const source of pin.sources) {
   if (source.sha && !SHA_RE.test(source.sha)) {
     fail(`${source.lab} base sha is not 40-hex`);
   }
+  if (source.paper_only === false || source.live_orders === true) {
+    fail(`${source.lab} pin must stay paper-only`);
+  }
   for (const overlay of source.overlays ?? []) {
     if (!SHA_RE.test(overlay.sha ?? "")) {
       fail(`${source.lab} overlay ${overlay.prUrl ?? overlay.sha} sha is not 40-hex`);
+    }
+    if (overlay.specHashFallback && !FALLBACK_ALLOWED.has(overlay.specHashFallback)) {
+      fail(`${source.lab} overlay ${overlay.prUrl} specHashFallback ${overlay.specHashFallback} is not an allowed tag`);
+    }
+    if (overlay.specHash && !HASH_RE.test(overlay.specHash) && !SPEC_RE.test(String(overlay.specHash).replace(/^sha256:/, ""))) {
+      fail(`${source.lab} overlay ${overlay.prUrl} specHash is not well-formed`);
     }
   }
 }
@@ -74,6 +85,12 @@ for (const item of [...falsification.hypotheses, ...hypotheses.hypotheses]) {
   if (item.sourceSha && !SHA_RE.test(item.sourceSha)) {
     fail(`${item.id} sourceSha is not 40-hex`);
   }
+  if (item.specHashFallback && !FALLBACK_ALLOWED.has(item.specHashFallback)) {
+    fail(`${item.id} specHashFallback ${item.specHashFallback} is not an allowed tag`);
+  }
+  if (item.displayStatus && !VERDICT_ENUM.has(item.displayStatus) && item.lab !== "hodge-research") {
+    fail(`${item.id} displayStatus is not an honest verdict enum`);
+  }
 }
 
 for (const [id, spec] of Object.entries(EXPECTED_SPECS)) {
@@ -87,21 +104,35 @@ const closed = falsification.hypotheses.find((item) => item.id === "pm-complemen
 if (closed?.displayStatus !== "UNSCORED" || closed?.powerVerdict !== "UNDERPOWERED_CLOSED_WINDOW") {
   fail("arb #49 must stay UNSCORED with powerVerdict UNDERPOWERED_CLOSED_WINDOW");
 }
-const fillSim = falsification.hypotheses.find((item) => item.id === "kalshi-maker-queue-adverse-fill-sim-v1");
-if (fillSim?.displayStatus !== "FALSIFIED" || fillSim?.labVerdict !== "FAIL") {
-  fail("Kalshi #20 FAIL must map to FALSIFIED");
+const rate10x = falsification.hypotheses.find((item) => item.id === "pm-structural-identity-rate10x-v1");
+if (rate10x?.displayStatus !== "FAIL-N" || rate10x?.retired !== true) {
+  fail("arb #53 must stay FAIL-N RETIRED");
 }
-const hodge616 = hypotheses.hypotheses.find((item) => item.id === "hodge-iter-616-lmhs");
-if (!hodge616 || /unrestricted Hodge remains open/i.test(hodge616.verdict) === false) {
-  fail("Hodge #79 must keep unrestricted Hodge open");
+const matchedBinary = falsification.hypotheses.find((item) => item.id === "kalshi-poly-matched-binary-cross-venue-v1");
+if (matchedBinary?.displayStatus !== "FAIL-N" || matchedBinary?.n !== 0) {
+  fail("Kalshi #22 must stay FAIL-N at identity n=0");
+}
+const lmw = falsification.hypotheses.find((item) => item.id === "fx-lmw-fm-gmm-v1");
+if (lmw?.displayStatus !== "FALSIFIED") {
+  fail("Finance #54 LMW FM/GMM must stay FALSIFIED");
+}
+const hodge617 = hypotheses.hypotheses.find((item) => item.id === "hodge-iter-617-lefschetz");
+if (!hodge617 || /unrestricted Hodge remains open/i.test(hodge617.verdict) === false) {
+  fail("Hodge #81 must keep unrestricted Hodge open");
+}
+if (/MW=0 is not claimed/i.test(hodge617?.verdict ?? "") === false && /Disc-64 MW=0 is not claimed/i.test(hodge617?.verdict ?? "") === false) {
+  fail("Hodge #81 must not claim disc-64 MW=0");
 }
 
 if (survival.genuineNullPublished !== 2) {
   fail("genuine_null published must stay 2");
 }
 
-if (dashboardSummary.freshnessTips?.finance !== 53 || dashboardSummary.freshnessTips?.hodge !== 79) {
+if (dashboardSummary.freshnessTips?.finance !== 55 || dashboardSummary.freshnessTips?.hodge !== 81) {
   fail("dashboard-registry-summary freshness tips drifted");
+}
+if (dashboardSummary.freshnessTips?.kalshi !== 22 || dashboardSummary.freshnessTips?.arb !== 53 || dashboardSummary.freshnessTips?.soglia !== 14) {
+  fail("dashboard-registry-summary freshness tips must pin Kalshi #22, arb #53, and SOGLIA #14");
 }
 if (JSON.stringify(dashboardSummary) !== JSON.stringify(publicDashboardSummary)) {
   fail("public/dashboard-registry-summary.json drifted from data/research");
@@ -110,8 +141,8 @@ if (dashboardSummary.research !== hypotheses.hypotheses.length || dashboardSumma
   fail("dashboard-registry-summary counts drifted from the books");
 }
 
-if (crossRepo.count !== 8) {
-  fail("cross-repo-audit must pin eight Round 19 lab PRs");
+if (crossRepo.count !== 7) {
+  fail("cross-repo-audit must pin seven Round 20 lab PRs");
 }
 if (powerAudit.count !== 8) {
   fail("power-audit-ledger must pin eight honest miss rows");
@@ -135,6 +166,9 @@ for (const pinRow of crossRepo.pins ?? []) {
   const specBody = String(pinRow.specHash ?? "").replace(/^sha256:/, "");
   if (pinRow.specPublished && !SPEC_RE.test(specBody)) {
     fail(`cross-repo ${pinRow.lab}#${pinRow.pr} published spec must be 64-hex`);
+  }
+  if (!pinRow.specPublished && pinRow.specHashFallback !== "commit-sha") {
+    fail(`cross-repo ${pinRow.lab}#${pinRow.pr} needs a published spec or commit-sha fallback`);
   }
 }
 

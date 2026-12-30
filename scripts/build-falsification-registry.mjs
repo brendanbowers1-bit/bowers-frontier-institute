@@ -38,6 +38,7 @@ const kalshiImmediateCross = await readJson("bfi-kalshi-mm/quoting-immediate-cro
 const kalshiNoArbFrontier = await readJson("bfi-kalshi-mm/round18-no-arb-frontier.json");
 const kalshiNearMissEvent = await readJson("bfi-kalshi-mm/round19-near-miss-event.json");
 const kalshiMakerFillSim = await readJson("bfi-kalshi-mm/round20-maker-fill-sim.json");
+const kalshiMatchedBinary = await readJson("bfi-kalshi-mm/round22-matched-binary.json");
 const arbHolmDsr = await readJson("bfi-arbitrage/round9-holm-bh-dsr-ledger.json");
 const arbPowerAudit = await readJson("bfi-arbitrage/round9-power-audit.json");
 const arbRound10Holm = await readJson("bfi-arbitrage/round10-holm-bh-dsr-ledger.json");
@@ -48,6 +49,8 @@ const arbEthSolMonitor = await readJson("bfi-arbitrage/round12-eth-sol-funding-m
 const arbComplementReplay = await readJson("bfi-arbitrage/round12-complement-n80-replay.json");
 const arbClosedWindow = await readJson("bfi-arbitrage/round13-complement-closed-window.json");
 const arbCarryBasis = await readJson("bfi-arbitrage/round13-carry-basis.json");
+const arbCarryLookback = await readJson("bfi-arbitrage/round14-carry-lookback.json");
+const arbRate10x = await readJson("bfi-arbitrage/round14-rate10x-retired.json");
 const financeOverlays = [
   await readJson("bfi-finance-lab/round10-vrp-dispersion.json"),
   await readJson("bfi-finance-lab/round10-phase144-prospective.json"),
@@ -80,6 +83,8 @@ const financeOverlays = [
   await readJson("bfi-finance-lab/round17-ratedisp-g10.json"),
   await readJson("bfi-finance-lab/round27-phase162.json"),
   await readJson("bfi-finance-lab/round18-audloo-distutil.json"),
+  await readJson("bfi-finance-lab/round28-phase163.json"),
+  await readJson("bfi-finance-lab/round19-crps-mad-sov.json"),
 ];
 const sogliaOverlays = [
   await readJson("bfi-finance-agents/round6-soglia-fx-audit.json"),
@@ -90,6 +95,7 @@ const sogliaOverlays = [
   await readJson("bfi-finance-agents/round11-soglia-garch-holdout.json"),
   await readJson("bfi-finance-agents/round12-soglia-dyn-tail.json"),
   await readJson("bfi-finance-agents/round13-soglia-median-fhs.json"),
+  await readJson("bfi-finance-agents/round14-soglia-loc-cc.json"),
 ];
 const sogliaHypotheses = sogliaOverlays.flatMap((doc) => doc.hypotheses ?? []);
 const overlayHypotheses = financeOverlays.flatMap((doc) => doc.hypotheses ?? []);
@@ -134,11 +140,11 @@ if (
 if (arbHolmDsr.verdict !== "UNSCORED" || arbHolmDsr.n !== 14 || arbPowerAudit.n_target !== 2854) {
   throw new Error("Arb #39/#40 overlays must pin Holm/DSR ledger n=14 UNSCORED and power-audit n80=2854.");
 }
-if (overlayHypotheses.length !== 85) {
-  throw new Error("Finance #19–#53 overlays must contribute exactly 85 falsification rows.");
+if (overlayHypotheses.length !== 93) {
+  throw new Error("Finance #19–#55 overlays must contribute exactly 93 falsification rows.");
 }
-if (sogliaHypotheses.length !== 16) {
-  throw new Error("SOGLIA FX #6–#13 overlays must contribute exactly 16 falsification rows.");
+if (sogliaHypotheses.length !== 19) {
+  throw new Error("SOGLIA FX #6–#14 overlays must contribute exactly 19 falsification rows.");
 }
 if (
   !holmBhLedger ||
@@ -239,6 +245,9 @@ if (kalshiNearMissEvent.verdict !== "PASS" || kalshiNearMissEvent.n !== 63 || ka
 if (kalshiMakerFillSim.verdict !== "FAIL" || kalshiMakerFillSim.n !== 586 || kalshiMakerFillSim.n_target !== 400) {
   throw new Error("Kalshi #20 maker fill-sim must be paper-only FAIL at n=586 ≥ 400.");
 }
+if (kalshiMatchedBinary.verdict !== "FAIL-N" || kalshiMatchedBinary.n !== 0 || kalshiMatchedBinary.n_target !== 1) {
+  throw new Error("Kalshi #22 matched-binary must be paper-only FAIL-N at n=0 / n_target=1.");
+}
 if (
   arbClosedWindow.verdict !== "UNSCORED" ||
   arbClosedWindow.power_verdict !== "UNDERPOWERED_CLOSED_WINDOW" ||
@@ -249,6 +258,17 @@ if (
 }
 if (arbCarryBasis.verdict !== "UNSCORED" || arbCarryBasis.n !== 63 || arbCarryBasis.n_target !== 80) {
   throw new Error("Arb #51 carry/basis must stay UNSCORED at n=63/80.");
+}
+if (arbCarryLookback.verdict !== "FALSIFIED" || arbCarryLookback.n !== 166 || arbCarryLookback.n_target !== 80) {
+  throw new Error("Arb #52 carry lookback must be FALSIFIED at n=166 ≥ 80.");
+}
+if (
+  arbRate10x.verdict !== "FAIL-N" ||
+  arbRate10x.retired !== true ||
+  arbRate10x.n !== 265 ||
+  arbRate10x.n_target !== 2854
+) {
+  throw new Error("Arb #53 10× rate look must be FAIL-N RETIRED at n=265/2854.");
 }
 
 const hypotheses = [
@@ -263,6 +283,8 @@ const hypotheses = [
   fromArb(arbComplementReplay),
   fromArb(arbClosedWindow),
   fromArb(arbCarryBasis),
+  fromArb(arbCarryLookback),
+  fromArb(arbRate10x),
   ...finance.hypotheses.map(fromFinance),
   ...overlayHypotheses.map(fromFinance),
   ...sogliaHypotheses.map(fromSoglia),
@@ -280,6 +302,7 @@ const hypotheses = [
   fromKalshi(kalshiNoArbFrontier),
   fromKalshi(kalshiNearMissEvent),
   fromKalshi(kalshiMakerFillSim),
+  fromKalshi(kalshiMatchedBinary),
 ].map(attachLineage);
 const ids = new Set();
 for (const item of hypotheses) {
@@ -576,6 +599,11 @@ function auditFields(item) {
     sealedHoldout: item.sealed_holdout === true,
     ...(item.power_verdict ? { powerVerdict: item.power_verdict } : {}),
     ...(item.n80 != null ? { n80: item.n80 } : {}),
+    ...(item.retired === true ? { retired: true } : {}),
+    ...(item.spec_commit ? { specCommit: item.spec_commit } : {}),
+    ...(item.scoring_commit ? { scoringCommit: item.scoring_commit } : {}),
+    ...(item.spec_hash_fallback ? { specHashFallback: item.spec_hash_fallback } : {}),
+    ...(item.amendment_hash ? { amendmentHash: `sha256:${item.amendment_hash}` } : {}),
   };
 }
 
@@ -611,7 +639,8 @@ function kalshiVerdictCopy(item, displayStatus) {
 
 function arbVerdictCopy(item, displayStatus) {
   if (displayStatus === "FAIL-N") {
-    return `FAIL-N. n=${item.n} missed the frozen n_target=${item.n_target}. Lab verdict ${item.verdict} is not promoted. Not a trading edge.`;
+    const retired = item.retired === true ? " Complement-arb RETIRED." : "";
+    return `FAIL-N.${retired} n=${item.n} missed the frozen n_target=${item.n_target}. Lab verdict ${item.verdict} is not promoted. Not a trading edge.`;
   }
   if (displayStatus === "UNSCORED") {
     const power = item.power_verdict ? ` Power verdict ${item.power_verdict}.` : "";

@@ -169,7 +169,7 @@ export const SCOPE_NOTES = [
   {
     id: "hodge",
     title: "Hodge conjecture",
-    body: "Unrestricted Hodge remains open and is not claimed. Iteration 616 realises disc-4 MW rank 0; remaining W_K is not in ker N, so the associated normal function is not admissible. HC-616 stays open. Iteration 614 remaining Weil members have MT group SU(2,2). This is not a proof and not a counterexample.",
+    body: "Unrestricted Hodge remains open and is not claimed. Iteration 617 D4³ Lefschetz traces, disc-2500 r=1 height 625, KS/5-isogeny, and SU(2,2) boundary do not produce a lab cycle for remaining W_K. Disc-64 MW=0 is not claimed. HC-617 stays open. This is not a proof and not a counterexample.",
   },
   {
     id: "trading",

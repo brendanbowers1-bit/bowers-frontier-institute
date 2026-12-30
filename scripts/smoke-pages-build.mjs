@@ -292,6 +292,10 @@ try {
   if (!/not admissible/i.test(hodge616?.verdict ?? "") || hodge616.unmergedStacked !== true) {
     throw new Error("Published hypotheses.json is missing Hodge #79 non-admissible normal function.");
   }
+  const hodge617 = hypotheses.hypotheses.find((item) => item.id === "hodge-iter-617-lefschetz");
+  if (!/unrestricted Hodge remains open/i.test(hodge617?.verdict ?? "") || hodge617.unmergedStacked !== true) {
+    throw new Error("Published hypotheses.json is missing Hodge #81 Lefschetz pin.");
+  }
   const fillSim = hypotheses.hypotheses.find((item) => item.id === "kalshi-maker-queue-adverse-fill-sim");
   if (fillSim?.n !== 586 || fillSim.status !== "falsified") {
     throw new Error("Published hypotheses.json is missing Kalshi #20 maker fill-sim FAIL.");

@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import falsificationDoc from "../../data/research/falsification.json";
 import { useLocale } from "../i18n/LocaleContext.jsx";
 import { falsificationHref, methodsHref, researchHref } from "../i18n/messages.js";
-import { DOMAIN_OPTIONS, filterFalsificationRows, isPreReg, uniqueLabs } from "../lib/filterFalsification.js";
+import { DOMAIN_OPTIONS, filterFalsificationRows, isPreReg, isRetired, uniqueLabs } from "../lib/filterFalsification.js";
+import { SpecBeforeScoreBadge } from "./SpecBeforeScoreBadge.jsx";
 import { RegistryExportButtons } from "./RegistryExportButtons.jsx";
 import { FALSIFIED_HIGHLIGHTS, SCOPE_NOTES } from "../lib/falsifiedHighlights.js";
 import { ciValue, isSealedHoldout, verifyCommandFor } from "../lib/verifyCommands.js";
@@ -20,6 +21,7 @@ const STATUS_KEYS = {
   UNSCORED: "falsification.statusUnscored",
   PASS: "falsification.statusPass",
   "PRE-REG": "falsification.statusPrereg",
+  RETIRED: "falsification.statusRetired",
 };
 
 const STATUS_FALLBACKS = {
@@ -28,9 +30,13 @@ const STATUS_FALLBACKS = {
   UNSCORED: "UNSCORED",
   PASS: "PASS",
   "PRE-REG": "PRE-REG",
+  RETIRED: "RETIRED",
 };
 
 function badgeStatus(item) {
+  if (isRetired(item)) {
+    return "RETIRED";
+  }
   return isPreReg(item) ? "PRE-REG" : item.displayStatus;
 }
 
@@ -192,6 +198,7 @@ export function WhatWeFalsified() {
                   <option value="ALL">{t("falsification.filterAll", "All")}</option>
                   <option value="FALSIFIED">{t("falsification.statusFalsified", "FALSIFIED")}</option>
                   <option value="FAIL-N">{t("falsification.statusFailN", "FAIL-N")}</option>
+                  <option value="RETIRED">{t("falsification.statusRetired", "RETIRED")}</option>
                   <option value="PASS">{t("falsification.statusPass", "PASS")}</option>
                   <option value="PRE-REG">{t("falsification.statusPrereg", "PRE-REG")}</option>
                   <option value="UNSCORED">{t("falsification.statusUnscored", "UNSCORED")}</option>
@@ -320,6 +327,7 @@ export function WhatWeFalsified() {
               book="falsification"
               includeVerify={false}
             />
+            <SpecBeforeScoreBadge item={selected} t={t} />
             <pre>
               <code data-testid="falsified-drawer-command">{verifyCommandFor(selected)}</code>
             </pre>

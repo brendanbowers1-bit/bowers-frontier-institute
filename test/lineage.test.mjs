@@ -48,6 +48,8 @@ test("Round 12 pins name published predecessors and lab verify commands", () => 
   assert.equal(research["hodge-iter-615-weierstrass"].verifyCommand, "python3 research/scripts/verify_615.py");
   assert.equal(research["hodge-iter-616-lmhs"].predecessorId, "hodge-iter-615-weierstrass");
   assert.equal(research["hodge-iter-616-lmhs"].verifyCommand, "python3 research/scripts/verify_616.py");
+  assert.equal(research["hodge-iter-617-lefschetz"].predecessorId, "hodge-iter-616-lmhs");
+  assert.equal(research["hodge-iter-617-lefschetz"].verifyCommand, "python3 research/scripts/verify_617.py");
   assert.equal(research["fx-hml-fx-nested-span"].predecessorId, "fx-hml-fx-phase161");
   assert.equal(research["kalshi-no-arb-frontier"].predecessorId, "kalshi-structural-scanner");
   assert.equal(research["fx-phase159-c11-reconcile"].predecessorId, "fx-c11-rate-gap-closed");

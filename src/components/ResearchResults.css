@@ -469,6 +469,10 @@
   background: #f0d9a0;
 }
 
+.research-status.is-retired {
+  background: #d7d3c8;
+}
+
 .research-latest {
   margin: 1.75rem 0 0.85rem;
   font-size: 1.05rem;
@@ -738,8 +742,37 @@
   outline-offset: 3px;
 }
 
+.spec-before-score {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  align-items: baseline;
+  margin: 0.35rem 0 0;
+  color: #c9c4b8;
+  font-size: 0.82rem;
+}
+
+.spec-before-score-label {
+  flex: 0 0 auto;
+}
+
+.spec-before-score code {
+  font-size: 0.78rem;
+  word-break: break-all;
+}
+
+.spec-before-score-fallback {
+  color: #9a9588;
+}
+
 @media (max-width: 640px) {
   .research-top {
     align-items: flex-start;
+  }
+
+  .spec-before-score {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.2rem 0.45rem;
   }
 }

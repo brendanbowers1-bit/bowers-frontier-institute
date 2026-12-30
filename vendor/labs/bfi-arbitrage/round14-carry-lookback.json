@@ -1,0 +1,30 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "deribit-hl-carry-basis-lookback-2024-v1",
+  "name": "Deribit–Hyperliquid carry/basis after-cost 2024 lookback FALSIFIED n=166",
+  "title": "Carry/basis after-cost FALSIFIED (−5.56 bps/7d, n=166)",
+  "n": 166,
+  "n_target": 80,
+  "n_holdout": 166,
+  "n80": 80,
+  "effect": -5.56,
+  "effect_unit": "bps_per_7d",
+  "ci": [-10.42, -0.34],
+  "verdict": "FALSIFIED",
+  "power_verdict": "FALSIFIED",
+  "power_badge": "FALSIFIED",
+  "freeze_hash": "59eacdc99c8b4ca9057e24fecc903eb1a9959b95075dc13035f97a9cb12ad230",
+  "amendment_hash": "bb61c4e3897a0471c2aa962d16c42b110d8d7015e59783e604a4489bd001a3a8",
+  "hash_chain": "n/a",
+  "independent_verifier_count": 1,
+  "sealed_holdout": true,
+  "hypothesis": "A pre-registered Deribit–Hyperliquid carry/basis backtest scores a positive after-all-in mean once n≥80 non-overlapping 7d flag trades.",
+  "holdout": {
+    "note": "FALSIFIED. n=166 ≥ 80. Mean net −5.56 bps/7d. Bootstrap 95% CI [−10.42, −0.34]. Holm 0/3. Romano–Wolf 0. Orders 0. Parent spec sha256:59eacdc9… unchanged. Amendment sha256:bb61c4e3… hashed before any P&L look. Window 2024-01-01T00:00:00Z ≤ t < 2026-12-15T19:00:00Z. Closes the #51 n=63/80 power gap without reopening FAIL-N n=16. Unmerged stacked PR #52 on #51. Not a trading edge."
+  },
+  "pr": 52,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/52",
+  "sha": "6614d3899f21a6a6ce82427b337c58c9bd88e693"
+}

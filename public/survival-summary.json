@@ -3,13 +3,13 @@
   "paperResearchOnly": true,
   "notATradingEdge": true,
   "updated": "2026-12-29",
-  "tested": 163,
-  "scored": 144,
+  "tested": 177,
+  "scored": 157,
   "statusCounts": {
-    "FALSIFIED": 51,
-    "FAIL-N": 9,
-    "UNSCORED": 19,
-    "PASS": 84
+    "FALSIFIED": 56,
+    "FAIL-N": 11,
+    "UNSCORED": 20,
+    "PASS": 90
   },
   "conservativeHolm": 0,
   "conservativeBh": 0,

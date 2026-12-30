@@ -1,0 +1,29 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "kalshi-poly-matched-binary-cross-venue-v1",
+  "name": "Kalshi vs Polymarket matched-binary comparison",
+  "title": "Kalshi vs Polymarket matched-binary FAIL-N (max Jaccard 0.1429)",
+  "n": 0,
+  "n_target": 1,
+  "n_holdout": 0,
+  "effect": 0.1429,
+  "effect_unit": "jaccard",
+  "ci": null,
+  "verdict": "FAIL-N",
+  "power_badge": "FAIL-N",
+  "power_verdict": "FAIL-N",
+  "methods": [],
+  "spec_hash": "275808ab81bea81f7e42afe6b000b1457cbfa05614cba2cc1004729ac466cd79",
+  "hash_chain": "n/a",
+  "independent_verifier_count": 1,
+  "sealed_holdout": true,
+  "holdout": {
+    "note": "FAIL-N. Frozen spec sha256:275808ab… sealed before any gap-size look. Keyless snapshot 2026-12-29 6:12 PM MT: Kalshi 400 / Polymarket 400 / candidates 0 / identity n=0 / survive 0. Max Jaccard 0.1429 below the frozen 0.55 floor. No fee-adjusted gap to score. Mini replay n=3 identity, 0 survive, NO_GAP unscored. Frozen 556 DEV untouched. Sealed holdout 2026-11-10 ≤ t < 2026-11-24 UTC untouched. Unmerged stacked PR #22 on #20. Not a trading edge."
+  },
+  "pr": 22,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/22",
+  "sha": "7e23e292ea86f31ec11ae7bd66bd0fbebe1915e2",
+  "hypothesis": "Volume-ranked Kalshi and Polymarket binaries match on resolution rules above Jaccard 0.55 so an after-fee taker/taker gap can be scored."
+}

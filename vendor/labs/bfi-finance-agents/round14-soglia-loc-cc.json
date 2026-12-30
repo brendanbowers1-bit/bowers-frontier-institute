@@ -1,0 +1,118 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-agents#14 PR body. Family A horizon-adaptive median-curve MCS. Family B RV-CAViaR clustered tails. Family C adversarial HML locked VOL_PERSISTENCE_ONLY. Metric hash 9fa9a085c5ef6f83c463e9cb14b9ca4324ce91cfac06525f947abed81821c4de. SPEC 79c9b208ee0c23fe389d1ef7b3ff9057674917b6212921d6f3984d223988a2a0. Seed 20261222. Family B genuine_null stays out of grand-joint. genuine_null published stays 2. Not a trading edge.",
+  "pr": 14,
+  "sha": "598e3fc7eb0bbdf4346648dfa4706da0007ac589",
+  "hypotheses": [
+    {
+      "id": "soglia-fx-horizon-median-curve-v1",
+      "title": "Horizon-adaptive robust-location curve MCS (shortest window at 10d/20d)",
+      "lab": "bfi-finance-agents",
+      "pr": 14,
+      "sha": "598e3fc7eb0bbdf4346648dfa4706da0007ac589",
+      "spec_hash": "79c9b208ee0c23fe389d1ef7b3ff9057674917b6212921d6f3984d223988a2a0",
+      "predecessorId": "soglia-fx-median60-har-v1",
+      "verifyCommand": "python3 -m pytest -q tests/test_soglia_fx_horizon_median_curve.py",
+      "methods": ["Holm", "BH", "RW"],
+      "n": 84,
+      "n_target": 84,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "G10 MCS 1d={median-120} 5d={median-60} 10d={median-5} 20d={median-5}. #13's 20d {median-12} win was the shortest window in that race. Once median-5 is admitted, the shortest window still wins at 10d/20d; 1d/5d still prefer a long location window. Holm/BH/RW 22/36/11. Trim/HL never enter MCS. Jump-robust location, not a trading book. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "g10_mcs_20d": "median-5",
+          "g10_mcs_5d": "median-60",
+          "holm_bh_rw": "22/36/11"
+        },
+        "n": 84,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "A horizon-adaptive robust-location curve explains which rolling median sits in MCS.",
+      "holdout": "Unmerged stacked PR #14 on #13. SPEC hashed before scoring. Paper/research only; not a trading edge.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "soglia-fx-caviar-cc-cluster-v1",
+      "title": "RV-CAViaR clustered-tail pinball 0/0/0 (q90 first joint diagnostic pass)",
+      "lab": "bfi-finance-agents",
+      "pr": 14,
+      "sha": "598e3fc7eb0bbdf4346648dfa4706da0007ac589",
+      "spec_hash": "79c9b208ee0c23fe389d1ef7b3ff9057674917b6212921d6f3984d223988a2a0",
+      "predecessorId": "soglia-fx-gjr-fhs-msgarch-v1",
+      "verifyCommand": "python3 -m pytest -q tests/test_soglia_fx_caviar_cc.py",
+      "methods": ["Holm", "BH", "RW"],
+      "n": 8,
+      "n_target": 8,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "FALSIFIED",
+        "labVerdict": "fail",
+        "note": "Holm/BH/RW 0/0/0 on pinball vs expanding uncond. RV-CAViaR q90 is the first joint UC+CC+DQ+AS-Z2 diagnostic pass; q95 CC still rejects. Median-vol and EVT-POT still fail CC. Genuine_null cells stay out of grand-joint. Not a trading book.",
+        "metrics": {
+          "holm_bh_rw": "0/0/0",
+          "q90_joint_diagnostic": "pass",
+          "out_of_grand_joint": true
+        },
+        "n": 8,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "RV-CAViaR or EVT-POT pinball beats expanding uncond after Holm on clustered FX tails.",
+      "holdout": "Unmerged stacked PR #14 on #13. Family B genuine_null stays out of grand-joint. genuine_null published stays 2. Not a trading edge.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "soglia-fx-hml-vol-persistence-v1",
+      "title": "Adversarial HML locked VOL_PERSISTENCE_ONLY",
+      "lab": "bfi-finance-agents",
+      "pr": 14,
+      "sha": "598e3fc7eb0bbdf4346648dfa4706da0007ac589",
+      "spec_hash": "79c9b208ee0c23fe389d1ef7b3ff9057674917b6212921d6f3984d223988a2a0",
+      "predecessorId": "soglia-fx-rv20-hml-volnorm-v1",
+      "verifyCommand": "python3 -m pytest -q tests/test_soglia_fx_hml_vol_persistence.py",
+      "methods": ["Holm", "BH", "RW"],
+      "n": 14,
+      "n_target": 14,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Locked VOL_PERSISTENCE_ONLY. Unsigned strict t-1, +1d lag, vol-norm strict t-1, and non-overlapping 5d Holm-reject 8/8/8. Signed lead0/lag1/lag2 / 10–20 bp costs do not. G10 signed lead0 −0.594 bp. The IR ~9–11 is unsigned vol clustering, not a directional book. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "lock": "VOL_PERSISTENCE_ONLY",
+          "unsigned_holm": "8/8/8",
+          "signed_lead0_bp": -0.59411369
+        },
+        "n": 14,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "Adversarial HML lookahead and tradability survive as a directional book after costs.",
+      "holdout": "Unmerged stacked PR #14 on #13. VOL_PERSISTENCE_ONLY. Not a trading edge.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    }
+  ]
+}
