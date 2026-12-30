@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 
@@ -7,6 +8,8 @@ const hypothesesPath = join(root, "data/research/hypotheses.json");
 const falsificationPath = join(root, "data/research/falsification.json");
 const pagesHost = "https://brendanbowers1-bit.github.io/bowers-frontier-institute";
 const skipHosts = new Set(["fonts.googleapis.com", "fonts.gstatic.com"]);
+const STALE_DAYS = 90;
+const STALE_MS = STALE_DAYS * 24 * 60 * 60 * 1000;
 const failures = [];
 const checked = new Set();
 
@@ -39,19 +42,30 @@ for (const item of falsification.hypotheses ?? []) {
   }
 }
 
+try {
+  const sitemap = await readFile(join(root, "public/sitemap.xml"), "utf8");
+  for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    urls.add(match[1].trim());
+  }
+} catch {
+  failures.push("public/sitemap.xml is missing");
+}
+
 for (const href of urls) {
   await checkHref(href);
 }
 
+await checkStalePages();
+
 if (failures.length > 0) {
-  console.error("Broken-link check failed:");
+  console.error("Broken-link / stale-content check failed:");
   for (const failure of failures) {
     console.error(`- ${failure}`);
   }
   process.exit(1);
 }
 
-console.log(`Broken-link check passed (${urls.size} unique hrefs).`);
+console.log(`Broken-link and stale-content check passed (${urls.size} unique hrefs; pages newer than ${STALE_DAYS} days).`);
 
 async function checkHref(href) {
   if (!href || href.startsWith("javascript:") || href.startsWith("mailto:") || href.startsWith("data:")) {
@@ -207,4 +221,42 @@ async function fetchStatus(url, attempt = 0) {
 
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function checkStalePages() {
+  const now = Date.now();
+  const pages = [
+    "index.html",
+    "research.html",
+    "falsification.html",
+    "methods.html",
+    "falsified.html",
+    "public/trades.html",
+    "public/research-status.html",
+    "public/robots.txt",
+    "public/sitemap.xml",
+  ];
+  for (const relative of pages) {
+    const full = join(root, relative);
+    if (!(await exists(full))) {
+      failures.push(`${relative} is missing`);
+      continue;
+    }
+    let epoch;
+    try {
+      epoch = Number(execFileSync("git", ["log", "-1", "--format=%ct", "--", relative], { encoding: "utf8" }).trim());
+    } catch {
+      failures.push(`${relative} has no git history for the stale-content check`);
+      continue;
+    }
+    if (!Number.isFinite(epoch) || epoch <= 0) {
+      failures.push(`${relative} has no git commit timestamp`);
+      continue;
+    }
+    const ageMs = now - epoch * 1000;
+    if (ageMs > STALE_MS) {
+      const days = Math.floor(ageMs / (24 * 60 * 60 * 1000));
+      failures.push(`${relative} last updated ${days} days ago (limit ${STALE_DAYS})`);
+    }
+  }
 }
