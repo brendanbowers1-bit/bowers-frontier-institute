@@ -1,0 +1,35 @@
+{
+  "iteration": 621,
+  "construction": "hilbert_norm_crosscheck",
+  "methods": {
+    "norm_A": "is_q_norm exhaustive search",
+    "norm_B": "Hilbert-symbol product (-d, n)_p",
+    "rank_A": "stdlib integer_rank",
+    "rank_B": "sympy Matrix.rank"
+  },
+  "n_catalogue": 15,
+  "n_agreements": 15,
+  "all_norms_agree": true,
+  "all_ranks_agree": true,
+  "residue_obstruction_misses": {
+    "d": 2,
+    "n": 10,
+    "prime": null,
+    "still_nonsplit": true
+  },
+  "sage_used": false,
+  "pari_used": false,
+  "magma_used": false,
+  "remaining_untouched": true,
+  "lab_cycle": false,
+  "cycle_constructed": false,
+  "mw_rank_proved_zero": false,
+  "algebraicity_weil_22": "open",
+  "unrestricted_HC": "open",
+  "regression": {
+    "S3xS3": 103,
+    "S3xS3xP1": 123,
+    "FxF": 404,
+    "S3xF": 202
+  }
+}
