@@ -8,6 +8,7 @@ import {
   isFalsifiedPath,
   isMethodsPath,
   isResearchPath,
+  isStatusPath,
   missingMessageKeys,
   SUPPORTED_LOCALES,
   translate,
@@ -71,4 +72,12 @@ test("falsified path detection covers Pages and preview URLs", () => {
   assert.equal(isFalsifiedPath("/bowers-frontier-institute/falsified.html/"), true);
   assert.equal(isFalsifiedPath("/falsification.html"), false);
   assert.equal(isFalsifiedPath("/"), false);
+});
+
+test("research status path detection covers Pages and preview URLs", () => {
+  assert.equal(isStatusPath("/research-status.html"), true);
+  assert.equal(isStatusPath("/bowers-frontier-institute/research-status.html"), true);
+  assert.equal(isStatusPath("/bowers-frontier-institute/research-status.html/"), true);
+  assert.equal(isStatusPath("/research.html"), false);
+  assert.equal(isStatusPath("/"), false);
 });

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "paperResearchOnly": true,
+  "notATradingEdge": true,
+  "noLiveOrders": true,
+  "noRealFunds": true,
+  "noExchangeApiKeys": true,
+  "noTradingSignals": true,
+  "generatedFrom": {
+    "researchUpdated": "2026-12-22",
+    "falsificationUpdated": "2026-12-29"
+  },
+  "research": 160,
+  "falsification": 177,
+  "claimsTested": 160,
+  "falsified": 56,
+  "open": 20,
+  "failN": 11,
+  "pass": 90,
+  "statusCounts": {
+    "FALSIFIED": 56,
+    "FAIL-N": 11,
+    "UNSCORED": 20,
+    "PASS": 90
+  },
+  "researchBadges": {
+    "FALSIFIED": 50,
+    "FAIL-N": 7,
+    "UNSCORED": 15,
+    "PASS": 56,
+    "OPEN": 32
+  },
+  "genuineNullPublished": 2,
+  "disclaimer": "Live counts from the pinned research and falsification registries at deploy time. PASS is a pre-registered statistical gate only. Not a trading edge. No live orders."
+}

@@ -238,6 +238,8 @@ try {
     "falsification.html",
     "methods.html",
     "falsified.html",
+    "research-status.html",
+    "research-status.json",
     "trades.html",
     "registry.json",
     "registry.csv",

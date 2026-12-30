@@ -11,7 +11,7 @@ test("Lighthouse locks 3-run medians at 1.00 on every category and every page", 
   assert.equal(config.ci.assert.assertions["categories:best-practices"][1].minScore, 1);
   assert.equal(config.ci.assert.assertions["categories:seo"][1].minScore, 1);
   const urls = config.ci.collect.url;
-  for (const path of ["/", "/research.html", "/falsification.html", "/methods.html", "/falsified.html", "/trades.html"]) {
+  for (const path of ["/", "/research.html", "/falsification.html", "/methods.html", "/falsified.html", "/trades.html", "/research-status.html"]) {
     assert.equal(urls.includes(path), true, `missing ${path}`);
   }
 });
@@ -29,7 +29,7 @@ test("Mobile Lighthouse locks 3-run medians on every page without relaxing deskt
   assert.equal(mobile.ci.assert.assertions["categories:best-practices"][1].minScore, 1);
   assert.equal(mobile.ci.assert.assertions["categories:seo"][1].minScore, 1);
   const urls = mobile.ci.collect.url;
-  for (const path of ["/", "/research.html", "/falsification.html", "/methods.html", "/falsified.html", "/trades.html"]) {
+  for (const path of ["/", "/research.html", "/falsification.html", "/methods.html", "/falsified.html", "/trades.html", "/research-status.html"]) {
     assert.equal(urls.includes(path), true, `mobile missing ${path}`);
   }
   const script = await readFile("scripts/check-lighthouse.mjs", "utf8");
