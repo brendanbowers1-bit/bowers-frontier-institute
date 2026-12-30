@@ -1,0 +1,45 @@
+{
+  "iteration": 620,
+  "construction": "wk_kuneth_support",
+  "lemma": "For d in {1,2,3,5,7,11}, every nonzero coordinate of both spanning 4-vectors of W_K is a (1,1,1,1) K\u00fcnneth summand; projection to any omitted-factor span is zero; each vector has exactly 8 nonzero terms. Exhaustive bound C(8,4)=70.",
+  "fields": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    11
+  ],
+  "n_terms": 8,
+  "search_bound": 70,
+  "all_full_support": true,
+  "proj_zero": true,
+  "counterexample_found": false,
+  "vectors_scanned": 840,
+  "hom_cups_also_full_support": true,
+  "separates_remaining_from_disc1": false,
+  "proved": [
+    "four-factor support of W_K for d=1,2,3,5,7,11",
+    "projection to any 3-factor (or smaller) span is zero",
+    "exactly 8 nonzero terms per spanning vector",
+    "exhaustive counterexample search over 70 monomials finds none"
+  ],
+  "not_proved": [
+    "algebraicity of remaining W_K",
+    "a distinction between remaining members and Q(i) disc 1 (Hom-cups also have full support)",
+    "unrestricted rational Hodge conjecture",
+    "disc-64 MW=0"
+  ],
+  "remaining_untouched": true,
+  "lab_cycle": false,
+  "cycle_constructed": false,
+  "mw_rank_proved_zero": false,
+  "algebraicity_weil_22": "open",
+  "unrestricted_HC": "open",
+  "regression": {
+    "S3xS3": 103,
+    "S3xS3xP1": 123,
+    "FxF": 404,
+    "S3xF": 202
+  }
+}

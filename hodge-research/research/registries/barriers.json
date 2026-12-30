@@ -241,6 +241,16 @@
       "still_works_for": "the numerical Hodge data of the new family, stored as a CI certificate",
       "consequence": "the new family is not a remaining W_K cycle and does not prove unrestricted Hodge or disc-64 MW=0",
       "counterexample_to_HC": false
+    },
+    {
+      "id": "wk-kuneth-support-not-a-cycle",
+      "iteration": 620,
+      "claimed_analogue": "Four-factor Künneth support of W_K produces an algebraic cycle on a remaining Weil fourfold, or separates remaining members from Q(i) disc 1",
+      "tested_on": "weil_plane for d=1,2,3,5,7,11; Hom-cups of disc 1; exhaustive search over C(8,4)=70 monomials",
+      "result": "every nonzero monomial uses all four elliptic factors; 8 terms; projection to any omitted-factor span is zero; Hom-cups of disc 1 have the same support; no omitted-factor counterexample in 840 scanned entries",
+      "still_works_for": "ruling out a naive product class pulled back from a proper factor of E^4",
+      "consequence": "the lemma is not a remaining W_K cycle and does not prove unrestricted Hodge or disc-64 MW=0",
+      "counterexample_to_HC": false
     }
   ]
 }

@@ -1,3 +1,27 @@
+# Checkpoint 620
+
+Date: 29 December 2026 (America/Denver).
+
+## Künneth four-factor support of \(W_K\)
+
+Lemma: for \(d\in\{1,2,3,5,7,11\}\), every nonzero coordinate of both
+spanning 4-vectors of \(W_K\) uses all four elliptic factors; each
+vector has exactly 8 nonzero terms; projection onto any omitted-factor
+span is zero. Exhaustive search over \(C(8,4)=70\) monomials
+(\(840\) vector-entries) finds no counterexample. Hom-cups of
+\(\mathbb Q(i)\) disc 1 have the same support, so the lemma does
+**not** algebraize remaining \(W_K\) and does not separate remaining
+members from disc 1. No lab cycle. Disc-64 MW=0 not proved. Locks
+103 / 123 / 404 / 202. Unrestricted Hodge open. `HC-619` and
+`HC-620-wk-kuneth-support` stay open. Next:
+`HC-621-hilbert-norm-crosscheck`.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_620.py
+```
+
 # Checkpoint 619
 
 Date: 29 December 2026 (America/Denver).

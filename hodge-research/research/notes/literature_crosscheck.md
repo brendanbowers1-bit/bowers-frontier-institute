@@ -4,7 +4,7 @@ Date: 29 December 2026 (America/Denver). Research only. The unrestricted
 rational Hodge conjecture is not claimed.
 
 Machine lock: `research/registries/literature_crosscheck.json`, checked
-by `verify_619.py` (and still by `verify_613.py` through `verify_618.py`).
+by `verify_620.py` (and still by `verify_613.py` through `verify_619.py`).
 
 ## How to read this table
 

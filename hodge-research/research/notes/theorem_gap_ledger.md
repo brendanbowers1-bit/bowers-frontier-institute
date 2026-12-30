@@ -4,7 +4,7 @@ Date: 29 December 2026 (America/Denver). Research only. The unrestricted
 rational Hodge conjecture is not claimed. No algebraic cycle is constructed
 on a remaining Weil fourfold.
 
-Machine lock: `research/scripts/verify_619.py`.
+Machine lock: `research/scripts/verify_620.py`.
 
 The three remaining members are abelian fourfolds of Weil type
 
@@ -63,6 +63,7 @@ distinct invariants.
 | Higher-disc CM abelian fourfolds \(\mathbb Q(\sqrt{-7})\) disc 3, \(\mathbb Q(\sqrt{-11})\) disc 2 | **verified computational lemma** | rank 2 type (2,2); residue primes 3, 11; Hom-cups miss; **not a lab cycle** |
 | Higher Hermitian discs 7 / 13 / 8 of \(\mathbb Q(i)\) / \(\mathbb Q(\sqrt{-2})\) / \(\mathbb Q(\sqrt{-5})\) | **verified computational lemma** | non-split; Hom-cups of \(E^4\) still hit only \(\mathbb Q(i)\); algebraicity on a generic member **open** |
 | Disc-4 K3 product Hodge counts | **verified computational lemma** | \(D_4\times D_4=200\), \(D_4\times S_3=142\), \(D_4\times F=282\); algebraic lower bound 198 on the square by Lefschetz (1,1); extra 2 Hom classes **not proved algebraic** |
+| Künneth four-factor support of \(W_K\) | **verified computational lemma** | 8 terms, all four elliptic factors, projection zero; exhaustive bound 70; Hom-cups of disc 1 have the same support; **not a lab cycle** |
 | Unrestricted rational Hodge conjecture | **open** | never claimed |
 
 ## Exact open gaps

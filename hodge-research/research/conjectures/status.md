@@ -29,6 +29,16 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 620
+
+Künneth four-factor support lemma for \(W_K\): \(d=1,2,3,5,7,11\),
+exactly 8 nonzero terms, projection to any omitted factor is zero,
+exhaustive bound \(C(8,4)=70\), no counterexample. Hom-cups of disc 1
+have the same support; remaining \(W_K\) is **not** a lab cycle.
+`HC-619` and `HC-620-wk-kuneth-support` stay **open**. Pre-registered
+next test `HC-621-hilbert-norm-crosscheck`. Details in
+`research/proofs/iteration_620_wk_kuneth_support.md`.
+
 ## Computed in iteration 619
 
 New Weil members \(\mathbb Q(\sqrt{-7})\) disc 3 (residue 3) and
