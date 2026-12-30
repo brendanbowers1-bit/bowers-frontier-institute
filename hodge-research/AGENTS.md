@@ -91,6 +91,8 @@ a published theorem.
   of disc 1 have the same support, so this does **not** produce a cycle.
   Magma-free cross-check: exhaustive `is_q_norm` agrees with the Hilbert
   product on 15 pairs; `integer_rank` agrees with sympy `Matrix.rank`.
+  Gap map: three unsolved targets ranked by tractability (disc-64 second
+  charpoly, disc-2500 D11 height-625, remaining \(W_K\) cycle).
 
 ## Not settled
 
@@ -108,7 +110,8 @@ a published theorem.
   `HC-619-disc64-second-charpoly-wk-cycle`,
   `HC-620-wk-kuneth-support`,
   `HC-621-hilbert-norm-crosscheck`,
-  `HC-622-hodge-gap-map`). Schoen
+  `HC-622-hodge-gap-map`,
+  `HC-623-disc64-second-charpoly-wk-cycle`). Schoen
   applies to \(\mathbb Q(\sqrt{-3})\) by citation only. The general
   Weil fourfold remains open
   (`research/registries/preregistration_604.json`).
@@ -138,6 +141,7 @@ python3 research/scripts/verify_618.py
 python3 research/scripts/verify_619.py
 python3 research/scripts/verify_620.py
 python3 research/scripts/verify_621.py
+python3 research/scripts/verify_622.py
 ```
 
 must exit 0. New claims need a new verifier that fails on a false assertion.

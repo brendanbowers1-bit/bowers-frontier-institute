@@ -29,6 +29,15 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 622
+
+Literature-grounded Hodge gap map: known cases versus lab
+reproductions, with three unsolved targets ranked by tractability
+(disc-64 second charpoly, disc-2500 D11 height-625, remaining \(W_K\)
+cycle). Not a cycle. `HC-619`–`HC-622` stay **open**. Pre-registered
+next test `HC-623-disc64-second-charpoly-wk-cycle`. Details in
+`research/notes/hodge_gap_map.md`.
+
 ## Computed in iteration 621
 
 Magma-free dual-method CI: exhaustive `is_q_norm` agrees with the
