@@ -1,0 +1,17 @@
+{
+  "id": "HC-621-hilbert-norm-crosscheck",
+  "title": "Independent Magma-free cross-check: exhaustive Q-norm search versus Hilbert-symbol product, and stdlib integer_rank versus sympy Matrix.rank",
+  "variety": "Hermitian discs of Weil fourfolds Q(sqrt(-d)) and Weil planes W_K in ∧^4 H^1(E^4)",
+  "class": "agreement of two independent methods on split/non-split and on rank(W_K)=2",
+  "in_divisor_span": false,
+  "cycle_constructed": false,
+  "algebraicity": "open",
+  "counterexample_to_HC": false,
+  "status": "open",
+  "attempt": "Pre-registered after iteration 620 proved the Künneth four-factor support lemma for W_K (d=1,2,3,5,7,11): every nonzero monomial uses all four elliptic factors, projection to any omitted-factor span is zero, exhaustive search over C(8,4)=70 finds no counterexample. Hom-cups of Q(i) disc 1 have the same support, so the lemma does not algebraize remaining W_K. Disc-64 MW=0 is not proved. HC-619 and HC-620 stay open.",
+  "next_methods": [
+    "Compare is_q_norm exhaustive search to the global Hilbert-symbol product (a,b)_p for a=-d, b=det, Magma-free",
+    "Compare integer_rank of Weil planes to sympy Matrix.rank on the same 4-vectors",
+    "Lock a CI test that both pairs of methods agree on the catalogue, including the even-kernel case (d,n)=(2,10) where residue_obstruction misses a prime"
+  ]
+}
