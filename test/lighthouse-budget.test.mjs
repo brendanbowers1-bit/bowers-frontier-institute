@@ -10,6 +10,8 @@ test("Lighthouse locks 3-run medians at 1.00 on every category and every page", 
   assert.equal(config.ci.assert.assertions["categories:accessibility"][1].minScore, 1);
   assert.equal(config.ci.assert.assertions["categories:best-practices"][1].minScore, 1);
   assert.equal(config.ci.assert.assertions["categories:seo"][1].minScore, 1);
+  assert.equal(config.ci.assert.assertions["largest-contentful-paint"][1].maxNumericValue, 2500);
+  assert.equal(config.ci.assert.assertions["cumulative-layout-shift"][1].maxNumericValue, 0.1);
   const urls = config.ci.collect.url;
   for (const path of ["/", "/research.html", "/falsification.html", "/methods.html", "/falsified.html", "/trades.html", "/research-status.html"]) {
     assert.equal(urls.includes(path), true, `missing ${path}`);
@@ -25,6 +27,10 @@ test("Mobile Lighthouse locks 3-run medians on every page without relaxing deskt
   assert.equal(mobile.ci.assert.aggregationMethod, "median");
   assert.equal(mobile.ci.assert.assertions["categories:performance"][1].minScore, 0.95);
   assert.equal(desktop.ci.assert.assertions["categories:performance"][1].minScore, 1);
+  assert.equal(desktop.ci.assert.assertions["largest-contentful-paint"][1].maxNumericValue, 2500);
+  assert.equal(desktop.ci.assert.assertions["cumulative-layout-shift"][1].maxNumericValue, 0.1);
+  assert.equal(mobile.ci.assert.assertions["largest-contentful-paint"][1].maxNumericValue, 4000);
+  assert.equal(mobile.ci.assert.assertions["cumulative-layout-shift"][1].maxNumericValue, 0.1);
   assert.equal(mobile.ci.assert.assertions["categories:accessibility"][1].minScore, 1);
   assert.equal(mobile.ci.assert.assertions["categories:best-practices"][1].minScore, 1);
   assert.equal(mobile.ci.assert.assertions["categories:seo"][1].minScore, 1);
@@ -40,7 +46,7 @@ test("Mobile Lighthouse locks 3-run medians on every page without relaxing deskt
 
 test("Playwright CI keeps named axe and mobile visual snapshot jobs", async () => {
   const yaml = await readFile(".github/workflows/ci.yml", "utf8");
-  assert.match(yaml, /Lighthouse 3-run medians \(desktop then mobile\)/);
+  assert.match(yaml, /Lighthouse 3-run medians \(desktop then mobile; LCP\/CLS budgets\)/);
   assert.ok(
     yaml.indexOf("npx playwright install") < yaml.indexOf("npm run check:lighthouse"),
     "Lighthouse must run after Playwright so Chromium is warm on a busy runner",
@@ -54,4 +60,13 @@ test("Playwright CI keeps named axe and mobile visual snapshot jobs", async () =
   const a11y = await readFile("e2e/a11y.spec.js", "utf8");
   assert.match(a11y, /expectNoAxeViolations/);
   assert.match(a11y, /toEqual\(\[\]\)/);
+});
+
+test("JS/CSS byte budgets stay in Frontend CI so the Lighthouse floor cannot regress silently", async () => {
+  const budget = await readFile("scripts/check-bundle-budget.mjs", "utf8");
+  assert.match(budget, /MAX_JS_BYTES = 1_490_000/);
+  assert.match(budget, /MAX_CSS_BYTES = 250_000/);
+  const yaml = await readFile(".github/workflows/ci.yml", "utf8");
+  assert.match(yaml, /npm run check:budget/);
+  assert.match(yaml, /npm run check:lighthouse/);
 });

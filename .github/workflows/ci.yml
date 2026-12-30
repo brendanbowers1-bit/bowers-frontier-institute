@@ -77,7 +77,7 @@ jobs:
         run: npm run test:visual
       - name: Playwright e2e
         run: npm run test:e2e
-      - name: Lighthouse 3-run medians (desktop then mobile)
+      - name: Lighthouse 3-run medians (desktop then mobile; LCP/CLS budgets)
         run: npm run check:lighthouse
 
   currency-hedge-llm:
