@@ -31,7 +31,8 @@ for Weil planes of Q(sqrt(-7)) / Q(sqrt(-11)) and numerical Hodge
 counts of disc-4 K3 products, and `wk_kuneth_support` for the
 four-factor Künneth support lemma on W_K, and
 `hilbert_norm_crosscheck` for the Magma-free Hilbert-versus-exhaustive
-norm agreement test.
+norm agreement test, and `hodge_gap_map` for the literature-grounded
+gap map with three tractability-ranked unsolved targets.
 """
 
 from .product_formula import (

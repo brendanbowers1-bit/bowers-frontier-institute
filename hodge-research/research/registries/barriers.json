@@ -261,6 +261,16 @@
       "still_works_for": "independent certification of the lab's split/non-split table and of rank(W_K)=2",
       "consequence": "the cross-check is not a remaining W_K cycle and does not prove unrestricted Hodge or disc-64 MW=0",
       "counterexample_to_HC": false
+    },
+    {
+      "id": "hodge-gap-map-not-a-cycle",
+      "iteration": 622,
+      "claimed_analogue": "A literature gap map of known Hodge cases algebraizes remaining W_K or proves unrestricted Hodge",
+      "tested_on": "research/notes/hodge_gap_map.md and the JSON certificate of three tractability-ranked targets",
+      "result": "the map records lab reproductions 103/123/404/202 / Hom-cups disc 1 / disc-4 MW=0, citations for Schoen/Markman/Moonen–Zarhin, and ranks disc-64 second charpoly, D11 height-625, and remaining W_K as open",
+      "still_works_for": "orienting the next computational attack without overclaiming",
+      "consequence": "the gap map is not a remaining W_K cycle and does not prove unrestricted Hodge or disc-64 MW=0",
+      "counterexample_to_HC": false
     }
   ]
 }

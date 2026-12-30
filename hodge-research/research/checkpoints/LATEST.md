@@ -1,3 +1,24 @@
+# Checkpoint 622
+
+Date: 29 December 2026 (America/Denver).
+
+## Literature-grounded Hodge gap map
+
+Known Hodge cases (Lefschetz (1,1), Moonen–Zarhin, Schoen, Markman,
+Fermat/Shioda, K3 products) versus lab reproductions (103 / 123 / 404
+/ 202, Hom-cups disc 1, disc-4 MW=0). Three unsolved targets ranked
+by tractability: (1) disc-64 second Weil polynomial / van Luijk
+two-prime; (2) disc-2500 \(D_{11}\) height-625 section; (3) remaining
+\(W_K\) cycle. The gap map is not a cycle. Disc-64 MW=0 not proved.
+Locks 103 / 123 / 404 / 202. Unrestricted Hodge open. `HC-619`–`HC-622`
+stay open. Next: `HC-623-disc64-second-charpoly-wk-cycle`.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_622.py
+```
+
 # Checkpoint 621
 
 Date: 29 December 2026 (America/Denver).

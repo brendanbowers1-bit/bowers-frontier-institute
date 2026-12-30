@@ -1,0 +1,57 @@
+{
+  "iteration": 622,
+  "construction": "hodge_gap_map",
+  "gap_map": "research/notes/hodge_gap_map.md",
+  "lab_reproduced": [
+    "S3xS3=103",
+    "S3xS3xP1=123",
+    "FxF=404",
+    "S3xF=202",
+    "Hom-cups Q(i) disc 1",
+    "disc-4 MW=0"
+  ],
+  "not_reproduced": [
+    "Schoen cycle",
+    "Markman K3^[2] disc-1 cycle",
+    "remaining W_K algebraicity",
+    "disc-64 MW=0",
+    "disc-2500 height-625 section"
+  ],
+  "targets_ranked_by_tractability": [
+    {
+      "rank": 1,
+      "id": "disc64-second-charpoly",
+      "title": "disc-64 second Weil polynomial / van Luijk two-prime",
+      "tractability": "highest",
+      "proves_if_success": "rho_geom=14 and MW=0 of this model, only if the two-prime test fires",
+      "does_not_prove": ["unrestricted Hodge", "remaining W_K"]
+    },
+    {
+      "rank": 2,
+      "id": "disc2500-d11-height-625",
+      "title": "disc-2500 D11 height-625 section",
+      "tractability": "medium",
+      "proves_if_success": "an elliptic K3 of NS disc 2500 with MW rank 1",
+      "does_not_prove": ["remaining W_K", "unrestricted Hodge", "disc-64 MW=0"]
+    },
+    {
+      "rank": 3,
+      "id": "remaining-wk-cycle",
+      "title": "algebraic cycle spanning remaining W_K on Q(sqrt(-5)) disc 2",
+      "tractability": "lowest of the three",
+      "proves_if_success": "Hodge for the three remaining Weil fourfolds",
+      "does_not_prove": ["unrestricted Hodge", "disc-64 MW=0"]
+    }
+  ],
+  "locked_counts": {
+    "S3xS3": 103,
+    "S3xS3xP1": 123,
+    "FxF": 404,
+    "S3xF": 202
+  },
+  "lab_cycle": false,
+  "cycle_constructed": false,
+  "mw_rank_proved_zero": false,
+  "algebraicity_weil_22": "open",
+  "unrestricted_HC": "open"
+}
