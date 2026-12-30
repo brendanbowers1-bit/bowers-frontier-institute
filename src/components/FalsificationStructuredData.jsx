@@ -1,5 +1,13 @@
 import registry from "../../data/research/falsification.json";
-import { CITATION_AUTHOR, FALSIFICATION_URL, REGISTRY_URL, REPO_URL, SITE_ORIGIN } from "../lib/citations.js";
+import {
+  CITATION_AUTHOR,
+  FALSIFICATION_URL,
+  ORG_ID,
+  organizationNode,
+  REGISTRY_URL,
+  REPO_URL,
+  SITE_ORIGIN,
+} from "../lib/citations.js";
 
 const IMAGE = `${SITE_ORIGIN}/social-card.png`;
 
@@ -7,6 +15,7 @@ export function FalsificationStructuredData() {
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
         "@type": "ScholarlyArticle",
         "@id": `${FALSIFICATION_URL}#article`,
@@ -17,8 +26,8 @@ export function FalsificationStructuredData() {
         image: IMAGE,
         isAccessibleForFree: true,
         keywords: "paper research only, falsification registry, no trading edge, no trading signals",
-        author: { "@type": "Organization", name: CITATION_AUTHOR },
-        publisher: { "@type": "Organization", name: CITATION_AUTHOR, url: SITE_ORIGIN },
+        author: { "@id": ORG_ID },
+        publisher: { "@id": ORG_ID },
       },
       {
         "@type": "ResearchProject",

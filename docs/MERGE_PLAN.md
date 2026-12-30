@@ -6,7 +6,7 @@ Approve this chain in **one step**, then merge **bottom-up, one at a time**. Do 
 
 ## Safe merge order
 
-**Site stack (bowers-frontier-institute):** **#6 → #25 → #28 → #29 → #30 → #31 → #34 → #37 → #38 → #39 → #40 → #43 → #44 → #45 → #46 → #47 → #48 → #49 → #50 → #51 → #52 → #53 → #54 → #55 → #56 → #59 → #60 → #62 → #63 → #65 → #68 → #70 → #72 → #74 → #76 → #78 → #80 → #82 → #83 → #85 → #86 → #87 (JS/CSS + LCP/CLS CI; desktop LH 1.00; stacked on #86). Do not grow #86.**
+**Site stack (bowers-frontier-institute):** **#6 → #25 → #28 → #29 → #30 → #31 → #34 → #37 → #38 → #39 → #40 → #43 → #44 → #45 → #46 → #47 → #48 → #49 → #50 → #51 → #52 → #53 → #54 → #55 → #56 → #59 → #60 → #62 → #63 → #65 → #68 → #70 → #72 → #74 → #76 → #78 → #80 → #82 → #83 → #85 → #86 → #87 → jsonld (Organization + ScholarlyArticle JSON-LD and sitemap/robots CI; stacked on #87). Do not grow #87.**
 
 **Finance lab stack (bfi-finance-lab), machine-verified from GitHub base refs:** **#4 → #5 → #6 → #8 → #9 → #10 → #11 → #12 → #13 → #14 → #15 → #16 → #17 → #18 → #19 → #20 → #21 → #22 → #23 → #24 → #25**, then a fork: **#25 → #27 → #28 → #29 → #31** (VRP OOS / idiosyncratic residual / Romano–Wolf ledger / Round 13 RW sensitivity and asymmetric VRP) and **#25 → #30 → #32 → #34 → #35** (Phase 147–150 academic suite and grand joint RW 6/41; #30 forks from #25, not from #29).
 
@@ -72,7 +72,8 @@ That is every open site-stack PR, including Round 13 **#70**, Round 14 **#72**, 
 | **#83** | Pin finance #54/#55 + Hodge #81 + arb #52/#53 + Kalshi #22 + SOGLIA #14; RETIRED filter + spec-before-score; schema/drift CI | **Medium.** Rebuilds vendor JSON, registries, visual snapshots. Keep open; stack parent. | Named #82 and the published LMW post-GFC FALSIFIED, CRPS repair 6/6, Iteration 617, carry FALSIFIED n=166, 10× FAIL-N RETIRED, matched-binary FAIL-N, and VOL_PERSISTENCE_ONLY. |
 | **#85** | Public Research status page generated from 160/177 registries at deploy time | **Low–medium.** New static page, nav, sitemap, LH URL, visual snapshots. Keep open; stack parent. | Named #83 and fail CI if counts drift. |
 | **#86** | Broken-link + 90-day stale-content CI | **Low.** Extends existing Frontend `check:links`. Keep open; stack parent. | Named #85. |
-| **#87** | JS/CSS byte budgets plus LCP/CLS Lighthouse assertions; desktop floor 1.00 | **Low.** Config + tests. | Last so it can name #86. Desktop 1.00 is already the CI floor. |
+| **#87** | JS/CSS byte budgets plus LCP/CLS Lighthouse assertions; desktop floor 1.00 | **Low.** Config + tests. Keep open; stack parent. | Named #86. Desktop 1.00 is already the CI floor. |
+| **jsonld** | Organization + ScholarlyArticle JSON-LD; sitemap/robots CI | **Low.** Metadata + check:jsonld. | Last so it can name #87. |
 
 ## Conflicts (why bottom-up is mandatory)
 
