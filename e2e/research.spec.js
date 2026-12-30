@@ -587,3 +587,26 @@ test("research and falsified explorers have zero console errors", async ({ page 
   await page.getByTestId("falsified-filter-method").selectOption("RW");
   expect(errors, errors.join("\n")).toEqual([]);
 });
+
+test("research status page matches pinned registry counts", async ({ page, request }) => {
+  const json = await request.get("/research-status.json");
+  expect(json.ok()).toBeTruthy();
+  const payload = await json.json();
+  expect(payload.research).toBe(160);
+  expect(payload.falsification).toBe(177);
+  expect(payload.falsified).toBe(56);
+  expect(payload.open).toBe(20);
+  expect(payload.paperResearchOnly).toBe(true);
+  expect(payload.notATradingEdge).toBe(true);
+
+  await page.goto("/research-status.html?lang=en", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: /Research status/i })).toBeVisible();
+  await expect(page.getByTestId("status-research-count")).toHaveText(String(payload.research));
+  await expect(page.getByTestId("status-falsification-count")).toHaveText(String(payload.falsification));
+  await expect(page.getByTestId("status-falsified-count")).toHaveText(String(payload.falsified));
+  await expect(page.getByTestId("status-open-count")).toHaveText(String(payload.open));
+  await expect(page.getByRole("navigation", { name: /Research/i }).getByRole("link", { name: "Status" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+});

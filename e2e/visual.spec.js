@@ -6,6 +6,7 @@ const pages = [
   { name: "falsification", path: "/falsification.html?lang=en", heading: /Falsification registry/i },
   { name: "methods", path: "/methods.html?lang=en", heading: /How results are scored/i },
   { name: "falsified", path: "/falsified.html?lang=en", heading: /What we falsified/i },
+  { name: "status", path: "/research-status.html?lang=en", heading: /Research status/i },
   { name: "trades", path: "/trades.html?lang=en", heading: /Trade board/i },
 ];
 

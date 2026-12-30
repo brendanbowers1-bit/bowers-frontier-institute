@@ -1008,7 +1008,7 @@ try {
   fail(`CSV/Atom export is missing or unreadable: ${error.message}`);
 }
 
-const htmlFiles = ["index.html", "research.html", "falsification.html", "methods.html", "falsified.html"];
+const htmlFiles = ["index.html", "research.html", "falsification.html", "methods.html", "falsified.html", "public/research-status.html"];
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   if (!html.includes('rel="canonical"')) {
@@ -1030,7 +1030,7 @@ if (!robots.includes("Sitemap:")) {
 }
 try {
   const sitemap = await readFile("public/sitemap.xml", "utf8");
-  for (const path of ["research.html", "falsification.html", "methods.html", "falsified.html", "registry.json", "registry.csv", "feed.xml", "replication-manifest.json", "replication-manifest.csv", "survival-summary.json"]) {
+  for (const path of ["research.html", "falsification.html", "methods.html", "falsified.html", "research-status.html", "research-status.json", "registry.json", "registry.csv", "feed.xml", "replication-manifest.json", "replication-manifest.csv", "survival-summary.json"]) {
     if (!sitemap.includes(path)) {
       fail(`sitemap.xml is missing ${path}.`);
     }

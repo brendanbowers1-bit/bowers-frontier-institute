@@ -108,6 +108,18 @@ try {
   if (hypotheses.noLiveFetchAtRuntime !== true || hypotheses.hypotheses?.length < 47) {
     throw new Error("Published hypotheses.json must be a pinned 47-hypothesis registry.");
   }
+  const statusPage = await fetchText(origin, `${basePath}/research-status.html`);
+  const statusJson = JSON.parse(await fetchText(origin, `${basePath}/research-status.json`));
+  if (!statusPage.includes('id="research-status"') || !statusPage.includes("<h1>Research status</h1>")) {
+    throw new Error("Published research-status.html is missing the status landmark.");
+  }
+  if (
+    statusJson.research !== hypotheses.hypotheses.length ||
+    !statusPage.includes(`data-research="${statusJson.research}"`) ||
+    !statusPage.includes(`data-falsification="${statusJson.falsification}"`)
+  ) {
+    throw new Error("Published research-status page drifted from the pinned registries.");
+  }
   const hodge = hypotheses.hypotheses.find((item) => item.id === "hodge-picard-bound");
   if (!hodge?.metrics?.[0]?.value?.includes("[10, 13]") || hodge.status !== "open" || hodge.n !== 9) {
     throw new Error("Published hypotheses.json is missing the Hodge Picard bound [10, 13] from PR #35.");

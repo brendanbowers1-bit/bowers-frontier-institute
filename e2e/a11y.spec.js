@@ -70,6 +70,16 @@ test("research filters meet WCAG 2.2 AA after domain and export controls", async
   await expectNoAxeViolations(page);
 });
 
+test("research status meets WCAG 2.2 AA with zero axe violations", async ({ page }) => {
+  await page.goto("/research-status.html?lang=en", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: /Research status/i })).toBeVisible({
+    timeout: 15_000,
+  });
+  await expect(page.getByTestId("status-research-count")).toHaveText("160");
+  await expect(page.getByTestId("status-falsification-count")).toHaveText("177");
+  await expectNoAxeViolations(page);
+});
+
 test("trades board meets WCAG 2.2 AA with zero axe violations", async ({ page }) => {
   await page.goto("/trades.html?lang=en", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: /Trade board/i })).toBeVisible({

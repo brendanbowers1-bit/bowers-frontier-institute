@@ -53,7 +53,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|research\\.html|falsification\\.html|methods\\.html|falsified\\.html|trades\\.html|health\\.json|registry\\.json|registry\\.schema\\.json|registry\\.csv|feed\\.xml|replication-manifest\\.json|replication-manifest\\.csv|survival-summary\\.json|sitemap\\.xml|robots\\.txt).*)",
+      "source": "/((?!api/|research\\.html|falsification\\.html|methods\\.html|falsified\\.html|research-status\\.html|research-status\\.json|trades\\.html|health\\.json|registry\\.json|registry\\.schema\\.json|registry\\.csv|feed\\.xml|replication-manifest\\.json|replication-manifest\\.csv|survival-summary\\.json|sitemap\\.xml|robots\\.txt).*)",
       "destination": "/index.html"
     }
   ]

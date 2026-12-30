@@ -9,7 +9,8 @@
         "/research.html",
         "/falsification.html",
         "/methods.html",
-        "/falsified.html"
+        "/falsified.html",
+        "/research-status.html"
       ],
       "settings": {
         "formFactor": "mobile",

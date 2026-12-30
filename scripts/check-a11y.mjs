@@ -109,6 +109,32 @@ if (!falsifiedHtml.includes('rel="canonical"')) {
   fail("falsified.html must include a canonical URL.");
 }
 
+const statusHtml = await readFile("public/research-status.html", "utf8");
+if (!statusHtml.includes('lang="en"')) {
+  fail("research-status.html must set html lang.");
+}
+if (!statusHtml.includes('name="viewport"')) {
+  fail("research-status.html must include a viewport meta tag.");
+}
+if (!statusHtml.includes("skip-link") || !statusHtml.includes('href="#research-status"')) {
+  fail("research-status.html must include a skip link to research status.");
+}
+if (statusHtml.includes("fonts.googleapis.com")) {
+  fail("Research status page must self-host fonts instead of Google Fonts.");
+}
+if (!statusHtml.includes("font-display: swap")) {
+  fail("Research status page web fonts must request font-display swap.");
+}
+if (!statusHtml.includes('property="og:image"') || !statusHtml.includes("og:image:alt")) {
+  fail("Research status page must include an Open Graph image with alt text.");
+}
+if (!statusHtml.includes("twitter:image:alt")) {
+  fail("Research status Twitter card must include image alt text.");
+}
+if (!statusHtml.includes('rel="canonical"')) {
+  fail("research-status.html must include a canonical URL.");
+}
+
 if (indexHtml.includes("fonts.googleapis.com")) {
   fail("Dashboard must self-host fonts instead of Google Fonts.");
 }

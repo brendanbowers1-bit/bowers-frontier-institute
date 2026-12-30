@@ -57,8 +57,8 @@ if (!wranglerConfig.includes('pages_build_output_dir = "dist"')) {
   fail("Cloudflare Pages wrangler.toml must publish dist.");
 }
 
-if (!vercelConfig.includes("falsification") || !vercelConfig.includes("methods") || !vercelConfig.includes("falsified")) {
-  fail("Vercel rewrites must keep falsification.html, methods.html, and falsified.html as static routes.");
+if (!vercelConfig.includes("falsification") || !vercelConfig.includes("methods") || !vercelConfig.includes("falsified") || !vercelConfig.includes("research-status")) {
+  fail("Vercel rewrites must keep falsification.html, methods.html, falsified.html, and research-status.html as static routes.");
 }
 
 const vercelRewrites = JSON.parse(vercelConfig).rewrites?.map((rule) => rule.source).join(" ") ?? "";
@@ -79,9 +79,10 @@ if (
   !sitemap.includes("research.html") ||
   !sitemap.includes("falsification.html") ||
   !sitemap.includes("methods.html") ||
-  !sitemap.includes("falsified.html")
+  !sitemap.includes("falsified.html") ||
+  !sitemap.includes("research-status.html")
 ) {
-  fail("sitemap.xml must list research, falsification, methods, and falsified.");
+  fail("sitemap.xml must list research, falsification, methods, falsified, and research-status.");
 }
 
 if (!sitemap.includes("registry.csv") || !sitemap.includes("feed.xml")) {
@@ -92,6 +93,9 @@ if (!sitemap.includes("replication-manifest.json") || !sitemap.includes("replica
 }
 if (!sitemap.includes("survival-summary.json")) {
   fail("sitemap.xml must list survival-summary.json.");
+}
+if (!sitemap.includes("research-status.html") || !sitemap.includes("research-status.json")) {
+  fail("sitemap.xml must list research-status.html and research-status.json.");
 }
 
 if (!robots.includes("Sitemap:")) {

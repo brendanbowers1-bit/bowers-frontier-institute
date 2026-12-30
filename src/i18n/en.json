@@ -4,14 +4,16 @@
     "researchTitle": "Bowers Frontier Institute | Research results",
     "falsificationTitle": "Bowers Frontier Institute | Falsification registry",
     "methodsTitle": "Bowers Frontier Institute | Methods",
-    "falsifiedTitle": "Bowers Frontier Institute | What we falsified"
+    "falsifiedTitle": "Bowers Frontier Institute | What we falsified",
+    "statusTitle": "Bowers Frontier Institute | Research status"
   },
   "skip": {
     "dashboard": "Skip to main content",
     "research": "Skip to research results",
     "falsification": "Skip to falsification registry",
     "methods": "Skip to methods",
-    "falsified": "Skip to what we falsified"
+    "falsified": "Skip to what we falsified",
+    "status": "Skip to research status"
   },
   "locale": {
     "en": "English",
@@ -30,6 +32,7 @@
     "methods": "Methods",
     "falsified": "Falsified",
     "dashboard": "Dashboard",
+    "status": "Status",
     "open": "Open dashboard navigation",
     "close": "Close dashboard navigation"
   },

@@ -71,6 +71,11 @@ export function isFalsifiedPath(pathname = "") {
   return /(?:^|\/)falsified(?:\.html)?$/i.test(cleaned);
 }
 
+export function isStatusPath(pathname = "") {
+  const cleaned = pathname.replace(/\/+$/, "") || "/";
+  return /(?:^|\/)research-status(?:\.html)?$/i.test(cleaned);
+}
+
 export function researchHref(baseUrl = "/") {
   const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
   return `${base}research.html`;
@@ -93,6 +98,11 @@ export function methodsHref(baseUrl = "/") {
 export function falsifiedHref(baseUrl = "/") {
   const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
   return `${base}falsified.html`;
+}
+
+export function statusHref(baseUrl = "/") {
+  const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+  return `${base}research-status.html`;
 }
 
 export function withLocale(href, locale) {
