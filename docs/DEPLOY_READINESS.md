@@ -10,7 +10,7 @@ GitHub Pages artifact, 4 CI jobs, registries **160 / 177** (FALSIFIED 56 / FAIL-
 
 ## Brendan — merge order
 
-- [ ] **Brendan:** explicit yes to merge the site stack bottom-up, one PR at a time. Head of the chain is the latest stacked site PR on `#88` and below. Do not squash out of order. Do not merge a child onto `main` while its parent is open.
+- [ ] **Brendan:** explicit yes to merge the site stack bottom-up, one PR at a time. Head of the chain is **#89**. Do not squash out of order. Do not merge a child onto `main` while its parent is open.
 - [ ] **Brendan:** do **not** merge Hodge Python `#57/#58/#61/#64/#66/#67/#69/#71/#73/#75/#77/#79/#81` into this site chain. Keep `requireMerged: true` until those land on `main` first.
 - [ ] **Brendan:** merge finance lab `#19–#25` and `#27–#32/#34/#35/#36/#37/#38/#40/#42–#55` only in published lab order before treating those overlays as merged. Same for arb `#32–#53`, Kalshi `#10–#22`, and SOGLIA `#6–#14`.
 
