@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "paperResearchOnly": true,
+  "notATradingEdge": true,
+  "noLiveOrders": true,
+  "updated": "2026-12-22",
+  "research": 145,
+  "falsification": 163,
+  "statusCounts": {
+    "FALSIFIED": 51,
+    "FAIL-N": 9,
+    "UNSCORED": 19,
+    "PASS": 84
+  },
+  "freshnessTips": {
+    "finance": 53,
+    "hodge": 79,
+    "kalshi": 20,
+    "soglia": 13,
+    "arb": 51
+  }
+}

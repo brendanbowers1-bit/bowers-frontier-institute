@@ -22,12 +22,12 @@
   "registry": {
     "route": "/research/falsification.json",
     "page": "/falsification.html",
-    "hypothesisCount": 147,
+    "hypothesisCount": 163,
     "statusCounts": {
-      "FALSIFIED": 45,
+      "FALSIFIED": 51,
       "FAIL-N": 9,
-      "UNSCORED": 17,
-      "PASS": 76
+      "UNSCORED": 19,
+      "PASS": 84
     }
   }
 }

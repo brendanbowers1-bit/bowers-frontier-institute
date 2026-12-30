@@ -11,13 +11,13 @@
   "updated": "2026-12-22",
   "disclaimer": "Combined public export of pinned research cards and falsification rows. Statuses are PASS, FALSIFIED, FAIL-N, or UNSCORED. PASS is a pre-registered statistical gate only. Not a trading edge. No live orders.",
   "counts": {
-    "research": 128,
-    "falsification": 147,
+    "research": 145,
+    "falsification": 163,
     "statusCounts": {
-      "FALSIFIED": 45,
+      "FALSIFIED": 51,
       "FAIL-N": 9,
-      "UNSCORED": 17,
-      "PASS": 76
+      "UNSCORED": 19,
+      "PASS": 84
     }
   },
   "research": [
@@ -112,6 +112,24 @@
       "unmergedStacked": true
     },
     {
+      "id": "deribit-hl-carry-basis-after-cost",
+      "title": "Carry/basis after-cost UNSCORED (n=63/80, 0 orders)",
+      "lab": "bfi-arbitrage",
+      "book": "research",
+      "displayStatus": "FAIL-N",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/51",
+      "commitSha": "daf854accf2d55eaf3062209799c6c9a1d5d82f3",
+      "provenanceHash": "sha256:59eacdc99c8b4ca9057e24fecc903eb1a9959b95075dc13035f97a9cb12ad230",
+      "artifactPath": "vendor/labs/bfi-arbitrage/round13-carry-basis.json",
+      "n": 63,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "pm-eth-sol-funding-spread-monitor",
+      "verifyCommand": "PYTHONPATH=. python3 -m research.carry_basis",
+      "unmergedStacked": true
+    },
+    {
       "id": "ecb-usd-major-walk-forward",
       "title": "ECB USD-major next-day return walk-forward",
       "lab": "bowers-frontier-institute",
@@ -146,6 +164,42 @@
       "predecessorId": null,
       "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
       "unmergedStacked": false
+    },
+    {
+      "id": "fx-aud-loo-robust-disp",
+      "title": "AUD LOO robust CS-dispersion restores both low-vol (3/4 estimators)",
+      "lab": "bfi-finance-lab",
+      "book": "research",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/53",
+      "commitSha": "86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "provenanceHash": "sha256:86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+      "n": 4,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "fx-ratedisp-ablation",
+      "verifyCommand": "python3 -m pytest -q tests/test_fx_aud_loo_robust_disp.py",
+      "unmergedStacked": true
+    },
+    {
+      "id": "fx-bai-perron-gfc-break",
+      "title": "Bai–Perron dates the EWMA CE-diff flip to 2008-07-07 (GFC)",
+      "lab": "bfi-finance-lab",
+      "book": "research",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/52",
+      "commitSha": "1378ee67503224d3f7b1b9bf18e5df92b5898ca8",
+      "provenanceHash": "sha256:f865426d78821723b3850252e2eb204cd29420719449a1a3812b186a4b267474",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+      "n": 265,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "fx-rw-baiperron-rolling",
+      "verifyCommand": "python3 scripts/validate_phase162_academic_suite.py",
+      "unmergedStacked": true
     },
     {
       "id": "fx-c10-joint-power-mde",
@@ -364,6 +418,24 @@
       "unmergedStacked": true
     },
     {
+      "id": "fx-ewma-nfci-mechanism",
+      "title": "EWMA NFCI mechanism Holm-with-sign 0/4 (does not explain sign flip)",
+      "lab": "bfi-finance-lab",
+      "book": "research",
+      "displayStatus": "FALSIFIED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/52",
+      "commitSha": "1378ee67503224d3f7b1b9bf18e5df92b5898ca8",
+      "provenanceHash": "sha256:f865426d78821723b3850252e2eb204cd29420719449a1a3812b186a4b267474",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+      "n": 4,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "fx-ewma-mechanism-holm-sign",
+      "verifyCommand": "python3 scripts/validate_phase162_academic_suite.py",
+      "unmergedStacked": true
+    },
+    {
       "id": "fx-garch-evt-other-five",
       "title": "Other-five 90% POT GARCH-EVT",
       "lab": "bfi-finance-lab",
@@ -397,6 +469,24 @@
       "sealedHoldout": true,
       "predecessorId": "fx-garch-evt-other-five",
       "verifyCommand": "python3 scripts/validate_fx_garch_evt_xi_bound.py",
+      "unmergedStacked": true
+    },
+    {
+      "id": "fx-gbpusd-cw-diag",
+      "title": "GBPUSD nested CW remainder is a 2022-09 gilt sensitivity",
+      "lab": "bfi-finance-lab",
+      "book": "research",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/53",
+      "commitSha": "86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "provenanceHash": "sha256:86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+      "n": 5,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "fx-aud-loo-robust-disp",
+      "verifyCommand": "python3 -m pytest -q tests/test_fx_gbpusd_cw_diag.py",
       "unmergedStacked": true
     },
     {
@@ -580,6 +670,24 @@
       "unmergedStacked": false
     },
     {
+      "id": "fx-harq-dist-horizon",
+      "title": "HAR-Q+CS-std multi-horizon Student-t vs Normal race FALSIFIED on CRPS",
+      "lab": "bfi-finance-lab",
+      "book": "research",
+      "displayStatus": "FALSIFIED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/53",
+      "commitSha": "86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "provenanceHash": "sha256:86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+      "n": 6,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "fx-harx-dist-tail",
+      "verifyCommand": "python3 -m pytest -q tests/test_fx_harq_dist_horizon.py",
+      "unmergedStacked": true
+    },
+    {
       "id": "fx-harx-dist-tail",
       "title": "HAR-Q dist-tail 4/6",
       "lab": "bfi-finance-lab",
@@ -670,6 +778,24 @@
       "unmergedStacked": true
     },
     {
+      "id": "fx-hash-chain-provenance-r18",
+      "title": "Hash-chain provenance 25/25 (Round 18)",
+      "lab": "bfi-finance-lab",
+      "book": "research",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/53",
+      "commitSha": "86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "provenanceHash": "sha256:86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+      "n": 25,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "fx-hash-chain-provenance-r17",
+      "verifyCommand": "python3 -m pytest -q tests/test_hash_chain_provenance.py",
+      "unmergedStacked": true
+    },
+    {
       "id": "fx-heavy-tail-var",
       "title": "Student-t / FHS 99% VaR vs Gaussian EWMA",
       "lab": "bfi-finance-lab",
@@ -739,6 +865,24 @@
       "sealedHoldout": true,
       "predecessorId": "fx-ewma-hedge-drag-regime",
       "verifyCommand": "make phase160-hml-stitch",
+      "unmergedStacked": true
+    },
+    {
+      "id": "fx-lmw-downside-capm",
+      "title": "LMW downside CAPM does not price HML_FX (hml_priced_by_downside_risk=false)",
+      "lab": "bfi-finance-lab",
+      "book": "research",
+      "displayStatus": "FALSIFIED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/52",
+      "commitSha": "1378ee67503224d3f7b1b9bf18e5df92b5898ca8",
+      "provenanceHash": "sha256:f865426d78821723b3850252e2eb204cd29420719449a1a3812b186a4b267474",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+      "n": 6,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "fx-ppp-nfci-span",
+      "verifyCommand": "python3 scripts/validate_phase162_academic_suite.py",
       "unmergedStacked": true
     },
     {
@@ -1084,6 +1228,24 @@
       "unmergedStacked": false
     },
     {
+      "id": "fx-ppp-nfci-span",
+      "title": "HML_FX PPP nest spanned at 5% (Holm 0/5)",
+      "lab": "bfi-finance-lab",
+      "book": "research",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/52",
+      "commitSha": "1378ee67503224d3f7b1b9bf18e5df92b5898ca8",
+      "provenanceHash": "sha256:f865426d78821723b3850252e2eb204cd29420719449a1a3812b186a4b267474",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+      "n": 5,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "fx-hml-fx-nested-span",
+      "verifyCommand": "python3 scripts/validate_phase162_academic_suite.py",
+      "unmergedStacked": true
+    },
+    {
       "id": "fx-ratedisp-ablation",
       "title": "Rate-disp ablation PASS (LOO 6/7, CS-std restores, placebo FPR 0.11)",
       "lab": "bfi-finance-lab",
@@ -1279,6 +1441,24 @@
       "sealedHoldout": true,
       "predecessorId": "fx-rw-block-sensitivity",
       "verifyCommand": "python3 scripts/validate_fx_rw_survivor_regime.py",
+      "unmergedStacked": true
+    },
+    {
+      "id": "fx-vol-managed-utility",
+      "title": "Paper-only vol-managed utility FALSIFIED (HAR-Q vs HAR-RV MV 0/6)",
+      "lab": "bfi-finance-lab",
+      "book": "research",
+      "displayStatus": "FALSIFIED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/53",
+      "commitSha": "86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "provenanceHash": "sha256:86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+      "n": 6,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "fx-harq-dist-horizon",
+      "verifyCommand": "python3 -m pytest -q tests/test_fx_vol_managed_utility.py",
       "unmergedStacked": true
     },
     {
@@ -1678,6 +1858,24 @@
       "unmergedStacked": true
     },
     {
+      "id": "hodge-iter-616-lmhs",
+      "title": "Iteration 616 disc-4 MW=0, D4³ Weierstrass, non-admissible normal function",
+      "lab": "hodge-research",
+      "book": "research",
+      "displayStatus": "UNSCORED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/79",
+      "commitSha": "0a41b3d1a7b54b9a2ad4798659c00ddf1c5c0762",
+      "provenanceHash": "sha256:0a41b3d1a7b54b9a2ad4798659c00ddf1c5c0762",
+      "artifactPath": "vendor/labs/hodge-research/iter-616-lmhs.json",
+      "n": 2,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "hodge-iter-615-weierstrass",
+      "verifyCommand": "python3 research/scripts/verify_616.py",
+      "unmergedStacked": true
+    },
+    {
       "id": "hodge-picard-bound",
       "title": "Hodge Picard bound for S_3",
       "lab": "hodge-research",
@@ -1712,6 +1910,24 @@
       "predecessorId": null,
       "verifyCommand": "python3 -c \"import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('research/markout_decomp/frozen_spec.json').read_bytes()).hexdigest())\"",
       "unmergedStacked": false
+    },
+    {
+      "id": "kalshi-maker-queue-adverse-fill-sim",
+      "title": "Kalshi post-only dual-bid fill-sim FAIL (0/12 two-sided fills)",
+      "lab": "bfi-kalshi-mm",
+      "book": "research",
+      "displayStatus": "FALSIFIED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/20",
+      "commitSha": "d72b9083125a80013ac42e96360b82ddb7e199c9",
+      "provenanceHash": "sha256:ea9d84c4d83be216a868b97282a9910aad728613e50fce401834c885011452c4",
+      "artifactPath": "vendor/labs/bfi-kalshi-mm/round20-maker-fill-sim.json",
+      "n": 586,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "kalshi-near-miss-event-time",
+      "verifyCommand": "python3 -m kalshi.verify --fixture maker-queue-fill-sim",
+      "unmergedStacked": true
     },
     {
       "id": "kalshi-maker-spread",
@@ -1766,6 +1982,24 @@
       "predecessorId": null,
       "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
       "unmergedStacked": false
+    },
+    {
+      "id": "kalshi-near-miss-event-time",
+      "title": "Kalshi event-time near-miss diagnostic (NO_ARB, 0 after-fee taker arbs)",
+      "lab": "bfi-kalshi-mm",
+      "book": "research",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/19",
+      "commitSha": "f34eb085ccc549f0df34912d58df94638cc8a425",
+      "provenanceHash": "sha256:5d64ecc0f82f3dd5e9ceed7941ea4b017342bbb704ea6715a041ef87066c5cac",
+      "artifactPath": "vendor/labs/bfi-kalshi-mm/round19-near-miss-event.json",
+      "n": 63,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "kalshi-no-arb-frontier",
+      "verifyCommand": "python3 -m kalshi.verify --fixture near-miss-event-time",
+      "unmergedStacked": true
     },
     {
       "id": "kalshi-near-res-time-decay",
@@ -2038,6 +2272,24 @@
       "unmergedStacked": false
     },
     {
+      "id": "pm-complement-closed-window",
+      "title": "Round-13 complement closed window UNDERPOWERED (n=3/2854)",
+      "lab": "bfi-arbitrage",
+      "book": "research",
+      "displayStatus": "UNSCORED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/49",
+      "commitSha": "53de63376b6a796ca3e0ebb8f7bc2ba4f26a5190",
+      "provenanceHash": "sha256:25add35b8fa5f71b453d428299b6a848f7cc8693907549a54a6759149387ee61",
+      "artifactPath": "vendor/labs/bfi-arbitrage/round13-complement-closed-window.json",
+      "n": 3,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "pm-complement-n80-replay",
+      "verifyCommand": "PYTHONPATH=. python3 -m research.power_audit",
+      "unmergedStacked": true
+    },
+    {
       "id": "pm-complement-n80-replay",
       "title": "Round-12 complement n80 replay (UNSCORED n=3/2854)",
       "lab": "bfi-arbitrage",
@@ -2182,6 +2434,24 @@
       "unmergedStacked": true
     },
     {
+      "id": "soglia-fx-gjr-fhs-msgarch",
+      "title": "GJR-FHS / MS-GARCH / RV-scaled pinball 0/0/0 FALSIFIED (18/18 genuine_null)",
+      "lab": "bfi-finance-agents",
+      "book": "research",
+      "displayStatus": "FALSIFIED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/13",
+      "commitSha": "455c179ef5da1ce040f1768048ce8b2933628e48",
+      "provenanceHash": "sha256:ce15119826daedf88ae5076da40119fdb9260251ab55f4e6c1973e95a357b46d",
+      "artifactPath": "vendor/labs/bfi-finance-agents/round13-soglia-median-fhs.json",
+      "n": 6,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "soglia-fx-as-caviar",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-gjr-fhs",
+      "unmergedStacked": true
+    },
+    {
       "id": "soglia-fx-mcs-median12",
       "title": "SOGLIA FX MCS 1d = {median-12}",
       "lab": "bfi-finance-agents",
@@ -2197,6 +2467,24 @@
       "sealedHoldout": false,
       "predecessorId": "soglia-fx-xsection-rv20",
       "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-mcs",
+      "unmergedStacked": true
+    },
+    {
+      "id": "soglia-fx-median60-har",
+      "title": "Median-60 takes 5d MCS; median-12 remains sole 20d MCS",
+      "lab": "bfi-finance-agents",
+      "book": "research",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/13",
+      "commitSha": "455c179ef5da1ce040f1768048ce8b2933628e48",
+      "provenanceHash": "sha256:ce15119826daedf88ae5076da40119fdb9260251ab55f4e6c1973e95a357b46d",
+      "artifactPath": "vendor/labs/bfi-finance-agents/round13-soglia-median-fhs.json",
+      "n": 30,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "soglia-fx-vol-race",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-median60-har",
       "unmergedStacked": true
     },
     {
@@ -2233,6 +2521,24 @@
       "sealedHoldout": false,
       "predecessorId": "soglia-fx-size-cal",
       "verifyCommand": "cat PIN.json",
+      "unmergedStacked": true
+    },
+    {
+      "id": "soglia-fx-rv20-hml-volnorm",
+      "title": "RV20 HML crisis clustering survives vol-norm (Holm 12/12)",
+      "lab": "bfi-finance-agents",
+      "book": "research",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/13",
+      "commitSha": "455c179ef5da1ce040f1768048ce8b2933628e48",
+      "provenanceHash": "sha256:ce15119826daedf88ae5076da40119fdb9260251ab55f4e6c1973e95a357b46d",
+      "artifactPath": "vendor/labs/bfi-finance-agents/round13-soglia-median-fhs.json",
+      "n": 14,
+      "nTarget": null,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "soglia-fx-crisis-invariance",
+      "verifyCommand": "python3 -m soglia.verify --fixture public-fx-rv20-volnorm",
       "unmergedStacked": true
     },
     {
@@ -2436,6 +2742,24 @@
       "unmergedStacked": false
     },
     {
+      "id": "deribit-hl-carry-basis-after-cost-v1",
+      "title": "Deribit–Hyperliquid carry/basis after-cost (UNSCORED n=63/80)",
+      "lab": "bfi-arbitrage",
+      "book": "falsification",
+      "displayStatus": "UNSCORED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/51",
+      "commitSha": "daf854accf2d55eaf3062209799c6c9a1d5d82f3",
+      "provenanceHash": "sha256:59eacdc99c8b4ca9057e24fecc903eb1a9959b95075dc13035f97a9cb12ad230",
+      "artifactPath": "vendor/labs/bfi-arbitrage/round13-carry-basis.json",
+      "n": 63,
+      "nTarget": 80,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "pm-eth-sol-funding-spread-monitor-v1",
+      "verifyCommand": "PYTHONPATH=. python3 -m research.carry_basis",
+      "unmergedStacked": true
+    },
+    {
       "id": "direction-density-crps-v1",
       "title": "Direction-model Gaussian CRPS vs random walk",
       "lab": "bfi-finance-lab",
@@ -2452,6 +2776,42 @@
       "predecessorId": null,
       "verifyCommand": "python3 scripts/validate_pit_capture_replay_identity.py",
       "unmergedStacked": false
+    },
+    {
+      "id": "fx-aud-loo-robust-disp-v1",
+      "title": "AUD LOO robust CS-dispersion restores both low-vol (3/4 estimators)",
+      "lab": "bfi-finance-lab",
+      "book": "falsification",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/53",
+      "commitSha": "86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "provenanceHash": "sha256:86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+      "n": 4,
+      "nTarget": 4,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "fx-ratedisp-ablation-v1",
+      "verifyCommand": "python3 -m pytest -q tests/test_fx_aud_loo_robust_disp.py",
+      "unmergedStacked": true
+    },
+    {
+      "id": "fx-bai-perron-gfc-break-v1",
+      "title": "Bai–Perron dates the EWMA CE-diff flip to 2008-07-07 (GFC)",
+      "lab": "bfi-finance-lab",
+      "book": "falsification",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/52",
+      "commitSha": "1378ee67503224d3f7b1b9bf18e5df92b5898ca8",
+      "provenanceHash": "sha256:f865426d78821723b3850252e2eb204cd29420719449a1a3812b186a4b267474",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+      "n": 265,
+      "nTarget": 265,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "fx-rw-baiperron-rolling-v1",
+      "verifyCommand": "python3 scripts/validate_phase162_academic_suite.py",
+      "unmergedStacked": true
     },
     {
       "id": "fx-c10-hml-dvol-stress-v1",
@@ -2958,6 +3318,24 @@
       "unmergedStacked": true
     },
     {
+      "id": "fx-ewma-nfci-mechanism-v1",
+      "title": "EWMA NFCI mechanism Holm-with-sign 0/4 (does not explain sign flip)",
+      "lab": "bfi-finance-lab",
+      "book": "falsification",
+      "displayStatus": "FALSIFIED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/52",
+      "commitSha": "1378ee67503224d3f7b1b9bf18e5df92b5898ca8",
+      "provenanceHash": "sha256:f865426d78821723b3850252e2eb204cd29420719449a1a3812b186a4b267474",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+      "n": 4,
+      "nTarget": 4,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "fx-ewma-mechanism-holm-sign-v1",
+      "verifyCommand": "python3 scripts/validate_phase162_academic_suite.py",
+      "unmergedStacked": true
+    },
+    {
       "id": "fx-garch-evt-eurcad-overconservative-v1",
       "title": "EURCAD 90% POT GARCH-EVT over-conservative miss",
       "lab": "bfi-finance-lab",
@@ -3009,6 +3387,24 @@
       "sealedHoldout": true,
       "predecessorId": "fx-garch-evt-eurcad-overconservative-v1",
       "verifyCommand": "python3 scripts/validate_fx_garch_evt_xi_bound.py",
+      "unmergedStacked": true
+    },
+    {
+      "id": "fx-gbpusd-cw-diag-v1",
+      "title": "GBPUSD nested CW remainder is a 2022-09 gilt sensitivity",
+      "lab": "bfi-finance-lab",
+      "book": "falsification",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/53",
+      "commitSha": "86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "provenanceHash": "sha256:86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+      "n": 5,
+      "nTarget": 5,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "fx-aud-loo-robust-disp-v1",
+      "verifyCommand": "python3 -m pytest -q tests/test_fx_gbpusd_cw_diag.py",
       "unmergedStacked": true
     },
     {
@@ -3192,6 +3588,24 @@
       "unmergedStacked": false
     },
     {
+      "id": "fx-harq-dist-horizon-v1",
+      "title": "HAR-Q+CS-std multi-horizon Student-t vs Normal race FALSIFIED on CRPS",
+      "lab": "bfi-finance-lab",
+      "book": "falsification",
+      "displayStatus": "FALSIFIED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/53",
+      "commitSha": "86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "provenanceHash": "sha256:86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+      "n": 6,
+      "nTarget": 6,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "fx-harx-dist-tail-v1",
+      "verifyCommand": "python3 -m pytest -q tests/test_fx_harq_dist_horizon.py",
+      "unmergedStacked": true
+    },
+    {
       "id": "fx-harx-dist-tail-v1",
       "title": "HAR-Q dist-tail 4/6",
       "lab": "bfi-finance-lab",
@@ -3261,6 +3675,24 @@
       "sealedHoldout": false,
       "predecessorId": "fx-hash-chain-provenance-v1",
       "verifyCommand": "make hash-chain-provenance",
+      "unmergedStacked": true
+    },
+    {
+      "id": "fx-hash-chain-provenance-r18-v1",
+      "title": "Hash-chain provenance 25/25 (Round 18)",
+      "lab": "bfi-finance-lab",
+      "book": "falsification",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/53",
+      "commitSha": "86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "provenanceHash": "sha256:86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+      "n": 25,
+      "nTarget": 25,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "fx-hash-chain-provenance-r17-v1",
+      "verifyCommand": "python3 -m pytest -q tests/test_hash_chain_provenance.py",
       "unmergedStacked": true
     },
     {
@@ -3351,6 +3783,24 @@
       "sealedHoldout": true,
       "predecessorId": "fx-ewma-hedge-drag-regime-v1",
       "verifyCommand": "make phase160-hml-stitch",
+      "unmergedStacked": true
+    },
+    {
+      "id": "fx-lmw-downside-capm-v1",
+      "title": "LMW downside CAPM does not price HML_FX (hml_priced_by_downside_risk=false)",
+      "lab": "bfi-finance-lab",
+      "book": "falsification",
+      "displayStatus": "FALSIFIED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/52",
+      "commitSha": "1378ee67503224d3f7b1b9bf18e5df92b5898ca8",
+      "provenanceHash": "sha256:f865426d78821723b3850252e2eb204cd29420719449a1a3812b186a4b267474",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+      "n": 6,
+      "nTarget": 6,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "fx-ppp-nfci-span-v1",
+      "verifyCommand": "python3 scripts/validate_phase162_academic_suite.py",
       "unmergedStacked": true
     },
     {
@@ -3768,6 +4218,24 @@
       "unmergedStacked": true
     },
     {
+      "id": "fx-ppp-nfci-span-v1",
+      "title": "HML_FX PPP nest spanned at 5% (Holm 0/5)",
+      "lab": "bfi-finance-lab",
+      "book": "falsification",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/52",
+      "commitSha": "1378ee67503224d3f7b1b9bf18e5df92b5898ca8",
+      "provenanceHash": "sha256:f865426d78821723b3850252e2eb204cd29420719449a1a3812b186a4b267474",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+      "n": 5,
+      "nTarget": 5,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "fx-hml-fx-nested-span-v1",
+      "verifyCommand": "python3 scripts/validate_phase162_academic_suite.py",
+      "unmergedStacked": true
+    },
+    {
       "id": "fx-ratedisp-ablation-v1",
       "title": "Rate-disp ablation PASS (LOO 6/7, CS-std restores, placebo FPR 0.11)",
       "lab": "bfi-finance-lab",
@@ -4020,6 +4488,24 @@
       "unmergedStacked": false
     },
     {
+      "id": "fx-vol-managed-utility-v1",
+      "title": "Paper-only vol-managed utility FALSIFIED (HAR-Q vs HAR-RV MV 0/6)",
+      "lab": "bfi-finance-lab",
+      "book": "falsification",
+      "displayStatus": "FALSIFIED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/53",
+      "commitSha": "86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "provenanceHash": "sha256:86937d49c4b2277e4a2d183ec84bb3147d823276",
+      "artifactPath": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+      "n": 6,
+      "nTarget": 6,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "fx-harq-dist-horizon-v1",
+      "verifyCommand": "python3 -m pytest -q tests/test_fx_vol_managed_utility.py",
+      "unmergedStacked": true
+    },
+    {
       "id": "fx-vrp-cw-cost-regime-factor-v1",
       "title": "VRP Clark-West cost, regime, and factor stress",
       "lab": "bfi-finance-lab",
@@ -4218,6 +4704,24 @@
       "unmergedStacked": false
     },
     {
+      "id": "kalshi-maker-queue-adverse-fill-sim-v1",
+      "title": "Kalshi post-only dual-bid fill-sim FAIL (0/12 two-sided fills)",
+      "lab": "bfi-kalshi-mm",
+      "book": "falsification",
+      "displayStatus": "FALSIFIED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/20",
+      "commitSha": "d72b9083125a80013ac42e96360b82ddb7e199c9",
+      "provenanceHash": "sha256:ea9d84c4d83be216a868b97282a9910aad728613e50fce401834c885011452c4",
+      "artifactPath": "vendor/labs/bfi-kalshi-mm/round20-maker-fill-sim.json",
+      "n": 586,
+      "nTarget": 400,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "kalshi-near-miss-event-time-v1",
+      "verifyCommand": "python3 -m kalshi.verify --fixture maker-queue-fill-sim",
+      "unmergedStacked": true
+    },
+    {
       "id": "kalshi-maker-spread-n556",
       "title": "Kalshi maker-spread confirmatory tape",
       "lab": "bfi-kalshi-mm",
@@ -4270,6 +4774,24 @@
       "predecessorId": null,
       "verifyCommand": "PYTHONPATH=. python3 run_pm_rule.py --from-observations reports/pm_rule/snapshot.json",
       "unmergedStacked": false
+    },
+    {
+      "id": "kalshi-near-miss-event-time-v1",
+      "title": "Kalshi event-time near-miss diagnostic (NO_ARB, 0 after-fee taker arbs)",
+      "lab": "bfi-kalshi-mm",
+      "book": "falsification",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/19",
+      "commitSha": "f34eb085ccc549f0df34912d58df94638cc8a425",
+      "provenanceHash": "sha256:5d64ecc0f82f3dd5e9ceed7941ea4b017342bbb704ea6715a041ef87066c5cac",
+      "artifactPath": "vendor/labs/bfi-kalshi-mm/round19-near-miss-event.json",
+      "n": 63,
+      "nTarget": 63,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "kalshi-no-arb-frontier-v1",
+      "verifyCommand": "python3 -m kalshi.verify --fixture near-miss-event-time",
+      "unmergedStacked": true
     },
     {
       "id": "kalshi-near-res-time-decay-v1",
@@ -4650,6 +5172,24 @@
       "unmergedStacked": true
     },
     {
+      "id": "pm-complement-closed-window-v1",
+      "title": "Round-13 closed-window UNDERPOWERED_CLOSED_WINDOW",
+      "lab": "bfi-arbitrage",
+      "book": "falsification",
+      "displayStatus": "UNSCORED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/49",
+      "commitSha": "53de63376b6a796ca3e0ebb8f7bc2ba4f26a5190",
+      "provenanceHash": "sha256:25add35b8fa5f71b453d428299b6a848f7cc8693907549a54a6759149387ee61",
+      "artifactPath": "vendor/labs/bfi-arbitrage/round13-complement-closed-window.json",
+      "n": 3,
+      "nTarget": 2854,
+      "ci": null,
+      "sealedHoldout": true,
+      "predecessorId": "pm-complement-n80-replay-v1",
+      "verifyCommand": "PYTHONPATH=. python3 -m research.power_audit",
+      "unmergedStacked": true
+    },
+    {
       "id": "pm-complement-n80-replay-v1",
       "title": "Round-12 complement n80 replay",
       "lab": "bfi-arbitrage",
@@ -4830,6 +5370,24 @@
       "unmergedStacked": true
     },
     {
+      "id": "soglia-fx-gjr-fhs-msgarch-v1",
+      "title": "GJR-FHS / MS-GARCH / RV-scaled pinball 0/0/0 FALSIFIED (18/18 genuine_null)",
+      "lab": "bfi-finance-agents",
+      "book": "falsification",
+      "displayStatus": "FALSIFIED",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/13",
+      "commitSha": "455c179ef5da1ce040f1768048ce8b2933628e48",
+      "provenanceHash": "sha256:ce15119826daedf88ae5076da40119fdb9260251ab55f4e6c1973e95a357b46d",
+      "artifactPath": "vendor/labs/bfi-finance-agents/round13-soglia-median-fhs.json",
+      "n": 6,
+      "nTarget": 6,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "soglia-fx-as-caviar-v1",
+      "verifyCommand": "python3 -m pytest -q tests/test_soglia_fx_gjr_fhs_msgarch.py",
+      "unmergedStacked": true
+    },
+    {
       "id": "soglia-fx-mcs-median12-v1",
       "title": "SOGLIA FX MCS 1d = {median-12}",
       "lab": "bfi-finance-agents",
@@ -4845,6 +5403,24 @@
       "sealedHoldout": false,
       "predecessorId": "soglia-fx-xsection-rv20-v1",
       "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-mcs",
+      "unmergedStacked": true
+    },
+    {
+      "id": "soglia-fx-median60-har-v1",
+      "title": "Median-60 takes 5d MCS; median-12 remains sole 20d MCS",
+      "lab": "bfi-finance-agents",
+      "book": "falsification",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/13",
+      "commitSha": "455c179ef5da1ce040f1768048ce8b2933628e48",
+      "provenanceHash": "sha256:ce15119826daedf88ae5076da40119fdb9260251ab55f4e6c1973e95a357b46d",
+      "artifactPath": "vendor/labs/bfi-finance-agents/round13-soglia-median-fhs.json",
+      "n": 30,
+      "nTarget": 30,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "soglia-fx-vol-race-v1",
+      "verifyCommand": "python3 -m pytest -q tests/test_soglia_fx_median60_har.py",
       "unmergedStacked": true
     },
     {
@@ -4881,6 +5457,24 @@
       "sealedHoldout": false,
       "predecessorId": "soglia-fx-size-cal-v1",
       "verifyCommand": "python3 -m soglia.verify --fixture public-fx-2816-regime-sign",
+      "unmergedStacked": true
+    },
+    {
+      "id": "soglia-fx-rv20-hml-volnorm-v1",
+      "title": "RV20 HML crisis clustering survives vol-norm (Holm 12/12)",
+      "lab": "bfi-finance-agents",
+      "book": "falsification",
+      "displayStatus": "PASS",
+      "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/13",
+      "commitSha": "455c179ef5da1ce040f1768048ce8b2933628e48",
+      "provenanceHash": "sha256:ce15119826daedf88ae5076da40119fdb9260251ab55f4e6c1973e95a357b46d",
+      "artifactPath": "vendor/labs/bfi-finance-agents/round13-soglia-median-fhs.json",
+      "n": 14,
+      "nTarget": 14,
+      "ci": null,
+      "sealedHoldout": false,
+      "predecessorId": "soglia-fx-crisis-invariance-v1",
+      "verifyCommand": "python3 -m pytest -q tests/test_soglia_fx_rv20_hml_volnorm.py",
       "unmergedStacked": true
     },
     {

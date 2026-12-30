@@ -80,21 +80,28 @@ export function Br3nDashboard() {
   const [plotsReady, setPlotsReady] = useState(false);
 
   useEffect(() => {
-    let idleId = 0;
-    let timeoutId = 0;
     const arm = () => setPlotsReady(true);
-    if (typeof window.requestIdleCallback === "function") {
-      idleId = window.requestIdleCallback(arm, { timeout: 1800 });
-    } else {
-      timeoutId = window.setTimeout(arm, 200);
+    const node = document.getElementById("markets");
+    const onNeed = () => arm();
+    node?.addEventListener("pointerenter", onNeed, { once: true, passive: true });
+    node?.addEventListener("focusin", onNeed, { once: true });
+    let observer;
+    if (node && typeof IntersectionObserver === "function") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio > 0)) {
+            arm();
+            observer?.disconnect();
+          }
+        },
+        { rootMargin: "0px", threshold: 0.15 },
+      );
+      observer.observe(node);
     }
     return () => {
-      if (idleId && typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timeoutId) {
-        window.clearTimeout(timeoutId);
-      }
+      node?.removeEventListener("pointerenter", onNeed);
+      node?.removeEventListener("focusin", onNeed);
+      observer?.disconnect();
     };
   }, []);
 

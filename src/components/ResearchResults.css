@@ -460,6 +460,15 @@
   background: #d7d3c8;
 }
 
+.research-status.is-falsified,
+.research-status.is-fail {
+  background: #e2b3b3;
+}
+
+.research-status.is-underpowered {
+  background: #f0d9a0;
+}
+
 .research-latest {
   margin: 1.75rem 0 0.85rem;
   font-size: 1.05rem;
