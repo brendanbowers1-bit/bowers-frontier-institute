@@ -81,6 +81,11 @@ a published theorem.
   van Geemen–Voisin, Voisin normal functions, Huybrechts–Stellari,
   O'Grady, Shioda–Inose, Kerr–Pearlstein, Brosnan–Pearlstein, Baily–Borel,
   and Kuga–Satake are citations and do not cover remaining Weil members.
+  Higher-disc CM abelian fourfolds \(\mathbb Q(\sqrt{-7})\) disc 3 and
+  \(\mathbb Q(\sqrt{-11})\) disc 2 have verified rank-2 type-(2,2) Weil
+  planes and residue primes 3, 11; Hom-cups miss; they are **not** lab
+  cycles. Disc-4 K3 products lock numerical Hodge counts 200 / 142 / 282;
+  the extra 2 Hom classes on the square are **not** proved algebraic.
 
 ## Not settled
 
@@ -95,7 +100,8 @@ a published theorem.
   `HC-616-disc4-mw-sections`,
   `HC-617-disc64-mw-disc2500-geometry`,
   `HC-618-disc64-charpoly-height-section`,
-  `HC-619-disc64-second-charpoly-wk-cycle`). Schoen
+  `HC-619-disc64-second-charpoly-wk-cycle`,
+  `HC-620-wk-kuneth-support`). Schoen
   applies to \(\mathbb Q(\sqrt{-3})\) by citation only. The general
   Weil fourfold remains open
   (`research/registries/preregistration_604.json`).
@@ -122,6 +128,7 @@ python3 research/scripts/verify_615.py
 python3 research/scripts/verify_616.py
 python3 research/scripts/verify_617.py
 python3 research/scripts/verify_618.py
+python3 research/scripts/verify_619.py
 ```
 
 must exit 0. New claims need a new verifier that fails on a false assertion.

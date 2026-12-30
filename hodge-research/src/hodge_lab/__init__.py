@@ -25,8 +25,10 @@ fourfold, `su22_boundary` for the global SU(2,2) Baily-Borel
 normal-function check, `mw_disc64_vl` for extra-prime traces and the
 palindromic C_5 / van Luijk test, `disc2500_height_red` for the 13p
 obstruction and D11 Weierstrass, `weil_cycle_qsqrtm5` for the
-intrinsic Q(sqrt(-5)) cycle attack, and `su22_ext_certificate` for
-the Ext^1_MHS / GGV singularity certificate.
+intrinsic Q(sqrt(-5)) cycle attack, `su22_ext_certificate` for
+the Ext^1_MHS / GGV singularity certificate, and `higher_cm_family`
+for Weil planes of Q(sqrt(-7)) / Q(sqrt(-11)) and numerical Hodge
+counts of disc-4 K3 products.
 """
 
 from .product_formula import (

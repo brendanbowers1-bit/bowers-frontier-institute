@@ -4,7 +4,7 @@ Date: 29 December 2026 (America/Denver). Research only. The unrestricted
 rational Hodge conjecture is not claimed. No algebraic cycle is constructed
 on a remaining Weil fourfold.
 
-Machine lock: `research/scripts/verify_618.py`.
+Machine lock: `research/scripts/verify_619.py`.
 
 The three remaining members are abelian fourfolds of Weil type
 
@@ -60,6 +60,9 @@ distinct invariants.
 | Kuga–Satake / 5-isogeny of remaining \(\mathbb Q(\sqrt{-5})\) | **obstruction recorded** | KS dimension \(64\neq 4\); 5-isogeny preserves \(W_K\); required input is a cycle on \(A\) |
 | Kerr–Pearlstein admissible NF along \(N(W_K)\) | **verified computational lemma** | LMHS graded \(20/30/20\); singularity rank 2; NF **not** admissible; interior algebraicity still open |
 | Global SU(2,2) Baily–Borel NF | **verified computational lemma** | \(N_r(W_K)\) rank 2 for \(r=1..4\); graded \(20/30/20\), \(28/14/28\), \(34/2/34\), \(34/2/34\); singularity locus is the scanned boundary |
+| Higher-disc CM abelian fourfolds \(\mathbb Q(\sqrt{-7})\) disc 3, \(\mathbb Q(\sqrt{-11})\) disc 2 | **verified computational lemma** | rank 2 type (2,2); residue primes 3, 11; Hom-cups miss; **not a lab cycle** |
+| Higher Hermitian discs 7 / 13 / 8 of \(\mathbb Q(i)\) / \(\mathbb Q(\sqrt{-2})\) / \(\mathbb Q(\sqrt{-5})\) | **verified computational lemma** | non-split; Hom-cups of \(E^4\) still hit only \(\mathbb Q(i)\); algebraicity on a generic member **open** |
+| Disc-4 K3 product Hodge counts | **verified computational lemma** | \(D_4\times D_4=200\), \(D_4\times S_3=142\), \(D_4\times F=282\); algebraic lower bound 198 on the square by Lefschetz (1,1); extra 2 Hom classes **not proved algebraic** |
 | Unrestricted rational Hodge conjecture | **open** | never claimed |
 
 ## Exact open gaps

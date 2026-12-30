@@ -231,6 +231,16 @@
       "still_works_for": "interior Hodge-flatness of W_K, which remains unengaged",
       "consequence": "the Ext^1 / GGV certificate does not algebraize remaining W_K and does not prove it is non-algebraic on the interior",
       "counterexample_to_HC": false
+    },
+    {
+      "id": "higher-cm-not-remaining-cycle",
+      "iteration": 619,
+      "claimed_analogue": "Weil planes of Q(sqrt(-7)) disc 3 and Q(sqrt(-11)) disc 2, or the extra Hom_Hdg classes on a disc-4 K3 square, algebraize remaining W_K or prove unrestricted Hodge",
+      "tested_on": "weil_plane(7), weil_plane(11); residue_obstruction of discs 3,2,7,13,8; product formula D4xD4=200, D4xS3=142, D4xF=282",
+      "result": "new planes are rank 2 of type (2,2) and Hom-cups miss; higher discs are non-split; numerical Hodge counts lock; extra 2 Hom classes on D4xD4 are not proved algebraic; remaining triple (2,5),(1,3),(5,2) is unchanged",
+      "still_works_for": "the numerical Hodge data of the new family, stored as a CI certificate",
+      "consequence": "the new family is not a remaining W_K cycle and does not prove unrestricted Hodge or disc-64 MW=0",
+      "counterexample_to_HC": false
     }
   ]
 }
