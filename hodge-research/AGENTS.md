@@ -62,16 +62,19 @@ a published theorem.
   \(y^2=x^3+t^6 x+t^5\) with Kodaira \(\mathrm{II}^*+\mathrm{I}_0^*+8\mathrm{I}_1\)
   (MW=0 proved in iteration 616: \(\rho_{\mathrm{geom}}(\mathbb F_5)=14\)).
   Disc 64 has an explicit \(D_4^3\) Weierstrass
-  \(y^2=x^3+t^4(t-1)^2 x+t^3(t-1)^3\) (MW not proved 0; not classical
-  SI; not \(\mathbb Q(i)\) remaining Weil). Disc 2500 has no MW=0 ADE
-  frame of rank 12; positive-MW frames exist and are not SI / 5-isogeny
-  sandwiches. \(N(W_K)\) rank 2 is topological; Griffiths \(J^2\) of
-  dimension 28 is not engaged; the LMHS along \(N\) is graded \(20/30/20\)
-  and the Kerr–Pearlstein NF is not admissible. \(B\) splits over \(K\),
-  not over \(\mathbb Q\); twisted FM misses remaining \(W_K\). Schoen,
-  Markman, Moonen–Zarhin, van Geemen–Voisin, Voisin normal functions,
-  Huybrechts–Stellari, O'Grady, Shioda–Inose, Kerr–Pearlstein, and
-  Kuga–Satake are citations and do not cover remaining Weil members.
+  \(y^2=x^3+t^4(t-1)^2 x+t^3(t-1)^3\) (Lefschetz traces at \(p=13,7\)
+  do not sit at \(14p^n\); MW not proved 0; not classical SI; not
+  \(\mathbb Q(i)\) remaining Weil). Disc 2500 has an \(E_8\oplus A_3\)
+  Jacobian \(y^2=x^3+(t^4-3t^8)x+(t^5+2t^{12})\)
+  (\(\mathrm{II}^*+\mathrm{I}_4+10\mathrm{I}_1\), Euler 24); height 625
+  forces \(O.P\ge 311\) and no such section is constructed. Kuga–Satake
+  of rank-8 \(T\) has dimension 64, not 4; a 5-isogeny preserves \(W_K\).
+  \(N_r(W_K)\) has rank 2 at every scanned SU\((2,2)\) Baily–Borel
+  stratum \(r=1..4\). \(B\) splits over \(K\), not over \(\mathbb Q\);
+  twisted FM misses remaining \(W_K\). Schoen, Markman, Moonen–Zarhin,
+  van Geemen–Voisin, Voisin normal functions, Huybrechts–Stellari,
+  O'Grady, Shioda–Inose, Kerr–Pearlstein, Brosnan–Pearlstein, Baily–Borel,
+  and Kuga–Satake are citations and do not cover remaining Weil members.
 
 ## Not settled
 
@@ -84,7 +87,8 @@ a published theorem.
   `HC-614-ns-weierstrass`,
   `HC-615-ns-weierstrass`,
   `HC-616-disc4-mw-sections`,
-  `HC-617-disc64-mw-disc2500-geometry`). Schoen
+  `HC-617-disc64-mw-disc2500-geometry`,
+  `HC-618-disc64-charpoly-height-section`). Schoen
   applies to \(\mathbb Q(\sqrt{-3})\) by citation only. The general
   Weil fourfold remains open
   (`research/registries/preregistration_604.json`).
@@ -109,6 +113,7 @@ python3 research/scripts/verify_613.py
 python3 research/scripts/verify_614.py
 python3 research/scripts/verify_615.py
 python3 research/scripts/verify_616.py
+python3 research/scripts/verify_617.py
 ```
 
 must exit 0. New claims need a new verifier that fails on a false assertion.

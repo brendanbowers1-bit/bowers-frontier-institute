@@ -29,6 +29,22 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 617
+
+Split-aware Lefschetz traces of the disc-64 \(D_4^3\) Weierstrass at
+\(p=13\) (\(N=322\)) and \(p=7\) (\(N=110\)) do not sit at \(14p^n\),
+so MW=0 is not proved; 2-torsion over \(\mathbb C(t)\) is empty.
+The model \(y^2=x^3+(t^4-3t^8)x+(t^5+2t^{12})\) is
+\(\mathrm{II}^*+\mathrm{I}_4+10\mathrm{I}_1\), Euler 24, trivial
+lattice \(U\oplus E_8\oplus A_3\); Shioda height 625 forces
+\(O.P\ge 311\) and no such section is constructed. Kuga–Satake of
+rank-8 \(T\) has dimension 64 \(\neq 4\); a 5-isogeny of the
+\(\mathbb Q(\sqrt{-5})\) fourfold preserves \(W_K\). Remaining \(W_K\)
+is Kerr–Pearlstein non-admissible at every scanned SU\((2,2)\)
+Baily–Borel stratum \(r=1..4\). Pre-registered next test
+`HC-618-disc64-charpoly-height-section`. Details in
+`research/proofs/iteration_617_mw_r1_ks_bb.md`.
+
 ## Computed in iteration 616
 
 Mordell–Weil of \(y^2=x^3+t^6 x+t^5\) is 0: Shioda–Tate plus Lefschetz

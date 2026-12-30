@@ -138,6 +138,10 @@ def registry_consistent() -> bool:
         "voisin-normal-functions",
         "huybrechts-stellari-twisted-k3",
         "ogrady-moduli-sheaves",
+        "shioda-height-pairing",
+        "tate-i0star-splitting",
+        "baily-borel-su22",
+        "brosnan-pearlstein-singularity",
     }
     if set(locks["required_ids"]) < required:
         return False

@@ -17,8 +17,12 @@ Kodaira models of even type-(1,3) NS, `griffiths_aj` for J^2
 infinitesimal invariants, `brauer_mukai` for the Brauer class of
 B=(-d, det), `mw_disc4` for the Mordell-Weil rank of the disc-4
 Weierstrass, `disc64_si` for the D4^3 model, `disc2500_mw` for
-positive-MW frames of disc 2500, and `lmhs_boundary` for the
-Kerr-Pearlstein LMHS along N(W_K).
+positive-MW frames of disc 2500, `lmhs_boundary` for the
+Kerr-Pearlstein LMHS along N(W_K), `mw_disc64` for Lefschetz traces
+of D4^3, `disc2500_r1` for the E8+A3 Jacobian and height-625
+obstruction, `ks_pathway` for Kuga-Satake versus the remaining Weil
+fourfold, and `su22_boundary` for the global SU(2,2) Baily-Borel
+normal-function check.
 """
 
 from .product_formula import (

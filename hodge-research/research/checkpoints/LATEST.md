@@ -1,3 +1,28 @@
+# Checkpoint 617
+
+Date: 29 December 2026 (America/Denver).
+
+## D4³ Lefschetz / disc-2500 r=1 / KS pathway / SU(2,2) Baily–Borel
+
+Split-aware Lefschetz traces of \(y^2=x^3+t^4(t-1)^2 x+t^3(1-t)^3\) at
+\(p=13\equiv 1\pmod 4\) (\(N=322\), \(\tau=152\)) and \(p=7\equiv 3\pmod 4\)
+(\(N=110\), \(\tau=60\)) do **not** sit at \(14p^n\); MW=0 is not
+proved. 2-torsion over \(\mathbb C(t)\) is empty. Explicit
+\(E_8\oplus A_3\) Jacobian \(y^2=x^3+(t^4-3t^8)x+(t^5+2t^{12})\) is
+\(\mathrm{II}^*+\mathrm{I}_4+10\mathrm{I}_1\), Euler 24; height 625
+forces \(O.P\ge 311\) and no such section is constructed. Kuga–Satake
+of rank-8 \(T\) has dimension 64, not 4; a 5-isogeny preserves \(W_K\).
+Remaining \(W_K\) is Kerr–Pearlstein non-admissible along every scanned
+SU\((2,2)\) Baily–Borel stratum \(r=1..4\) (graded \(20/30/20\),
+\(28/14/28\), \(34/2/34\), \(34/2/34\)). Locks 103 / 123 / 404 / 202.
+Unrestricted Hodge open. Next: `HC-618-disc64-charpoly-height-section`.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_617.py
+```
+
 # Checkpoint 616
 
 Date: 29 December 2026 (America/Denver).
