@@ -4,7 +4,7 @@ Date: 29 December 2026 (America/Denver). Research only. The unrestricted
 rational Hodge conjecture is not claimed. No algebraic cycle is constructed
 on a remaining Weil fourfold.
 
-Machine lock: `research/scripts/verify_617.py`.
+Machine lock: `research/scripts/verify_618.py`.
 
 The three remaining members are abelian fourfolds of Weil type
 
@@ -51,8 +51,12 @@ distinct invariants.
 | MW rank of \(y^2=x^3+t^6 x+t^5\) | **verified computational lemma** | rank 0; \(\rho_{\mathrm{geom}}(\mathbb F_5)=14\); charpoly \(T^8-750T^4+5^8\); status of `HC-616-disc4-mw-sections` stays **open** because remaining \(W_K\) is not a cycle |
 | Explicit Weierstrass for disc 64 (\(D_4^3\)) | **verified computational lemma** | \(y^2=x^3+t^4(t-1)^2 x+t^3(t-1)^3\), \(\mathrm{I}_0^{*3}+6\mathrm{I}_1\); Lefschetz at \(p=13,7\) **not** \(14p^n\); MW **not** proved 0; **not** classical SI; **not** \(\mathbb Q(i)\) remaining Weil |
 | Disc-64 MW via two-prime Lefschetz | **traces pinned; MW=0 not proved** | \(p=13\) \(N=322\), \(p=7\) \(N=110\); \(\rho(\mathbb F_{13})\in[12,16]\); 2-torsion empty; status of `HC-617-disc64-mw-disc2500-geometry` stays **open** |
-| Disc 2500 \(E_8\oplus A_3\) Jacobian | **verified computational lemma** | \(y^2=x^3+(t^4-3t^8)x+(t^5+2t^{12})\), \(\mathrm{II}^*+\mathrm{I}_4+10\mathrm{I}_1\), Euler 24, trivial rank 13 det 4 |
+| Disc-64 extra primes and \(C_5\) | **charpoly candidate; MW=0 not proved** | extra \(p=5,11,17,19,23\) none at \(14p\); \(C_5=T^8+3T^7+20T^6+75T^5+250T^4+\cdots+5^8\); van Luijk square class 1; two-prime test incomplete; status of `HC-618-disc64-charpoly-height-section` stays **open** |
+| Disc 2500 \(E_8\oplus A_3\) Jacobian | **verified computational lemma** | \(y^2=x^3+(t^4-3t^8)x+(t^5+2t^{12})\), \(\mathrm{II}^*+\mathrm{I}_4+10\mathrm{I}_1\), Euler 24, trivial rank 13 det 4; \(\tau=13p\) at \(p=5,11,23\) so no \(\mathbb Q(t)\)-section |
 | Height-625 section on that Jacobian | **obstruction recorded** | \(4+2n-c=625\) with \(c\le 5\) forces \(O.P\in\{311,312,313\}\); no section constructed |
+| Disc 2500 \(D_{11}\) Weierstrass | **verified computational lemma** | \(A=-3t^2+6t^3+\cdots+194t^8\), \(B=2t^3-6t^4-\cdots-6t^9\), \(\mathrm{I}_7^*+11\mathrm{I}_1\), Euler 24, trivial rank 13 det 4; no height-625 section; Kneser–Nishiyama same-K3 not claimed |
+| Intrinsic cycle attack for \(\mathbb Q(\sqrt{-5})\) | **obstruction recorded** | Schoen fibre product is a CY3; Prym misses remaining discs; Hom-cups project \(W_K\) to 0; MT-drop extra classes are not generic \(W_K\); required input is a cycle on \(A\) |
+| Carlson Ext\(^1_{\mathrm{MHS}}\) / GGV singularity | **verified computational lemma** | Ext class \(=N(W_K)\) rank 2 for \(r=1..4\); GGV singularity rank 2; NF not admissible; JSON certificate in CI with dual stdlib verifiers |
 | Kuga–Satake / 5-isogeny of remaining \(\mathbb Q(\sqrt{-5})\) | **obstruction recorded** | KS dimension \(64\neq 4\); 5-isogeny preserves \(W_K\); required input is a cycle on \(A\) |
 | Kerr–Pearlstein admissible NF along \(N(W_K)\) | **verified computational lemma** | LMHS graded \(20/30/20\); singularity rank 2; NF **not** admissible; interior algebraicity still open |
 | Global SU(2,2) Baily–Borel NF | **verified computational lemma** | \(N_r(W_K)\) rank 2 for \(r=1..4\); graded \(20/30/20\), \(28/14/28\), \(34/2/34\), \(34/2/34\); singularity locus is the scanned boundary |
@@ -69,10 +73,12 @@ distinct invariants.
    non-split \(B\) would have to produce a motive of an abelian fourfold
    with \(\mathrm{End}=K\), not \(B\), and of dimension 4, not 64. No
    such module is in this lab.
-3. Disc-4 MW is 0. Disc-64 \(D_4^3\) traces at \(p=13,7\) do not sit at
-   \(14p^n\); a transcendental charpoly is not yet extracted. Disc 2500
-   has an \(E_8\oplus A_3\) Jacobian whose height 625 section would need
-   \(O.P\ge 311\) and is not constructed.
+3. Disc-4 MW is 0. Disc-64 \(D_4^3\) has a palindromic candidate \(C_5\)
+   whose van Luijk square class is 1; the two-prime test is incomplete
+   and MW=0 is not proved. Disc 2500 has an \(E_8\oplus A_3\) Jacobian
+   with no \(\mathbb Q(t)\)-section (\(\tau=13p\) at \(p=5,11,23\)) and
+   a \(D_{11}\) Weierstrass; height 625 still needs \(O.P\ge 311\) and
+   is not constructed.
 4. A degree-2 cover that splits \(B\) is \(\mathrm{Spec}\,K\), not a
    geometric Fourier–Mukai cycle on a remaining member.
 

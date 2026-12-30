@@ -1,0 +1,17 @@
+{
+  "id": "HC-619-disc64-second-charpoly-wk-cycle",
+  "title": "Second-prime transcendental charpoly of D4^3, and an algebraic cycle spanning remaining W_K",
+  "variety": "The elliptic K3 y^2 = x^3 + t^4(t-1)^2 x + t^3(1-t)^3, and a remaining Weil abelian fourfold Q(sqrt(-5)) disc 2 (also discs 5 and 3)",
+  "class": "a Weil polynomial at a second good prime making the van Luijk two-prime discriminant test fire (proving ρ_geom=14, hence MW=0) or an explicit extra section; and/or an algebraic cycle on A spanning remaining W_K",
+  "in_divisor_span": false,
+  "cycle_constructed": false,
+  "algebraicity": "open",
+  "counterexample_to_HC": false,
+  "status": "open",
+  "attempt": "Pre-registered after iteration 618 extracted the palindromic candidate C_5(T)=T^8+3T^7+20T^6+75T^5+250T^4+1875T^3+12500T^2+46875T+5^8 from orbit-corrected traces at p=5 n=1..4, ran extra-prime Lefschetz at p=5,11,17,19,23 (none sit at 14p), found van Luijk square class 1 so the two-prime test is incomplete, constructed an explicit D11 Weierstrass I7*+11I1 of Euler 24, proved the E8+A3 Jacobian has no Q(t)-section by tau=13p at p=5,11,23, and locked the SU(2,2) Ext^1_MHS / GGV certificate (N(W_K) rank 2, NF not admissible). Remaining W_K is still not a lab cycle. Disc-64 MW=0 is not proved.",
+  "next_methods": [
+    "Extract a second complete reciprocal degree-8 Weil polynomial (or prove higher cyclotomics absent at p=5 n=5) so the van Luijk two-prime test can fire, or exhibit a non-torsion section of D4^3",
+    "Search a height-625 section of the D11 or E8+A3 models, or a non-jacobian polarised K3 of NS disc 2500",
+    "Keep remaining W_K off every Schoen / Prym / Hom-cup / MT-drop / Baily-Borel ker N construction as negative controls"
+  ]
+}

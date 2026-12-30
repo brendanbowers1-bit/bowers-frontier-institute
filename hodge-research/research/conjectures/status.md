@@ -29,6 +29,22 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 618
+
+Extra-prime Lefschetz of the disc-64 \(D_4^3\) Weierstrass at
+\(p=5,11,17,19,23\) does not sit at \(14p\). The palindromic candidate
+\(C_5=T^8+3T^7+20T^6+75T^5+250T^4+1875T^3+12500T^2+46875T+5^8\) has
+van Luijk square class 1; the two-prime test is incomplete; MW=0 is
+**not** proved. The E8\(\oplus\)A3 Jacobian has \(\tau=13p\) at
+\(p=5,11,23\), so MW\((\mathbb Q(t))=0\) on that model. An explicit
+\(D_{11}\) Weierstrass is \(\mathrm{I}_7^*+11\mathrm{I}_1\), Euler 24;
+no height-625 section. Schoen fibre products are CY3; Prym and Hom-cups
+miss remaining \(W_K\). Carlson Ext\(^1_{\mathrm{MHS}}\) / GGV
+singularity rank 2 at every scanned SU\((2,2)\) cusp; certificate in
+CI. Pre-registered next test
+`HC-619-disc64-second-charpoly-wk-cycle`. Details in
+`research/proofs/iteration_618_vl_d11_wk_ext.md`.
+
 ## Computed in iteration 617
 
 Split-aware Lefschetz traces of the disc-64 \(D_4^3\) Weierstrass at

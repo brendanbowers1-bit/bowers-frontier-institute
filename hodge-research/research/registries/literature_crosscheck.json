@@ -252,6 +252,74 @@
       "covers_Q_i_disc_3": false,
       "covers_Q_sqrt_minus_5_disc_2": false,
       "counterexample_to_HC": false
+    },
+    {
+      "id": "van-luijk-k3",
+      "author": "van Luijk / Kloosterman",
+      "statement_used": "The square class of C(p)C(-p)/p^{14} of a degree-8 transcendental Weil polynomial, compared at two good primes, cuts extra geometric Picard rank when the classes differ",
+      "reference": "R. van Luijk, K3 surfaces with Picard number one and infinitely many rational points, Algebra Number Theory 1 (2007), 1–15; R. Kloosterman, Elliptic K3 surfaces with geometric Mordell–Weil rank 15, Canad. Math. Bull. 50 (2007), 215–226",
+      "lab": "one_prime_square_class_1_two_prime_incomplete",
+      "covers_remaining_weil": false,
+      "algebraizes_remaining_weil": false,
+      "proves_disc64_mw_zero": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "kneser-nishiyama",
+      "author": "Kneser / Nishiyama",
+      "statement_used": "Even lattices of the same rank and discriminant that are 2-neighbours share a genus; elliptic K3 frames U⊕E8⊕A3 and U⊕D11 are the two r=1 ADE+U frames of det 4",
+      "reference": "M. Kneser, Klassenzahlen definiter quadratischer Formen, Arch. Math. 8 (1957), 241–250; K. Nishiyama, The Jacobian fibrations on some K3 surfaces and their Mordell–Weil groups, Japan. J. Math. 22 (1996), 293–347",
+      "lab": "both_frames_have_weierstrass_same_k3_not_claimed",
+      "covers_remaining_weil": false,
+      "algebraizes_remaining_weil": false,
+      "same_k3_2_neighbour_claimed": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "prym-weil",
+      "author": "Prym / Weil",
+      "statement_used": "A Prym variety of a curve cover is an abelian variety of dimension g−g' and weight 1; it is not a remaining Weil fourfold of Q(sqrt(-5)) disc 2",
+      "lab": "citation_only",
+      "covers_remaining_weil": false,
+      "algebraizes_remaining_weil": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "carlson-ext1-mhs",
+      "author": "Carlson",
+      "statement_used": "Ext^1_MHS(Gr_4, Gr_2(-1)) classifies mixed Hodge extensions of a nilpotent LMHS with N^2=0; the class is the morphism N, and is nonzero on W_K iff N(W_K)≠0",
+      "reference": "J. Carlson, Extensions of mixed Hodge structures, Journées de géométrie algébrique d'Angers, Sijthoff & Noordhoff, 1980, 107–127",
+      "lab": "used_for_su22_ext_certificate",
+      "covers_remaining_weil": false,
+      "algebraizes_remaining_weil": false,
+      "remaining_NF_admissible": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "griffiths-green-voisin",
+      "author": "Griffiths / Green–Griffiths / Voisin",
+      "statement_used": "The singularity of a normal function is the image of the class under N in the vanishing cohomology; a rank-2 singularity obstructs Kerr–Pearlstein admissibility",
+      "reference": "P. A. Griffiths, A theorem concerning the differential equations satisfied by normal functions associated to algebraic cycles, Amer. J. Math. 101 (1979), 94–131; M. Green, Infinitesimal methods in Hodge theory, LNM 1594, 1994; C. Voisin, Transcendental methods in the study of algebraic cycles, LNM 1594, 1994",
+      "lab": "used_for_su22_ggv_certificate",
+      "covers_remaining_weil": false,
+      "algebraizes_remaining_weil": false,
+      "remaining_NF_admissible": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
     }
   ]
 }

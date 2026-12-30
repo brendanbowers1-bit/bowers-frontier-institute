@@ -181,6 +181,56 @@
       "still_works_for": "interior Hodge-flatness of W_K, which remains unengaged",
       "consequence": "global boundary obstruction does not algebraize remaining W_K and does not prove it is non-algebraic on the interior",
       "counterexample_to_HC": false
+    },
+    {
+      "id": "disc64-van-luijk-incomplete",
+      "iteration": 618,
+      "claimed_analogue": "The palindromic candidate C_5 together with extra-prime Lefschetz traces proves ρ_geom=14 and MW=0 of the D4^3 Weierstrass",
+      "tested_on": "y^2=x^3+t^4(t-1)^2 x+t^3(1-t)^3 at p=5,11,17,19,23 and orbit-corrected p=5 n=1..4",
+      "result": "none of the extra primes sit at 14p; C_5(T)=T^8+3T^7+20T^6+75T^5+250T^4+1875T^3+12500T^2+46875T+5^8 is palindromic, has no ±5 or deg-2 cyclotomic Tate factor, and C(5)C(-5)/5^{14}=256 has square class 1; a second complete charpoly is absent so the two-prime van Luijk test does not fire",
+      "still_works_for": "bounding the F_p-rational Picard number (p=11 and p=23 have upper bound 14) and excluding deg-2 Tate classes at p=5",
+      "consequence": "MW=0 of disc-64 is not proved and is not claimed; the model is still not a verified type-(1,3) K3 of rank T=8",
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "disc2500-e8a3-13p-no-section",
+      "iteration": 618,
+      "claimed_analogue": "The E8+A3 Jacobian y^2=x^3+(t^4-3t^8)x+(t^5+2t^{12}) has a Q(t)-rational section of Shioda height 625 realising disc-2500 NS",
+      "tested_on": "Lefschetz traces at p=5,7,11,13,17,19,23 with II* 9p+1 and I4 cycle 4p",
+      "result": "tau=13p exactly at p=5,11,23; an F_p-rational extra section would move tau, so there is no Q(t)-rational MW generator; the Jacobian does not realise rank-14 disc-2500 NS over Q",
+      "still_works_for": "the Kodaira frame II*+I4+10I1 of trivial lattice U⊕E8⊕A3 rank 13 det 4",
+      "consequence": "height 625 remains an obstruction; this Jacobian is not a remaining Weil fourfold",
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "disc2500-d11-no-height-625",
+      "iteration": 618,
+      "claimed_analogue": "An explicit D11 Weierstrass with a height-625 section realises disc-2500 NS and remaining W_K",
+      "tested_on": "I7* jet of 4A^3+27B^2; Weierstrass A=-3t^2+6t^3+9t^4+12t^5+30t^6+72t^7+194t^8, B=2t^3-6t^4-6t^5-2t^6-6t^7-6t^8-6t^9",
+      "result": "unscaled (a3,b4)=(-1,1) has t^8 coefficient -9 not divisible by 108; a scaled integer jet produces I7*+11I1 Euler 24, trivial lattice U⊕D11 rank 13 det 4; F_p traces do not sit at 13p; no height-625 section is constructed; Kneser–Nishiyama same-K3 2-neighbour is not claimed",
+      "still_works_for": "the D11 lattice frame as an elliptic K3 Jacobian of rank 13",
+      "consequence": "the D11 model is not a remaining Weil fourfold and does not yet have the required MW generator",
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "wk-qsqrtm5-intrinsic-cycle-absent",
+      "iteration": 618,
+      "claimed_analogue": "A Schoen fibre product, Prym–Weil construction, Hom-cup projection, CM fibre, or 1-dimensional SU(2,2) boundary stratum produces a cycle spanning remaining W_K on Q(sqrt(-5)) disc 2",
+      "tested_on": "Schoen CY3 vs abelian fourfold; Prym weight 1; hom_cups_hit_wk(5); Hermitian disc constancy; N(W_K) on r=1 cusps",
+      "result": "Schoen fibre product is a Calabi–Yau threefold and a citation for Q(sqrt(-3)); Prym misses remaining discs; Hom-cups project remaining W_K to zero; disc 2 cannot specialise to disc 1; MT-drop extra classes are not generic W_K; N(W_K) rank 2 so W_K is not in ker N; required input is still a cycle on A",
+      "still_works_for": "identifying remaining classes as Weil classes (Moonen–Zarhin, citation) and the 617 KS-dimension / 5-isogeny negative controls",
+      "consequence": "no intrinsic abelian-fourfold construction in this lab algebraizes remaining W_K",
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "su22-ext1-ggv-nonadmissible",
+      "iteration": 618,
+      "claimed_analogue": "The Carlson Ext^1_MHS class of remaining W_K vanishes at some SU(2,2) Baily–Borel cusp, so a Griffiths–Green–Voisin admissible normal function could be detected there",
+      "tested_on": "N_r r=1..4; LMHS graded 20/30/20, 28/14/28, 34/2/34, 34/2/34; dual stdlib verifiers of the JSON certificate",
+      "result": "Ext^1_MHS class is N(W_K) of rank 2 at every scanned 1-dim and 0-dim cusp; GGV singularity rank 2; Kerr–Pearlstein NF is not admissible; certificate locked in CI",
+      "still_works_for": "interior Hodge-flatness of W_K, which remains unengaged",
+      "consequence": "the Ext^1 / GGV certificate does not algebraize remaining W_K and does not prove it is non-algebraic on the interior",
+      "counterexample_to_HC": false
     }
   ]
 }

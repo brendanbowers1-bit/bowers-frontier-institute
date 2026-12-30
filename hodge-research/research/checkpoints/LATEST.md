@@ -1,3 +1,31 @@
+# Checkpoint 618
+
+Date: 29 December 2026 (America/Denver).
+
+## Disc-64 charpoly / D11 Weierstrass / \(W_K\) cycle / Ext¹_MHS
+
+Extra-prime Lefschetz of \(y^2=x^3+t^4(t-1)^2 x+t^3(1-t)^3\) at
+\(p=5,11,17,19,23\) (both residue classes mod 4) does **not** sit at
+\(14p\). Orbit-corrected traces at \(p=5\), \(n=1..4\), give the
+palindromic candidate \(C_5=T^8+3T^7+20T^6+75T^5+250T^4+\cdots+5^8\)
+with no deg-2 cyclotomic Tate factor; van Luijk
+\(C(5)C(-5)/5^{14}=256\) has square class 1, so the two-prime test is
+incomplete and MW=0 is **not** proved. The E8\(\oplus\)A3 Jacobian has
+\(\tau=13p\) at \(p=5,11,23\), hence no \(\mathbb Q(t)\)-section.
+Explicit D11 Weierstrass \(\mathrm{I}_7^*+11\mathrm{I}_1\), Euler 24;
+height 625 still forces \(O.P\ge 311\). Schoen fibre products are CY3;
+Prym and Hom-cups miss remaining \(W_K\); MT-drop extra classes are
+not generic \(W_K\). Carlson Ext\(^1_{\mathrm{MHS}}\) is nonzero and
+the GGV singularity has rank 2 at every scanned SU\((2,2)\) cusp
+\(r=1..4\) (certificate in CI). Locks 103 / 123 / 404 / 202.
+Unrestricted Hodge open. Next: `HC-619-disc64-second-charpoly-wk-cycle`.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_618.py
+```
+
 # Checkpoint 617
 
 Date: 29 December 2026 (America/Denver).

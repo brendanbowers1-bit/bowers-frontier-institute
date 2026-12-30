@@ -4,8 +4,7 @@ Date: 29 December 2026 (America/Denver). Research only. The unrestricted
 rational Hodge conjecture is not claimed.
 
 Machine lock: `research/registries/literature_crosscheck.json`, checked
-by `verify_616.py` (and still by `verify_613.py` / `verify_614.py` /
-`verify_615.py`).
+by `verify_618.py` (and still by `verify_613.py` through `verify_617.py`).
 
 ## How to read this table
 
@@ -35,6 +34,11 @@ by `verify_616.py` (and still by `verify_613.py` / `verify_614.py` /
 | Artin–Tate / Lefschetz trace formula | used for disc-4 reductions | \(\rho_{\mathbb C}\le\rho_{\mathrm{geom}}\); **not** remaining Weil |
 | Shioda–Inose (1977) | citation only | wants \(T\) of rank \(\le 4\); type (1,3) has rank 8 |
 | Kerr–Pearlstein admissible normal functions | citation only | remaining NF is **not** admissible along this \(N\) |
+| van Luijk / Kloosterman two-prime discriminant test | one-prime square class 1; two-prime incomplete | does **not** prove disc-64 MW=0; **not** remaining Weil |
+| Kneser / Nishiyama 2-neighbours of elliptic K3 frames | both rank-13 det-4 frames have Weierstrass | same-K3 2-neighbour **not** claimed; **not** remaining Weil |
+| Prym–Weil abelian varieties | citation only | weight 1; **not** \(\mathbb Q(\sqrt{-5})\) disc 2 |
+| Carlson Ext\(^1_{\mathrm{MHS}}\) of LMHS | used for SU(2,2) certificate | class \(=N(W_K)\) rank 2; does **not** algebraize remaining \(W_K\) |
+| Griffiths–Green–Voisin singularity of normal functions | used for SU(2,2) certificate | singularity rank 2; **not** an algebraicity theorem |
 
 ## Remaining members, honest verdicts
 
@@ -62,6 +66,10 @@ discs \(5,3,2\).
 - T. Shioda, *On elliptic modular surfaces*, J. Math. Soc. Japan **24** (1972), 20–59; *On the Mordell–Weil lattices*, Comment. Math. Univ. St. Pauli **39** (1990), 211–240.
 - T. Shioda, H. Inose, *On singular K3 surfaces*, Complex analysis and algebraic geometry, Iwanami, 1977, 119–136.
 - M. Kerr, G. Pearlstein, *An exponential history of functions with logarithmic growth*, Topology of Stratified Spaces, MSRI Publ. **58**, 2011, 281–374; *Boundary components of Mumford–Tate domains*, Duke Math. J. **165** (2016), 661–736.
+- R. van Luijk, *K3 surfaces with Picard number one and infinitely many rational points*, Algebra Number Theory **1** (2007), 1–15; R. Kloosterman, *Elliptic K3 surfaces with geometric Mordell–Weil rank 15*, Canad. Math. Bull. **50** (2007), 215–226.
+- M. Kneser, *Klassenzahlen definiter quadratischer Formen*, Arch. Math. **8** (1957), 241–250; K. Nishiyama, *The Jacobian fibrations on some K3 surfaces and their Mordell–Weil groups*, Japan. J. Math. **22** (1996), 293–347.
+- J. Carlson, *Extensions of mixed Hodge structures*, Journées de géométrie algébrique d'Angers, Sijthoff & Noordhoff, 1980, 107–127.
+- P. A. Griffiths, *A theorem concerning the differential equations satisfied by normal functions associated to algebraic cycles*, Amer. J. Math. **101** (1979), 94–131; M. Green and C. Voisin in LNM **1594** (1994).
 - Bayer-Fluckiger–van Geemen–Schütt, arXiv:2401.04072 (degree-4 RM; not used for remaining Weil).
 - van Geemen–Schütt, Forum of Mathematics, Sigma **13** (2025), e2 (dihedral families; \(n=16\) not quoted unless the statement includes it).
 
