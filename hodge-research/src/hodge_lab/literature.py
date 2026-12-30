@@ -79,6 +79,13 @@ def literature_locks() -> dict:
         "huybrechts_covers_remaining": by_id["huybrechts-stellari-twisted-k3"]["covers_remaining_weil"],
         "ogrady_lab": by_id["ogrady-moduli-sheaves"]["lab"],
         "ogrady_covers_remaining": by_id["ogrady-moduli-sheaves"]["covers_remaining_weil"],
+        "van_luijk_covers_remaining": by_id["van-luijk-k3"]["covers_remaining_weil"],
+        "van_luijk_proves_mw0": by_id["van-luijk-k3"]["proves_disc64_mw_zero"],
+        "kneser_covers_remaining": by_id["kneser-nishiyama"]["covers_remaining_weil"],
+        "kneser_same_k3": by_id["kneser-nishiyama"]["same_k3_2_neighbour_claimed"],
+        "prym_covers_remaining": by_id["prym-weil"]["covers_remaining_weil"],
+        "carlson_covers_remaining": by_id["carlson-ext1-mhs"]["covers_remaining_weil"],
+        "ggv_covers_remaining": by_id["griffiths-green-voisin"]["covers_remaining_weil"],
         "remaining": rem,
         "vg_none_k3": vg["none_k3_type"],
         "nikulin_embeds": emb["nikulin_embeds"],
@@ -115,6 +122,14 @@ def registry_consistent() -> bool:
         return False
     if locks["ogrady_covers_remaining"]:
         return False
+    if locks["van_luijk_covers_remaining"] or locks["van_luijk_proves_mw0"]:
+        return False
+    if locks["kneser_covers_remaining"] or locks["kneser_same_k3"]:
+        return False
+    if locks["prym_covers_remaining"] or locks["carlson_covers_remaining"]:
+        return False
+    if locks["ggv_covers_remaining"]:
+        return False
     if locks["voisin_nf_lab"] != "citation_only" or locks["huybrechts_lab"] != "citation_only":
         return False
     if locks["ogrady_lab"] != "citation_only":
@@ -142,6 +157,11 @@ def registry_consistent() -> bool:
         "tate-i0star-splitting",
         "baily-borel-su22",
         "brosnan-pearlstein-singularity",
+        "van-luijk-k3",
+        "kneser-nishiyama",
+        "prym-weil",
+        "carlson-ext1-mhs",
+        "griffiths-green-voisin",
     }
     if set(locks["required_ids"]) < required:
         return False

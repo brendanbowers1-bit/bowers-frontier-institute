@@ -21,8 +21,12 @@ positive-MW frames of disc 2500, `lmhs_boundary` for the
 Kerr-Pearlstein LMHS along N(W_K), `mw_disc64` for Lefschetz traces
 of D4^3, `disc2500_r1` for the E8+A3 Jacobian and height-625
 obstruction, `ks_pathway` for Kuga-Satake versus the remaining Weil
-fourfold, and `su22_boundary` for the global SU(2,2) Baily-Borel
-normal-function check.
+fourfold, `su22_boundary` for the global SU(2,2) Baily-Borel
+normal-function check, `mw_disc64_vl` for extra-prime traces and the
+palindromic C_5 / van Luijk test, `disc2500_height_red` for the 13p
+obstruction and D11 Weierstrass, `weil_cycle_qsqrtm5` for the
+intrinsic Q(sqrt(-5)) cycle attack, and `su22_ext_certificate` for
+the Ext^1_MHS / GGV singularity certificate.
 """
 
 from .product_formula import (
