@@ -199,6 +199,59 @@
       "covers_Q_i_disc_3": false,
       "covers_Q_sqrt_minus_5_disc_2": false,
       "counterexample_to_HC": false
+    },
+    {
+      "id": "shioda-height-pairing",
+      "author": "Shioda",
+      "statement_used": "On an elliptic K3, the height of a section P is 2χ + 2(O.P) − Σ contr_v with χ=2; fibre contributions are bounded by the ADE type (II* max 4, I4 max 1)",
+      "reference": "T. Shioda, On the Mordell–Weil lattices, Comment. Math. Univ. St. Pauli 39 (1990), 211–240",
+      "lab": "used_for_disc2500_height_625",
+      "covers_remaining_weil": false,
+      "algebraizes_remaining_weil": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "tate-i0star-splitting",
+      "author": "Tate",
+      "statement_used": "The three non-identity legs of an I0* fibre are classified by the cubic T^3 + a T + b obtained from Tate's algorithm; Galois orbits of F_q-roots determine the number of F_q-rational components",
+      "reference": "J. Tate, Algorithm for determining the type of a singular fibre in an elliptic pencil, Modular Functions of One Variable IV, Lecture Notes in Math. 476, Springer 1975, 33–52",
+      "lab": "used_for_disc64_I0_star_traces",
+      "covers_remaining_weil": false,
+      "algebraizes_remaining_weil": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "baily-borel-su22",
+      "author": "Baily–Borel",
+      "statement_used": "The Baily–Borel compactification of the SU(2,2) Hermitian symmetric domain has 1-dimensional and 0-dimensional boundary strata, corresponding to rank-1 versus higher isotropic flags",
+      "reference": "W. L. Baily, Jr., A. Borel, Compactification of arithmetic quotients of bounded symmetric domains, Ann. of Math. 84 (1966), 442–528",
+      "lab": "citation_only",
+      "covers_remaining_weil": false,
+      "algebraizes_remaining_weil": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "brosnan-pearlstein-singularity",
+      "author": "Brosnan–Pearlstein",
+      "statement_used": "The singularity locus of an admissible normal function is a proper analytic subset of the boundary; a class with N(W)≠0 at every maximal stratum has singularity locus equal to the scanned boundary and is not admissible anywhere there",
+      "reference": "P. Brosnan, G. Pearlstein, On the algebraicity of the zero locus of an admissible normal function, Invent. Math. 191 (2013), 577–626; P. Brosnan, G. Pearlstein, Jumps in the Archimedean height, Duke Math. J. 168 (2019), 1737–1842",
+      "lab": "citation_only",
+      "remaining_NF_admissible": false,
+      "covers_remaining_weil": false,
+      "algebraizes_remaining_weil": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
     }
   ]
 }

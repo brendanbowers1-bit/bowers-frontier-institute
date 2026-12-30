@@ -1,0 +1,17 @@
+{
+  "id": "HC-618-disc64-charpoly-height-section",
+  "title": "Transcendental charpoly of the D4^3 reduction, and a height-625 section of the E8+A3 Jacobian",
+  "variety": "The elliptic K3 y^2 = x^3 + t^4(t-1)^2 x + t^3(1-t)^3, and y^2 = x^3 + (t^4-3t^8)x + (t^5+2t^{12})",
+  "class": "a Weil polynomial of the D4^3 transcendental lattice proving ρ_geom=14 (hence MW=0) or an explicit extra section; and/or a section of Shioda height 625 on the II*+I4 model (O.P ≥ 311)",
+  "in_divisor_span": false,
+  "cycle_constructed": false,
+  "algebraicity": "open",
+  "counterexample_to_HC": false,
+  "status": "open",
+  "attempt": "Pre-registered after iteration 617 pinned split-aware Lefschetz traces of D4^3 at p=13 (≡1 mod 4, N=322) and p=7 (≡3 mod 4, N=110) which do not sit at 14 p^n, constructed the E8+A3 Jacobian II*+I4+10I1 with a height-625 obstruction O.P≥311, mapped the KS-dimension-64 / 5-isogeny pathway for Q(sqrt(-5)), and extended Kerr–Pearlstein non-admissibility of remaining W_K to all scanned SU(2,2) Baily–Borel strata r=1..4. Remaining W_K is still not a lab cycle.",
+  "next_methods": [
+    "Compute F_{p^n} traces n=3,4 of D4^3 at p=13 and extract a reciprocal degree-8 Weil polynomial, or exhibit a non-torsion section",
+    "Search a rational section of the II*+I4 model with O.P ≥ 311, or a non-jacobian polarised K3 of NS disc 2500",
+    "Keep remaining W_K non-admissible on every scanned SU(2,2) cusp, KS dim 64 ≠ 4, and Schoen/Markman/SI non-coverage as negative controls"
+  ]
+}

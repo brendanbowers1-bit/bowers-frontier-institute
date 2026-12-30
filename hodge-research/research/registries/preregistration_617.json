@@ -8,10 +8,9 @@
   "algebraicity": "open",
   "counterexample_to_HC": false,
   "status": "open",
-  "attempt": "Pre-registered after iteration 616 proved MW=0 for y^2=x^3+t^6 x+t^5 (disc 4), exhibited the D4^3 Weierstrass without a Lefschetz MW=0 proof, classified positive-MW ADE frames for disc 2500, and locked a Kerr–Pearlstein non-admissible singularity of remaining W_K along N. Remaining W_K is still not a lab cycle. Classical SI and 5-isogeny sandwiches fail for T of rank 8.",
+  "attempt": "Iteration 617 ran split-aware Lefschetz traces of the D4^3 model at p=13 (≡1 mod 4, N=322, tau=152) and p=7 (≡3 mod 4, N=110, tau=60); traces do not sit at 14 p^n, so MW=0 is not proved. 2-torsion over C(t) is empty. The Weierstrass y^2=x^3+(t^4-3t^8)x+(t^5+2t^{12}) is II*+I4+10I1, Euler 24, trivial lattice U⊕E8⊕A3; height 625 forces O.P≥311 and no such section is constructed. Kuga–Satake of T rank 8 has dimension 64≠4; a 5-isogeny preserves W_K. Remaining W_K is non-admissible along every scanned SU(2,2) Baily–Borel stratum r=1..4. Status stays open because remaining W_K is still not a cycle (616 CI lock).",
   "next_methods": [
-    "Lefschetz traces of the D4^3 model at two good primes, accounting for possibly nonsplit I0*",
-    "Search a Weierstrass of ADE rank 11 (E8+A3 or D11) with a section of height 625, or a non-jacobian polarised K3 of NS disc 2500",
-    "Keep remaining W_K non-admissible along N, MW=0 of the disc-4 model, and Schoen/Markman/SI non-coverage as negative controls"
+    "Keep D4^3 traces not sitting at 14p and the height-625 obstruction as negative controls",
+    "Attack HC-618-disc64-charpoly-height-section; remaining W_K still has no lab cycle"
   ]
 }

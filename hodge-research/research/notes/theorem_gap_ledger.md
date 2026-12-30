@@ -4,7 +4,7 @@ Date: 29 December 2026 (America/Denver). Research only. The unrestricted
 rational Hodge conjecture is not claimed. No algebraic cycle is constructed
 on a remaining Weil fourfold.
 
-Machine lock: `research/scripts/verify_616.py`.
+Machine lock: `research/scripts/verify_617.py`.
 
 The three remaining members are abelian fourfolds of Weil type
 
@@ -49,23 +49,30 @@ distinct invariants.
 | O'Grady moduli of sheaves / EPW sextics (Duke 134, 2006) | **citation only** | IHS fourfolds, not remaining abelian Weil |
 | Algebraicity of remaining \(W_K\) | **open** | no lab cycle |
 | MW rank of \(y^2=x^3+t^6 x+t^5\) | **verified computational lemma** | rank 0; \(\rho_{\mathrm{geom}}(\mathbb F_5)=14\); charpoly \(T^8-750T^4+5^8\); status of `HC-616-disc4-mw-sections` stays **open** because remaining \(W_K\) is not a cycle |
-| Explicit Weierstrass for disc 64 (\(D_4^3\)) | **verified computational lemma** | \(y^2=x^3+t^4(t-1)^2 x+t^3(t-1)^3\), \(\mathrm{I}_0^{*3}+6\mathrm{I}_1\); MW **not** proved 0; **not** classical SI; **not** \(\mathbb Q(i)\) remaining Weil |
-| Non-jacobian / positive-MW model for disc 2500 | **lattice frames classified; geometry open** | \(r=1\) frames \(E_8\oplus A_3\) and \(D_{11}\) with height 625; 5-isogeny/SI fail |
+| Explicit Weierstrass for disc 64 (\(D_4^3\)) | **verified computational lemma** | \(y^2=x^3+t^4(t-1)^2 x+t^3(t-1)^3\), \(\mathrm{I}_0^{*3}+6\mathrm{I}_1\); Lefschetz at \(p=13,7\) **not** \(14p^n\); MW **not** proved 0; **not** classical SI; **not** \(\mathbb Q(i)\) remaining Weil |
+| Disc-64 MW via two-prime Lefschetz | **traces pinned; MW=0 not proved** | \(p=13\) \(N=322\), \(p=7\) \(N=110\); \(\rho(\mathbb F_{13})\in[12,16]\); 2-torsion empty; status of `HC-617-disc64-mw-disc2500-geometry` stays **open** |
+| Disc 2500 \(E_8\oplus A_3\) Jacobian | **verified computational lemma** | \(y^2=x^3+(t^4-3t^8)x+(t^5+2t^{12})\), \(\mathrm{II}^*+\mathrm{I}_4+10\mathrm{I}_1\), Euler 24, trivial rank 13 det 4 |
+| Height-625 section on that Jacobian | **obstruction recorded** | \(4+2n-c=625\) with \(c\le 5\) forces \(O.P\in\{311,312,313\}\); no section constructed |
+| Kuga–Satake / 5-isogeny of remaining \(\mathbb Q(\sqrt{-5})\) | **obstruction recorded** | KS dimension \(64\neq 4\); 5-isogeny preserves \(W_K\); required input is a cycle on \(A\) |
 | Kerr–Pearlstein admissible NF along \(N(W_K)\) | **verified computational lemma** | LMHS graded \(20/30/20\); singularity rank 2; NF **not** admissible; interior algebraicity still open |
+| Global SU(2,2) Baily–Borel NF | **verified computational lemma** | \(N_r(W_K)\) rank 2 for \(r=1..4\); graded \(20/30/20\), \(28/14/28\), \(34/2/34\), \(34/2/34\); singularity locus is the scanned boundary |
 | Unrestricted rational Hodge conjecture | **open** | never claimed |
 
 ## Exact open gaps
 
 1. Produce an algebraic cycle spanning remaining \(W_K\), or a theorem
    that names a Hodge-theoretic obstruction beyond the local non-norm of
-   \(\det\Phi\) (already locked) and the monodromy / Abel–Jacobi of the
-   Picard–Lefschetz degeneration (already locked for one explicit \(N\)).
+   \(\det\Phi\) (already locked), the monodromy / Abel–Jacobi of the
+   Picard–Lefschetz degeneration (already locked for \(N_r\), \(r=1..4\)),
+   and the KS-dimension / 5-isogeny pathway (already locked).
 2. A twisted Kuga–Satake correspondence defined over \(\mathbb Q\) for
    non-split \(B\) would have to produce a motive of an abelian fourfold
-   with \(\mathrm{End}=K\), not \(B\). No such module is in this lab.
-3. Disc-4 MW is 0. Disc-64 \(D_4^3\) MW is not proved 0. Disc 2500 has
-   lattice frames with \(r\ge 1\) but no geometric Weierstrass or
-   SI/5-isogeny sandwich in this lab.
+   with \(\mathrm{End}=K\), not \(B\), and of dimension 4, not 64. No
+   such module is in this lab.
+3. Disc-4 MW is 0. Disc-64 \(D_4^3\) traces at \(p=13,7\) do not sit at
+   \(14p^n\); a transcendental charpoly is not yet extracted. Disc 2500
+   has an \(E_8\oplus A_3\) Jacobian whose height 625 section would need
+   \(O.P\ge 311\) and is not constructed.
 4. A degree-2 cover that splits \(B\) is \(\mathrm{Spec}\,K\), not a
    geometric Fourier–Mukai cycle on a remaining member.
 

@@ -141,6 +141,46 @@
       "still_works_for": "interior Hodge-flatness of W_K (infinitesimal invariant 0) and Griffiths J^2 of dimension 28, which remains unengaged",
       "consequence": "boundary obstruction along this N does not algebraize remaining W_K and does not prove it is non-algebraic on the interior",
       "counterexample_to_HC": false
+    },
+    {
+      "id": "disc64-traces-not-14q",
+      "iteration": 617,
+      "claimed_analogue": "Split-aware Lefschetz traces of the D4^3 Weierstrass at a good prime sit at 14 p^n, so ρ_geom=14 and MW=0, matching the Q(sqrt(-2)) even type-(1,3) NS",
+      "tested_on": "y^2=x^3+t^4(t-1)^2 x+t^3(1-t)^3 at p=13 ≡1 mod 4 (N=322, tau=152) and p=7 ≡3 mod 4 (N=110, tau=60), Tate cubics T^3+1, T^3+T-1, T(T^2+1)",
+      "result": "traces do not sit at 14 p^n; ρ(F_13) lies in [12,16]; MW=0 is not proved; 2-torsion over C(t) is empty and low-degree sections are empty",
+      "still_works_for": "the Kodaira frame I0*^3+6I1 of discriminant 64, as a candidate MW=0 model if a later charpoly excludes extra Tate classes",
+      "consequence": "disc-64 Weierstrass is not yet a verified type-(1,3) K3 of rank T=8, and is not a remaining Weil cycle",
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "disc2500-height-625-obstruction",
+      "iteration": 617,
+      "claimed_analogue": "An explicit section of Shioda height 625 on an E8+A3 or D11 elliptic K3 realises the disc-2500 even NS and produces remaining W_K",
+      "tested_on": "y^2=x^3+(t^4-3t^8)x+(t^5+2t^{12}), Kodaira II*+I4+10I1, Euler 24, trivial lattice U⊕E8⊕A3 rank 13 det 4",
+      "result": "Jacobian exists; height 625=4+2n-c with c≤5 forces O.P∈{311,312,313}; no low-degree section; D11 remains lattice-only",
+      "still_works_for": "the r=1 ADE frames of disc 2500 as lattice embeddings",
+      "consequence": "the E8+A3 Jacobian is not a remaining Weil fourfold and does not yet have the required MW generator",
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "ks-dim64-not-fourfold",
+      "iteration": 617,
+      "claimed_analogue": "Kuga–Satake of the rank-8 type-(1,3) lattice, or a 5-isogeny of the Q(sqrt(-5)) fourfold, produces a cycle spanning remaining W_K",
+      "tested_on": "KS dimension 2^{8-2}=64; 5-isogeny on H^1 vs ∧^4; Moonen–Zarhin; B=(-5,2)_Q",
+      "result": "KS is an abelian 64-fold, not a fourfold; a 5-isogeny is a Q-isomorphism of H^1 and of ∧^4, so preserves W_K rather than creating it; B is non-split; required input is a cycle on A",
+      "still_works_for": "identifying remaining classes as Weil classes (Moonen–Zarhin, citation)",
+      "consequence": "neither KS nor a 5-isogeny algebraizes remaining W_K",
+      "counterexample_to_HC": false
+    },
+    {
+      "id": "su22-global-nf-nonadmissible",
+      "iteration": 617,
+      "claimed_analogue": "Remaining W_K lies in ker N at some maximal Baily–Borel stratum of SU(2,2), so an admissible normal function could be detected there",
+      "tested_on": "N_r = sum of r commuting Picard–Lefschetz operators, r=1..4; LMHS graded 20/30/20, 28/14/28, 34/2/34, 34/2/34",
+      "result": "N(W_K) has rank 2 at every tested stratum (1-dim and 0-dim cusps); Kerr–Pearlstein NF is not admissible; Brosnan–Pearlstein singularity locus is the entire scanned boundary",
+      "still_works_for": "interior Hodge-flatness of W_K, which remains unengaged",
+      "consequence": "global boundary obstruction does not algebraize remaining W_K and does not prove it is non-algebraic on the interior",
+      "counterexample_to_HC": false
     }
   ]
 }
