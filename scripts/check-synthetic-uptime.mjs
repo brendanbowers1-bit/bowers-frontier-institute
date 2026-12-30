@@ -71,6 +71,11 @@ const seoMin = lighthouse.ci?.assert?.assertions?.["categories:seo"]?.[1]?.minSc
 if (perfMin < 1 || a11yMin < 1 || bpMin < 1 || seoMin < 1) {
   throw new Error("Lighthouse budgets must be 1.00 on performance, accessibility, best-practices, and SEO.");
 }
+const desktopLcp = lighthouse.ci?.assert?.assertions?.["largest-contentful-paint"]?.[1]?.maxNumericValue;
+const desktopCls = lighthouse.ci?.assert?.assertions?.["cumulative-layout-shift"]?.[1]?.maxNumericValue;
+if (desktopLcp == null || desktopLcp > 2500 || desktopCls == null || desktopCls > 0.1) {
+  throw new Error("Desktop Lighthouse must keep LCP ≤2500ms and CLS ≤0.1.");
+}
 if (lighthouse.ci?.collect?.numberOfRuns < 3 || lighthouse.ci?.assert?.aggregationMethod !== "median") {
   throw new Error("Lighthouse CI must use 3-run medians.");
 }
@@ -84,6 +89,11 @@ if (mobile.ci?.collect?.settings?.formFactor !== "mobile") {
 }
 if (mobilePerf == null || mobileA11y < 1 || mobileBp < 1 || mobileSeo < 1) {
   throw new Error("Mobile Lighthouse must keep accessibility, best-practices, and SEO at 1.00.");
+}
+const mobileLcp = mobile.ci?.assert?.assertions?.["largest-contentful-paint"]?.[1]?.maxNumericValue;
+const mobileCls = mobile.ci?.assert?.assertions?.["cumulative-layout-shift"]?.[1]?.maxNumericValue;
+if (mobileLcp == null || mobileLcp > 4000 || mobileCls == null || mobileCls > 0.1) {
+  throw new Error("Mobile Lighthouse must keep LCP ≤4000ms and CLS ≤0.1.");
 }
 if (mobile.ci?.collect?.numberOfRuns < 3 || mobile.ci?.assert?.aggregationMethod !== "median") {
   throw new Error("Mobile Lighthouse CI must use 3-run medians.");
