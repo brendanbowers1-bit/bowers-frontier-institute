@@ -39,6 +39,7 @@ const limitsDoc = exists("docs/PRODUCTION_LIMITS.md") ? text("docs/PRODUCTION_LI
 const readinessDoc = exists("docs/security/production-readiness.md")
   ? text("docs/security/production-readiness.md")
   : "";
+const deployChecklist = exists("docs/DEPLOY_READINESS.md") ? text("docs/DEPLOY_READINESS.md") : "";
 const auditDoc = exists("docs/security/dependency-audit.md")
   ? text("docs/security/dependency-audit.md")
   : "";
@@ -395,7 +396,14 @@ function scoreDocs() {
     earnedPoints += 3;
     notes.push("Production limits document host, research-only, and no-trade constraints.");
   }
-  if (readinessDoc.includes("Manual checks still requiring Brendan") || limitsDoc.includes("Brendan")) {
+  if (
+    deployChecklist.includes("Brendan") &&
+    /No live orders/i.test(deployChecklist) &&
+    deployChecklist.includes("requireMerged")
+  ) {
+    earnedPoints += 2;
+    notes.push("Deploy-readiness checklist calls out Brendan decisions and paper-only locks.");
+  } else if (readinessDoc.includes("Manual checks still requiring Brendan") || limitsDoc.includes("Brendan")) {
     earnedPoints += 2;
     notes.push("Remaining operator decisions are documented.");
   }
