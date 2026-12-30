@@ -415,10 +415,20 @@ test("falsified holdout verdicts stay published with source PRs", () => {
   assert.match(hodge616.verdict, /not admissible/i);
   assert.match(hodge616.verdict, /unrestricted Hodge remains open/i);
 
+  const hodge617 = byId["hodge-iter-617-lefschetz"];
+  assert.equal(hodge617.n, 3);
+  assert.match(hodge617.verdict, /unrestricted Hodge remains open/i);
+  assert.match(hodge617.verdict, /Disc-64 MW=0 is not claimed/i);
+  assert.match(hodge617.metrics[1].value, /not a lab cycle/i);
+
   const fillSim = byId["kalshi-maker-queue-adverse-fill-sim"];
   assert.equal(fillSim.status, "falsified");
   assert.equal(fillSim.n, 586);
 
   const closedWindow = byId["pm-complement-closed-window"];
   assert.match(closedWindow.verdict, /UNDERPOWERED_CLOSED_WINDOW/);
+
+  const hashChainR19 = byId["fx-hash-chain-provenance-r19"];
+  assert.equal(hashChainR19.n, 31);
+  assert.match(hashChainR19.metrics[0].value, /31\/31/);
 });

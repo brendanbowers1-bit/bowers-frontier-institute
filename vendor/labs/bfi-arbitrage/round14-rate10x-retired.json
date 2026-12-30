@@ -1,0 +1,31 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "retired": true,
+  "id": "pm-structural-identity-rate10x-v1",
+  "name": "Polymarket 10× structural-identity rate look FAIL-N; complement-arb RETIRED",
+  "title": "10× rate look 11.04× FAIL-N; complement-arb RETIRED",
+  "n": 265,
+  "n_target": 2854,
+  "n_holdout": 265,
+  "n80": 2854,
+  "effect": 11.04,
+  "effect_unit": "rate_ratio",
+  "ci": null,
+  "verdict": "FAIL-N",
+  "power_verdict": "UNDERPOWERED_CLOSED_WINDOW",
+  "power_badge": "FAIL-N",
+  "retired": true,
+  "freeze_hash": "25add35b8fa5f71b453d428299b6a848f7cc8693907549a54a6759149387ee61",
+  "hash_chain": "n/a",
+  "independent_verifier_count": 1,
+  "sealed_holdout": true,
+  "hypothesis": "A 10× arrival-rate lift on the closed 16-day window meets n80=2854 so complement-arb P&L can be scored.",
+  "holdout": {
+    "note": "FAIL-N. Rate 11.04× clears 10× (n_holdout=265, 16.5625/hit-day vs locked 1.5) but implied n80=265 vs target 2854 (gap 2589). P&L not scored. Outcomes not fetched. power_verdict=UNDERPOWERED_CLOSED_WINDOW. Complement-arb line RETIRED (pm-yes-no-complement-lastprint-v1 and this 10× successor). Spec sha256:25add35b… hashed before count. Kalshi holdout sealed. Unmerged stacked PR #53 on #49. Not a trading edge."
+  },
+  "pr": 53,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/53",
+  "sha": "97db89f73661a0e755c9f4cf7bfd70bc49177299"
+}

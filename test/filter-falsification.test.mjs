@@ -4,6 +4,7 @@ import registry from "../data/research/falsification.json" with { type: "json" }
 import {
   filterFalsificationRows,
   filterResearchRows,
+  isRetired,
   matchesDomain,
   matchesVerdict,
   uniqueLabs,
@@ -74,4 +75,16 @@ test("UNDERPOWERED filter aliases powerVerdict without promoting FAIL-N", () => 
   const closed = rows.find((item) => item.id === "pm-complement-closed-window-v1");
   assert.equal(closed.displayStatus, "UNSCORED");
   assert.equal(matchesVerdict(closed.displayStatus, "UNDERPOWERED", closed), true);
+});
+
+test("RETIRED filter aliases complement-arb and explicit retired flags", () => {
+  const rows = registry.hypotheses;
+  const retired = filterFalsificationRows(rows, { verdict: "RETIRED" });
+  assert.equal(retired.length >= 1, true);
+  assert.equal(retired.every((item) => isRetired(item)), true);
+  const rate10x = rows.find((item) => item.id === "pm-structural-identity-rate10x-v1");
+  assert.equal(rate10x.displayStatus, "FAIL-N");
+  assert.equal(rate10x.retired, true);
+  assert.equal(matchesVerdict(rate10x.displayStatus, "RETIRED", rate10x), true);
+  assert.equal(matchesVerdict(rate10x.displayStatus, "FAIL-N", rate10x), true);
 });

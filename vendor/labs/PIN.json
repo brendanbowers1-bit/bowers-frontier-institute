@@ -32,7 +32,9 @@
         "round12-eth-sol-funding-monitor.json",
         "round12-complement-n80-replay.json",
         "round13-complement-closed-window.json",
-        "round13-carry-basis.json"
+        "round13-carry-basis.json",
+        "round14-carry-lookback.json",
+        "round14-rate10x-retired.json"
       ],
       "registrySha": "7a347f4e15829fc5135f2e9a0bf7b030748bdd31",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/32",
@@ -165,6 +167,26 @@
             "deribit-hl-carry-basis-after-cost-v1"
           ],
           "note": "UNSCORED n=63/80. Spec 59eacdc9…. P&L not looked at. Does not reopen FAIL-N n=16."
+        },
+        {
+          "sha": "6614d3899f21a6a6ce82427b337c58c9bd88e693",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/52",
+          "unmergedStacked": true,
+          "ids": [
+            "deribit-hl-carry-basis-lookback-2024",
+            "deribit-hl-carry-basis-lookback-2024-v1"
+          ],
+          "note": "FALSIFIED n=166 ≥ 80. Mean −5.56 bps/7d. CI [−10.42, −0.34]. Parent spec 59eacdc9…. Amendment bb61c4e3… hashed before P&L."
+        },
+        {
+          "sha": "97db89f73661a0e755c9f4cf7bfd70bc49177299",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/53",
+          "unmergedStacked": true,
+          "ids": [
+            "pm-structural-identity-rate10x",
+            "pm-structural-identity-rate10x-v1"
+          ],
+          "note": "FAIL-N. Rate 11.04×. n=265 vs n80=2854. Complement-arb RETIRED. Spec 25add35b…. P&L not scored."
         }
       ]
     },
@@ -209,7 +231,9 @@
         "round26-phase161.json",
         "round17-ratedisp-g10.json",
         "round27-phase162.json",
-        "round18-audloo-distutil.json"
+        "round18-audloo-distutil.json",
+        "round28-phase163.json",
+        "round19-crps-mad-sov.json"
       ],
       "registrySha": "0f794810fd1c63bd7e6403e96f311acb673e47be",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/23",
@@ -586,6 +610,39 @@
             "fx-hash-chain-provenance-r18-v1"
           ],
           "note": "Round 18 lab stack on #51. AUD LOO 3/4 PASS. GBPUSD gilt CW PASS. HAR-Q CRPS 0/6 FALSIFIED. Vol-managed MV 0/6 FALSIFIED. Hash-chain 25/25. Spec hashes not published in the PR body."
+        },
+        {
+          "sha": "c83b32fa5789e6b38e17da3caabab69005163648",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/54",
+          "unmergedStacked": true,
+          "ids": [
+            "fx-lmw-fm-gmm",
+            "fx-lmw-fm-gmm-v1",
+            "fx-gfc-split-span",
+            "fx-gfc-split-span-v1",
+            "fx-cip-proxy-audit",
+            "fx-cip-proxy-audit-v1"
+          ],
+          "note": "Phase 163. Spec 206bbc4e… hashed unscored (45d7126) before scoring (85b5df3). LMW Holm 4/6 full-sample; post-GFC FALSIFIED. Spanning Holm 0/10 post_2008_hml_fully_spanned=true. CIP paid_feed_not_in_lab. C11 stays FALSIFIED."
+        },
+        {
+          "sha": "19fa888c66c580558dca2c6ddb89d495e73f2d03",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/55",
+          "unmergedStacked": true,
+          "specHashFallback": "commit-sha",
+          "ids": [
+            "fx-crps-placebo-repair",
+            "fx-crps-placebo-repair-v1",
+            "fx-robust-disp-g10",
+            "fx-robust-disp-g10-v1",
+            "fx-te-utility-decomp",
+            "fx-te-utility-decomp-v1",
+            "fx-gilt-sov-spillover",
+            "fx-gilt-sov-spillover-v1",
+            "fx-hash-chain-provenance-r19",
+            "fx-hash-chain-provenance-r19-v1"
+          ],
+          "note": "Round 19 lab stack on #53. CRPS/placebo repair PASS 6/6. Robust CS-disp 3/3 PASS. TE/MV-utility FALSIFIED. Gilt spillover FALSIFIED. Hash-chain 31/31. Spec hash not published in the PR body."
         }
       ]
     },
@@ -620,7 +677,8 @@
         "iter-613-type13-cm.json",
         "iter-614-remaining-mt.json",
         "iter-615-weierstrass.json",
-        "iter-616-lmhs.json"
+        "iter-616-lmhs.json",
+        "iter-617-lefschetz.json"
       ],
       "freshness": {
         "headBranchPrefix": "cursor/hodge-",
@@ -725,6 +783,16 @@
             "hodge-iter-616-lmhs"
           ],
           "note": "Iteration 616 disc-4 MW=0, D4³ Weierstrass disc 64, disc-2500 past MW=0. Remaining W_K not in ker N; associated normal function not admissible. HC-616 stays open. Unrestricted Hodge open. Two verifiers."
+        },
+        {
+          "sha": "335f60a5b2103eee055217c9c22fc9a5abea0f32",
+          "prUrl": "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/81",
+          "unmergedStacked": true,
+          "specHashFallback": "commit-sha",
+          "ids": [
+            "hodge-iter-617-lefschetz"
+          ],
+          "note": "Iteration 617 D4³ Lefschetz, disc-2500 r=1 height 625, KS/5-isogeny, SU(2,2) boundary. W_K not a lab cycle. Disc-64 MW=0 not claimed. Unrestricted Hodge open. Three verifiers."
         }
       ]
     },
@@ -747,7 +815,8 @@
         "quoting-immediate-cross-n2016.json",
         "round18-no-arb-frontier.json",
         "round19-near-miss-event.json",
-        "round20-maker-fill-sim.json"
+        "round20-maker-fill-sim.json",
+        "round22-matched-binary.json"
       ],
       "registrySha": "0fea7451abea067023a727246daf6b45f074d6b5",
       "registryPrUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/10",
@@ -831,6 +900,16 @@
             "kalshi-maker-queue-adverse-fill-sim-v1"
           ],
           "note": "FAIL. n=586 ≥ 400. Two-sided fills 0/12. After-fee mean −$0.0135/100. Spec ea9d84c4…."
+        },
+        {
+          "sha": "7e23e292ea86f31ec11ae7bd66bd0fbebe1915e2",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/22",
+          "unmergedStacked": true,
+          "ids": [
+            "kalshi-poly-matched-binary-cross-venue",
+            "kalshi-poly-matched-binary-cross-venue-v1"
+          ],
+          "note": "FAIL-N. Identity n=0. Max Jaccard 0.1429 below 0.55. Spec 275808ab…. No fee-adjusted gap to score."
         }
       ]
     },
@@ -849,7 +928,8 @@
         "round10-soglia-mcs.json",
         "round11-soglia-garch-holdout.json",
         "round12-soglia-dyn-tail.json",
-        "round13-soglia-median-fhs.json"
+        "round13-soglia-median-fhs.json",
+        "round14-soglia-loc-cc.json"
       ],
       "overlays": [
         {
@@ -943,6 +1023,20 @@
             "soglia-fx-rv20-hml-volnorm-v1"
           ],
           "note": "Round 13. Family A MCS 5d={median-60} 20d={median-12} Holm 3/5/0. Family B GJR-FHS 0/0/0 FALSIFIED 18/18 genuine_null out of grand-joint. Family C RV20 Holm 12/12 clustering present. SPEC ce151198…. Metric 5bdcc8c3…."
+        },
+        {
+          "sha": "598e3fc7eb0bbdf4346648dfa4706da0007ac589",
+          "prUrl": "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/14",
+          "unmergedStacked": true,
+          "ids": [
+            "soglia-fx-horizon-median-curve",
+            "soglia-fx-horizon-median-curve-v1",
+            "soglia-fx-caviar-cc-cluster",
+            "soglia-fx-caviar-cc-cluster-v1",
+            "soglia-fx-hml-vol-persistence",
+            "soglia-fx-hml-vol-persistence-v1"
+          ],
+          "note": "Round 14. Family A horizon-adaptive MCS. Family B Holm 0/0/0 FALSIFIED out of grand-joint. Family C locked VOL_PERSISTENCE_ONLY. SPEC 79c9b208…. Metric 9fa9a085…."
         }
       ]
     }

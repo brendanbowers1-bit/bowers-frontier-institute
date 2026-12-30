@@ -4,6 +4,7 @@ import { useLocale } from "../i18n/LocaleContext.jsx";
 import { methodsHref } from "../i18n/messages.js";
 import { researchEntryBibtex } from "../lib/citations.js";
 import { DOMAIN_OPTIONS, filterResearchRows, uniqueLabs } from "../lib/filterFalsification.js";
+import { SpecBeforeScoreBadge } from "./SpecBeforeScoreBadge.jsx";
 import { CopyBibtex } from "./CopyBibtex.jsx";
 import { RegistryExportButtons } from "./RegistryExportButtons.jsx";
 import { HypothesisLineage } from "./HypothesisLineage.jsx";
@@ -15,6 +16,14 @@ import { WeilObstructionMap } from "./WeilObstructionMap.jsx";
 import "./ResearchResults.css";
 
 const LATEST_IDS = new Set([
+  "fx-hash-chain-provenance-r19",
+  "fx-lmw-fm-gmm",
+  "fx-gfc-split-span",
+  "hodge-iter-617-lefschetz",
+  "soglia-fx-hml-vol-persistence",
+  "kalshi-poly-matched-binary-cross-venue",
+  "pm-structural-identity-rate10x",
+  "deribit-hl-carry-basis-lookback-2024",
   "fx-hash-chain-provenance-r18",
   "fx-ppp-nfci-span",
   "fx-harq-dist-horizon",
@@ -102,6 +111,9 @@ const LATEST_IDS = new Set([
 ]);
 
 function statusLabel(item, t) {
+  if (item.retired === true || /\bRETIRED\b/.test(item.verdict ?? "")) {
+    return t("falsification.statusRetired", "RETIRED");
+  }
   if (/FAIL-N/.test(item.verdict ?? "")) {
     return t("research.statusFailN", "FAIL-N");
   }
@@ -111,6 +123,9 @@ function statusLabel(item, t) {
 }
 
 function statusClass(item) {
+  if (item.retired === true || /\bRETIRED\b/.test(item.verdict ?? "")) {
+    return "is-retired";
+  }
   if (/FAIL-N/.test(item.verdict ?? "")) {
     return "is-fail-n";
   }
@@ -227,6 +242,7 @@ export function ResearchResults() {
                 <option value="ALL">{t("falsification.filterAll", "All")}</option>
                 <option value="FALSIFIED">{t("falsification.statusFalsified", "FALSIFIED")}</option>
                 <option value="FAIL-N">{t("falsification.statusFailN", "FAIL-N")}</option>
+                <option value="RETIRED">{t("falsification.statusRetired", "RETIRED")}</option>
                 <option value="PASS">{t("falsification.statusPass", "PASS")}</option>
                 <option value="UNSCORED">{t("falsification.statusUnscored", "UNSCORED")}</option>
                 <option value="OPEN">{t("research.statusOpen", "Open")}</option>
@@ -341,6 +357,7 @@ export function ResearchResults() {
                   ))}
                 </ul>
                 <HypothesisLineage item={item} byId={byId} t={t} locale={locale} book="research" compact />
+                <SpecBeforeScoreBadge item={item} t={t} />
                 <h3>{t("research.verdict", "Verdict")}</h3>
                 <p className="research-verdict">{item.verdict}</p>
                 <p className="research-methods-link">

@@ -422,6 +422,10 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
     `Showing ${payload.statusCounts["FAIL-N"]} of ${expectedTotal}`,
   );
   await page.getByTestId("falsification-filter-reset").click();
+  await page.getByTestId("falsification-filter-verdict").selectOption("RETIRED");
+  await expect(page.getByTestId("spec-before-score-pm-structural-identity-rate10x-v1")).toBeVisible();
+  await expect(page.locator(".research-card").first()).toBeVisible();
+  await page.getByTestId("falsification-filter-reset").click();
   await page.getByTestId("falsification-filter-verdict").selectOption("FAIL");
   await expect(page.locator(".research-card")).toHaveCount(payload.statusCounts.FALSIFIED);
   await page.getByTestId("falsification-filter-reset").click();
@@ -468,8 +472,8 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByTestId("replication-row-fx-hash-chain-provenance-v1")).toContainText("pass");
   await expect(page.getByTestId("replication-row-hodge-iter-614-remaining-mt")).toContainText("3");
   await expect(page.getByTestId("cross-repo-audit")).toBeVisible();
-  await expect(page.getByTestId("cross-repo-row-bfi-finance-lab-53")).toContainText("25");
-  await expect(page.getByTestId("cross-repo-row-hodge-research-79")).toContainText("2");
+  await expect(page.getByTestId("cross-repo-row-bfi-finance-lab-55")).toContainText("31");
+  await expect(page.getByTestId("cross-repo-row-hodge-research-81")).toContainText("3");
   await expect(page.getByRole("heading", { name: /Grand joint Romano–Wolf and power\/MDE/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Falsification chains/i })).toBeVisible();
   await expect(page.getByTestId("lineage-chain-fx-garch-evt-xi-bound")).toBeVisible();
@@ -509,11 +513,11 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
   await expect(page.getByTestId("falsified-highlight-kalshi-quoting-immediate-cross-complete")).toBeVisible();
   await expect(page.getByTestId("falsified-highlight-kalshi-maker-queue-adverse-fill-sim")).toBeVisible();
   await expect(page.getByTestId("power-audit-ledger")).toBeVisible();
-  await expect(page.getByTestId("power-audit-row-kalshi-maker-queue-adverse-fill-sim-v1")).toBeVisible();
-  await expect(page.getByTestId("power-audit-row-pm-complement-closed-window-v1")).toContainText("3 / 2854");
-  await page.getByTestId("power-audit-filter-badge").selectOption("UNDERPOWERED");
-  await expect(page.getByTestId("power-audit-count")).toContainText("1");
-  await expect(page.getByTestId("power-audit-hash-pm-complement-closed-window-v1")).toContainText("25add35b");
+  await expect(page.getByTestId("power-audit-row-kalshi-poly-matched-binary-cross-venue-v1")).toBeVisible();
+  await expect(page.getByTestId("power-audit-row-pm-structural-identity-rate10x-v1")).toContainText("265 / 2854");
+  await page.getByTestId("power-audit-filter-badge").selectOption("FAIL-N");
+  await expect(page.getByTestId("power-audit-count")).toContainText("2");
+  await expect(page.getByTestId("power-audit-hash-pm-structural-identity-rate10x-v1")).toContainText("25add35b");
   await page.getByTestId("power-audit-filter-badge").selectOption("ALL");
   await expect(page.getByTestId("falsified-filter")).toBeVisible();
   await page.getByTestId("falsified-filter-verdict").selectOption("PRE-REG");

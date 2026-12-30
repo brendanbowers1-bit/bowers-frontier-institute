@@ -55,7 +55,7 @@ test("what we falsified meets WCAG 2.2 AA with zero axe violations", async ({ pa
   await page.getByTestId("falsified-filter-verdict").selectOption("PASS");
   await page.getByTestId("falsified-filter-method").selectOption("Holm");
   await expectNoAxeViolations(page);
-  await page.getByTestId("power-audit-filter-badge").selectOption("UNDERPOWERED");
+  await page.getByTestId("power-audit-filter-badge").selectOption("FAIL-N");
   await page.getByTestId("power-audit-filter-domain").selectOption("Arbitrage");
   await expectNoAxeViolations(page);
 });

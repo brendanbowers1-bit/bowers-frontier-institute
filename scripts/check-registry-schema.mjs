@@ -140,6 +140,10 @@ const hodge616 = replication.entries.find((item) => item.id === "hodge-iter-616-
 if (!hodge616 || hodge616.independentVerifierCount !== 2) {
   fail("Hodge #79 replication row must pin two independent verifiers");
 }
+const hodge617 = replication.entries.find((item) => item.id === "hodge-iter-617-lefschetz");
+if (!hodge617 || hodge617.independentVerifierCount !== 3) {
+  fail("Hodge #81 replication row must pin three independent verifiers");
+}
 const hashChainR17 = replication.entries.find((item) => item.id === "fx-hash-chain-provenance-r17-v1");
 if (!hashChainR17 || hashChainR17.hashChainStatus !== "pass" || hashChainR17.hashChainArtifacts !== 20) {
   fail("Finance #51 hash-chain row must pin 20/20 PASS artifacts");
@@ -148,35 +152,42 @@ const hashChainR18 = replication.entries.find((item) => item.id === "fx-hash-cha
 if (!hashChainR18 || hashChainR18.hashChainStatus !== "pass" || hashChainR18.hashChainArtifacts !== 25) {
   fail("Finance #53 hash-chain row must pin 25/25 PASS artifacts");
 }
+const hashChainR19 = replication.entries.find((item) => item.id === "fx-hash-chain-provenance-r19-v1");
+if (!hashChainR19 || hashChainR19.hashChainStatus !== "pass" || hashChainR19.hashChainArtifacts !== 31) {
+  fail("Finance #55 hash-chain row must pin 31/31 PASS artifacts");
+}
 const crossRepo = JSON.parse(await readFile("data/research/cross-repo-audit.json", "utf8"));
-if (crossRepo.count !== 8 || crossRepo.pins?.length !== 8) {
-  fail("cross-repo-audit must pin exactly the eight Round 19 lab PRs");
+if (crossRepo.count !== 7 || crossRepo.pins?.length !== 7) {
+  fail("cross-repo-audit must pin exactly the seven Round 20 lab PRs");
 }
-if (!crossRepo.pins.some((pin) => pin.pr === 53 && pin.hashChainArtifacts === 25 && pin.freshness === "current")) {
-  fail("cross-repo-audit must pin finance #53 as current with 25 hash-chain artifacts");
+if (!crossRepo.pins.some((pin) => pin.pr === 55 && pin.hashChainArtifacts === 31 && pin.freshness === "current" && pin.specHashFallback === "commit-sha")) {
+  fail("cross-repo-audit must pin finance #55 as current with 31 hash-chain artifacts and commit-sha fallback");
 }
-if (!crossRepo.pins.some((pin) => pin.pr === 79 && pin.independentVerifierCount === 2)) {
-  fail("cross-repo-audit must pin Hodge #79 with two verifiers");
+if (!crossRepo.pins.some((pin) => pin.pr === 81 && pin.independentVerifierCount === 3)) {
+  fail("cross-repo-audit must pin Hodge #81 with three verifiers");
+}
+if (!crossRepo.pins.some((pin) => pin.pr === 54 && pin.specPublished === true)) {
+  fail("cross-repo-audit must pin finance #54 with a published spec hash");
 }
 const powerAudit = JSON.parse(await readFile("data/research/power-audit-ledger.json", "utf8"));
 if (powerAudit.count !== 8 || powerAudit.rows?.length !== 8) {
   fail("power-audit-ledger must pin eight honest miss / power-audit rows");
 }
-if (!powerAudit.rows.some((row) => row.id === "kalshi-maker-queue-adverse-fill-sim-v1" && row.badge === "FAIL")) {
-  fail("power-audit-ledger must highlight Kalshi #20 FAIL");
+if (!powerAudit.rows.some((row) => row.id === "kalshi-poly-matched-binary-cross-venue-v1" && row.badge === "FAIL-N")) {
+  fail("power-audit-ledger must highlight Kalshi #22 FAIL-N");
 }
-if (!powerAudit.rows.some((row) => row.id === "pm-complement-closed-window-v1" && row.badge === "UNDERPOWERED")) {
-  fail("power-audit-ledger must highlight arb #49 UNDERPOWERED_CLOSED_WINDOW");
+if (!powerAudit.rows.some((row) => row.id === "pm-structural-identity-rate10x-v1" && row.badge === "FAIL-N")) {
+  fail("power-audit-ledger must highlight arb #53 FAIL-N RETIRED");
 }
-if (!powerAudit.rows.some((row) => row.id === "hodge-iter-616-lmhs" && /not admissible/i.test(row.highlight))) {
-  fail("power-audit-ledger must highlight Hodge #79 non-admissible normal function");
+if (!powerAudit.rows.some((row) => row.id === "hodge-iter-617-lefschetz" && /not a lab cycle/i.test(row.highlight))) {
+  fail("power-audit-ledger must highlight Hodge #81 W_K not a lab cycle");
 }
 const dashboardSummary = JSON.parse(await readFile("data/research/dashboard-registry-summary.json", "utf8"));
-if (dashboardSummary.freshnessTips?.finance !== 53 || dashboardSummary.freshnessTips?.hodge !== 79) {
-  fail("dashboard-registry-summary freshness tips must pin finance #53 and Hodge #79");
+if (dashboardSummary.freshnessTips?.finance !== 55 || dashboardSummary.freshnessTips?.hodge !== 81) {
+  fail("dashboard-registry-summary freshness tips must pin finance #55 and Hodge #81");
 }
-if (dashboardSummary.freshnessTips?.kalshi !== 20 || dashboardSummary.freshnessTips?.arb !== 51 || dashboardSummary.freshnessTips?.soglia !== 13) {
-  fail("dashboard-registry-summary freshness tips must pin Kalshi #20, arb #51, and SOGLIA #13");
+if (dashboardSummary.freshnessTips?.kalshi !== 22 || dashboardSummary.freshnessTips?.arb !== 53 || dashboardSummary.freshnessTips?.soglia !== 14) {
+  fail("dashboard-registry-summary freshness tips must pin Kalshi #22, arb #53, and SOGLIA #14");
 }
 for (const item of replication.entries) {
   if (item.specHash && !HASH_RE.test(item.specHash)) {

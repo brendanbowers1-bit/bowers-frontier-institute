@@ -3,7 +3,7 @@ import ledger from "../../data/research/power-audit-ledger.json";
 import { matchesDomain } from "../lib/filterFalsification.js";
 import { falsificationHref, researchHref } from "../i18n/messages.js";
 
-const BADGE_OPTIONS = ["ALL", "FALSIFIED", "FAIL", "UNDERPOWERED", "UNSCORED", "OPEN"];
+const BADGE_OPTIONS = ["ALL", "FALSIFIED", "FAIL", "FAIL-N", "RETIRED", "UNDERPOWERED", "UNSCORED", "OPEN"];
 
 export function PowerAuditLedger({ t, locale }) {
   const rows = useMemo(() => ledger.rows ?? [], []);
@@ -33,7 +33,7 @@ export function PowerAuditLedger({ t, locale }) {
       <p>
         {t(
           "falsified.powerAuditLede",
-          "Honest FALSIFIED, FAIL, UNDERPOWERED, and UNSCORED outcomes with the pre-registered spec hash and n versus n80. Hodge #79 is a research OPEN card: the associated normal function is not admissible; unrestricted Hodge stays open. Not a trading edge.",
+          "Honest FALSIFIED, FAIL-N, RETIRED, UNDERPOWERED, and UNSCORED outcomes with the unscored spec SHA-256 versus scoring commit and n versus n80. Hodge #81 is a research OPEN card: W_K is not a lab cycle; disc-64 MW=0 is not claimed; unrestricted Hodge stays open. Not a trading edge.",
         )}
       </p>
       <form className="falsification-filter" data-testid="power-audit-filter" onSubmit={(event) => event.preventDefault()}>
@@ -75,7 +75,7 @@ export function PowerAuditLedger({ t, locale }) {
       </p>
       <div className="multiple-testing-scroll">
         <table className="multiple-testing-table" data-testid="power-audit-table">
-          <caption>{t("falsified.powerAuditCaption", "Pinned Round 19 honest misses and power-audit rows")}</caption>
+          <caption>{t("falsified.powerAuditCaption", "Pinned Round 20 honest misses and power-audit rows")}</caption>
           <thead>
             <tr>
               <th scope="col">{t("research.id", "Id")}</th>
