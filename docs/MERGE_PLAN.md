@@ -6,7 +6,7 @@ Approve this chain in **one step**, then merge **bottom-up, one at a time**. Do 
 
 ## Safe merge order
 
-**Site stack (bowers-frontier-institute):** **#6 → #25 → #28 → #29 → #30 → #31 → #34 → #37 → #38 → #39 → #40 → #43 → #44 → #45 → #46 → #47 → #48 → #49 → #50 → #51 → #52 → #53 → #54 → #55 → #56 → #59 → #60 → #62 → #63 → #65 → #68 → #70 → #72 → #74 → #76 → #78 → #80 → #82 → #83 → #85 (public Research status page from 160/177 registries; stacked on #83). Do not grow #83.**
+**Site stack (bowers-frontier-institute):** **#6 → #25 → #28 → #29 → #30 → #31 → #34 → #37 → #38 → #39 → #40 → #43 → #44 → #45 → #46 → #47 → #48 → #49 → #50 → #51 → #52 → #53 → #54 → #55 → #56 → #59 → #60 → #62 → #63 → #65 → #68 → #70 → #72 → #74 → #76 → #78 → #80 → #82 → #83 → #85 → link-stale (broken-link + 90-day stale-content CI; stacked on #85). Do not grow #85.**
 
 **Finance lab stack (bfi-finance-lab), machine-verified from GitHub base refs:** **#4 → #5 → #6 → #8 → #9 → #10 → #11 → #12 → #13 → #14 → #15 → #16 → #17 → #18 → #19 → #20 → #21 → #22 → #23 → #24 → #25**, then a fork: **#25 → #27 → #28 → #29 → #31** (VRP OOS / idiosyncratic residual / Romano–Wolf ledger / Round 13 RW sensitivity and asymmetric VRP) and **#25 → #30 → #32 → #34 → #35** (Phase 147–150 academic suite and grand joint RW 6/41; #30 forks from #25, not from #29).
 
@@ -70,7 +70,8 @@ That is every open site-stack PR, including Round 13 **#70**, Round 14 **#72**, 
 | **#80** | Pin finance #50/#51 + Hodge #77 + Kalshi #18 + SOGLIA #12; mobile perf ≥0.90; cross-repo provenance table; explorer JSON/CSV/BibTeX export | **Medium.** Rebuilds vendor JSON, registries, visual snapshots. **Pin superseded by #82.** Keep open; stack parent. | Named #78 and the published HML 4.85%/yr, nest spanned, hash-chain 20/20, Iteration 615, 3-snapshot NO_ARB, and SOGLIA Round 12. |
 | **#82** | Pin finance #52/#53 + Hodge #79 + Kalshi #19/#20 + arb #49/#51 + SOGLIA #13; power-audit ledger; registry-integrity CI; dashboard TBT | **Medium.** Rebuilds vendor JSON, registries, visual snapshots. **Pin superseded by #83.** Keep open; stack parent. | Named #80 and the published PPP nest, CRPS 0/6, Iteration 616 non-admissible NF, Kalshi FAIL, and UNDERPOWERED_CLOSED_WINDOW. |
 | **#83** | Pin finance #54/#55 + Hodge #81 + arb #52/#53 + Kalshi #22 + SOGLIA #14; RETIRED filter + spec-before-score; schema/drift CI | **Medium.** Rebuilds vendor JSON, registries, visual snapshots. Keep open; stack parent. | Named #82 and the published LMW post-GFC FALSIFIED, CRPS repair 6/6, Iteration 617, carry FALSIFIED n=166, 10× FAIL-N RETIRED, matched-binary FAIL-N, and VOL_PERSISTENCE_ONLY. |
-| **#85** | Public Research status page generated from 160/177 registries at deploy time | **Low–medium.** New static page, nav, sitemap, LH URL, visual snapshots. | Last so it can name #83 and fail CI if counts drift. |
+| **#85** | Public Research status page generated from 160/177 registries at deploy time | **Low–medium.** New static page, nav, sitemap, LH URL, visual snapshots. Keep open; stack parent. | Named #83 and fail CI if counts drift. |
+| **link-stale** | Broken-link + 90-day stale-content CI | **Low.** Extends existing Frontend `check:links`. | Last so it can name #85. |
 
 ## Conflicts (why bottom-up is mandatory)
 

@@ -51,7 +51,8 @@ jobs:
       - run: node scripts/smoke-pages-build.mjs
       - run: npm run check:registry-schema
       - run: npm run check:uptime
-      - run: npm run check:links
+      - name: Broken-link and stale-content
+        run: npm run check:links
       - run: npm run check:budget
       - run: npm run check:production
 
