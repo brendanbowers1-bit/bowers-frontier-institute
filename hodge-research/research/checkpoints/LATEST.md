@@ -1,3 +1,28 @@
+# Checkpoint 619
+
+Date: 29 December 2026 (America/Denver).
+
+## Higher-disc CM abelian fourfolds and disc-4 K3 products
+
+New Weil members \(\mathbb Q(\sqrt{-7})\) Hermitian disc 3 (residue 3)
+and \(\mathbb Q(\sqrt{-11})\) disc 2 (residue 11) have rank-2 type-(2,2)
+planes; Hom-cups of \(E^4\) miss both. Higher discs of already-studied
+fields: \(\mathbb Q(i)\) det 7 (residue 7), \(\mathbb Q(\sqrt{-2})\)
+det 13 (residue 13), \(\mathbb Q(\sqrt{-5})\) det 8 (residue 5) are
+non-split. Disc-4 type-(1,3) K3 products lock numerical Hodge counts
+\(D_4\times D_4=200\), \(D_4\times S_3=142\), \(D_4\times F=282\);
+NS\(\boxtimes\)NS + points give 198 algebraic classes on the square;
+the extra 2 Hom classes are **not** proved algebraic. Remaining triple
+unchanged. No lab cycle. Disc-64 MW=0 not proved. Locks 103 / 123 /
+404 / 202. Unrestricted Hodge open. `HC-619-disc64-second-charpoly-wk-cycle`
+stays open. Next: `HC-620-wk-kuneth-support`.
+
+## Verifiers
+
+```text
+python3 research/scripts/verify_619.py
+```
+
 # Checkpoint 618
 
 Date: 29 December 2026 (America/Denver).

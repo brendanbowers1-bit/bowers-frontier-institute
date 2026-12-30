@@ -1,0 +1,99 @@
+{
+  "iteration": 619,
+  "construction": "higher_cm_family",
+  "new_fields": [
+    {
+      "field": "Q(sqrt(-7))",
+      "d": 7,
+      "det": 3,
+      "residue": 3,
+      "split": false,
+      "rank": 2,
+      "hodge_type": [
+        2,
+        2
+      ],
+      "hom_cups": false
+    },
+    {
+      "field": "Q(sqrt(-11))",
+      "d": 11,
+      "det": 2,
+      "residue": 11,
+      "split": false,
+      "rank": 2,
+      "hodge_type": [
+        2,
+        2
+      ],
+      "hom_cups": false
+    }
+  ],
+  "next_hermitian": [
+    {
+      "field": "Q(i)",
+      "d": 1,
+      "det": 7,
+      "residue": 7,
+      "split": false,
+      "hom_cups_on_E4": true,
+      "algebraic_on_generic": false
+    },
+    {
+      "field": "Q(sqrt(-2))",
+      "d": 2,
+      "det": 13,
+      "residue": 13,
+      "split": false,
+      "hom_cups_on_E4": false,
+      "algebraic_on_generic": false
+    },
+    {
+      "field": "Q(sqrt(-5))",
+      "d": 5,
+      "det": 8,
+      "residue": 5,
+      "split": false,
+      "hom_cups_on_E4": false,
+      "algebraic_on_generic": false
+    }
+  ],
+  "k3_products": {
+    "D4xD4": 200,
+    "D4xS3": 142,
+    "D4xF": 282,
+    "algebraic_lower_D4xD4": 198,
+    "extra_hodge_D4xD4": 2,
+    "extra_algebraic_in_lab": false
+  },
+  "proved": [
+    "W_K for Q(sqrt(-7)) disc 3 and Q(sqrt(-11)) disc 2 is rank 2 of type (2,2)",
+    "residue primes 3 and 11; Hermitian discs are not Q-norms",
+    "Hom-cups of E^4 miss d=7 and d=11",
+    "higher discs 7 (Q(i)), 13 (Q(sqrt(-2))), 8 (Q(sqrt(-5))) are non-split",
+    "numerical Hodge counts D4xD4=200, D4xS3=142, D4xF=282",
+    "NS box + points on D4xD4 give 198 algebraic classes by Lefschetz (1,1)",
+    "locked 103 / 123 / 404 / 202 unchanged",
+    "remaining triple (d,det)=(2,5),(1,3),(5,2) unchanged"
+  ],
+  "not_proved": [
+    "algebraicity of W_K for Q(sqrt(-7)) or Q(sqrt(-11))",
+    "algebraicity of W_K on a generic member of a higher-disc family",
+    "algebraicity of the extra 2 Hom_Hdg classes on D4 x D4",
+    "unrestricted rational Hodge conjecture",
+    "disc-64 MW=0",
+    "a lab cycle spanning remaining W_K"
+  ],
+  "remaining_unchanged": true,
+  "lab_cycle": false,
+  "cycle_constructed": false,
+  "mw_rank_proved_zero": false,
+  "algebraicity_weil_22": "open",
+  "unrestricted_HC": "open",
+  "regression": {
+    "S3xS3": 103,
+    "S3xS3xP1": 123,
+    "FxF": 404,
+    "S3xF": 202
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "HC-620-wk-kuneth-support",
+  "title": "Künneth support lemma for remaining W_K: every nonzero monomial uses all four elliptic factors",
+  "variety": "Split model A=E^4 of a remaining Weil abelian fourfold (Q(sqrt(-2)) disc 5, Q(i) disc 3, Q(sqrt(-5)) disc 2), and the new CM fields Q(sqrt(-7)), Q(sqrt(-11))",
+  "class": "the rank-2 Weil plane W_K in ∧^4 H^1(A)",
+  "in_divisor_span": false,
+  "cycle_constructed": false,
+  "algebraicity": "open",
+  "counterexample_to_HC": false,
+  "status": "open",
+  "attempt": "Pre-registered after iteration 619 locked Weil planes and residue primes for Q(sqrt(-7)) disc 3 and Q(sqrt(-11)) disc 2, higher Hermitian discs 7/13/8 of Q(i)/Q(sqrt(-2))/Q(sqrt(-5)), and numerical Hodge counts D4×D4=200, D4×S3=142, D4×F=282. Algebraicity of the new W_K and of the extra Hom on D4×D4 is not claimed. Remaining W_K is still not a lab cycle. Disc-64 MW=0 is not proved. HC-619-disc64-second-charpoly-wk-cycle stays open.",
+  "next_methods": [
+    "Prove or machine-check that every nonzero 4-vector coordinate of remaining W_K is supported on all four elliptic factors, ruling out a product class from a proper factor splitting",
+    "Search a counterexample monomial that omits a factor, with exhaustive bound C(8,4)=70",
+    "Keep remaining W_K off Hom-cups / Schoen / Prym as negative controls; do not claim a cycle"
+  ]
+}

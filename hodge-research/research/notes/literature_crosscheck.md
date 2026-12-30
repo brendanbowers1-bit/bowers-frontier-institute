@@ -4,7 +4,7 @@ Date: 29 December 2026 (America/Denver). Research only. The unrestricted
 rational Hodge conjecture is not claimed.
 
 Machine lock: `research/registries/literature_crosscheck.json`, checked
-by `verify_618.py` (and still by `verify_613.py` through `verify_617.py`).
+by `verify_619.py` (and still by `verify_613.py` through `verify_618.py`).
 
 ## How to read this table
 
@@ -39,6 +39,8 @@ by `verify_618.py` (and still by `verify_613.py` through `verify_617.py`).
 | Prym–Weil abelian varieties | citation only | weight 1; **not** \(\mathbb Q(\sqrt{-5})\) disc 2 |
 | Carlson Ext\(^1_{\mathrm{MHS}}\) of LMHS | used for SU(2,2) certificate | class \(=N(W_K)\) rank 2; does **not** algebraize remaining \(W_K\) |
 | Griffiths–Green–Voisin singularity of normal functions | used for SU(2,2) certificate | singularity rank 2; **not** an algebraicity theorem |
+| Weil type for \(\mathbb Q(\sqrt{-7})\), \(\mathbb Q(\sqrt{-11})\) (Moonen–Zarhin exceptional classes) | numerical Hodge data proved | rank 2 type (2,2); **not** a cycle; **not** remaining discs 5, 3, 2 |
+| Disc-4 type-(1,3) K3 \(\times\) K3 product formula | numerical count proved | 200 / 142 / 282; extra Hom **not** proved algebraic |
 
 ## Remaining members, honest verdicts
 

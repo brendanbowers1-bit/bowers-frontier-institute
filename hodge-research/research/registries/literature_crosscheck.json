@@ -320,6 +320,20 @@
       "covers_Q_i_disc_3": false,
       "covers_Q_sqrt_minus_5_disc_2": false,
       "counterexample_to_HC": false
+    },
+    {
+      "id": "higher-cm-weil-type",
+      "author": "Moonen–Zarhin / this lab",
+      "statement_used": "Exceptional Hodge classes on abelian fourfolds of Weil type are the Weil classes W_K; the lab extends the numerical check to Q(sqrt(-7)) disc 3 and Q(sqrt(-11)) disc 2",
+      "reference": "B. Moonen, Yu. G. Zarhin, Hodge classes on abelian varieties of low dimension, Math. Ann. 315 (1999), 711–733",
+      "lab": "numerical_hodge_verified",
+      "covers_remaining_weil": false,
+      "algebraizes_remaining_weil": false,
+      "algebraizes_new_fields": false,
+      "covers_Q_sqrt_minus_2_disc_5": false,
+      "covers_Q_i_disc_3": false,
+      "covers_Q_sqrt_minus_5_disc_2": false,
+      "counterexample_to_HC": false
     }
   ]
 }

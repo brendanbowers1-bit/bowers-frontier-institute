@@ -29,6 +29,19 @@ times a root of unity. The geometric Picard number of the reduction of \(S_3\)
 at \(p=7\) is 14, so the geometric Picard number over \(\mathbb C\) lies
 between 10 and 14. Details are in `research/audits/iteration_597.md`.
 
+## Computed in iteration 619
+
+New Weil members \(\mathbb Q(\sqrt{-7})\) disc 3 (residue 3) and
+\(\mathbb Q(\sqrt{-11})\) disc 2 (residue 11): rank-2 type-(2,2)
+planes; Hom-cups miss; **not** lab cycles. Higher Hermitian discs
+7 / 13 / 8 of \(\mathbb Q(i)\) / \(\mathbb Q(\sqrt{-2})\) /
+\(\mathbb Q(\sqrt{-5})\) are non-split. Disc-4 K3 products:
+\(D_4\times D_4=200\), \(D_4\times S_3=142\), \(D_4\times F=282\);
+extra Hom on the square not proved algebraic. Remaining triple
+unchanged. `HC-619-disc64-second-charpoly-wk-cycle` stays **open**.
+Pre-registered next test `HC-620-wk-kuneth-support`. Details in
+`research/proofs/iteration_619_higher_cm_family.md`.
+
 ## Computed in iteration 618
 
 Extra-prime Lefschetz of the disc-64 \(D_4^3\) Weierstrass at
