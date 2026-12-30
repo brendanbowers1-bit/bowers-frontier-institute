@@ -1,6 +1,8 @@
 import {
   CITATION_AUTHOR,
   METHODS_URL,
+  ORG_ID,
+  organizationNode,
   REGISTRY_URL,
   REPO_URL,
   SCHEMA_URL,
@@ -13,6 +15,7 @@ export function MethodsStructuredData() {
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
         "@type": "ScholarlyArticle",
         "@id": `${METHODS_URL}#article`,
@@ -24,8 +27,8 @@ export function MethodsStructuredData() {
         image: IMAGE,
         isAccessibleForFree: true,
         keywords: "pre-registration, sealed holdout, falsification, paper research only",
-        author: { "@type": "Organization", name: CITATION_AUTHOR },
-        publisher: { "@type": "Organization", name: CITATION_AUTHOR, url: SITE_ORIGIN },
+        author: { "@id": ORG_ID },
+        publisher: { "@id": ORG_ID },
         citation: REPO_URL,
         encoding: { "@type": "MediaObject", contentUrl: `${SITE_ORIGIN}/CITATION.cff` },
       },

@@ -5,8 +5,22 @@ export const SCHEMA_URL = `${SITE_ORIGIN}/registry.schema.json`;
 export const METHODS_URL = `${SITE_ORIGIN}/methods.html`;
 export const RESEARCH_URL = `${SITE_ORIGIN}/research.html`;
 export const FALSIFICATION_URL = `${SITE_ORIGIN}/falsification.html`;
+export const STATUS_URL = `${SITE_ORIGIN}/research-status.html`;
 export const CITATION_YEAR = "2026";
 export const CITATION_AUTHOR = "Bowers Frontier Institute";
+export const ORG_ID = `${SITE_ORIGIN}#org`;
+export const ORG_IMAGE = `${SITE_ORIGIN}/social-card.png`;
+
+export function organizationNode() {
+  return {
+    "@type": "Organization",
+    "@id": ORG_ID,
+    name: CITATION_AUTHOR,
+    url: SITE_ORIGIN,
+    logo: ORG_IMAGE,
+    description: "Paper / research only. No live orders, real funds, or exchange API keys.",
+  };
+}
 
 const PAPER_NOTE =
   "Paper / research only. PASS is a pre-registered statistical gate, not a trading edge. No live orders.";

@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { organizationNode, SITE_ORIGIN, STATUS_URL } from "../src/lib/citations.js";
 import { buildResearchStatus, assertStatusMatchesRegistries } from "./lib/research-status.mjs";
 
 const root = process.cwd();
@@ -40,7 +41,26 @@ if (check) {
 }
 
 function renderStatusPage(doc) {
-  const origin = "https://brendanbowers1-bit.github.io/bowers-frontier-institute";
+  const origin = SITE_ORIGIN;
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationNode(),
+      {
+        "@type": "ScholarlyArticle",
+        "@id": `${STATUS_URL}#article`,
+        name: "Research status",
+        headline: "Live counts of claims tested, falsified, and open",
+        description: doc.disclaimer,
+        url: STATUS_URL,
+        image: `${origin}/social-card.png`,
+        isAccessibleForFree: true,
+        keywords: "paper research only, research status, no trading signals",
+        author: { "@id": `${origin}#org` },
+        publisher: { "@id": `${origin}#org` },
+      },
+    ],
+  });
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -78,6 +98,7 @@ function renderStatusPage(doc) {
     <meta name="twitter:image" content="${origin}/social-card.png" />
     <meta name="twitter:image:alt" content="Bowers Frontier Institute research status — paper/research only" />
     <title>Bowers Frontier Institute | Research status</title>
+    <script type="application/ld+json">${jsonLd}</script>
     <link rel="preload" href="./fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       @font-face {

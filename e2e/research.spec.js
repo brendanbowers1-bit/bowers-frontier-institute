@@ -255,6 +255,7 @@ test("research results page publishes falsified holdouts with source PRs", async
     await page.locator('script[type="application/ld+json"]').evaluate((el) => el.textContent),
   );
   const types = (jsonLd["@graph"] ?? []).map((node) => node["@type"]);
+  expect(types).toContain("Organization");
   expect(types).toContain("ScholarlyArticle");
   expect(types).toContain("ResearchProject");
   expect(types).toContain("Dataset");
@@ -450,6 +451,7 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
     await page.locator('script[type="application/ld+json"]').evaluate((el) => el.textContent),
   );
   const types = (jsonLd["@graph"] ?? []).map((node) => node["@type"]);
+  expect(types).toContain("Organization");
   expect(types).toContain("ScholarlyArticle");
   expect(types).toContain("ResearchProject");
   expect(types).toContain("Dataset");
@@ -494,6 +496,7 @@ test("falsification registry publishes FAIL-N, UNSCORED, PASS without a trading 
     await page.locator('script[type="application/ld+json"]').evaluate((el) => el.textContent),
   );
   const methodsTypes = (methodsLd["@graph"] ?? []).map((node) => node["@type"]);
+  expect(methodsTypes).toContain("Organization");
   expect(methodsTypes).toContain("ScholarlyArticle");
   expect(methodsTypes).toContain("Dataset");
   expect(methodsTypes).toContain("HowTo");
@@ -609,4 +612,10 @@ test("research status page matches pinned registry counts", async ({ page, reque
     "aria-current",
     "page",
   );
+  const statusLd = JSON.parse(
+    await page.locator('script[type="application/ld+json"]').evaluate((el) => el.textContent),
+  );
+  const statusTypes = (statusLd["@graph"] ?? []).map((node) => node["@type"]);
+  expect(statusTypes).toContain("Organization");
+  expect(statusTypes).toContain("ScholarlyArticle");
 });

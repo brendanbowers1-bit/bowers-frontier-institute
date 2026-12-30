@@ -1,5 +1,13 @@
 import hypothesesDoc from "../../data/research/hypotheses.json";
-import { CITATION_AUTHOR, REGISTRY_URL, REPO_URL, RESEARCH_URL, SITE_ORIGIN } from "../lib/citations.js";
+import {
+  CITATION_AUTHOR,
+  ORG_ID,
+  organizationNode,
+  REGISTRY_URL,
+  REPO_URL,
+  RESEARCH_URL,
+  SITE_ORIGIN,
+} from "../lib/citations.js";
 
 const IMAGE = `${SITE_ORIGIN}/social-card.png`;
 
@@ -7,6 +15,7 @@ export function ResearchStructuredData() {
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
         "@type": "ScholarlyArticle",
         "@id": `${RESEARCH_URL}#article`,
@@ -17,8 +26,8 @@ export function ResearchStructuredData() {
         image: IMAGE,
         isAccessibleForFree: true,
         keywords: "paper research only, no trading signals, falsified hypotheses",
-        author: { "@type": "Organization", name: CITATION_AUTHOR },
-        publisher: { "@type": "Organization", name: CITATION_AUTHOR, url: SITE_ORIGIN },
+        author: { "@id": ORG_ID },
+        publisher: { "@id": ORG_ID },
       },
       {
         "@type": "ResearchProject",
