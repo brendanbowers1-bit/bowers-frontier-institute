@@ -1,0 +1,29 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "kalshi-maker-queue-adverse-fill-sim-v1",
+  "name": "Kalshi post-only dual-bid queue/adverse fill-sim",
+  "title": "Kalshi post-only dual-bid fill-sim FAIL (0/12 two-sided fills)",
+  "n": 586,
+  "n_target": 400,
+  "n_holdout": 586,
+  "effect": -0.0135,
+  "ci": [-0.0299, 0.0],
+  "verdict": "FAIL",
+  "power_badge": "FAIL",
+  "power_verdict": "FAIL",
+  "effect_unit": "usd_per_100",
+  "methods": [],
+  "spec_hash": "ea9d84c4d83be216a868b97282a9910aad728613e50fce401834c885011452c4",
+  "hash_chain": "n/a",
+  "independent_verifier_count": 1,
+  "sealed_holdout": true,
+  "holdout": {
+    "note": "Paper-only queue-position and adverse-selection fill simulator stacked on #19. Spec sha256:ea9d84c4… sealed before any P&L look. n=586 meets n_primary_min=400. Two-sided fills 0/12 (completion 0%, Wilson [0%, 24.25%]). After-fee mean −$0.0135/100, bootstrap 95% CI [−$0.0299, $0.0000]. Frozen 556 DEV untouched. Sealed holdout 2026-11-10 ≤ t < 2026-11-24 UTC untouched. Unmerged stacked PR #20. Not a trading edge."
+  },
+  "pr": 20,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/20",
+  "sha": "d72b9083125a80013ac42e96360b82ddb7e199c9",
+  "hypothesis": "Post-only dual-bid join-the-touch clears a frozen fill-completion and adverse-markout gate after exact Kalshi quadratic fees."
+}

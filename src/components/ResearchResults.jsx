@@ -15,6 +15,15 @@ import { WeilObstructionMap } from "./WeilObstructionMap.jsx";
 import "./ResearchResults.css";
 
 const LATEST_IDS = new Set([
+  "fx-hash-chain-provenance-r18",
+  "fx-ppp-nfci-span",
+  "fx-harq-dist-horizon",
+  "hodge-iter-616-lmhs",
+  "soglia-fx-rv20-hml-volnorm",
+  "kalshi-maker-queue-adverse-fill-sim",
+  "kalshi-near-miss-event-time",
+  "pm-complement-closed-window",
+  "deribit-hl-carry-basis-after-cost",
   "fx-hash-chain-provenance-r17",
   "fx-hml-fx-nested-span",
   "fx-hml-fx-phase161",

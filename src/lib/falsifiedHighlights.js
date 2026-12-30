@@ -2,6 +2,60 @@
 
 export const FALSIFIED_HIGHLIGHTS = [
   {
+    id: "kalshi-maker-queue-adverse-fill-sim",
+    bookId: "kalshi-maker-queue-adverse-fill-sim-v1",
+    title: "Kalshi post-only dual-bid fill-sim failed after fees",
+    lab: "Kalshi MM",
+    prLabel: "bfi-kalshi-mm#20",
+    summary:
+      "On 586 paper windows the queue/adverse fill-sim completed 0 of 12 two-sided fills. After-fee mean was −$0.0135 per $100. n met 400. FAIL maps to FALSIFIED. No live orders.",
+  },
+  {
+    id: "fx-harq-dist-horizon",
+    bookId: "fx-harq-dist-horizon-v1",
+    title: "HAR-Q Student-t lost the CRPS race",
+    lab: "Finance Lab",
+    prLabel: "bfi-finance-lab#53",
+    summary:
+      "Student-t improved QLIKE and tails, but best heavy CRPS was 0/6. The jointly gated distribution story did not survive. Not a trading edge.",
+  },
+  {
+    id: "fx-vol-managed-utility",
+    bookId: "fx-vol-managed-utility-v1",
+    title: "Vol-managed HAR-Q utility missed after 1 bp",
+    lab: "Finance Lab",
+    prLabel: "bfi-finance-lab#53",
+    summary:
+      "HAR-Q versus HAR-RV mean-variance utility net of 1 bp one-way scored 0/6. Hitting a vol target is not a utility edge. Paper only.",
+  },
+  {
+    id: "fx-ewma-nfci-mechanism",
+    bookId: "fx-ewma-nfci-mechanism-v1",
+    title: "EWMA mechanisms did not explain the sign flip",
+    lab: "Finance Lab",
+    prLabel: "bfi-finance-lab#52",
+    summary:
+      "Holm-with-sign was 0/4. mechanism_explains_sign_flip=false. C11 stays FALSIFIED. Not a trading edge.",
+  },
+  {
+    id: "fx-lmw-downside-capm",
+    bookId: "fx-lmw-downside-capm-v1",
+    title: "Downside-risk CAPM did not price HML_FX",
+    lab: "Finance Lab",
+    prLabel: "bfi-finance-lab#52",
+    summary:
+      "Holm survivors were 4/6, but hml_priced_by_downside_risk=false. The priced-by-downside-risk claim did not survive. Not a trading edge.",
+  },
+  {
+    id: "soglia-fx-gjr-fhs-msgarch",
+    bookId: "soglia-fx-gjr-fhs-msgarch-v1",
+    title: "GJR-FHS and MS-GARCH pinball missed every cell",
+    lab: "SOGLIA FX",
+    prLabel: "bfi-finance-agents#13",
+    summary:
+      "Holm/BH/Romano–Wolf 0/0/0. 18/18 genuine_null stays out of grand-joint. Tail models under-forecasted clustered exceedances. Not a trading book.",
+  },
+  {
     id: "fx-vrp-semivariance-asymm",
     bookId: "fx-vrp-semivariance-asymm-v1",
     title: "Asymmetric downside VRP is not special",
@@ -115,7 +169,7 @@ export const SCOPE_NOTES = [
   {
     id: "hodge",
     title: "Hodge conjecture",
-    body: "Unrestricted Hodge remains open and is not claimed. Iteration 614 remaining Weil members have MT group SU(2,2), a non-split quaternion Kuga–Satake algebra, and Clemens–Schmid N(W_K) of rank 2. Stdlib is a third verifier. Iteration 613 even-model discs 64/4/2500 still hold. This is not a proof and not a counterexample.",
+    body: "Unrestricted Hodge remains open and is not claimed. Iteration 616 realises disc-4 MW rank 0; remaining W_K is not in ker N, so the associated normal function is not admissible. HC-616 stays open. Iteration 614 remaining Weil members have MT group SU(2,2). This is not a proof and not a counterexample.",
   },
   {
     id: "trading",

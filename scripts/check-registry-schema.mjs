@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { extname, join } from "node:path";
 
@@ -135,19 +136,47 @@ const hodge615 = replication.entries.find((item) => item.id === "hodge-iter-615-
 if (!hodge615 || hodge615.independentVerifierCount !== 2) {
   fail("Hodge #77 replication row must pin two independent verifiers");
 }
+const hodge616 = replication.entries.find((item) => item.id === "hodge-iter-616-lmhs");
+if (!hodge616 || hodge616.independentVerifierCount !== 2) {
+  fail("Hodge #79 replication row must pin two independent verifiers");
+}
 const hashChainR17 = replication.entries.find((item) => item.id === "fx-hash-chain-provenance-r17-v1");
 if (!hashChainR17 || hashChainR17.hashChainStatus !== "pass" || hashChainR17.hashChainArtifacts !== 20) {
   fail("Finance #51 hash-chain row must pin 20/20 PASS artifacts");
 }
+const hashChainR18 = replication.entries.find((item) => item.id === "fx-hash-chain-provenance-r18-v1");
+if (!hashChainR18 || hashChainR18.hashChainStatus !== "pass" || hashChainR18.hashChainArtifacts !== 25) {
+  fail("Finance #53 hash-chain row must pin 25/25 PASS artifacts");
+}
 const crossRepo = JSON.parse(await readFile("data/research/cross-repo-audit.json", "utf8"));
-if (crossRepo.count !== 5 || crossRepo.pins?.length !== 5) {
-  fail("cross-repo-audit must pin exactly the five Round 18 lab PRs");
+if (crossRepo.count !== 8 || crossRepo.pins?.length !== 8) {
+  fail("cross-repo-audit must pin exactly the eight Round 19 lab PRs");
 }
-if (!crossRepo.pins.some((pin) => pin.pr === 51 && pin.hashChainArtifacts === 20 && pin.freshness === "current")) {
-  fail("cross-repo-audit must pin finance #51 as current with 20 hash-chain artifacts");
+if (!crossRepo.pins.some((pin) => pin.pr === 53 && pin.hashChainArtifacts === 25 && pin.freshness === "current")) {
+  fail("cross-repo-audit must pin finance #53 as current with 25 hash-chain artifacts");
 }
-if (!crossRepo.pins.some((pin) => pin.pr === 77 && pin.independentVerifierCount === 2)) {
-  fail("cross-repo-audit must pin Hodge #77 with two verifiers");
+if (!crossRepo.pins.some((pin) => pin.pr === 79 && pin.independentVerifierCount === 2)) {
+  fail("cross-repo-audit must pin Hodge #79 with two verifiers");
+}
+const powerAudit = JSON.parse(await readFile("data/research/power-audit-ledger.json", "utf8"));
+if (powerAudit.count !== 8 || powerAudit.rows?.length !== 8) {
+  fail("power-audit-ledger must pin eight honest miss / power-audit rows");
+}
+if (!powerAudit.rows.some((row) => row.id === "kalshi-maker-queue-adverse-fill-sim-v1" && row.badge === "FAIL")) {
+  fail("power-audit-ledger must highlight Kalshi #20 FAIL");
+}
+if (!powerAudit.rows.some((row) => row.id === "pm-complement-closed-window-v1" && row.badge === "UNDERPOWERED")) {
+  fail("power-audit-ledger must highlight arb #49 UNDERPOWERED_CLOSED_WINDOW");
+}
+if (!powerAudit.rows.some((row) => row.id === "hodge-iter-616-lmhs" && /not admissible/i.test(row.highlight))) {
+  fail("power-audit-ledger must highlight Hodge #79 non-admissible normal function");
+}
+const dashboardSummary = JSON.parse(await readFile("data/research/dashboard-registry-summary.json", "utf8"));
+if (dashboardSummary.freshnessTips?.finance !== 53 || dashboardSummary.freshnessTips?.hodge !== 79) {
+  fail("dashboard-registry-summary freshness tips must pin finance #53 and Hodge #79");
+}
+if (dashboardSummary.freshnessTips?.kalshi !== 20 || dashboardSummary.freshnessTips?.arb !== 51 || dashboardSummary.freshnessTips?.soglia !== 13) {
+  fail("dashboard-registry-summary freshness tips must pin Kalshi #20, arb #51, and SOGLIA #13");
 }
 for (const item of replication.entries) {
   if (item.specHash && !HASH_RE.test(item.specHash)) {
@@ -207,6 +236,7 @@ try {
     "replication-manifest.json",
     "replication-manifest.csv",
     "survival-summary.json",
+    "dashboard-registry-summary.json",
     "CITATION.cff",
     "manifest.webmanifest",
   ]);
@@ -240,6 +270,13 @@ try {
   }
 } catch {
   // Source-tree check is enough when dist has not been built yet.
+}
+
+const integrity = spawnSync(process.execPath, ["scripts/check-registry-integrity.mjs"], {
+  encoding: "utf8",
+});
+if (integrity.status !== 0) {
+  fail(integrity.stderr?.trim() || integrity.stdout?.trim() || "check-registry-integrity exited non-zero");
 }
 
 if (failures.length > 0) {

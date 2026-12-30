@@ -1,0 +1,29 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "pm-complement-closed-window-v1",
+  "name": "Round-13 closed-window UNDERPOWERED_CLOSED_WINDOW",
+  "title": "Round-13 complement closed window UNDERPOWERED (n=3/2854)",
+  "n": 3,
+  "n_target": 2854,
+  "n_holdout": 3,
+  "n80": 2854,
+  "effect": 0,
+  "effect_unit": "windows",
+  "ci": null,
+  "verdict": "UNSCORED",
+  "power_verdict": "UNDERPOWERED_CLOSED_WINDOW",
+  "power_badge": "UNDERPOWERED_CLOSED_WINDOW",
+  "freeze_hash": "25add35b8fa5f71b453d428299b6a848f7cc8693907549a54a6759149387ee61",
+  "hash_chain": "n/a",
+  "independent_verifier_count": 1,
+  "sealed_holdout": true,
+  "hypothesis": "The closed 16-day primary holdout cannot meet n80=2854 at the observed 1.5 hit-day rate. P&L stays UNSCORED. Completing the remaining walk cannot meet n80. Do not unseal second.",
+  "holdout": {
+    "note": "UNDERPOWERED_CLOSED_WINDOW. n_holdout eligible=3, n80=2854, gap=2851. Rate 1.5 × 16 days projects 24 eligible. 10× still 240 < 2854. P&L UNSCORED. Hash-locks pm-structural-identity-rate10x-v1 sha256:25add35b… before any broadened look. Kalshi holdout 2026-11-10 ≤ t < 2026-11-24 UTC sealed. Unmerged stacked PR #49 on #48. Not a trading edge."
+  },
+  "pr": 49,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/49",
+  "sha": "53de63376b6a796ca3e0ebb8f7bc2ba4f26a5190"
+}

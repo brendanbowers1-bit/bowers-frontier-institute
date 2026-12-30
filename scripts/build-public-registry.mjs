@@ -13,6 +13,23 @@ const DISPLAY = ["PASS", "FALSIFIED", "FAIL-N", "UNSCORED"];
 const PR_RE = /^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/[0-9]+$/;
 const SHA_RE = /^[0-9a-f]{40}$/;
 const FEATURED_AUDIT_IDS = [
+  "fx-ppp-nfci-span-v1",
+  "fx-ewma-nfci-mechanism-v1",
+  "fx-lmw-downside-capm-v1",
+  "fx-bai-perron-gfc-break-v1",
+  "fx-aud-loo-robust-disp-v1",
+  "fx-gbpusd-cw-diag-v1",
+  "fx-harq-dist-horizon-v1",
+  "fx-vol-managed-utility-v1",
+  "fx-hash-chain-provenance-r18-v1",
+  "hodge-iter-616-lmhs",
+  "kalshi-near-miss-event-time-v1",
+  "kalshi-maker-queue-adverse-fill-sim-v1",
+  "pm-complement-closed-window-v1",
+  "deribit-hl-carry-basis-after-cost-v1",
+  "soglia-fx-median60-har-v1",
+  "soglia-fx-gjr-fhs-msgarch-v1",
+  "soglia-fx-rv20-hml-volnorm-v1",
   "fx-hml-fx-phase161-v1",
   "fx-hml-fx-nested-span-v1",
   "fx-ewma-mechanism-holm-sign-v1",
@@ -47,6 +64,49 @@ const FEATURED_AUDIT_IDS = [
   "pm-eth-sol-funding-spread-monitor-v1",
   "pm-complement-n80-replay-v1",
   "kalshi-quoting-immediate-cross-complete-v1",
+];
+
+const POWER_AUDIT_IDS = [
+  {
+    id: "kalshi-maker-queue-adverse-fill-sim-v1",
+    badge: "FAIL",
+    highlight: "Two-sided fills 0/12. After-fee mean −$0.0135/100. n=586 ≥ 400 maps FAIL to FALSIFIED.",
+  },
+  {
+    id: "pm-complement-closed-window-v1",
+    badge: "UNDERPOWERED",
+    highlight: "UNDERPOWERED_CLOSED_WINDOW. n=3 vs n80=2854. P&L UNSCORED. Completing the remaining walk cannot meet n80.",
+  },
+  {
+    id: "fx-harq-dist-horizon-v1",
+    badge: "FALSIFIED",
+    highlight: "HAR-Q dist-horizon CRPS 0/6. Student-t improves QLIKE/tails but does not beat Normal on CRPS.",
+  },
+  {
+    id: "fx-vol-managed-utility-v1",
+    badge: "FALSIFIED",
+    highlight: "HAR-Q vs HAR-RV mean-variance utility net of 1 bp 0/6. Vol targeting is not an edge.",
+  },
+  {
+    id: "fx-ewma-nfci-mechanism-v1",
+    badge: "FALSIFIED",
+    highlight: "EWMA Holm-with-sign 0/4. mechanism_explains_sign_flip=false. C11 stays FALSIFIED.",
+  },
+  {
+    id: "fx-lmw-downside-capm-v1",
+    badge: "FALSIFIED",
+    highlight: "hml_priced_by_downside_risk=false. Holm 4/6 does not price HML_FX in the full nest.",
+  },
+  {
+    id: "deribit-hl-carry-basis-after-cost-v1",
+    badge: "UNSCORED",
+    highlight: "n=63 vs n80=80. P&L was not looked at. Does not reopen FAIL-N n=16.",
+  },
+  {
+    id: "hodge-iter-616-lmhs",
+    badge: "OPEN",
+    highlight: "Remaining W_K is not in ker N. Associated normal function is not admissible. Unrestricted Hodge remains open. Not a counterexample.",
+  },
 ];
 
 const ARTIFACTS = {
@@ -142,6 +202,23 @@ const ARTIFACTS = {
   "soglia-fx-turnover-genuine-null": "vendor/labs/bfi-finance-agents/round12-soglia-dyn-tail.json",
   "soglia-fx-crisis-invariance": "vendor/labs/bfi-finance-agents/round12-soglia-dyn-tail.json",
   "kalshi-no-arb-frontier": "vendor/labs/bfi-kalshi-mm/round18-no-arb-frontier.json",
+  "fx-ppp-nfci-span": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+  "fx-ewma-nfci-mechanism": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+  "fx-lmw-downside-capm": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+  "fx-bai-perron-gfc-break": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+  "fx-aud-loo-robust-disp": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+  "fx-gbpusd-cw-diag": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+  "fx-harq-dist-horizon": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+  "fx-vol-managed-utility": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+  "fx-hash-chain-provenance-r18": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+  "hodge-iter-616-lmhs": "vendor/labs/hodge-research/iter-616-lmhs.json",
+  "kalshi-near-miss-event-time": "vendor/labs/bfi-kalshi-mm/round19-near-miss-event.json",
+  "kalshi-maker-queue-adverse-fill-sim": "vendor/labs/bfi-kalshi-mm/round20-maker-fill-sim.json",
+  "pm-complement-closed-window": "vendor/labs/bfi-arbitrage/round13-complement-closed-window.json",
+  "deribit-hl-carry-basis-after-cost": "vendor/labs/bfi-arbitrage/round13-carry-basis.json",
+  "soglia-fx-median60-har": "vendor/labs/bfi-finance-agents/round13-soglia-median-fhs.json",
+  "soglia-fx-gjr-fhs-msgarch": "vendor/labs/bfi-finance-agents/round13-soglia-median-fhs.json",
+  "soglia-fx-rv20-hml-volnorm": "vendor/labs/bfi-finance-agents/round13-soglia-median-fhs.json",
   "arb-holm-bh-dsr-ledger": "vendor/labs/bfi-arbitrage/round9-holm-bh-dsr-ledger.json",
   "arb-power-audit-n2854": "vendor/labs/bfi-arbitrage/round9-power-audit.json",
   "kalshi-quoting-paired-flatten": "vendor/labs/bfi-kalshi-mm/quoting-paired-flatten-n556.json",
@@ -252,6 +329,22 @@ const FALSIFICATION_ARTIFACTS = {
   "soglia-fx-turnover-genuine-null-v1": "vendor/labs/bfi-finance-agents/round12-soglia-dyn-tail.json",
   "soglia-fx-crisis-invariance-v1": "vendor/labs/bfi-finance-agents/round12-soglia-dyn-tail.json",
   "kalshi-no-arb-frontier-v1": "vendor/labs/bfi-kalshi-mm/round18-no-arb-frontier.json",
+  "fx-ppp-nfci-span-v1": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+  "fx-ewma-nfci-mechanism-v1": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+  "fx-lmw-downside-capm-v1": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+  "fx-bai-perron-gfc-break-v1": "vendor/labs/bfi-finance-lab/round27-phase162.json",
+  "fx-aud-loo-robust-disp-v1": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+  "fx-gbpusd-cw-diag-v1": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+  "fx-harq-dist-horizon-v1": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+  "fx-vol-managed-utility-v1": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+  "fx-hash-chain-provenance-r18-v1": "vendor/labs/bfi-finance-lab/round18-audloo-distutil.json",
+  "kalshi-near-miss-event-time-v1": "vendor/labs/bfi-kalshi-mm/round19-near-miss-event.json",
+  "kalshi-maker-queue-adverse-fill-sim-v1": "vendor/labs/bfi-kalshi-mm/round20-maker-fill-sim.json",
+  "pm-complement-closed-window-v1": "vendor/labs/bfi-arbitrage/round13-complement-closed-window.json",
+  "deribit-hl-carry-basis-after-cost-v1": "vendor/labs/bfi-arbitrage/round13-carry-basis.json",
+  "soglia-fx-median60-har-v1": "vendor/labs/bfi-finance-agents/round13-soglia-median-fhs.json",
+  "soglia-fx-gjr-fhs-msgarch-v1": "vendor/labs/bfi-finance-agents/round13-soglia-median-fhs.json",
+  "soglia-fx-rv20-hml-volnorm-v1": "vendor/labs/bfi-finance-agents/round13-soglia-median-fhs.json",
 };
 
 const hypotheses = JSON.parse(await readFile(join(root, "data/research/hypotheses.json"), "utf8"));
@@ -328,15 +421,22 @@ validatePublicRegistry(registry, schema, hypotheses, falsification);
 const replicationManifest = buildReplicationManifest(hypotheses, falsification, registry);
 const replicationAuditUi = buildReplicationAuditUi(replicationManifest);
 const crossRepoAudit = buildCrossRepoAudit(replicationManifest);
+const powerAuditLedger = buildPowerAuditLedger(hypotheses, falsification);
+const dashboardSummary = buildDashboardSummary(hypotheses, falsification, crossRepoAudit);
 const replicationPath = join(root, "public/replication-manifest.json");
 const dataReplicationPath = join(root, "data/research/replication-manifest.json");
 const replicationCsvPath = join(root, "public/replication-manifest.csv");
 const replicationAuditUiPath = join(root, "data/research/replication-audit-ui.json");
 const crossRepoAuditPath = join(root, "data/research/cross-repo-audit.json");
+const powerAuditPath = join(root, "data/research/power-audit-ledger.json");
+const dashboardSummaryPath = join(root, "data/research/dashboard-registry-summary.json");
+const publicDashboardSummaryPath = join(root, "public/dashboard-registry-summary.json");
 const replicationSerialized = `${JSON.stringify(replicationManifest, null, 2)}\n`;
 const replicationCsvSerialized = replicationToCsv(replicationManifest);
 const replicationAuditUiSerialized = `${JSON.stringify(replicationAuditUi, null, 2)}\n`;
 const crossRepoAuditSerialized = `${JSON.stringify(crossRepoAudit, null, 2)}\n`;
+const powerAuditSerialized = `${JSON.stringify(powerAuditLedger, null, 2)}\n`;
+const dashboardSummarySerialized = `${JSON.stringify(dashboardSummary, null, 2)}\n`;
 
 const serialized = `${JSON.stringify(registry, null, 2)}\n`;
 const schemaSerialized = `${JSON.stringify(schema, null, 2)}\n`;
@@ -352,6 +452,9 @@ if (check) {
   const existingReplicationCsv = await readFile(replicationCsvPath, "utf8");
   const existingAuditUi = await readFile(replicationAuditUiPath, "utf8");
   const existingCrossRepo = await readFile(crossRepoAuditPath, "utf8");
+  const existingPowerAudit = await readFile(powerAuditPath, "utf8");
+  const existingDashboardSummary = await readFile(dashboardSummaryPath, "utf8");
+  const existingPublicDashboardSummary = await readFile(publicDashboardSummaryPath, "utf8");
   if (existing !== serialized) {
     throw new Error("public/registry.json is out of date. Run: node scripts/build-public-registry.mjs");
   }
@@ -376,6 +479,12 @@ if (check) {
   if (existingCrossRepo !== crossRepoAuditSerialized) {
     throw new Error("cross-repo-audit.json is out of date. Run: node scripts/build-public-registry.mjs");
   }
+  if (existingPowerAudit !== powerAuditSerialized) {
+    throw new Error("power-audit-ledger.json is out of date. Run: node scripts/build-public-registry.mjs");
+  }
+  if (existingDashboardSummary !== dashboardSummarySerialized || existingPublicDashboardSummary !== dashboardSummarySerialized) {
+    throw new Error("dashboard-registry-summary.json is out of date. Run: node scripts/build-public-registry.mjs");
+  }
   console.log(
     `Public registry check passed (research ${registry.counts.research}, falsification ${registry.counts.falsification}; CSV/Atom parity; replication ${replicationManifest.entries.length}).`,
   );
@@ -389,7 +498,10 @@ if (check) {
   await writeFile(replicationCsvPath, replicationCsvSerialized);
   await writeFile(replicationAuditUiPath, replicationAuditUiSerialized);
   await writeFile(crossRepoAuditPath, crossRepoAuditSerialized);
-  console.log(`Wrote ${outPath}, ${csvPath}, ${atomPath}, ${publicSchemaPath}, ${replicationPath}, ${replicationCsvPath}, ${replicationAuditUiPath}, and ${crossRepoAuditPath}.`);
+  await writeFile(powerAuditPath, powerAuditSerialized);
+  await writeFile(dashboardSummaryPath, dashboardSummarySerialized);
+  await writeFile(publicDashboardSummaryPath, dashboardSummarySerialized);
+  console.log(`Wrote ${outPath}, ${csvPath}, ${atomPath}, ${publicSchemaPath}, ${replicationPath}, ${replicationCsvPath}, ${replicationAuditUiPath}, ${crossRepoAuditPath}, ${powerAuditPath}, and ${dashboardSummaryPath}.`);
 }
 
 function researchStatus(item) {
@@ -471,6 +583,9 @@ function hashChainStatusFor(item) {
 }
 
 function verifierCountFor(item) {
+  if (/hodge-iter-616/.test(item.id ?? "")) {
+    return 2;
+  }
   if (/hodge-iter-615/.test(item.id ?? "")) {
     return 2;
   }
@@ -500,7 +615,7 @@ function buildReplicationManifest(researchDoc, falsificationDoc, publicDoc) {
       commitSha: item.sourceSha ?? published.commitSha ?? null,
       specHash: item.registrationHash ?? published.provenanceHash ?? null,
       hashChainStatus: hashChainStatusFor(item),
-      hashChainArtifacts: item.hashChainArtifacts ?? (/hash-chain-provenance-r17/.test(item.id ?? "") ? 20 : /hash-chain-provenance/.test(item.id ?? "") ? 16 : 0),
+      hashChainArtifacts: item.hashChainArtifacts ?? (/hash-chain-provenance-r18/.test(item.id ?? "") ? 25 : /hash-chain-provenance-r17/.test(item.id ?? "") ? 20 : /hash-chain-provenance/.test(item.id ?? "") ? 16 : 0),
       independentVerifierCount: verifierCountFor(item),
       sealedHoldout: item.sealedHoldout === true || published.sealedHoldout === true || isSealed(item.holdout, item.verdict),
       displayStatus,
@@ -531,68 +646,107 @@ function buildCrossRepoAudit(manifest) {
   const pins = [
     {
       lab: "bfi-finance-lab",
-      pr: 50,
-      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/50",
-      sha: "3557bfaf4c568b63b549d18600b636b39cc61f07",
-      specHash: "sha256:916345e74645a605bc95a3f2c005ae49f9d1d2f9e967411622e8141d7d8ff811",
+      pr: 52,
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/52",
+      sha: "1378ee67503224d3f7b1b9bf18e5df92b5898ca8",
+      specHash: "sha256:f865426d78821723b3850252e2eb204cd29420719449a1a3812b186a4b267474",
       specPublished: true,
       hashChainArtifacts: 0,
       independentVerifierCount: 1,
       freshness: "pinned-unmerged",
       tip: false,
-      ids: ["fx-hml-fx-phase161-v1", "fx-hml-fx-nested-span-v1", "fx-ewma-mechanism-holm-sign-v1", "fx-gfc-n7-not-tested-v1"],
+      ids: ["fx-ppp-nfci-span-v1", "fx-ewma-nfci-mechanism-v1", "fx-lmw-downside-capm-v1", "fx-bai-perron-gfc-break-v1"],
     },
     {
       lab: "bfi-finance-lab",
-      pr: 51,
-      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/51",
-      sha: "a86c967b5e1ebd222e8c7eb85b108a52f920111e",
-      specHash: "sha256:a86c967b5e1ebd222e8c7eb85b108a52f920111e",
+      pr: 53,
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-lab/pull/53",
+      sha: "86937d49c4b2277e4a2d183ec84bb3147d823276",
+      specHash: "sha256:86937d49c4b2277e4a2d183ec84bb3147d823276",
       specPublished: false,
-      hashChainArtifacts: 20,
+      hashChainArtifacts: 25,
       independentVerifierCount: 1,
       freshness: "current",
       tip: true,
-      ids: ["fx-ratedisp-ablation-v1", "fx-harx-ratedisp-g10-v1", "fx-harx-dist-tail-v1", "fx-hash-chain-provenance-r17-v1"],
+      ids: ["fx-aud-loo-robust-disp-v1", "fx-gbpusd-cw-diag-v1", "fx-harq-dist-horizon-v1", "fx-vol-managed-utility-v1", "fx-hash-chain-provenance-r18-v1"],
     },
     {
       lab: "hodge-research",
-      pr: 77,
-      prUrl: "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/77",
-      sha: "26ddb101b74d4f2044ebb2988d4f421be589a5b3",
-      specHash: "sha256:26ddb101b74d4f2044ebb2988d4f421be589a5b3",
+      pr: 79,
+      prUrl: "https://github.com/brendanbowers1-bit/bowers-frontier-institute/pull/79",
+      sha: "0a41b3d1a7b54b9a2ad4798659c00ddf1c5c0762",
+      specHash: "sha256:0a41b3d1a7b54b9a2ad4798659c00ddf1c5c0762",
       specPublished: false,
       hashChainArtifacts: 0,
       independentVerifierCount: 2,
-      freshness: "pinned-unmerged",
+      freshness: "current",
       tip: true,
-      ids: ["hodge-iter-615-weierstrass"],
+      ids: ["hodge-iter-616-lmhs"],
     },
     {
       lab: "bfi-kalshi-mm",
-      pr: 18,
-      prUrl: "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/18",
-      sha: "530d0e5707d2219c7bf7ed846f7b56458eca3d35",
-      specHash: "sha256:530d0e5707d2219c7bf7ed846f7b56458eca3d35",
-      specPublished: false,
+      pr: 19,
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/19",
+      sha: "f34eb085ccc549f0df34912d58df94638cc8a425",
+      specHash: "sha256:5d64ecc0f82f3dd5e9ceed7941ea4b017342bbb704ea6715a041ef87066c5cac",
+      specPublished: true,
       hashChainArtifacts: 0,
       independentVerifierCount: 1,
-      freshness: "current",
-      tip: true,
-      ids: ["kalshi-no-arb-frontier-v1"],
+      freshness: "pinned-unmerged",
+      tip: false,
+      ids: ["kalshi-near-miss-event-time-v1"],
     },
     {
-      lab: "bfi-finance-agents",
-      pr: 12,
-      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/12",
-      sha: "a21a868fda39809b1654b1f2db89cc6d9a7af807",
-      specHash: "sha256:cdf798079ddb921f798fbfc47df349023522e1568915b6bed5d85a8415cfad31",
+      lab: "bfi-kalshi-mm",
+      pr: 20,
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/20",
+      sha: "d72b9083125a80013ac42e96360b82ddb7e199c9",
+      specHash: "sha256:ea9d84c4d83be216a868b97282a9910aad728613e50fce401834c885011452c4",
       specPublished: true,
       hashChainArtifacts: 0,
       independentVerifierCount: 1,
       freshness: "current",
       tip: true,
-      ids: ["soglia-fx-as-caviar-v1", "soglia-fx-vol-race-v1", "soglia-fx-turnover-genuine-null-v1", "soglia-fx-crisis-invariance-v1"],
+      ids: ["kalshi-maker-queue-adverse-fill-sim-v1"],
+    },
+    {
+      lab: "bfi-arbitrage",
+      pr: 49,
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/49",
+      sha: "53de63376b6a796ca3e0ebb8f7bc2ba4f26a5190",
+      specHash: "sha256:25add35b8fa5f71b453d428299b6a848f7cc8693907549a54a6759149387ee61",
+      specPublished: true,
+      hashChainArtifacts: 0,
+      independentVerifierCount: 1,
+      freshness: "pinned-unmerged",
+      tip: false,
+      ids: ["pm-complement-closed-window-v1"],
+    },
+    {
+      lab: "bfi-arbitrage",
+      pr: 51,
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/51",
+      sha: "daf854accf2d55eaf3062209799c6c9a1d5d82f3",
+      specHash: "sha256:59eacdc99c8b4ca9057e24fecc903eb1a9959b95075dc13035f97a9cb12ad230",
+      specPublished: true,
+      hashChainArtifacts: 0,
+      independentVerifierCount: 1,
+      freshness: "current",
+      tip: true,
+      ids: ["deribit-hl-carry-basis-after-cost-v1"],
+    },
+    {
+      lab: "bfi-finance-agents",
+      pr: 13,
+      prUrl: "https://github.com/brendanbowers1-bit/bfi-finance-agents/pull/13",
+      sha: "455c179ef5da1ce040f1768048ce8b2933628e48",
+      specHash: "sha256:ce15119826daedf88ae5076da40119fdb9260251ab55f4e6c1973e95a357b46d",
+      specPublished: true,
+      hashChainArtifacts: 0,
+      independentVerifierCount: 1,
+      freshness: "current",
+      tip: true,
+      ids: ["soglia-fx-median60-har-v1", "soglia-fx-gjr-fhs-msgarch-v1", "soglia-fx-rv20-hml-volnorm-v1"],
     },
   ];
   for (const pin of pins) {
@@ -610,6 +764,70 @@ function buildCrossRepoAudit(manifest) {
     updated: manifest.updated,
     count: pins.length,
     pins,
+  };
+}
+
+function buildPowerAuditLedger(researchDoc, falsificationDoc) {
+  const byId = new Map(
+    [...falsificationDoc.hypotheses, ...researchDoc.hypotheses].map((item) => [item.id, item]),
+  );
+  const rows = POWER_AUDIT_IDS.map((featured) => {
+    const item = byId.get(featured.id);
+    if (!item) {
+      throw new Error(`power-audit ledger is missing ${featured.id}`);
+    }
+    return {
+      id: featured.id,
+      title: item.title,
+      lab: item.lab,
+      prUrl: item.prUrl,
+      prLabel: item.prLabel,
+      displayStatus: item.displayStatus ?? (item.status === "falsified" ? "FALSIFIED" : "UNSCORED"),
+      badge: featured.badge,
+      highlight: featured.highlight,
+      n: item.n ?? null,
+      nTarget: item.nTarget ?? item.n80 ?? null,
+      n80: item.n80 ?? item.nTarget ?? null,
+      specHash: item.registrationHash ?? null,
+      commitSha: item.sourceSha ?? null,
+      powerVerdict: item.powerVerdict ?? featured.badge,
+      paperOnly: true,
+      notATradingEdge: true,
+    };
+  });
+  return {
+    schemaVersion: "1.0.0",
+    paperResearchOnly: true,
+    notATradingEdge: true,
+    noLiveOrders: true,
+    updated: researchDoc.updated,
+    count: rows.length,
+    rows,
+  };
+}
+
+function buildDashboardSummary(researchDoc, falsificationDoc, crossRepo) {
+  const tips = Object.fromEntries(
+    (crossRepo.pins ?? [])
+      .filter((pin) => pin.tip)
+      .map((pin) => [pin.lab, pin.pr]),
+  );
+  return {
+    schemaVersion: "1.0.0",
+    paperResearchOnly: true,
+    notATradingEdge: true,
+    noLiveOrders: true,
+    updated: researchDoc.updated,
+    research: researchDoc.hypotheses.length,
+    falsification: falsificationDoc.hypotheses.length,
+    statusCounts: { ...falsificationDoc.statusCounts },
+    freshnessTips: {
+      finance: tips["bfi-finance-lab"] ?? 53,
+      hodge: tips["hodge-research"] ?? 79,
+      kalshi: tips["bfi-kalshi-mm"] ?? 20,
+      soglia: tips["bfi-finance-agents"] ?? 13,
+      arb: tips["bfi-arbitrage"] ?? 51,
+    },
   };
 }
 

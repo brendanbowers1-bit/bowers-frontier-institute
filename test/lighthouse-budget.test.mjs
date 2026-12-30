@@ -23,7 +23,7 @@ test("Mobile Lighthouse locks 3-run medians on every page without relaxing deskt
   assert.equal(mobile.ci.collect.numberOfRuns, 3);
   assert.equal(mobile.ci.collect.settings.formFactor, "mobile");
   assert.equal(mobile.ci.assert.aggregationMethod, "median");
-  assert.equal(mobile.ci.assert.assertions["categories:performance"][1].minScore, 0.9);
+  assert.equal(mobile.ci.assert.assertions["categories:performance"][1].minScore, 0.95);
   assert.equal(desktop.ci.assert.assertions["categories:performance"][1].minScore, 1);
   assert.equal(mobile.ci.assert.assertions["categories:accessibility"][1].minScore, 1);
   assert.equal(mobile.ci.assert.assertions["categories:best-practices"][1].minScore, 1);

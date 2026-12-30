@@ -288,6 +288,14 @@ try {
   if (!fade?.metrics?.[0]?.value?.includes("−706")) {
     throw new Error("Published hypotheses.json is missing the fade-the-favorite −706 bps verdict.");
   }
+  const hodge616 = hypotheses.hypotheses.find((item) => item.id === "hodge-iter-616-lmhs");
+  if (!/not admissible/i.test(hodge616?.verdict ?? "") || hodge616.unmergedStacked !== true) {
+    throw new Error("Published hypotheses.json is missing Hodge #79 non-admissible normal function.");
+  }
+  const fillSim = hypotheses.hypotheses.find((item) => item.id === "kalshi-maker-queue-adverse-fill-sim");
+  if (fillSim?.n !== 586 || fillSim.status !== "falsified") {
+    throw new Error("Published hypotheses.json is missing Kalshi #20 maker fill-sim FAIL.");
+  }
 
   const falsificationPage = await fetchText(origin, `${basePath}/falsification.html`);
   if (!falsificationPage.includes('id="root"') || !/assets\/falsification-[^"]+\.js/.test(falsificationPage)) {
@@ -369,6 +377,15 @@ try {
   const citation = await fetchText(origin, `${basePath}/CITATION.cff`);
   if (!citation.includes("cff-version: 1.2.0") || !/not a trading edge/i.test(citation)) {
     throw new Error("Published CITATION.cff must stay paper-only with a trading-edge denial.");
+  }
+
+  const dashboardSummary = JSON.parse(await fetchText(origin, `${basePath}/dashboard-registry-summary.json`));
+  if (
+    dashboardSummary.research !== hypotheses.hypotheses.length ||
+    dashboardSummary.falsification !== falsification.hypotheses.length ||
+    dashboardSummary.freshnessTips?.hodge !== 79
+  ) {
+    throw new Error("Published dashboard-registry-summary.json must match registry counts and Hodge #79.");
   }
 
   const health = JSON.parse(await fetchText(origin, `${basePath}/health.json`));

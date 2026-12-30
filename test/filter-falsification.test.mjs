@@ -62,3 +62,16 @@ test("explorer filters by domain and exports the filtered book", () => {
   const researchFx = filterResearchRows(research.hypotheses, { domain: "Hodge", verdict: "ALL" });
   assert.equal(researchFx.every((item) => item.lab === "hodge-research"), true);
 });
+
+test("UNDERPOWERED filter aliases powerVerdict without promoting FAIL-N", () => {
+  const rows = registry.hypotheses;
+  const underpowered = filterFalsificationRows(rows, { verdict: "UNDERPOWERED" });
+  assert.equal(underpowered.length >= 1, true);
+  assert.equal(
+    underpowered.every((item) => item.powerVerdict === "UNDERPOWERED_CLOSED_WINDOW" || /UNDERPOWERED/.test(item.verdict ?? "")),
+    true,
+  );
+  const closed = rows.find((item) => item.id === "pm-complement-closed-window-v1");
+  assert.equal(closed.displayStatus, "UNSCORED");
+  assert.equal(matchesVerdict(closed.displayStatus, "UNDERPOWERED", closed), true);
+});

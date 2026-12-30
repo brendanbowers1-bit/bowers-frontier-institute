@@ -423,6 +423,56 @@ assertPin("kalshi-no-arb-frontier", byResearch["kalshi-no-arb-frontier"], {
   pr: "/pull/18",
   unmerged: true,
 });
+assertPin("fx-ppp-nfci-span", byResearch["fx-ppp-nfci-span"], {
+  n: 5,
+  metric: "ppp_nest_spanned_at_05",
+  pr: "/pull/52",
+  unmerged: true,
+});
+assertPin("fx-hash-chain-provenance-r18", byResearch["fx-hash-chain-provenance-r18"], {
+  n: 25,
+  metric: "25/25",
+  pr: "/pull/53",
+  unmerged: true,
+});
+assertPin("hodge-iter-616-lmhs", byResearch["hodge-iter-616-lmhs"], {
+  n: 2,
+  metric: "not admissible",
+  pr: "/pull/79",
+  unmerged: true,
+});
+assertPin("kalshi-near-miss-event-time", byResearch["kalshi-near-miss-event-time"], {
+  n: 63,
+  metric: "NO_ARB",
+  pr: "/pull/19",
+  unmerged: true,
+});
+assertPin("kalshi-maker-queue-adverse-fill-sim", byResearch["kalshi-maker-queue-adverse-fill-sim"], {
+  n: 586,
+  metric: "0/12",
+  pr: "/pull/20",
+  unmerged: true,
+  status: "falsified",
+});
+assertPin("pm-complement-closed-window", byResearch["pm-complement-closed-window"], {
+  n: 3,
+  metric: "UNDERPOWERED_CLOSED_WINDOW",
+  pr: "/pull/49",
+  unmerged: true,
+});
+assertPin("deribit-hl-carry-basis-after-cost", byResearch["deribit-hl-carry-basis-after-cost"], {
+  n: 63,
+  metric: "63 / 80",
+  pr: "/pull/51",
+  unmerged: true,
+});
+assertPin("soglia-fx-gjr-fhs-msgarch", byResearch["soglia-fx-gjr-fhs-msgarch"], {
+  n: 6,
+  metric: "18/18",
+  pr: "/pull/13",
+  unmerged: true,
+  status: "falsified",
+});
 assertPin("kalshi-structural-scanner", byResearch["kalshi-structural-scanner"], {
   n: 136536,
   metric: "136,536",
@@ -782,6 +832,30 @@ if (!kalshiPin?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/18") 
 }
 if (!sogliaPin?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/12") && overlay.sha === "a21a868fda39809b1654b1f2db89cc6d9a7af807")) {
   fail("SOGLIA pin must overlay unmerged PR #12 at SHA a21a868f.");
+}
+if (!finance?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/52") && overlay.sha === "1378ee67503224d3f7b1b9bf18e5df92b5898ca8")) {
+  fail("Finance pin must overlay unmerged PR #52 at SHA 1378ee67.");
+}
+if (!finance?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/53") && overlay.sha === "86937d49c4b2277e4a2d183ec84bb3147d823276")) {
+  fail("Finance pin must overlay unmerged PR #53 at SHA 86937d49.");
+}
+if (!hodge?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/79") && overlay.sha === "0a41b3d1a7b54b9a2ad4798659c00ddf1c5c0762")) {
+  fail("Hodge pin must overlay unmerged PR #79 at SHA 0a41b3d1.");
+}
+if (!kalshiPin?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/19") && overlay.sha === "f34eb085ccc549f0df34912d58df94638cc8a425")) {
+  fail("Kalshi pin must overlay unmerged PR #19 at SHA f34eb085.");
+}
+if (!kalshiPin?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/20") && overlay.sha === "d72b9083125a80013ac42e96360b82ddb7e199c9")) {
+  fail("Kalshi pin must overlay unmerged PR #20 at SHA d72b9083.");
+}
+if (!arb?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/49") && overlay.sha === "53de63376b6a796ca3e0ebb8f7bc2ba4f26a5190")) {
+  fail("Arb pin must overlay unmerged PR #49 at SHA 53de6337.");
+}
+if (!arb?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/51") && overlay.sha === "daf854accf2d55eaf3062209799c6c9a1d5d82f3")) {
+  fail("Arb pin must overlay unmerged PR #51 at SHA daf854ac.");
+}
+if (!sogliaPin?.overlays?.some((overlay) => overlay.prUrl?.endsWith("/pull/13") && overlay.sha === "455c179ef5da1ce040f1768048ce8b2933628e48")) {
+  fail("SOGLIA pin must overlay unmerged PR #13 at SHA 455c179e.");
 }
 
 for (const source of pin.sources) {

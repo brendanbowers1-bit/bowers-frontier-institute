@@ -50,6 +50,10 @@ export function matchesVerdict(displayStatus, selected, item) {
   if (selected === "FAIL") {
     return displayStatus === "FALSIFIED";
   }
+  if (selected === "UNDERPOWERED") {
+    const hay = `${item?.powerVerdict ?? ""} ${item?.verdict ?? ""} ${item?.note ?? ""} ${item?.badge ?? ""}`;
+    return /UNDERPOWERED/.test(hay);
+  }
   if (selected === "PRE-REG") {
     return isPreReg(item) || displayStatus === "PRE-REG";
   }

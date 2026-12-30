@@ -1,0 +1,29 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "deribit-hl-carry-basis-after-cost-v1",
+  "name": "Deribit–Hyperliquid carry/basis after-cost (UNSCORED n=63/80)",
+  "title": "Carry/basis after-cost UNSCORED (n=63/80, 0 orders)",
+  "n": 63,
+  "n_target": 80,
+  "n_holdout": 63,
+  "n80": 80,
+  "effect": 0,
+  "effect_unit": "trades",
+  "ci": null,
+  "verdict": "UNSCORED",
+  "power_verdict": "UNSCORED",
+  "power_badge": "UNSCORED",
+  "freeze_hash": "59eacdc99c8b4ca9057e24fecc903eb1a9959b95075dc13035f97a9cb12ad230",
+  "hash_chain": "n/a",
+  "independent_verifier_count": 1,
+  "sealed_holdout": true,
+  "hypothesis": "A pre-registered Deribit–Hyperliquid carry/basis backtest scores P&L only after n≥80 non-overlapping 7d flag trades. n=63 is below the freeze. P&L was not looked at. CIs null. Holm not run. Romano–Wolf not run. Orders placed 0.",
+  "holdout": {
+    "note": "UNSCORED n=63/80. Spec sha256:59eacdc9… hashed unscored before any P&L look. BTC/ETH/SOL non-overlapping 7d trades 14/20/29 = 63. Dated-vs-perp members 0/0. Window 2025-01-01T00:00:00Z ≤ t < 2026-12-15T19:00:00Z disjoint from the #47 14d flag tape (sealed second holdout). Does not reopen hl-funding-carry-after-fee-v1 (FAIL-N, n=16). Unmerged stacked PR #51 on #47. Not a trading edge."
+  },
+  "pr": 51,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-arbitrage/pull/51",
+  "sha": "daf854accf2d55eaf3062209799c6c9a1d5d82f3"
+}

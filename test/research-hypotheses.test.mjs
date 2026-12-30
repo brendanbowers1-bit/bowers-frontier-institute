@@ -402,4 +402,23 @@ test("falsified holdout verdicts stay published with source PRs", () => {
   const noArb = byId["kalshi-no-arb-frontier"];
   assert.equal(noArb.n, 3);
   assert.match(noArb.verdict, /NO_ARB/);
+
+  const pppNest = byId["fx-ppp-nfci-span"];
+  assert.match(pppNest.verdict, /ppp_nest_spanned_at_05=true/);
+
+  const hashChainR18 = byId["fx-hash-chain-provenance-r18"];
+  assert.equal(hashChainR18.n, 25);
+  assert.match(hashChainR18.metrics[0].value, /25\/25/);
+
+  const hodge616 = byId["hodge-iter-616-lmhs"];
+  assert.equal(hodge616.n, 2);
+  assert.match(hodge616.verdict, /not admissible/i);
+  assert.match(hodge616.verdict, /unrestricted Hodge remains open/i);
+
+  const fillSim = byId["kalshi-maker-queue-adverse-fill-sim"];
+  assert.equal(fillSim.status, "falsified");
+  assert.equal(fillSim.n, 586);
+
+  const closedWindow = byId["pm-complement-closed-window"];
+  assert.match(closedWindow.verdict, /UNDERPOWERED_CLOSED_WINDOW/);
 });

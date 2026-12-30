@@ -1,0 +1,117 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "source": "Copied from published bfi-finance-agents#13 PR body. Family A median-12 vs median-20/60 Huber/Winsor/panel HAR. Family B GJR-FHS / MS-GARCH / RV-scaled. Family C RV20 HML vol-norm / 2023-2025 OOS / crisis-cost. Metric hash 5bdcc8c3268792607c5796143ee40af86ccae50e2db522731f7079806f5e6664. SPEC ce15119826daedf88ae5076da40119fdb9260251ab55f4e6c1973e95a357b46d. Seed 20261222. Family B 18/18 genuine_null stays out of grand-joint. Not recomputed. Not a trading edge.",
+  "pr": 13,
+  "sha": "455c179ef5da1ce040f1768048ce8b2933628e48",
+  "hypotheses": [
+    {
+      "id": "soglia-fx-median60-har-v1",
+      "title": "Median-60 takes 5d MCS; median-12 remains sole 20d MCS",
+      "lab": "bfi-finance-agents",
+      "pr": 13,
+      "sha": "455c179ef5da1ce040f1768048ce8b2933628e48",
+      "spec_hash": "ce15119826daedf88ae5076da40119fdb9260251ab55f4e6c1973e95a357b46d",
+      "predecessorId": "soglia-fx-vol-race-v1",
+      "verifyCommand": "python3 -m pytest -q tests/test_soglia_fx_median60_har.py",
+      "methods": ["Holm", "BH", "RW"],
+      "n": 30,
+      "n_target": 30,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "MCS 5d = {median-60} on G10, EM holdout, and EM replication. MCS 20d = {median-12} on all three panels. Holm/BH/RW 3/5/0. Huber/Winsor/panel HAR never enter MCS. Jump-robust location still beats parametric HAR. The 12-day window is not uniquely optimal at 5d. Vol clustering, not a trading book. Paper/research only. Not a trading edge.",
+        "metrics": {
+          "mcs_5d": "median-60",
+          "mcs_20d": "median-12",
+          "holm_bh_rw": "3/5/0"
+        },
+        "n": 30,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "A longer rolling median, a robust HAR, or pooled panel HAR explains median-12's 5d/20d MCS seat.",
+      "holdout": "Unmerged stacked PR #13 on #12. n_oos G10 2736; EM holdout 3750; EM replication 2736. Paper/research only; not a trading edge.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "soglia-fx-gjr-fhs-msgarch-v1",
+      "title": "GJR-FHS / MS-GARCH / RV-scaled pinball 0/0/0 FALSIFIED (18/18 genuine_null)",
+      "lab": "bfi-finance-agents",
+      "pr": 13,
+      "sha": "455c179ef5da1ce040f1768048ce8b2933628e48",
+      "spec_hash": "ce15119826daedf88ae5076da40119fdb9260251ab55f4e6c1973e95a357b46d",
+      "predecessorId": "soglia-fx-as-caviar-v1",
+      "verifyCommand": "python3 -m pytest -q tests/test_soglia_fx_gjr_fhs_msgarch.py",
+      "methods": ["Holm", "BH", "RW"],
+      "n": 6,
+      "n_target": 6,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "FALSIFIED",
+        "labVerdict": "fail",
+        "note": "Holm/BH/RW 0/0/0. Placebo 0.00/0.00. 18/18 genuine_null stays out of grand-joint. RV-scaled is closest to calibrated (UC, DQ, Z2 pass) but clustered exceedances do not disappear (CC still rejects). GJR-FHS and Gray MS-GARCH under-forecast the tail (hit 16–32%). Paper/research only. Not a trading edge.",
+        "metrics": {
+          "holm_bh_rw": "0/0/0",
+          "genuine_null": "18/18"
+        },
+        "n": 6,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "GJR-GARCH-FHS, MS-GARCH, or RV-scaled empirical quantiles beat expanding-unconditional pinball after Holm.",
+      "holdout": "Unmerged stacked PR #13 on #12. Family B 6 pinball hypotheses. 18/18 genuine_null stays out of grand-joint. Paper/research only; not a trading edge.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    },
+    {
+      "id": "soglia-fx-rv20-hml-volnorm-v1",
+      "title": "RV20 HML crisis clustering survives vol-norm (Holm 12/12)",
+      "lab": "bfi-finance-agents",
+      "pr": 13,
+      "sha": "455c179ef5da1ce040f1768048ce8b2933628e48",
+      "spec_hash": "ce15119826daedf88ae5076da40119fdb9260251ab55f4e6c1973e95a357b46d",
+      "predecessorId": "soglia-fx-crisis-invariance-v1",
+      "verifyCommand": "python3 -m pytest -q tests/test_soglia_fx_rv20_hml_volnorm.py",
+      "methods": ["Holm", "BH", "RW"],
+      "n": 14,
+      "n_target": 14,
+      "registration": "retrospective",
+      "result": {
+        "verdict": "PASS",
+        "labVerdict": "pass",
+        "note": "Holm/BH/RW 12/12/12. Placebo 0.00/0.00. Vol-normalized IR still Holm-rejects in crisis and calm; the crisis−calm gap on vol-norm does not. 2023–2025 OOS raw HML G10 +28.95056375 bp, EM +25.65971733 bp. Paper costs of 10–50 bp one-way on L1 turnover do not erase the crisis clustering diagnostic. Not live orders. Not a trading edge.",
+        "metrics": {
+          "holm_bh_rw": "12/12/12",
+          "oos_g10_bp": 28.95056375,
+          "oos_em_bp": 25.65971733
+        },
+        "n": 14,
+        "effect": true,
+        "effect_unit": "replicated_exact",
+        "holdout_touched": false
+      },
+      "live_orders": false,
+      "paper_only": true,
+      "unmergedStacked": true,
+      "hypothesis": "The surviving crisis RV20 abs-move HML is a pure volatility-scaling artifact.",
+      "holdout": "Unmerged stacked PR #13 on #12. Family C 14 hypotheses. Clustering present, not a trading book. Paper/research only; not a trading edge.",
+      "hash_chain": "n/a",
+      "independent_verifier_count": 1,
+      "sealed_holdout": false
+    }
+  ]
+}

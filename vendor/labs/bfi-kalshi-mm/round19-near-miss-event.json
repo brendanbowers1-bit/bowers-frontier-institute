@@ -1,0 +1,29 @@
+{
+  "paper_only": true,
+  "live_orders": false,
+  "unmergedStacked": true,
+  "id": "kalshi-near-miss-event-time-v1",
+  "name": "Kalshi event-time near-miss / settlement-convergence diagnostic",
+  "title": "Kalshi event-time near-miss diagnostic (NO_ARB, 0 after-fee taker arbs)",
+  "n": 63,
+  "n_target": 63,
+  "n_holdout": 63,
+  "effect": 0,
+  "ci": null,
+  "verdict": "PASS",
+  "power_badge": "NO_ARB",
+  "power_verdict": "NO_ARB",
+  "effect_unit": "after_fee_taker_arbs",
+  "methods": [],
+  "spec_hash": "5d64ecc0f82f3dd5e9ceed7941ea4b017342bbb704ea6715a041ef87066c5cac",
+  "hash_chain": "n/a",
+  "independent_verifier_count": 1,
+  "sealed_holdout": true,
+  "holdout": {
+    "note": "Paper-only event-time diagnostic stacked on #18. Complements stay 0 after-fee taker arbs. Live census 22 taker near-misses (inside the #18 20–24 band). Event-time n=63 pathed / 80 capped: decay 21, spike 0, flat 13, nonconvergent 29, insufficient 17. Headline is nonconvergent grouping leftover, not a catalyst spike. Spec sha256:5d64ecc0…. Census sha256:68affc4f…. Second holdout sealed. Frozen 556 DEV untouched. Unmerged stacked PR #19. Not a trading edge."
+  },
+  "pr": 19,
+  "pr_url": "https://github.com/brendanbowers1-bit/bfi-kalshi-mm/pull/19",
+  "sha": "f34eb085ccc549f0df34912d58df94638cc8a425",
+  "hypothesis": "Fee-exact complements stay 0 after-fee taker arbs on the event-time leftover path. Decay/spike grouping is a diagnostic, not an arb."
+}

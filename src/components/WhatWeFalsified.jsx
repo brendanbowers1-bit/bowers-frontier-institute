@@ -8,6 +8,7 @@ import { FALSIFIED_HIGHLIGHTS, SCOPE_NOTES } from "../lib/falsifiedHighlights.js
 import { ciValue, isSealedHoldout, verifyCommandFor } from "../lib/verifyCommands.js";
 import { GrandJointRwPanel } from "./GrandJointRwPanel.jsx";
 import { SurvivalSummaryCard } from "./SurvivalSummaryCard.jsx";
+import { PowerAuditLedger } from "./PowerAuditLedger.jsx";
 import { HypothesisLineage } from "./HypothesisLineage.jsx";
 import { ResearchChrome } from "./ResearchChrome.jsx";
 import { ResearchStructuredData } from "./ResearchStructuredData.jsx";
@@ -133,6 +134,7 @@ export function WhatWeFalsified() {
         </section>
 
         <SurvivalSummaryCard t={t} />
+        <PowerAuditLedger locale={locale} t={t} />
         <GrandJointRwPanel t={t} />
 
         <section className="methods-article" aria-labelledby="falsified-explorer-heading">

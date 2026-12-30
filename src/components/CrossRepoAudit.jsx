@@ -22,7 +22,7 @@ export function CrossRepoAudit({ t }) {
       </p>
       <div className="multiple-testing-scroll">
         <table className="multiple-testing-table" data-testid="cross-repo-audit-table">
-          <caption>{t("methods.crossRepoCaption", "Round 18 lab pins")}</caption>
+          <caption>{t("methods.crossRepoCaption", "Round 19 lab pins")}</caption>
           <thead>
             <tr>
               <th scope="col">{t("research.lab", "Lab")}</th>
